@@ -10,7 +10,8 @@ export const CATEGORIES = [
   'Calculators',
   'Security & Crypto',
   'Time & Date',
-  'Data & Web'
+  'Data & Web',
+  'PDF'
 ];
 
 export const CATEGORY_SLUGS = {
@@ -21,7 +22,8 @@ export const CATEGORY_SLUGS = {
   Calculators: 'calculators',
   'Security & Crypto': 'security',
   'Time & Date': 'time',
-  'Data & Web': 'data'
+  'Data & Web': 'data',
+  PDF: 'pdf'
 };
 
 export const RESERVED_TOOL_IDS = new Set(Object.values(CATEGORY_SLUGS));
@@ -137,7 +139,7 @@ export function validateToolMeta(meta, rootDir, contextLabel = meta?.id || 'unkn
   if (typeof meta.tags !== 'string' || meta.tags.length < 1 || meta.tags.length > 200) {
     errors.push(`${contextLabel}: invalid tags`);
   }
-  if (!Number.isInteger(meta.rank) || meta.rank < 1 || meta.rank > 1000) {
+  if (!Number.isInteger(meta.rank) || meta.rank < 1 || meta.rank > 2000) {
     errors.push(`${contextLabel}: invalid rank ${meta.rank}`);
   } else if (meta.tier !== expectedTierForRank(meta.rank)) {
     errors.push(`${contextLabel}: tier ${meta.tier} does not match rank ${meta.rank}`);
@@ -343,11 +345,15 @@ export function buildCatalogArtifacts(rootDir) {
   // Pre-partition non-zero tiers so Tier 0 knows exact ordered extraShardPaths
   const nonZeroPartitions = new Map();
   const extraShardPaths = [];
+  const pdfShards = [];
   for (const [tier, tierRecords] of sortedTiers) {
     if (tier === 0) continue;
     const chunks = splitTierChunks(tier, tierRecords);
     nonZeroPartitions.set(tier, chunks);
-    for (const ch of chunks) extraShardPaths.push(ch.relPath);
+    for (const ch of chunks) {
+      extraShardPaths.push(ch.relPath);
+      if (ch.records.some(r => r.catDir === 'pdf')) pdfShards.push(ch.relPath);
+    }
   }
 
   for (const [tier, tierRecords] of sortedTiers) {
@@ -384,6 +390,7 @@ export function buildCatalogArtifacts(rootDir) {
         tier: 0,
         totalTools: tools.length,
         shards: extraShardPaths,
+        pdfShards,
         categories: CATEGORIES,
         icons: ICONS,
         tuples

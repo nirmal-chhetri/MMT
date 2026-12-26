@@ -1,0 +1,15 @@
+{
+  "id": "pdf-split",
+  "name": "Split PDF",
+  "category": "PDF",
+  "icon": "grid",
+  "description": "Save groups of pages as separate PDFs in a ZIP archive.",
+  "tags": "pdf split split pdf",
+  "rank": 1002,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-split/panel.js",
+  "route": "/tools/pdf-split/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

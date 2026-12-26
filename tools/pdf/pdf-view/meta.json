@@ -1,0 +1,15 @@
+{
+  "id": "pdf-view",
+  "name": "PDF viewer",
+  "category": "PDF",
+  "icon": "eye",
+  "description": "Preview one page at a time without opening embedded content.",
+  "tags": "pdf view pdf viewer reader preview",
+  "rank": 1011,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-view/panel.js",
+  "route": "/tools/pdf-view/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

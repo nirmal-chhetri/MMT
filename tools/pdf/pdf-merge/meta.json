@@ -1,0 +1,15 @@
+{
+  "id": "pdf-merge",
+  "name": "Merge PDF",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Join two or more documents in the order shown.",
+  "tags": "pdf merge merge pdf",
+  "rank": 1001,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-merge/panel.js",
+  "route": "/tools/pdf-merge/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

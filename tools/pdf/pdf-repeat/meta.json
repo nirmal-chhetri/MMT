@@ -1,0 +1,15 @@
+{
+  "id": "pdf-repeat",
+  "name": "Duplicate PDF pages",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Insert extra copies directly after selected pages.",
+  "tags": "pdf repeat duplicate pdf pages",
+  "rank": 1015,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-repeat/panel.js",
+  "route": "/tools/pdf-repeat/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

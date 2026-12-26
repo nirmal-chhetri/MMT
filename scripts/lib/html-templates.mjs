@@ -245,6 +245,10 @@ export function renderToolHtml({
   const scripts = [
     '<script defer src="../../icons.js"></script>'
   ];
+  if (record.catDir === 'pdf') {
+    styles.push('<link rel="stylesheet" href="../../pdf/panel.css">');
+    scripts.push('<script defer src="../../pdf/panel.js"></script>');
+  }
   if (record.flags.includes('i')) {
     scripts.push('<script defer src="../../images.js"></script>');
   }

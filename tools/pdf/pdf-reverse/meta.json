@@ -1,0 +1,15 @@
+{
+  "id": "pdf-reverse",
+  "name": "Reverse PDF",
+  "category": "PDF",
+  "icon": "back",
+  "description": "Flip the order of all pages.",
+  "tags": "pdf reverse reverse pdf",
+  "rank": 1012,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-reverse/panel.js",
+  "route": "/tools/pdf-reverse/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

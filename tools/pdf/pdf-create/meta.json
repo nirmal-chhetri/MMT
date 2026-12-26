@@ -1,0 +1,15 @@
+{
+  "id": "pdf-create",
+  "name": "Create blank PDF",
+  "category": "PDF",
+  "icon": "grid",
+  "description": "Make blank, ruled, dotted or graph paper for printing.",
+  "tags": "pdf create create blank pdf",
+  "rank": 1033,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-create/panel.js",
+  "route": "/tools/pdf-create/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

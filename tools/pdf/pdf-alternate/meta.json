@@ -1,0 +1,15 @@
+{
+  "id": "pdf-alternate",
+  "name": "Mix PDF pages",
+  "category": "PDF",
+  "icon": "swap",
+  "description": "Interleave two scans, optionally reversing the back side stack.",
+  "tags": "pdf alternate mix pdf pages",
+  "rank": 1013,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-alternate/panel.js",
+  "route": "/tools/pdf-alternate/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

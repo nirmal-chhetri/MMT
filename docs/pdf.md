@@ -1,0 +1,59 @@
+# PDF tools
+
+Open [index.html](../index.html) from a complete checkout, choose **PDF** under **All categories**, then open a tool. On a hosted build, go to `/categories/pdf/`. The hosted page needs to load its assets once when opened. Wait for **Ready offline** before disconnecting. Use the local checkout to switch tools or restart a worker without a connection.
+
+## Try a round trip
+
+1. Open **Create blank PDF**, choose **Graph**, set the count to 3 and save the result.
+2. Open **Number PDF pages**, choose that file and download the numbered copy.
+3. Open **Reorder PDF pages**. Enter `3,1,3,2` to move the last page to the front and include it twice.
+4. Open **PDF contact sheet** to check the four numbers in order.
+
+## What's included
+
+| Task | Available tools |
+| --- | --- |
+| Organize | Merge, split into equal groups, extract, delete, reorder, reverse, mix alternating scans, keep odd or even pages, duplicate, insert blanks |
+| Layout | Rotate, crop, reset crop, resize, split spreads, pages per sheet, booklet, overlay |
+| Mark up | Page numbers, Bates numbering, watermark, add text |
+| Create | Images to PDF, blank or patterned paper, text to PDF |
+| Render | Single-page viewer, contact sheet, PDF to images, compress, grayscale |
+| Read | PDF to text, search text, list links, export bookmarks, export comments, compare text, export text positions |
+| Properties and forms | Information, edit metadata, flatten forms, export form data, fill forms |
+
+Pages are numbered from 1. A blank optional range means all pages. Ranges can run backward. For example, `4-2,6` selects 4, 3, 2, then 6. Operations that modify pages in place apply once per selected page. Reorder and extract allow duplicate pages. Move files with the up and down arrows before merging. Multiple exported images and split PDFs download in a ZIP.
+
+## Limits and privacy
+
+- Files stay in memory on your device. The tools don't send data, visit embedded links or save files to browser storage. Clear the panel to release download links. Close the tool to stop the worker.
+- Use unencrypted files. The input limit is 25 MiB and up to 50 files. Editing supports 250 source pages total. Reading supports up to 250 pages per document. Rendered pages are limited to 12 megapixels each. Export caps are 64 MiB per file and 60 MiB of entries per ZIP. Jobs time out after 60 seconds. Use fewer pages or lower resolution on smaller devices.
+- Keep the source file. Rebuilding a document can affect forms, bookmarks, annotations, accessibility tags and signatures. Cropping and splitting spreads only change what is visible. Editing properties can leave other metadata intact. **These tools do not securely redact or sanitize documents.**
+- Compression and grayscale create image-only PDFs. Check quality and size before using a copy. Compression can increase the size of a text document. Image-based scans require OCR for text extraction. Search and comparison only inspect selectable text.
+- Print layouts and spread splitting require unrotated input pages. Stamps and margins use the underlying page coordinates. Built-in text fonts cover Western European characters. Standard PDF forms are supported, with no XFA or signing workflow. Rendering uses local system fonts where needed. Check unusual fonts and image formats in the preview.
+
+## Maintaining the workers
+
+Each route has metadata and a panel registration in `tools/pdf/`. Shared controls live in `pdf/panel.js` and `pdf/panel.css`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
+
+| Worker | Purpose | Approximate size on disk / gzip |
+| --- | --- | --- |
+| `edit.worker.js` | pdf-lib writes and rearranges PDF objects. fflate packages split output. | 440 KiB / 183 KiB |
+| `render.worker.js` | PDF.js reads content and renders on OffscreenCanvas. pdf-lib packages raster pages. fflate packages images. | 2.01 MiB / 687 KiB |
+
+The directory loads neither worker. A tool starts one worker before accepting files. HTTP uses a same-origin worker. On disk, the browser loads a local function and creates a Blob worker from that packaged code. User inputs only travel as data. HTTP headers restrict workers to the same origin. Document connections remain disabled in both modes.
+
+Use a current Node.js release with npm. Only maintainers rebuilding the bundles or running the PDF browser checks need the pinned development packages. From the repository root run
+
+```sh
+npm ci --prefix scripts/pdf --ignore-scripts --no-audit --no-fund
+node scripts/bundle-pdf.mjs
+node scripts/build.mjs
+node scripts/validate-catalog.mjs --require-dist --strict-ranks
+node --test
+node scripts/verify-pdf.mjs
+node scripts/verify-browser.mjs
+```
+
+The PDF browser check uses installed Edge by default. Set `PDF_BROWSER=chrome` to use Chrome. It tests synthetic fixtures at 360 pixels wide on localhost and from disk, disconnects before submitting, checks for requests and reopens downloads. To run a subset, pass the package directory followed by short tool names, for example `node scripts/verify-pdf.mjs scripts/pdf merge split view`.
+
+When adding an operation, update the registration, worker, usage limits and browser assertions together. Rebuild and review the generated files, catalog and shards. Check vendor advisories and the lockfile on every dependency update.

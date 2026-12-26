@@ -1,0 +1,15 @@
+{
+  "id": "pdf-fields",
+  "name": "Export PDF form data",
+  "category": "PDF",
+  "icon": "braces",
+  "description": "Save text, checkbox and choice values as editable JSON.",
+  "tags": "pdf fields export pdf form data",
+  "rank": 1031,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-fields/panel.js",
+  "route": "/tools/pdf-fields/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

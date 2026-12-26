@@ -1,0 +1,15 @@
+{
+  "id": "pdf-text",
+  "name": "PDF to text",
+  "category": "PDF",
+  "icon": "type",
+  "description": "Extract selectable text from pages into a TXT file.",
+  "tags": "pdf text pdf to text txt convert",
+  "rank": 1010,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-text/panel.js",
+  "route": "/tools/pdf-text/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

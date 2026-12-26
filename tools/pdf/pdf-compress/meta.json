@@ -1,0 +1,15 @@
+{
+  "id": "pdf-compress",
+  "name": "Compress PDF",
+  "category": "PDF",
+  "icon": "resize",
+  "description": "Rebuild pages as compact JPEG scans. Text, links and forms become pixels.",
+  "tags": "pdf compress compress pdf reduce shrink optimize",
+  "rank": 1009,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-compress/panel.js",
+  "route": "/tools/pdf-compress/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "pdf-overlay",
+  "name": "Overlay PDFs",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Place a single-page PDF over every page of a base document.",
+  "tags": "pdf overlay overlay pdfs",
+  "rank": 1023,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-overlay/panel.js",
+  "route": "/tools/pdf-overlay/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

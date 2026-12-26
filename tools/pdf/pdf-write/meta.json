@@ -1,0 +1,15 @@
+{
+  "id": "pdf-write",
+  "name": "Text to PDF",
+  "category": "PDF",
+  "icon": "lines",
+  "description": "Wrap typed text into a multi-page document using a built-in font.",
+  "tags": "pdf write text to pdf",
+  "rank": 1034,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-write/panel.js",
+  "route": "/tools/pdf-write/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "pdf-organize",
+  "name": "Reorder PDF pages",
+  "category": "PDF",
+  "icon": "swap",
+  "description": "Arrange or duplicate pages by entering a new sequence.",
+  "tags": "pdf organize reorder pdf pages sort rearrange",
+  "rank": 1005,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-organize/panel.js",
+  "route": "/tools/pdf-organize/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

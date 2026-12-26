@@ -1,0 +1,15 @@
+{
+  "id": "pdf-metadata",
+  "name": "Edit PDF metadata",
+  "category": "PDF",
+  "icon": "tag",
+  "description": "Set the title, author, subject and keywords. Blank fields clear those values.",
+  "tags": "pdf metadata edit pdf metadata",
+  "rank": 1029,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-metadata/panel.js",
+  "route": "/tools/pdf-metadata/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

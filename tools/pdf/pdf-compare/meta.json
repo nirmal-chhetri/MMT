@@ -1,0 +1,15 @@
+{
+  "id": "pdf-compare",
+  "name": "Compare PDF text",
+  "category": "PDF",
+  "icon": "diff",
+  "description": "Identify pages with different selectable text in two documents.",
+  "tags": "pdf compare compare pdf text",
+  "rank": 1039,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-compare/panel.js",
+  "route": "/tools/pdf-compare/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

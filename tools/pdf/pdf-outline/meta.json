@@ -1,0 +1,15 @@
+{
+  "id": "pdf-outline",
+  "name": "Export PDF bookmarks",
+  "category": "PDF",
+  "icon": "list",
+  "description": "Read the document outline as an indented list.",
+  "tags": "pdf outline export pdf bookmarks",
+  "rank": 1037,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-outline/panel.js",
+  "route": "/tools/pdf-outline/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

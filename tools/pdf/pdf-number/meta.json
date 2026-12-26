@@ -1,0 +1,15 @@
+{
+  "id": "pdf-number",
+  "name": "Number PDF pages",
+  "category": "PDF",
+  "icon": "hash",
+  "description": "Add page numbers to a header or footer.",
+  "tags": "pdf number number pdf pages",
+  "rank": 1024,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-number/panel.js",
+  "route": "/tools/pdf-number/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

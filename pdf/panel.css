@@ -1,0 +1,29 @@
+.pdf-tool { max-width: 760px; margin: 0 auto; display: grid; gap: 18px; }
+.pdf-tool fieldset { display: grid; min-width: 0; gap: 16px; border: 0; padding: 0; margin: 0; }
+.pdf-tool .pdf-drop {
+  display: grid; justify-items: center; position: relative; padding: 36px 14px;
+  gap: 6px; background: var(--surface); border: 1px dashed var(--soft);
+  border-radius: 12px; color: var(--accent); text-align: center;
+}
+.pdf-tool .pdf-drop:is(.over,:hover,:focus-within) { border-color: var(--accent); background: var(--active); }
+.pdf-tool .pdf-drop:focus-within { outline: 2px solid var(--accent); }
+#workspace .pdf-tool input[type="file"] { position: absolute; inset: 0; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pdf-tool strong { font-weight: 600; font-size: 1.03rem; }
+.pdf-tool small, .pdf-hint, .pdf-status { font-size: .85rem; color: var(--muted); font-weight: 450; line-height: 1.5; }
+.pdf-tool label small { display: block; margin-top: 5px; }
+.pdf-tool ol { margin: 0; padding: 0; }
+.pdf-tool li, .pdf-actions { display: flex; align-items: center; gap: 10px; }
+.pdf-tool li { border-bottom: 1px solid var(--line); min-height: 44px; font-size: .91rem; }
+.pdf-tool li span { flex: 1; overflow-wrap: anywhere; }
+.pdf-tool li button { min-width: 32px; font-size: 1.15rem; }
+.pdf-tool :disabled { cursor: default; opacity: .55; }
+.pdf-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 16px; }
+.pdf-wide { grid-column: 1 / -1; }
+.pdf-actions { gap: 20px; flex-wrap: wrap; }
+.pdf-tool .primary { padding: 11px 18px; display: inline-flex; justify-content: center; }
+.pdf-tool .primary:hover { color: white; }
+.pdf-tool [hidden], .pdf-tool ol:empty, .pdf-output:empty { display: none; }
+.pdf-status { overflow-wrap: anywhere; color: var(--secondary); }
+.pdf-output { border-top: 1px solid var(--line); padding-top: 18px; display: grid; justify-items: start; gap: 16px; }
+.pdf-output img { max-width: 100%; max-height: 80vh; border: 1px solid var(--edge); }
+.pdf-output textarea { height: 280px; }

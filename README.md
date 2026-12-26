@@ -2,7 +2,7 @@
 
 Privacy-first, client-side microtools hub — fast on everyday devices, open source, zero-network by design.
 
-**Status:** Working dual-mode platform with **1,000 browser tools** (Tier 0: 50/50 + Tier 1: 200/200 + Tier 2: 350/350 + Tier 3: 400/400 complete across sub-sharded tiers and partitioned search index) across 8 categories, zero-network offline execution, and deterministic Hybrid Factory + AI agent-harness tooling.
+MMT includes **1,042 browser tools across 9 categories**, including [42 PDF tools](docs/pdf.md). Use a local checkout for fully offline access or serve the static build.
 
 Contributors are welcome to suggest tools and discuss design ideas in GitHub Issues.
 
@@ -29,7 +29,7 @@ use browser storage. Closing a tool discards the input and result.
 
 ## Work on the frontend
 
-The frontend uses plain HTML, CSS, and browser JavaScript with zero runtime dependencies. Shared shell scripts load in the order listed in [index.html](index.html), while per-tool modules live under `tools/<category>/<id>/` so a checkout works both directly from disk (`file://`) and as a static MPA build (`dist/`).
+The frontend uses plain HTML, CSS and browser JavaScript. Shared shell scripts load in the order listed in [index.html](index.html). Per-tool modules live under `tools/<category>/<id>/`. PDF tools load a [bundled local worker](docs/pdf.md#maintaining-the-workers) only when opened. Both a local checkout (`file://`) and the static build (`dist/`) run without installing packages.
 
 | File / Directory | What belongs here |
 | --- | --- |

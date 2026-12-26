@@ -1,0 +1,15 @@
+{
+  "id": "pdf-insert",
+  "name": "Insert blank PDF pages",
+  "category": "PDF",
+  "icon": "external",
+  "description": "Add blank sheets before or after a page.",
+  "tags": "pdf insert insert blank pdf pages",
+  "rank": 1016,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-insert/panel.js",
+  "route": "/tools/pdf-insert/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

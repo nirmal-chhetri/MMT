@@ -1,0 +1,15 @@
+{
+  "id": "pdf-runs",
+  "name": "PDF text positions",
+  "category": "PDF",
+  "icon": "braces",
+  "description": "Export text fragments with page numbers, coordinates and widths as JSON.",
+  "tags": "pdf runs pdf text positions",
+  "rank": 1042,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-runs/panel.js",
+  "route": "/tools/pdf-runs/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

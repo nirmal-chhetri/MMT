@@ -1,0 +1,15 @@
+{
+  "id": "pdf-fill",
+  "name": "Fill PDF form",
+  "category": "PDF",
+  "icon": "table",
+  "description": "Set standard form fields from JSON using field names and values.",
+  "tags": "pdf fill fill pdf form",
+  "rank": 1032,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-fill/panel.js",
+  "route": "/tools/pdf-fill/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

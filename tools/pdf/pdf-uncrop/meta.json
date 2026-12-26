@@ -1,0 +1,15 @@
+{
+  "id": "pdf-uncrop",
+  "name": "Reset PDF crop",
+  "category": "PDF",
+  "icon": "resize",
+  "description": "Restore the full media box on selected pages.",
+  "tags": "pdf uncrop reset pdf crop",
+  "rank": 1018,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-uncrop/panel.js",
+  "route": "/tools/pdf-uncrop/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

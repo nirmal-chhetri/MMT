@@ -1,0 +1,15 @@
+{
+  "id": "pdf-flatten",
+  "name": "Flatten PDF forms",
+  "category": "PDF",
+  "icon": "lock",
+  "description": "Turn filled standard form fields into fixed page content.",
+  "tags": "pdf flatten flatten pdf forms",
+  "rank": 1030,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-flatten/panel.js",
+  "route": "/tools/pdf-flatten/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

@@ -25,7 +25,7 @@ function validateCatalogManifest(manifest) {
   assert.equal(typeof manifest, 'object', 'manifest must be an object');
   assert.ok(manifest !== null, 'manifest must not be null');
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
-  assert.ok(Number.isInteger(manifest.totalTools) && manifest.totalTools >= 1 && manifest.totalTools <= 1000);
+  assert.ok(Number.isInteger(manifest.totalTools) && manifest.totalTools >= 1 && manifest.totalTools <= 2000);
   assert.ok(Array.isArray(manifest.categories) && manifest.categories.length >= 5);
   assert.equal(new Set(manifest.categories).size, manifest.categories.length, 'categories must be unique');
   assert.ok(Array.isArray(manifest.tiers) && manifest.tiers.length >= 1 && manifest.tiers.length <= 4);
@@ -41,7 +41,7 @@ function validateCatalogManifest(manifest) {
     seenTiers.add(tierDesc.tier);
     assert.ok(Array.isArray(tierDesc.rankRange) && tierDesc.rankRange.length === 2);
     assert.ok(Number.isInteger(tierDesc.rankRange[0]) && tierDesc.rankRange[0] >= 1);
-    assert.ok(Number.isInteger(tierDesc.rankRange[1]) && tierDesc.rankRange[1] <= 1000);
+    assert.ok(Number.isInteger(tierDesc.rankRange[1]) && tierDesc.rankRange[1] <= 2000);
     assert.ok(tierDesc.rankRange[0] <= tierDesc.rankRange[1], 'rankRange start must be <= end');
     assert.ok(Number.isInteger(tierDesc.maxBytes) && tierDesc.maxBytes >= 256 && tierDesc.maxBytes <= 65536);
     assert.match(tierDesc.path, /^\.\/shards\/[a-z0-9._-]+\.(json|js)$/);
@@ -70,7 +70,7 @@ function validateCatalogManifest(manifest) {
       assert.ok(typeof tool.description === 'string' && tool.description.length >= 4 && tool.description.length <= 160);
       assert.ok(typeof tool.tags === 'string' && tool.tags.length >= 1 && tool.tags.length <= 200);
 
-      assert.ok(Number.isInteger(tool.rank) && tool.rank >= 1 && tool.rank <= 1000, `invalid rank: ${tool.rank}`);
+      assert.ok(Number.isInteger(tool.rank) && tool.rank >= 1 && tool.rank <= 2000, `invalid rank: ${tool.rank}`);
       assert.ok(!seenRanks.has(tool.rank), `duplicate rank: ${tool.rank}`);
       seenRanks.add(tool.rank);
 
@@ -120,7 +120,7 @@ function validateSearchTupleShard(tuples, categories, icons, maxBytes) {
     assert.ok(Number.isInteger(catIdx) && catIdx >= 0 && catIdx < categories.length);
     assert.ok(Number.isInteger(iconIdx) && iconIdx >= 0 && iconIdx < icons.length);
     assert.ok(typeof tags === 'string' && tags.length >= 1, 'search tuple tags must be a non-empty string');
-    assert.ok(Number.isInteger(rank) && rank >= 1 && rank <= 1000, 'search tuple rank must be an integer 1..1000');
+    assert.ok(Number.isInteger(rank) && rank >= 1 && rank <= 2000, 'search tuple rank must be an integer 1..2000');
   }
 }
 

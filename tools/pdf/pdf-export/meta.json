@@ -1,0 +1,15 @@
+{
+  "id": "pdf-export",
+  "name": "PDF to images",
+  "category": "PDF",
+  "icon": "image",
+  "description": "Export selected pages as PNG, JPG or WebP images.",
+  "tags": "pdf export pdf to images png jpeg jpg webp convert",
+  "rank": 1008,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-export/panel.js",
+  "route": "/tools/pdf-export/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

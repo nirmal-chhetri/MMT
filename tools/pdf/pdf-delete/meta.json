@@ -1,0 +1,15 @@
+{
+  "id": "pdf-delete",
+  "name": "Delete PDF pages",
+  "category": "PDF",
+  "icon": "close",
+  "description": "Remove one or more pages from a copy.",
+  "tags": "pdf delete delete pdf pages",
+  "rank": 1004,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-delete/panel.js",
+  "route": "/tools/pdf-delete/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

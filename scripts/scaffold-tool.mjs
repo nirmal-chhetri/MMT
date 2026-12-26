@@ -611,8 +611,8 @@ export function scaffoldTool(rootDir, opts) {
   if (!CATEGORIES.includes(category)) {
     throw new Error(`Invalid --category "${category}". Valid: ${CATEGORIES.join(', ')}`);
   }
-  if (!Number.isInteger(rank) || rank < 1 || rank > 1000) {
-    throw new Error(`Invalid --rank "${opts.rank}". Must be an integer 1..1000.`);
+  if (!Number.isInteger(rank) || rank < 1 || rank > 2000) {
+    throw new Error(`Invalid --rank "${opts.rank}". Must be an integer 1..2000.`);
   }
   if (!VALID_TEMPLATES.has(template)) {
     throw new Error(`Invalid --template "${template}". Valid: ${[...VALID_TEMPLATES].join(', ')}`);

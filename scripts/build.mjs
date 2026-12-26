@@ -177,6 +177,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
       copyFileEnsuringDir(src, path.join(distDir, staticFile));
     }
   }
+  copyDirFiltered(path.join(rootDir, 'pdf'), path.join(distDir, 'pdf'), () => true);
   copyDirFiltered(path.join(rootDir, 'fonts'), path.join(distDir, 'fonts'), () => true);
   copyDirFiltered(path.join(rootDir, 'shards'), path.join(distDir, 'shards'), name => name.endsWith('.js'));
   copyDirFiltered(

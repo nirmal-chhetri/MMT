@@ -1,0 +1,15 @@
+{
+  "id": "pdf-crop",
+  "name": "Crop PDF",
+  "category": "PDF",
+  "icon": "resize",
+  "description": "Hide margins in points. Cropped content remains recoverable.",
+  "tags": "pdf crop crop pdf",
+  "rank": 1017,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-crop/panel.js",
+  "route": "/tools/pdf-crop/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "pdf-bates",
+  "name": "Bates numbering",
+  "category": "PDF",
+  "icon": "tag",
+  "description": "Stamp a prefix and sequential padded ID onto selected pages.",
+  "tags": "pdf bates bates numbering",
+  "rank": 1025,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-bates/panel.js",
+  "route": "/tools/pdf-bates/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

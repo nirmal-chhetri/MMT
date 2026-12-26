@@ -1,0 +1,15 @@
+{
+  "id": "pdf-links",
+  "name": "List PDF links",
+  "category": "PDF",
+  "icon": "link",
+  "description": "Inspect web link destinations as plain text without visiting them.",
+  "tags": "pdf links list pdf links",
+  "rank": 1036,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-links/panel.js",
+  "route": "/tools/pdf-links/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

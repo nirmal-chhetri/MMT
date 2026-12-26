@@ -1,0 +1,15 @@
+{
+  "id": "pdf-spread",
+  "name": "Split PDF spreads",
+  "category": "PDF",
+  "icon": "grid",
+  "description": "Divide each wide page into left and right halves using crop boxes.",
+  "tags": "pdf spread split pdf spreads",
+  "rank": 1020,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-spread/panel.js",
+  "route": "/tools/pdf-spread/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

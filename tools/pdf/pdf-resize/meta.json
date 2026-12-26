@@ -1,0 +1,15 @@
+{
+  "id": "pdf-resize",
+  "name": "Resize PDF",
+  "category": "PDF",
+  "icon": "resize",
+  "description": "Fit pages onto standard paper without stretching the content.",
+  "tags": "pdf resize resize pdf",
+  "rank": 1019,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-resize/panel.js",
+  "route": "/tools/pdf-resize/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

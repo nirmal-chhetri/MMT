@@ -668,6 +668,8 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
     path.join(rootDir, 'workspace.js'),
     path.join(rootDir, 'images.js'),
     path.join(rootDir, 'tools.js'),
+    path.join(rootDir, 'pdf', 'panel.js'),
+    ...['common', 'edit', 'render'].map(name => path.join(rootDir, 'scripts', 'pdf', name + '.mjs')),
     ...walkFiles(path.join(rootDir, 'tools'), name => name.endsWith('.js') && !name.endsWith('.test.js'))
   ].filter(p => fs.existsSync(p));
 

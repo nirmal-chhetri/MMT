@@ -1,0 +1,15 @@
+{
+  "id": "pdf-extract",
+  "name": "Extract PDF pages",
+  "category": "PDF",
+  "icon": "list",
+  "description": "Keep selected pages in a new document.",
+  "tags": "pdf extract extract pdf pages",
+  "rank": 1003,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-extract/panel.js",
+  "route": "/tools/pdf-extract/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

@@ -78,7 +78,11 @@ const r=PS.shift();
 SB=loadJs(rel(r)).then(()=>{for(const sh of Object.values(W.MMT_SHARDS||{}))ingest(sh);}).catch(e=>{PS.unshift(r);throw e;}).finally(()=>{SB=null;syncMore();});
 syncMore();return SB;
 }
-async function ensure(id){while(!TM.has(id)&&PS.length)await nextShard();return TM.get(id)||null;}
+async function pdfShards(){
+for(const p of RC.pdfShards||[]){await loadJs(rel(p));const i=PS.indexOf(p);if(i>=0)PS.splice(i,1);}
+syncMore();
+}
+async function ensure(id){if(id.startsWith('pdf-'))await pdfShards();while(!TM.has(id)&&PS.length)await nextShard();return TM.get(id)||null;}
 function buildDir(){
 if(!GR)return;
 if(FL){fillOptions(FL,['All categories',...CT]);if(PC&&CT.includes(PC))FL.value=PC;}
@@ -147,8 +151,9 @@ const dropCss=()=>{for(const e of D.querySelectorAll('link[data-mmt-tool-css]'))
 async function loadAssets(id,sig){
 const a=AM[id];if(!a)return null;
 const[cd,tp,fl='',wr=null]=a,dir=B+'/tools/'+cd+'/'+id;
-if(fl.includes('s')){const l=mk('link');l.rel='stylesheet';l.href=dir+'/panel.css';l.dataset.mmtToolCss=id;D.head.append(l);}
+if(cd==='pdf'||fl.includes('s')){const l=mk('link');l.rel='stylesheet';l.href=(cd==='pdf'?B+'/pdf':dir)+'/panel.css';l.dataset.mmtToolCss=id;D.head.append(l);}
 const d=[];
+if(cd==='pdf')d.push(loadJs(B+'/pdf/panel.js'));
 if(fl.includes('i')&&!MM.imageLib)d.push(loadJs(B+'/images.js'));
 if(fl.includes('c')&&!MM.cores?.[id])d.push(loadJs(dir+'/core.js'));
 if(fl.includes('w')&&!MM.workspace)d.push(loadJs(B+'/workspace.js'));
@@ -240,7 +245,7 @@ const a=AM[PT],tp=a?.[1]||R.dataset.template||(typeof toolPanels!=='undefined'&&
 AT=t;favBtn(PN,t);mount(t,tp,a?.[3]||R.dataset.worker||null);focusT($('#tool-title'));
 }else{
 buildDir();
-if(FL)FL.onchange=()=>{if(M&&PC){location.href=FL.selectedIndex===0?B+'/':B+'/categories/'+slug(FL.value)+'/';return;}filt();};
+if(FL)FL.onchange=async()=>{if(M&&(PC||FL.value==='PDF')){location.href=FL.selectedIndex===0?B+'/':B+'/categories/'+slug(FL.value)+'/';return;}if(FL.value==='PDF')try{await pdfShards();}catch{if(EM)EM.hidden=false;}filt();};
 on(EX,'click',()=>showCol(false));on(FV,'click',()=>showCol(true));
 on(RS,'click',()=>{showCol(OF&&SV.size>0&&Boolean(Q?.value.trim()));Q?.focus();});
 if(M)filt();else{on(W,'hashchange',nav);nav();}

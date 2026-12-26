@@ -1,0 +1,15 @@
+{
+  "id": "pdf-watermark",
+  "name": "Watermark PDF",
+  "category": "PDF",
+  "icon": "type",
+  "description": "Place translucent diagonal text across selected pages.",
+  "tags": "pdf watermark watermark pdf",
+  "rank": 1026,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-watermark/panel.js",
+  "route": "/tools/pdf-watermark/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

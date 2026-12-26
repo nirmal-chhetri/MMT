@@ -1,0 +1,15 @@
+{
+  "id": "pdf-info",
+  "name": "PDF information",
+  "category": "PDF",
+  "icon": "list",
+  "description": "Inspect properties, page dimensions, rotation and form field names.",
+  "tags": "pdf info pdf information page count size properties",
+  "rank": 1028,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-info/panel.js",
+  "route": "/tools/pdf-info/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

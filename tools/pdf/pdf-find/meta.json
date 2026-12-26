@@ -1,0 +1,15 @@
+{
+  "id": "pdf-find",
+  "name": "Search PDF text",
+  "category": "PDF",
+  "icon": "search",
+  "description": "Find a word or phrase in selectable text and list matching pages.",
+  "tags": "pdf find search pdf text",
+  "rank": 1035,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-find/panel.js",
+  "route": "/tools/pdf-find/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

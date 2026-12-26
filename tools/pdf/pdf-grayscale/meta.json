@@ -1,0 +1,15 @@
+{
+  "id": "pdf-grayscale",
+  "name": "PDF to grayscale",
+  "category": "PDF",
+  "icon": "color",
+  "description": "Create a grayscale image PDF. Selectable text and links become pixels.",
+  "tags": "pdf grayscale pdf to grayscale",
+  "rank": 1041,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-grayscale/panel.js",
+  "route": "/tools/pdf-grayscale/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

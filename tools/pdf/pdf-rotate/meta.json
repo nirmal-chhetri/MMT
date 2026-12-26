@@ -1,0 +1,15 @@
+{
+  "id": "pdf-rotate",
+  "name": "Rotate PDF",
+  "category": "PDF",
+  "icon": "resize",
+  "description": "Turn selected pages clockwise or counterclockwise.",
+  "tags": "pdf rotate rotate pdf",
+  "rank": 1006,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-rotate/panel.js",
+  "route": "/tools/pdf-rotate/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

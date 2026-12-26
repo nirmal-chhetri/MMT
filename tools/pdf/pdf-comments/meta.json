@@ -1,0 +1,15 @@
+{
+  "id": "pdf-comments",
+  "name": "Export PDF comments",
+  "category": "PDF",
+  "icon": "lines",
+  "description": "Collect notes, markup text and author names into a report.",
+  "tags": "pdf comments export pdf comments",
+  "rank": 1038,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-comments/panel.js",
+  "route": "/tools/pdf-comments/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}
