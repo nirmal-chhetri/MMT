@@ -1,0 +1,114 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { startDistServer } from './lib/static-server.mjs';
+import { categoryToSlug, isMainModule } from './lib/manifest.mjs';
+import { escapeHtml } from './lib/html-templates.mjs';
+
+// Read the generated HTML without running scripts or clicking buttons.
+// Match the site's own templates and never fetch an externally supplied URL.
+export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
+  const distDir = path.join(root, 'dist');
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'catalog/manifest.json'), 'utf8'));
+  const { server, baseUrl } = await startDistServer({ distDir });
+  const request = route => fetch(baseUrl + route, { redirect: 'manual' });
+  try {
+    const robots = await request('/robots.txt');
+    const sitemap = await request('/sitemap.xml');
+    assert.equal(robots.status, 200);
+    assert.equal(sitemap.status, 200);
+    assert.match(robots.headers.get('content-type'), /^text\/plain/);
+    assert.match(sitemap.headers.get('content-type'), /^application\/xml/);
+    const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+    const home = new URL(urls[0]);
+    const preview = home.hostname.endsWith('.invalid');
+    if (publicUrl) {
+      assert.ok(!preview, 'Preview builds are not indexable. Set MMT_PUBLIC_URL before building.');
+      assert.equal(home.href, new URL(publicUrl.replace(/\/+$/, '') + '/').href, 'Unexpected public URL');
+    }
+    assert.equal((await robots.text()).trim(), 'User-agent: *\nAllow: /\nSitemap: ' + home.href + 'sitemap.xml');
+    assert.equal((await request('/missing-mmt-tool/')).status, 404);
+    assert.match(fs.readFileSync(path.join(distDir, '404.html'), 'utf8'), /content="noindex"/);
+
+    const routes = new Map([['/', null]]);
+    for (const c of manifest.categories) routes.set('/categories/' + categoryToSlug(c) + '/', null);
+    for (const tool of manifest.tools) routes.set(tool.route, tool);
+    const paths = new Map([...routes.keys()].map(route => [home.href + route.slice(1), route]));
+    assert.deepEqual(urls, [...paths.keys()], 'Sitemap must list every canonical route exactly once');
+
+    const titles = new Map(), descriptions = new Map(), links = new Map();
+    const queue = [...routes];
+    async function inspect() {
+      while (queue.length) {
+        const [route, tool] = queue.shift();
+        const url = home.href + route.slice(1);
+        const page = await request(route);
+        assert.equal(page.status, 200, route);
+        assert.match(page.headers.get('content-type'), /^text\/html/);
+        assert.ok(!page.headers.get('x-robots-tag'), 'Unexpected X-Robots-Tag on ' + route);
+        const html = await page.text();
+        const one = pattern => {
+          const matches = [...html.matchAll(pattern)];
+          assert.equal(matches.length, 1, route + ' expected one ' + pattern);
+          return matches[0][1];
+        };
+        const title = one(/<title>([^<]+)<\/title>/g);
+        const description = one(/<meta name="description" content="([^"]+)">/g);
+        const heading = one(/<h1\b[^>]*>([^<]+)<\/h1>/g);
+        for (const [map, value] of [[titles, title], [descriptions, description]]) {
+          assert.ok(value.trim() && !map.has(value), route + ' duplicates ' + map.get(value) + ' · ' + value);
+          map.set(value, route);
+        }
+        assert.equal(one(/<link rel="canonical" href="([^"]+)">/g), url, route);
+        assert.equal(one(/<meta property="og:url" content="([^"]+)">/g), url, route);
+        assert.equal(one(/<meta property="og:title" content="([^"]+)">/g), title, route);
+        assert.equal(one(/<meta property="og:description" content="([^"]+)">/g), description, route);
+        assert.equal(/<meta name="robots" content="[^"]*noindex/i.test(html), preview, route);
+        const data = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
+          .map(m => JSON.parse(m[1]));
+        assert.equal(data[0].url, url);
+        assert.equal(data[0]['@type'], tool ? 'WebApplication' : route === '/' ? 'WebSite' : 'CollectionPage');
+        if (tool) {
+          assert.equal(heading, escapeHtml(tool.name));
+          assert.ok(html.includes('<p class="intro">' + escapeHtml(tool.description) + '</p>'), route);
+        }
+        if (route !== '/') {
+          const trail = data.find(block => block['@type'] === 'BreadcrumbList')?.itemListElement;
+          assert.deepEqual(trail?.map(item => item.item), [
+            home.href, ...(tool ? [home.href + 'categories/' + categoryToSlug(tool.category) + '/'] : []), url
+          ], route);
+          assert.ok(trail.every((item, i) => item.position === i + 1 && item.name));
+        }
+        const targets = [];
+        for (const m of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+          if (/^(https?:|#)/i.test(m[1])) continue;
+          const target = new URL(m[1], url).href;
+          assert.ok(paths.has(target), route + ' links to unknown page ' + target);
+          targets.push(paths.get(target));
+        }
+        links.set(route, targets);
+      }
+    }
+
+    await Promise.all(Array.from({ length: 6 }, inspect));
+    const distance = new Map([['/', 0]]);
+    for (const [route, depth] of distance) {
+      for (const next of links.get(route)) {
+        if (!distance.has(next)) distance.set(next, depth + 1);
+      }
+    }
+    for (const route of routes.keys()) {
+      assert.ok(distance.get(route) <= 2, 'Unreachable within two links of the homepage: ' + route);
+    }
+    return { count: distance.size, depth: Math.max(...distance.values()), preview, url: home.href };
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
+}
+
+if (isMainModule(import.meta.url)) {
+  const result = await verifySeo(process.cwd(), { publicUrl: process.argv[2] || process.env.MMT_PUBLIC_URL });
+  console.log('SEO checks passed for ' + result.count + ' pages, max depth ' + result.depth +
+    ' at ' + result.url + (result.preview ? ' (noindex preview)' : ''));
+}

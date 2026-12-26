@@ -188,7 +188,8 @@ test('csp-policy.json parses cleanly and enforces zero-network and anti-framing 
   for (const token of mandatoryForbidden) {
     assert.ok(forbidden.has(token), `policy.invariants.forbiddenTokens missing ${token}`);
   }
-  assert.equal(policy.invariants.documentConnectSrcMustBeNone, true);
+  assert.equal(policy.invariants.defaultConnectSrcMustBeNone, true);
+  assert.equal(policy.invariants.hostedConnectPath, '/robots.txt');
   assert.equal(policy.invariants.httpDocumentMustForbidFraming, "frame-ancestors 'none'");
 
   for (const dirMap of [
@@ -801,7 +802,10 @@ test('static-server.mjs enforces Cloudflare Pages _headers, safe traversal check
     assert.equal(home.status, 200);
     assert.match(home.headers['content-type'], /^text\/html/);
     assert.match(home.headers['content-security-policy'], /frame-ancestors 'none'/);
-    assert.match(home.headers['content-security-policy'], /connect-src 'none'/);
+    const { hostedPolicy, loadCspPolicy } = await import('../scripts/lib/csp.mjs');
+    const base = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8').match(/<loc>([^<]+)/)[1];
+    assert.equal(home.headers['content-security-policy'],
+      hostedPolicy(loadCspPolicy(ROOT_DIR), base).httpHeaders.defaultDocument['Content-Security-Policy'].serialized);
     assert.equal(home.headers['x-content-type-options'], 'nosniff');
     assert.equal(home.headers['referrer-policy'], 'no-referrer');
     assert.equal(home.headers['cache-control'], undefined);
@@ -945,14 +949,14 @@ test('shared asset caps, validate-catalog budgets, and dist/ outputs satisfy con
 
   if (hasDist) {
     const policy = JSON.parse(fs.readFileSync(CSP_POLICY_PATH, 'utf8'));
-    const { validateHeadersContent } = await import('../scripts/lib/csp.mjs');
+    const { validateHeadersContent, hostedPolicy } = await import('../scripts/lib/csp.mjs');
+    const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
     const headersErrors = validateHeadersContent(
       fs.readFileSync(path.join(distDir, '_headers'), 'utf8'),
-      policy
+      hostedPolicy(policy, sitemap.match(/<loc>([^<]+)/)[1])
     );
     assert.deepEqual(headersErrors, [], 'dist/_headers must conform to docs/contracts/csp-policy.json');
 
-    const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
     const sitemapToolIds = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
       .map(m => /\/tools\/([a-z0-9-]+)\/$/.exec(m[1])?.[1])
       .filter(Boolean);

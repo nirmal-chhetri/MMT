@@ -13,7 +13,7 @@ import {
   isMainModule,
   validateToolMeta
 } from './lib/manifest.mjs';
-import { loadCspPolicy, validateHeadersContent } from './lib/csp.mjs';
+import { hostedPolicy, loadCspPolicy, validateHeadersContent } from './lib/csp.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MAX_JS_BYTES = 40960;
@@ -710,13 +710,6 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
       errors.push(`dist/ contains prohibited test file(s): ${leakedTests.map(p => path.relative(rootDir, p).replace(/\\/g, '/')).join(', ')}`);
     }
 
-    const headersPath = path.join(distDir, '_headers');
-    if (!fs.existsSync(headersPath)) {
-      errors.push('dist/_headers is missing');
-    } else {
-      errors.push(...validateHeadersContent(fs.readFileSync(headersPath, 'utf8'), policy));
-    }
-
     let sitemapBaseUrl = null;
     const sitemapPath = path.join(distDir, 'sitemap.xml');
     if (!fs.existsSync(sitemapPath)) {
@@ -754,6 +747,16 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
       }
     }
 
+    let distPolicy = policy;
+    try {
+      distPolicy = hostedPolicy(policy, sitemapBaseUrl);
+    } catch { errors.push('Invalid sitemap base URL'); }
+    const headersPath = path.join(distDir, '_headers');
+    if (!fs.existsSync(headersPath)) {
+      errors.push('dist/_headers is missing');
+    } else {
+      errors.push(...validateHeadersContent(fs.readFileSync(headersPath, 'utf8'), distPolicy));
+    }
     const robotsPath = path.join(distDir, 'robots.txt');
     if (!fs.existsSync(robotsPath)) {
       errors.push('dist/robots.txt is missing');
@@ -807,7 +810,7 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
         : rel.startsWith('categories/')
           ? 'category'
           : 'tool';
-      errors.push(...checkHtmlMetaAndDom(htmlFile, expectedMetaCsp, role));
+      errors.push(...checkHtmlMetaAndDom(htmlFile, distPolicy.baselineMetaPolicy.serialized, role));
       const { jsBytes, totalBytes } = measureHtmlRoute(htmlFile, distDir);
       routeStats.push({ route: rel, jsBytes, totalBytes });
       if (jsBytes > MAX_JS_BYTES) {

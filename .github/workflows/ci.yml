@@ -42,7 +42,7 @@ jobs:
           node-version: ${{ matrix.node }}
 
       - name: Build catalog, shards & static MPA dist/
-        run: node scripts/build.mjs
+        run: node scripts/build.mjs --base-url https://mmt.example
 
       - name: Ensure committed catalog/manifest.json and shards/ are up to date
         shell: bash
@@ -53,6 +53,9 @@ jobs:
 
       - name: Validate catalog, CSP headers, privacy lint & cold-load budgets
         run: node scripts/validate-catalog.mjs --require-dist --strict-ranks
+
+      - name: Crawl all canonical routes without JavaScript
+        run: node scripts/verify-seo.mjs https://mmt.example
 
       - name: Generate harness status & token-budget report
         run: node scripts/harness.mjs report

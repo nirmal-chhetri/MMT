@@ -48,7 +48,9 @@ capability that needs its own delivery plan and test.
 For hosting, use HTTPS and a restrictive Content Security Policy (CSP). Start
 with `default-src 'none'`, allow only the static resources the tool needs and
 set `connect-src 'none'`, `base-uri 'none'`, `form-action 'none'` and
-`frame-ancestors 'none'` in the response header. Test the deployed policy and
+`frame-ancestors 'none'` in the response header. An explicitly configured site
+allows only its own `/robots.txt` connection path for [hosted SEO checks](seo.md).
+Tool code must never use that exception. Test the deployed policy and
 inspect actual requests. A blocked request still reveals an attempted connection.
 [MDN on CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) ·
 [OWASP on rendering untrusted input](https://cheatsheetseries.owasp.org/cheatsheets/Web_Frontend_Security_Cheat_Sheet.html)

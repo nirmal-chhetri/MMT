@@ -1,0 +1,40 @@
+# Search visibility and launch checks
+
+MMT publishes a static directory, one page per category and one per tool. The root checkout is for offline use. Deploy **dist/** for search engines. Do not use a hash URL such as `index.html#/json` as a public canonical.
+
+## Build for a verified domain
+
+Set **MMT_PUBLIC_URL** to the final HTTPS origin in the production hosting environment. Use a domain you control. The example below uses a reserved domain that must be replaced before deployment.
+
+```sh
+node scripts/build.mjs --base-url https://tools.example
+node scripts/validate-catalog.mjs --require-dist --strict-ranks
+node scripts/verify-seo.mjs https://tools.example
+```
+
+The command-line URL takes precedence over the environment. Without either setting, the build uses a reserved `.invalid` address and adds **noindex**. Keep the public setting out of preview environments. Never deploy the localhost Lighthouse build to production.
+
+The verifier checks the expected site address, robots directives, sitemap order, HTTP responses, canonical URLs, unique titles and descriptions, headings, social metadata, JSON-LD, breadcrumbs and actual HTML links. It follows the homepage link graph without executing the app. Every tool must be reachable in two links or fewer. CI runs the same checks against a reserved test origin.
+
+On the live host, check that alternate hosts and HTTP redirect to the preferred HTTPS domain, that an unknown path responds with HTTP 404 and that no hosting setting overrides indexing. Cloudflare Pages uses the [top-level 404 page](https://developers.cloudflare.com/pages/configuration/serving-pages/) to avoid serving the homepage for every missing URL. Serve the site at the domain root so crawlers can find `/robots.txt`.
+
+Verify the domain in Google Search Console and Bing Webmaster Tools. Submit `/sitemap.xml`, inspect a sample of category and tool URLs, and check which canonical each engine selected. Monitor impressions, clicks, queries, indexing exclusions and field performance. Improve tools with weak results by checking actual search intent, adding worked examples and addressing missing functionality. Keep private files and user inputs out of reporting.
+
+## Reproduce the Lighthouse SEO audit
+
+Use an installed Chromium browser. Set `CHROME_PATH` to the browser executable if needed. The optional Lighthouse installation goes outside the project.
+
+```sh
+npm install --prefix ../mmt-lighthouse --ignore-scripts --no-fund --no-audit lighthouse@13.9.1
+node scripts/build.mjs --base-url http://127.0.0.1:18788
+node scripts/lighthouse-seo.mjs ../mmt-lighthouse
+```
+
+This checks the complete HTML graph, then runs the unmodified Lighthouse SEO category in desktop and mobile modes on seven routes. Pass extra paths after the install directory to replace that sample. A perfect lab score cannot guarantee indexing, traffic or first position for a query. Rebuild with the production origin before publishing.
+
+## Privacy and indexing decisions
+
+- Static links reach every category and the remaining tools after the first 40 cards. The [Google link guide](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) explains why links need real destinations. The [sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) lists the same URLs as the canonical tags.
+- Titles use the actual tool name. Describe one specific task and its output in each tool's metadata. See [Google's title guidance](https://developers.google.com/search/docs/appearance/title-link). Add a concise tip in `scripts/lib/tool-examples.mjs` when a tool has no suitable sample. Generated panels can provide literal sample text and a JSON list of modes. The build escapes examples and never runs the tools.
+- Breadcrumb data follows the visible hierarchy. Tool pages describe the free web app without fabricated reviews or ratings. See [breadcrumb guidance](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) and [software app rich result requirements](https://developers.google.com/search/docs/appearance/structured-data/software-app).
+- Disk and unconfigured preview builds use `connect-src 'none'`. A configured site permits only the configured origin's `/robots.txt` path for connections because [Lighthouse checks it in the document's CSP context](https://github.com/GoogleChrome/lighthouse/issues/17292). A path rule cannot restrict query strings. Never send data to this endpoint. MMT itself issues no such requests, and browser tests check for zero network activity during tool processing. [Search crawlers fetch robots.txt directly](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec).

@@ -9,6 +9,24 @@ export function loadCspPolicy(rootDir) {
   return JSON.parse(fs.readFileSync(policyPath, 'utf8'));
 }
 
+// A hosted audit fetches robots.txt in the page's CSP context. Pin the
+// scheme, host, port and path. Local checkouts and previews stay locked.
+export function hostedPolicy(policy, baseUrl) {
+  const site = new URL(baseUrl);
+  if (site.hostname.endsWith('.invalid')) return policy;
+  if (!['https:', 'http:'].includes(site.protocol) || !/^[a-z0-9.-]+$/i.test(site.hostname)
+      || site.username || site.password || site.search || site.hash) {
+    throw new Error('Invalid public site URL for hosted CSP');
+  }
+  const copy = structuredClone(policy);
+  const source = site.origin + policy.invariants.hostedConnectPath;
+  for (const rule of [copy.baselineMetaPolicy, copy.httpHeaders.defaultDocument['Content-Security-Policy']]) {
+    rule.directives['connect-src'] = [source];
+    rule.serialized = rule.serialized.replace("connect-src 'none'", 'connect-src ' + source);
+  }
+  return copy;
+}
+
 export function generateHeadersContent(policy) {
   const doc = policy.httpHeaders.defaultDocument;
   const lines = [
@@ -238,8 +256,9 @@ export function validateHeadersContent(headersText, policy) {
           errors.push(`dist/_headers (${sec.path}): forbidden CSP token "${token}"`);
         }
       }
-      if (!csp.includes("connect-src 'none'")) {
-        errors.push(`dist/_headers (${sec.path}): missing connect-src 'none'`);
+      const expectedConnect = expected['Content-Security-Policy'].directives['connect-src'].join(' ');
+      if (!csp.split(';').map(v => v.trim()).includes('connect-src ' + expectedConnect)) {
+        errors.push(`dist/_headers (${sec.path}): invalid connect-src`);
       }
       if (!csp.includes("frame-ancestors 'none'")) {
         errors.push(`dist/_headers (${sec.path}): missing frame-ancestors 'none'`);

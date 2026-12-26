@@ -28,7 +28,7 @@ MMT scales cleanly across ranked tiers on top of the 12-tool baseline (**1,000/1
 - **Dual-mode delivery (`file://` + static MPA `dist/`):**
   - **Local checkout (`index.html`):** Opens directly over `file://` with zero build step using committed `shards/tier-0.js`, lazy sub-sharded tiers (`shards/tier-1.js`, `shards/tier-2-1.js`, `shards/tier-2-2.js`, `shards/tier-3-1.js`, `shards/tier-3-2.js`, `shards/tier-3-3.js`, each `<= 64 KiB`), partitioned search index (`shards/search-index.js`, `shards/search-index-2.js`, `shards/search-index-3.js`, each `<= 48 KiB`), and `catalog/manifest.json` via classic `<script>` loading (no `fetch()`).
   - **Production build (`dist/`):** `node scripts/build.mjs` emits 1,009 static HTML routes (`dist/index.html` capped at 50 Tier-0 SSR cards + multi-shard `#load-more`, 8 `dist/categories/<slug>/index.html` capped at 40 SSR cards + `#load-more` for large categories, 1,000 `dist/tools/<id>/index.html`), `dist/sitemap.xml` ordered by ascending rank, `dist/robots.txt`, and Cloudflare Pages `dist/_headers`.
-- **Zero-network privacy & $0-budget sustainability:** Every HTML page enforces `connect-src 'none'` and `<meta name="referrer" content="no-referrer">`; `dist/_headers` adds `frame-ancestors 'none'` and `worker-src 'self'` per [`docs/contracts/csp-policy.json`](./contracts/csp-policy.json). Cold loads stay within **`<= 40 KiB` (`40,960 B`) JS** and **`<= 100 KiB` (`102,400 B`) total** per route (`styles.css <= 20 KiB`, `icons.js <= 3.5 KiB`). An unobtrusive outbound **Support MMT** link (`https://github.com/nirmal-chhetri/MMT#support`, see [Support MMT](../README.md#support)) provides $0-cost sponsorship with zero tracking pixels or third-party scripts.
+- **Zero-network privacy & $0-budget sustainability:** Disk and preview pages enforce `connect-src 'none'` (see the [hosted robots.txt exception](seo.md)) and `<meta name="referrer" content="no-referrer">`; `dist/_headers` adds `frame-ancestors 'none'` and `worker-src 'self'` per [`docs/contracts/csp-policy.json`](./contracts/csp-policy.json). Cold loads stay within **`<= 40 KiB` (`40,960 B`) JS** and **`<= 100 KiB` (`102,400 B`) total** per route (`styles.css <= 20 KiB`, `icons.js <= 3.5 KiB`). An unobtrusive outbound **Support MMT** link (`https://github.com/nirmal-chhetri/MMT#support`, see [Support MMT](../README.md#support)) provides $0-cost sponsorship with zero tracking pixels or third-party scripts.
 
 ---
 
@@ -144,7 +144,7 @@ node scripts/build.mjs
 Optionally override URLs for forks or staging environments:
 
 ```sh
-node scripts/build.mjs --base-url https://mmt.pages.dev --sponsor-url https://github.com/nirmal-chhetri/MMT#support
+node scripts/build.mjs --base-url https://tools.example --sponsor-url https://github.com/nirmal-chhetri/MMT#support
 ```
 
 This updates committed `catalog/manifest.json`, auto-sub-sharded `shards/tier-*.js`, and partitioned `shards/search-index*.js` (so `file://` [`index.html`](../index.html) works immediately from a fresh clone) and rebuilds the gitignored `dist/` MPA output (`_headers`, `sitemap.xml`, `robots.txt`, hub, category pages, and tool pages).

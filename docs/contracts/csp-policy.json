@@ -80,7 +80,8 @@
       "https:",
       "data:"
     ],
-    "documentConnectSrcMustBeNone": true,
+    "defaultConnectSrcMustBeNone": true,
+    "hostedConnectPath": "/robots.txt",
     "httpDocumentMustForbidFraming": "frame-ancestors 'none'"
   },
   "hostingCapabilities": {

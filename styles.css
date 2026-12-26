@@ -97,6 +97,17 @@ footer .controls { margin-right: 0; color: inherit; }
 #directory .crumb, .siblings { margin-top: 24px; }
 #directory h1:not(.sr-only) { margin-top: 12px; }
 .siblings { flex-wrap: wrap; gap: 8px; }
+.category-links { flex-wrap: wrap; gap: 8px 20px; font-size: .88rem; padding-block: 20px; color: var(--secondary); }
+.intro { margin: 10px 0 24px; max-width: 72ch; font-size: .98rem; line-height: 1.55; color: var(--secondary); }
+.title + .intro { margin-top: -20px; }
+.more-tools { margin-block: 24px; border-top: 1px solid var(--line); font-size: .9rem; }
+.more-tools summary { cursor: pointer; color: var(--accent); padding-block: 16px; }
+.more-tools div { columns: 15rem; column-gap: 28px; }
+.more-tools a { display: block; break-inside: avoid; padding-block: 7px; overflow-wrap: anywhere; }
+.usage { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 20px; font-size: .95rem; color: var(--secondary); }
+.usage h2 { font-size: 1.05rem; color: var(--ink); margin-bottom: 8px; }
+.usage p, .usage pre { max-width: 76ch; line-height: 1.55; overflow-wrap: anywhere; }
+.usage pre { white-space: pre-wrap; background: var(--surface); padding: 12px; border-radius: 6px; margin-top: 8px; }
 .bar, .nav, footer, .row, .panel-bar, .box-top, .box-bottom { justify-content: space-between; }
 
 /* Header and search */

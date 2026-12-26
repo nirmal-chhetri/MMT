@@ -29,6 +29,8 @@ use browser storage. Closing a tool discards the input and result.
 
 ## Work on the frontend
 
+For a public deployment, set `MMT_PUBLIC_URL` to the verified HTTPS origin, build and publish `dist/`. Unconfigured builds use **noindex**. See the [SEO launch checklist and Lighthouse checks](docs/seo.md).
+
 The frontend uses plain HTML, CSS and browser JavaScript. Shared shell scripts load in the order listed in [index.html](index.html). Per-tool modules live under `tools/<category>/<id>/`. PDF tools load a [bundled local worker](docs/pdf.md#maintaining-the-workers) only when opened. Both a local checkout (`file://`) and the static build (`dist/`) run without installing packages.
 
 | File / Directory | What belongs here |

@@ -1,6 +1,6 @@
 {
   "id": "markdown-table",
-  "name": "CSV to Markdown table",
+  "name": "CSV or TSV to Markdown table",
   "category": "Data & Web",
   "icon": "table",
   "description": "Convert CSV or TSV data into cleanly aligned GitHub-flavored Markdown tables.",

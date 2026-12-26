@@ -7,7 +7,8 @@ import {
   categoryToSlug,
   isMainModule
 } from './lib/manifest.mjs';
-import { generateHeadersContent, loadCspPolicy } from './lib/csp.mjs';
+import { generateHeadersContent, hostedPolicy, loadCspPolicy } from './lib/csp.mjs';
+import { toolExample } from './lib/tool-examples.mjs';
 import {
   escapeXml,
   renderCategoryHtml,
@@ -16,7 +17,8 @@ import {
 } from './lib/html-templates.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DEFAULT_BASE_URL = 'https://mmt.pages.dev';
+// Never publish a canonical URL for a guessed deployment.
+const DEFAULT_BASE_URL = process.env.MMT_PUBLIC_URL || 'https://mmt.invalid';
 const DEFAULT_SPONSOR_URL = 'https://github.com/nirmal-chhetri/MMT#support';
 const TEST_FILE_RE = /(?:\.test|\.spec)\.[cm]?js$/i;
 
@@ -39,7 +41,10 @@ export function normalizeHttpUrl(rawUrl, label, { stripTrailingSlash = false } =
   if (parsed.username || parsed.password) {
     throw new Error(`Invalid ${label} "${rawUrl}": embedded credentials are not allowed`);
   }
-  return stripTrailingSlash ? rawUrl.replace(/\/+$/, '') : rawUrl;
+  if (stripTrailingSlash && (/[?#\\]/.test(rawUrl) || parsed.hostname.includes('*'))) {
+    throw new Error(`Invalid ${label}: use a site URL without a query, fragment, wildcard or backslash`);
+  }
+  return stripTrailingSlash ? parsed.href.replace(/\/+$/, '') : rawUrl;
 }
 
 export function parseBuildArgs(argv) {
@@ -106,19 +111,25 @@ function copyDirFiltered(srcDir, destDir, predicate) {
   }
 }
 
-function pickSiblings(record, allRecords) {
-  const sameCategory = allRecords
-    .filter(r => r.meta.category === record.meta.category && r.meta.id !== record.meta.id)
-    .map(r => r.meta);
-  if (sameCategory.length >= 3) {
-    return sameCategory.slice(0, 5);
+// Rare shared terms (e.g. "markdown") are more useful than generic ones ("convert").
+function relatedTools(tools) {
+  const frequency = new Map();
+  const terms = new Map();
+  for (const tool of tools) {
+    const words = new Set((tool.name + ' ' + tool.tags).toLowerCase().match(/[a-z0-9]{2,}/g));
+    terms.set(tool.id, words);
+    for (const word of words) frequency.set(word, (frequency.get(word) || 0) + 1);
   }
-  const seen = new Set([record.meta.id, ...sameCategory.map(t => t.id)]);
-  const extra = allRecords
-    .filter(r => !seen.has(r.meta.id))
-    .slice(0, 3 - sameCategory.length)
-    .map(r => r.meta);
-  return [...sameCategory, ...extra];
+  return tool => tools.filter(t => t.id !== tool.id && t.category === tool.category)
+    .map(t => {
+      let score = 0;
+      for (const word of terms.get(t.id)) {
+        if (terms.get(tool.id).has(word)) score += 1 / frequency.get(word);
+      }
+      return { t, score };
+    })
+    .sort((a, b) => b.score - a.score || a.t.rank - b.t.rank)
+    .slice(0, 5).map(({ t }) => t);
 }
 
 function buildSitemapXml({ baseUrl, categories, records }) {
@@ -138,7 +149,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   const sponsorUrl = normalizeHttpUrl(options.sponsorUrl ?? DEFAULT_SPONSOR_URL, 'sponsorUrl');
   const omitDeadMpaSections = options.omitDeadMpaSections ?? true;
 
-  const policy = loadCspPolicy(rootDir);
+  const policy = hostedPolicy(loadCspPolicy(rootDir), baseUrl);
   const metaCsp = policy.baselineMetaPolicy.serialized;
   const { records, manifest, tierFiles, searchIndexFiles } = buildCatalogArtifacts(rootDir);
 
@@ -189,6 +200,15 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   // 3. Emit Hub (Tier-0 SSR cap to protect 100 KiB cold-load budget), Category, and Tool MPA HTML pages
   const tools = records.map(r => r.meta);
   const hubTier0Tools = tools.filter(t => t.tier === 0);
+  const pickRelated = relatedTools(tools);
+  // Category pages already contain the first 40 cards. Avoid shipping the
+  // homepage's unrelated tools and use that space for a complete HTML index.
+  const categoryIndex = {
+    categories: CATEGORIES,
+    shards: [...tierFiles.keys()].filter(file => file !== 'shards/tier-0.js')
+  };
+  writeFileEnsuringDir(path.join(distDir, 'shards', 'categories.js'),
+    'window.MMT_CATALOG = ' + JSON.stringify(categoryIndex) + ';\n');
   writeFileEnsuringDir(
     path.join(distDir, 'index.html'),
     renderHubHtml({
@@ -221,14 +241,19 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   }
 
   for (const record of records) {
-    const siblings = pickSiblings(record, records);
+    const siblings = pickRelated(record.meta);
     writeFileEnsuringDir(
       path.join(distDir, 'tools', record.meta.id, 'index.html'),
-      renderToolHtml({ record, siblings, baseUrl, sponsorUrl, metaCsp, omitDeadMpaSections })
+      renderToolHtml({ record, siblings, example: toolExample(record), baseUrl, sponsorUrl, metaCsp, omitDeadMpaSections })
     );
   }
 
   // 4. Emit Cloudflare Pages _headers, sitemap.xml, and robots.txt
+  writeFileEnsuringDir(path.join(distDir, '404.html'),
+    '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | MMT</title>' +
+    '<main><h1>Page not found</h1><p>This link may be out of date.</p>' +
+    `<a href="${escapeXml(new URL(baseUrl).pathname.replace(/\/+$/, ''))}/">Browse all MMT tools</a></main></html>\n`);
   writeFileEnsuringDir(path.join(distDir, '_headers'), generateHeadersContent(policy));
   writeFileEnsuringDir(
     path.join(distDir, 'sitemap.xml'),
@@ -249,6 +274,9 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
 if (isMainModule(import.meta.url)) {
   try {
     const opts = parseBuildArgs(process.argv.slice(2));
+    if (new URL(opts.baseUrl).hostname.endsWith('.invalid')) {
+      console.warn('Preview build (noindex). Set MMT_PUBLIC_URL or --base-url to the verified public site before deployment.');
+    }
     const summary = runBuild(ROOT_DIR, opts);
     console.log(
       `Built MMT catalog & MPA dist/: ${summary.toolCount} tools, ${summary.categoryCount} categories, ${summary.tierCount} tier shard(s).`
