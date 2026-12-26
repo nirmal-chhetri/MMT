@@ -1,0 +1,15 @@
+{
+  "id": "changelog-entry-gen",
+  "name": "Keep a Changelog entry generator",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Group Conventional Commit lines into a Keep a Changelog v1.1.0 Markdown release section offline.",
+  "tags": "changelog keep a changelog markdown release notes commits generator",
+  "rank": 940,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/changelog-entry-gen/core.js",
+  "route": "/tools/changelog-entry-gen/",
+  "maxInputBytes": 65536,
+  "offline": true
+}

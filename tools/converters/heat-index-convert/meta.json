@@ -1,0 +1,15 @@
+{
+  "id": "heat-index-convert",
+  "name": "Heat index calculator",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Calculate feels-like heat index in °F and °C from air temperature and relative humidity (NOAA formula).",
+  "tags": "heat index humidity feels like weather summer noaa converter",
+  "rank": 698,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/heat-index-convert/core.js",
+  "route": "/tools/heat-index-convert/",
+  "maxInputBytes": 512,
+  "offline": true
+}

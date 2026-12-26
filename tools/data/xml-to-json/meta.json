@@ -1,0 +1,15 @@
+{
+  "id": "xml-to-json",
+  "name": "XML to JSON converter",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Pure-JS XML-to-JSON parser supporting attributes, CDATA, and arrays safely.",
+  "tags": "xml json parser convert attributes cdata pure js",
+  "rank": 499,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/xml-to-json/core.js",
+  "route": "/tools/xml-to-json/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

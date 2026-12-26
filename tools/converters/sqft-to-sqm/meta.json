@@ -1,0 +1,15 @@
+{
+  "id": "sqft-to-sqm",
+  "name": "Square feet to square meters",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert square feet (ft²) to square meters (m²) and related units using exact international factors.",
+  "tags": "sqft sqm square feet meters area converter",
+  "rank": 330,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/sqft-to-sqm/core.js",
+  "route": "/tools/sqft-to-sqm/",
+  "maxInputBytes": 512,
+  "offline": true
+}

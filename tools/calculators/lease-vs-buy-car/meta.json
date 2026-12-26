@@ -1,0 +1,15 @@
+{
+  "id": "lease-vs-buy-car",
+  "name": "Car lease payment & buyout calc",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Compute monthly car lease payment (depreciation + money factor finance fee) and total lease cost.",
+  "tags": "car lease money factor residual value depreciation buyout auto finance calculator",
+  "rank": 712,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/lease-vs-buy-car/core.js",
+  "route": "/tools/lease-vs-buy-car/",
+  "maxInputBytes": 512,
+  "offline": true
+}

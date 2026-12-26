@@ -1,0 +1,15 @@
+{
+  "id": "protein-intake",
+  "name": "Daily protein intake calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute daily protein target range in grams and per-meal splits by body weight and training goal.",
+  "tags": "protein intake grams body weight muscle hypertrophy nutrition fitness health calculator",
+  "rank": 784,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/protein-intake/core.js",
+  "route": "/tools/protein-intake/",
+  "maxInputBytes": 512,
+  "offline": true
+}

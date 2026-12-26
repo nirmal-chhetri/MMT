@@ -1,0 +1,15 @@
+{
+  "id": "cubic-solver",
+  "name": "Cubic equation solver (ax³+bx²+cx+d=0)",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Solve any cubic equation ax³ + bx² + cx + d = 0 for all 3 real or complex roots via Cardano/Vieta.",
+  "tags": "cubic equation solver polynomial roots cardano discriminant algebra math calculator",
+  "rank": 726,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/cubic-solver/core.js",
+  "route": "/tools/cubic-solver/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "week-number",
+  "name": "ISO week & day of year",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Compute the ISO-8601 week number (YYYY-Www-D), day of year (1–366), quarter, and leap year.",
+  "tags": "iso week number day of year ordinal quarter leap year date calendar",
+  "rank": 78,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/time/week-number/core.js",
+  "route": "/tools/week-number/",
+  "maxInputBytes": 256,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sqft-to-sqyd",
+  "name": "Square feet to sq yards",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert square feet (ft²) to square yards (yd²) and related units accurately.",
+  "tags": "sqft sqyd carpet flooring area converter",
+  "rank": 663,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/sqft-to-sqyd/core.js",
+  "route": "/tools/sqft-to-sqyd/",
+  "maxInputBytes": 512,
+  "offline": true
+}

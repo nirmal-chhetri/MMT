@@ -1,0 +1,15 @@
+{
+  "id": "cal-to-joules",
+  "name": "Calories to Joules",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert calories (cal) to joules (j) and related units accurately.",
+  "tags": "calories joules energy converter",
+  "rank": 642,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/cal-to-joules/core.js",
+  "route": "/tools/cal-to-joules/",
+  "maxInputBytes": 512,
+  "offline": true
+}

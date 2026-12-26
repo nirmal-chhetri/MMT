@@ -1,0 +1,15 @@
+{
+  "id": "gray-code",
+  "name": "Gray code converter",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Convert between standard binary/decimal integers and reflected binary Gray code offline.",
+  "tags": "gray code reflected binary encoder decoder digital logic hardware",
+  "rank": 520,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/gray-code/core.js",
+  "route": "/tools/gray-code/",
+  "maxInputBytes": 256,
+  "offline": true
+}

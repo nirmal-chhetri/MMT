@@ -1,0 +1,15 @@
+{
+  "id": "json-escape",
+  "name": "JSON string escape",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Escape raw text into a valid JSON string literal or unescape back to plain text.",
+  "tags": "json string escape unescape quotes newlines serialize",
+  "rank": 191,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/json-escape/core.js",
+  "route": "/tools/json-escape/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "rpm-to-hz",
+  "name": "RPM to Hz",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert rpm (rev/min) to hertz (hz) and related units accurately.",
+  "tags": "rpm hz frequency motor rotation converter",
+  "rank": 633,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/rpm-to-hz/core.js",
+  "route": "/tools/rpm-to-hz/",
+  "maxInputBytes": 512,
+  "offline": true
+}

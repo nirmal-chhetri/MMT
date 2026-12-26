@@ -1,0 +1,15 @@
+{
+  "id": "csv-quote-all",
+  "name": "CSV quote / unquote fields",
+  "category": "Data & Web",
+  "icon": "table",
+  "description": "Wrap every CSV cell in RFC 4180 double quotes or strip unnecessary quotes.",
+  "tags": "csv quote all unquote minimal rfc4180 format table",
+  "rank": 855,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/csv-quote-all/core.js",
+  "route": "/tools/csv-quote-all/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

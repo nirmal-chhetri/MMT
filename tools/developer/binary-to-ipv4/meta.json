@@ -1,0 +1,15 @@
+{
+  "id": "binary-to-ipv4",
+  "name": "32-bit binary to IPv4 converter",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Convert 32-bit continuous or dotted binary bitstrings into standard IPv4 addresses.",
+  "tags": "binary to ipv4 32bit bits octets network convert",
+  "rank": 925,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/binary-to-ipv4/core.js",
+  "route": "/tools/binary-to-ipv4/",
+  "maxInputBytes": 256,
+  "offline": true
+}

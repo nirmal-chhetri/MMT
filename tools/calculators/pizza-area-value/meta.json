@@ -1,0 +1,15 @@
+{
+  "id": "pizza-area-value",
+  "name": "Pizza area & value-per-inch² compare",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Compare two pizza sizes by area, price per square inch, and percentage value savings.",
+  "tags": "pizza area value price per square inch diameter food compare everyday calculator",
+  "rank": 797,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/pizza-area-value/core.js",
+  "route": "/tools/pizza-area-value/",
+  "maxInputBytes": 512,
+  "offline": true
+}

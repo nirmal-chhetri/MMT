@@ -1,0 +1,15 @@
+{
+  "id": "golden-ratio-calc",
+  "name": "Golden ratio (φ) segment calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Split a total length or compute companion golden section segments using φ = (1 + √5) / 2.",
+  "tags": "golden ratio phi fibonacci section design typography layout geometry calculator",
+  "rank": 743,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/golden-ratio-calc/core.js",
+  "route": "/tools/golden-ratio-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

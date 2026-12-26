@@ -1,0 +1,15 @@
+{
+  "id": "percentile-rank",
+  "name": "Percentile & rank calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute exact percentile rank of a target value or interpolate the P-th percentile of a dataset.",
+  "tags": "percentile rank quantile dataset median quartile statistics calculator",
+  "rank": 737,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/percentile-rank/core.js",
+  "route": "/tools/percentile-rank/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

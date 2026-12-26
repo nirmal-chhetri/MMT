@@ -1,0 +1,15 @@
+{
+  "id": "capacitor-reactance",
+  "name": "Capacitive reactance (X_C) calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Solve capacitive reactance X_C = 1/(2πfC) for reactance (Ω), capacitance (µF), or frequency (Hz).",
+  "tags": "capacitive reactance xc capacitor farad uf frequency ac impedance electronics calculator",
+  "rank": 406,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/capacitor-reactance/core.js",
+  "route": "/tools/capacitor-reactance/",
+  "maxInputBytes": 512,
+  "offline": true
+}

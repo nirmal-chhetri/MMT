@@ -1,0 +1,15 @@
+{
+  "id": "ratio-proportion",
+  "name": "Ratio & proportion solver (a:b = c:x)",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Solve missing term x in proportion a : b = c : x and simplify integer ratios to lowest terms.",
+  "tags": "ratio proportion cross multiply simplify scale math calculator",
+  "rank": 742,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/ratio-proportion/core.js",
+  "route": "/tools/ratio-proportion/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "btu-to-joules",
+  "name": "BTU to Joules",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert btu (it) to joules (j) and related units accurately.",
+  "tags": "btu joules thermal energy converter",
+  "rank": 647,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/btu-to-joules/core.js",
+  "route": "/tools/btu-to-joules/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "bytes-to-kb",
+  "name": "Bytes to kilobytes",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert bytes (b) to kilobytes (kb) and related units accurately.",
+  "tags": "bytes kb kib data storage converter",
+  "rank": 601,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/bytes-to-kb/core.js",
+  "route": "/tools/bytes-to-kb/",
+  "maxInputBytes": 512,
+  "offline": true
+}

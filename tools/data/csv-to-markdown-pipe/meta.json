@@ -1,0 +1,15 @@
+{
+  "id": "csv-to-markdown-pipe",
+  "name": "CSV to Markdown table",
+  "category": "Data & Web",
+  "icon": "table",
+  "description": "Convert RFC 4180 CSV into an aligned GitHub-Flavored Markdown pipe table.",
+  "tags": "csv markdown pipe table gfm github docs convert",
+  "rank": 851,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/csv-to-markdown-pipe/core.js",
+  "route": "/tools/csv-to-markdown-pipe/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

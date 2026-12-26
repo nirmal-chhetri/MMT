@@ -1,0 +1,15 @@
+{
+  "id": "indent-dedent",
+  "name": "Indent & dedent text",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Add spaces or tabs to every line, or strip common leading indentation.",
+  "tags": "indent dedent outdent spaces tabs code block shift",
+  "rank": 171,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/indent-dedent/core.js",
+  "route": "/tools/indent-dedent/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "env-validator",
+  "name": ".env file linter & validator",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Validate .env syntax, detect duplicate keys, unclosed quotes, and suspicious hardcoded secrets offline.",
+  "tags": "env dotenv lint validate config duplicates secrets syntax",
+  "rank": 223,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/env-validator/core.js",
+  "route": "/tools/env-validator/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

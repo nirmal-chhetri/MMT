@@ -1,0 +1,15 @@
+{
+  "id": "ntp-timestamp",
+  "name": "NTP 64-bit timestamp converter",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Convert RFC 5905 NTP timestamps (1900 epoch seconds + 32-bit fraction hex) to UTC and back.",
+  "tags": "ntp rfc5905 network time 1900 epoch 64bit hex timestamp utc",
+  "rank": 585,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/time/ntp-timestamp/core.js",
+  "route": "/tools/ntp-timestamp/",
+  "maxInputBytes": 256,
+  "offline": true
+}

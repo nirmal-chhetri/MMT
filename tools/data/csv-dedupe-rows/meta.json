@@ -1,0 +1,15 @@
+{
+  "id": "csv-dedupe-rows",
+  "name": "CSV deduplicate rows",
+  "category": "Data & Web",
+  "icon": "table",
+  "description": "Remove duplicate CSV rows across full rows or by a specific key column.",
+  "tags": "csv dedupe duplicate rows unique key clean table",
+  "rank": 479,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/csv-dedupe-rows/core.js",
+  "route": "/tools/csv-dedupe-rows/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

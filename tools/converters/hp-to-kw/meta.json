@@ -1,0 +1,15 @@
+{
+  "id": "hp-to-kw",
+  "name": "Horsepower to kilowatts",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert horsepower (hp) to kilowatts (kw) and related units accurately.",
+  "tags": "hp horsepower kw kilowatts car engine converter",
+  "rank": 652,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/hp-to-kw/core.js",
+  "route": "/tools/hp-to-kw/",
+  "maxInputBytes": 512,
+  "offline": true
+}

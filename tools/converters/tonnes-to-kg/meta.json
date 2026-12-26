@@ -1,0 +1,15 @@
+{
+  "id": "tonnes-to-kg",
+  "name": "Metric tonnes to kg",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert metric tonnes (t) to kilograms (kg) and related units using exact international factors.",
+  "tags": "tonnes metric tons kg freight converter",
+  "rank": 294,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/tonnes-to-kg/core.js",
+  "route": "/tools/tonnes-to-kg/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "json-merge-patch",
+  "name": "JSON Merge Patch (RFC 7396)",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Apply an RFC 7396 JSON Merge Patch to a target object or generate a patch diff.",
+  "tags": "json merge patch rfc7396 diff deep merge update",
+  "rank": 496,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/json-merge-patch/core.js",
+  "route": "/tools/json-merge-patch/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

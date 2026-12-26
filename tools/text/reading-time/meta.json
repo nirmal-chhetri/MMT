@@ -1,0 +1,15 @@
+{
+  "id": "reading-time",
+  "name": "Reading & speaking time",
+  "category": "Text",
+  "icon": "type",
+  "description": "Estimate reading and speaking duration across slow, average, and fast speeds.",
+  "tags": "reading time speaking duration wpm speech script",
+  "rank": 163,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/reading-time/core.js",
+  "route": "/tools/reading-time/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

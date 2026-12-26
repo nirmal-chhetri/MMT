@@ -1,0 +1,15 @@
+{
+  "id": "meters-to-cm",
+  "name": "Meters to centimeters",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert meters (m) to centimeters (cm) and related units using exact international factors.",
+  "tags": "meters cm metric length converter",
+  "rank": 256,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/meters-to-cm/core.js",
+  "route": "/tools/meters-to-cm/",
+  "maxInputBytes": 512,
+  "offline": true
+}

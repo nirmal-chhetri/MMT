@@ -1,0 +1,15 @@
+{
+  "id": "ascii-to-hex",
+  "name": "ASCII & UTF-8 to Hex converter",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Convert ASCII or UTF-8 text into spaced, compact, 0x-prefixed, or \\x-escaped hex bytes.",
+  "tags": "ascii text to hex bytes utf8 escape 0x convert developer",
+  "rank": 522,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/ascii-to-hex/core.js",
+  "route": "/tools/ascii-to-hex/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

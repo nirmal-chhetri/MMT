@@ -1,0 +1,15 @@
+{
+  "id": "sentence-splitter",
+  "name": "Sentence splitter",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Split prose into one sentence per line, numbered list, or JSON array.",
+  "tags": "sentence splitter segment prose lines tokenize",
+  "rank": 434,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/sentence-splitter/core.js",
+  "route": "/tools/sentence-splitter/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

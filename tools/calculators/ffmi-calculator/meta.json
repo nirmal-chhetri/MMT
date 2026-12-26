@@ -1,0 +1,15 @@
+{
+  "id": "ffmi-calculator",
+  "name": "FFMI (Fat-Free Mass Index) calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute Fat-Free Mass Index (FFMI) and height-normalized FFMI from weight, height, and body fat %.",
+  "tags": "ffmi fat free mass index bodybuilding lean mass physique muscle fitness calculator",
+  "rank": 779,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/ffmi-calculator/core.js",
+  "route": "/tools/ffmi-calculator/",
+  "maxInputBytes": 512,
+  "offline": true
+}

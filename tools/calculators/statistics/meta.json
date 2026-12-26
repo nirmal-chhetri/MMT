@@ -1,0 +1,15 @@
+{
+  "id": "statistics",
+  "name": "Statistics calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute mean, median, mode, quartiles, range, variance, and population/sample standard deviation.",
+  "tags": "statistics mean median mode standard deviation variance quartiles iqr math",
+  "rank": 79,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/calculators/statistics/core.js",
+  "route": "/tools/statistics/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sinh-cosh-tanh",
+  "name": "Hyperbolic functions (sinh/cosh/tanh)",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute hyperbolic trig functions sinh(x), cosh(x), tanh(x) or their inverse functions asinh/acosh/atanh.",
+  "tags": "hyperbolic sinh cosh tanh asinh acosh atanh trigonometry calculus math calculator",
+  "rank": 749,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/sinh-cosh-tanh/core.js",
+  "route": "/tools/sinh-cosh-tanh/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "json-depth-check",
+  "name": "JSON depth & node analyzer",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Measure maximum JSON nesting depth, deepest path, and counts by value type.",
+  "tags": "json depth nesting analyzer path audit complexity",
+  "rank": 493,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/json-depth-check/core.js",
+  "route": "/tools/json-depth-check/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

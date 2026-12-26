@@ -1,0 +1,15 @@
+{
+  "id": "markdown-preview",
+  "name": "Markdown previewer",
+  "category": "Text",
+  "icon": "type",
+  "description": "Preview Markdown safely offline without HTML injection.",
+  "tags": "markdown md preview commonmark headings links code",
+  "rank": 19,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/text/markdown-preview/panel.js",
+  "route": "/tools/markdown-preview/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

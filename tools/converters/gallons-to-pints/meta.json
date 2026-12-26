@@ -1,0 +1,15 @@
+{
+  "id": "gallons-to-pints",
+  "name": "US gallons to pints",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert us gallons (gal) to us pints (pt) and related units using exact international factors.",
+  "tags": "gallons pints liquid volume converter",
+  "rank": 320,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/gallons-to-pints/core.js",
+  "route": "/tools/gallons-to-pints/",
+  "maxInputBytes": 512,
+  "offline": true
+}

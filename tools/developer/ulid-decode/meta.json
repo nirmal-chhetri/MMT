@@ -1,0 +1,15 @@
+{
+  "id": "ulid-decode",
+  "name": "ULID timestamp & entropy decoder",
+  "category": "Developer",
+  "icon": "hash",
+  "description": "Decode 26-character Crockford Base32 ULIDs into exact UTC timestamps and 80-bit random hex.",
+  "tags": "ulid decode crockford base32 timestamp entropy sortable id",
+  "rank": 545,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/ulid-decode/core.js",
+  "route": "/tools/ulid-decode/",
+  "maxInputBytes": 256,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "json-to-env",
+  "name": "JSON to .env converter",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Flatten nested JSON configs into UPPER_SNAKE .env KEY=VALUE lines.",
+  "tags": "json env dotenv config variables export flatten",
+  "rank": 860,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/json-to-env/core.js",
+  "route": "/tools/json-to-env/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

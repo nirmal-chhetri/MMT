@@ -1,0 +1,15 @@
+{
+  "id": "inches-to-cm",
+  "name": "Inches to centimeters",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert inches to centimeters, millimeters, meters, and feet using the exact 2.54 cm factor.",
+  "tags": "inches in cm centimeters mm meters feet length converter",
+  "rank": 102,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/inches-to-cm/core.js",
+  "route": "/tools/inches-to-cm/",
+  "maxInputBytes": 512,
+  "offline": true
+}

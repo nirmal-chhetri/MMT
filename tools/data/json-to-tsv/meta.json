@@ -1,0 +1,15 @@
+{
+  "id": "json-to-tsv",
+  "name": "JSON to TSV exporter",
+  "category": "Data & Web",
+  "icon": "table",
+  "description": "Export JSON arrays of objects to spreadsheet-ready tab-separated (TSV) rows.",
+  "tags": "json tsv tab spreadsheet excel export flatten table",
+  "rank": 485,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/json-to-tsv/core.js",
+  "route": "/tools/json-to-tsv/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

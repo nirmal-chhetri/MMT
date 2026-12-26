@@ -1,0 +1,15 @@
+{
+  "id": "canonical-tag-gen",
+  "name": "Canonical link tag generator",
+  "category": "Data & Web",
+  "icon": "link",
+  "description": "Normalize URLs (lowercase host, strip query/hash) and emit SEO canonical tags.",
+  "tags": "canonical link seo rel tag normalize url duplicate",
+  "rank": 899,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/canonical-tag-gen/core.js",
+  "route": "/tools/canonical-tag-gen/",
+  "maxInputBytes": 32768,
+  "offline": true
+}

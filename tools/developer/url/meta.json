@@ -1,0 +1,15 @@
+{
+  "id": "url",
+  "name": "URL encoder",
+  "category": "Developer",
+  "icon": "link",
+  "description": "Encode or decode a URL component.",
+  "tags": "link query percent escape",
+  "rank": 12,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/developer/url/core.js",
+  "route": "/tools/url/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

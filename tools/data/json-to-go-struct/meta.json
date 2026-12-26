@@ -1,0 +1,15 @@
+{
+  "id": "json-to-go-struct",
+  "name": "JSON to Go struct",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Infer Go struct definitions with `json:\"...\"` tags from sample JSON locally.",
+  "tags": "json go golang struct tags codegen schema types",
+  "rank": 863,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/json-to-go-struct/core.js",
+  "route": "/tools/json-to-go-struct/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

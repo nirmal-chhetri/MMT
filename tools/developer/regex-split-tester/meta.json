@@ -1,0 +1,15 @@
+{
+  "id": "regex-split-tester",
+  "name": "Regex string split tester",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Test JavaScript String.prototype.split(regex) with indexed output tokens offline.",
+  "tags": "regex split string tokenize delimiter javascript test",
+  "rank": 919,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/regex-split-tester/core.js",
+  "route": "/tools/regex-split-tester/",
+  "maxInputBytes": 32768,
+  "offline": true
+}

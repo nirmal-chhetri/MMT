@@ -1,0 +1,15 @@
+{
+  "id": "title-case-ap",
+  "name": "AP & Chicago title case",
+  "category": "Text",
+  "icon": "case",
+  "description": "Capitalize headlines using AP Stylebook, Chicago, or sentence case rules.",
+  "tags": "title case ap chicago headline capitalize sentence",
+  "rank": 164,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/title-case-ap/core.js",
+  "route": "/tools/title-case-ap/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

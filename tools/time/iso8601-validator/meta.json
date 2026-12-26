@@ -1,0 +1,15 @@
+{
+  "id": "iso8601-validator",
+  "name": "ISO 8601 date & duration validator",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Strictly validate ISO 8601 dates, datetimes, ordinal dates, week dates, and durations offline.",
+  "tags": "iso8601 rfc3339 date datetime duration week ordinal validator parser",
+  "rank": 246,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/time/iso8601-validator/core.js",
+  "route": "/tools/iso8601-validator/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

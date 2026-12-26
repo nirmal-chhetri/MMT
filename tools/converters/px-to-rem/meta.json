@@ -1,0 +1,15 @@
+{
+  "id": "px-to-rem",
+  "name": "PX to REM / EM converter",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert CSS pixels, rem, em, points, and percentages with a configurable root font size (default 16px).",
+  "tags": "px rem em pt css font size typography root pixels converter",
+  "rank": 89,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/px-to-rem/core.js",
+  "route": "/tools/px-to-rem/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "hours-to-days",
+  "name": "Hours to days converter",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Convert hours to days and back cleanly offline (1 day = 24 hours (exact)).",
+  "tags": "hours to days time duration convert 24 hr day",
+  "rank": 590,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/time/hours-to-days/core.js",
+  "route": "/tools/hours-to-days/",
+  "maxInputBytes": 256,
+  "offline": true
+}

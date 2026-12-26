@@ -1,0 +1,15 @@
+{
+  "id": "blake2s-hash",
+  "name": "BLAKE2s-256 hash generator",
+  "category": "Security & Crypto",
+  "icon": "hash",
+  "description": "Compute pure-JS RFC 7693 BLAKE2s-256 (and BLAKE2s-128) cryptographic digests offline.",
+  "tags": "blake2s blake2 rfc7693 hash digest crypto hex base64 offline",
+  "rank": 558,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/security/blake2s-hash/core.js",
+  "route": "/tools/blake2s-hash/",
+  "maxInputBytes": 500000,
+  "offline": true
+}

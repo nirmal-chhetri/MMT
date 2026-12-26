@@ -1,0 +1,15 @@
+{
+  "id": "csv-to-xml",
+  "name": "CSV to XML converter",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Convert CSV rows into well-formed, entity-escaped XML elements.",
+  "tags": "csv xml export convert elements attributes feed",
+  "rank": 483,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/csv-to-xml/core.js",
+  "route": "/tools/csv-to-xml/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

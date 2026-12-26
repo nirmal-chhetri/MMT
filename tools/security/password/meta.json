@@ -1,0 +1,15 @@
+{
+  "id": "password",
+  "name": "Password generator",
+  "category": "Security & Crypto",
+  "icon": "lock",
+  "description": "Generate cryptographically random passwords with entropy estimates.",
+  "tags": "password passphrase random generator security entropy csprng",
+  "rank": 4,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/security/password/panel.js",
+  "route": "/tools/password/",
+  "maxInputBytes": 4096,
+  "offline": true
+}

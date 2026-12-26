@@ -1,0 +1,15 @@
+{
+  "id": "commission-calc",
+  "name": "Sales commission calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Compute sales commission earnings, base-plus-commission total, and effective rate.",
+  "tags": "sales commission base pay quota earnings percentage business calculator",
+  "rank": 349,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/commission-calc/core.js",
+  "route": "/tools/commission-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

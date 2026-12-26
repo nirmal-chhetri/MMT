@@ -1,0 +1,15 @@
+{
+  "id": "mib-to-gib",
+  "name": "Mebibytes to gibibytes",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert mebibytes (mib) to gibibytes (gib) and related units accurately.",
+  "tags": "mib gib iec binary storage converter",
+  "rank": 609,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/mib-to-gib/core.js",
+  "route": "/tools/mib-to-gib/",
+  "maxInputBytes": 512,
+  "offline": true
+}

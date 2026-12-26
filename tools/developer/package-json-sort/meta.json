@@ -1,0 +1,15 @@
+{
+  "id": "package-json-sort",
+  "name": "package.json canonical key sorter",
+  "category": "Developer",
+  "icon": "braces",
+  "description": "Sort package.json top-level fields in canonical npm order and alphabetize scripts & dependencies.",
+  "tags": "package.json sort npm canonical dependencies scripts format json",
+  "rank": 552,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/package-json-sort/core.js",
+  "route": "/tools/package-json-sort/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

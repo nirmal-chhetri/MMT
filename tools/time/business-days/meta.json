@@ -1,0 +1,15 @@
+{
+  "id": "business-days",
+  "name": "Business days calculator",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Count weekdays between two dates or add and subtract N business days skipping weekends.",
+  "tags": "business days weekdays working days add subtract deadline date calendar",
+  "rank": 77,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/time/business-days/core.js",
+  "route": "/tools/business-days/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

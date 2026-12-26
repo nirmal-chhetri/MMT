@@ -1,0 +1,15 @@
+{
+  "id": "ini-json",
+  "name": "INI & ENV to JSON converter",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Convert .ini and .env configuration files to JSON or JSON back to INI/ENV.",
+  "tags": "ini env dotenv config json convert parse properties",
+  "rank": 62,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/ini-json/core.js",
+  "route": "/tools/ini-json/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "csp-builder",
+  "name": "CSP header builder & auditor",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Build strict Content-Security-Policy headers or audit a policy for unsafe tokens.",
+  "tags": "csp content security policy header audit xss strict",
+  "rank": 199,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/csp-builder/core.js",
+  "route": "/tools/csp-builder/",
+  "maxInputBytes": 32768,
+  "offline": true
+}

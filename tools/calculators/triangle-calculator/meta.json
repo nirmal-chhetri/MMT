@@ -1,0 +1,15 @@
+{
+  "id": "triangle-calculator",
+  "name": "Triangle calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute triangle area (Heron or base×height), perimeter, angles, and classification.",
+  "tags": "triangle area perimeter heron angles sss geometry calculator",
+  "rank": 142,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/calculators/triangle-calculator/core.js",
+  "route": "/tools/triangle-calculator/",
+  "maxInputBytes": 512,
+  "offline": true
+}

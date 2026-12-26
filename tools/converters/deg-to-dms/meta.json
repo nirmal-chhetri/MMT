@@ -1,0 +1,15 @@
+{
+  "id": "deg-to-dms",
+  "name": "Decimal degrees to DMS",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert decimal degrees to degrees, minutes, and seconds (D° M' S\") for GPS and astronomy.",
+  "tags": "degrees dms minutes seconds gps coordinates latitude longitude converter",
+  "rank": 685,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/deg-to-dms/core.js",
+  "route": "/tools/deg-to-dms/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cron-interval-diff",
+  "name": "Cron run frequency & interval analyzer",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Compute minimum, maximum, and average intervals between consecutive UTC cron runs over 7 days.",
+  "tags": "cron interval frequency gap cadence runs per day analyzer",
+  "rank": 921,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/cron-interval-diff/core.js",
+  "route": "/tools/cron-interval-diff/",
+  "maxInputBytes": 256,
+  "offline": true
+}

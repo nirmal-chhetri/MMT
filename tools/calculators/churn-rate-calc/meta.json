@@ -1,0 +1,15 @@
+{
+  "id": "churn-rate-calc",
+  "name": "Customer churn & retention calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate monthly churn rate, annualized compound churn, retention rate, and average customer lifetime.",
+  "tags": "churn rate retention customer lifetime saas subscription analytics calculator",
+  "rank": 716,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/churn-rate-calc/core.js",
+  "route": "/tools/churn-rate-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

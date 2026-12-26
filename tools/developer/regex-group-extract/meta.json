@@ -1,0 +1,15 @@
+{
+  "id": "regex-group-extract",
+  "name": "Regex capture group extractor",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Extract indexed and named (?<name>...) regex capture groups across text lines safely offline.",
+  "tags": "regex capture groups named extract matchall pattern developer",
+  "rank": 918,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/regex-group-extract/core.js",
+  "route": "/tools/regex-group-extract/",
+  "maxInputBytes": 32768,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "line-length-stats",
+  "name": "Line length statistics",
+  "category": "Text",
+  "icon": "search",
+  "description": "Measure min, max, average, median line lengths and flag lines over 80 chars.",
+  "tags": "line length stats width 80 chars histogram code lint",
+  "rank": 802,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/line-length-stats/core.js",
+  "route": "/tools/line-length-stats/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

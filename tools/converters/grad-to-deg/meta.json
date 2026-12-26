@@ -1,0 +1,15 @@
+{
+  "id": "grad-to-deg",
+  "name": "Gradians to degrees",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert gradians (gon) to degrees (°) and related units accurately.",
+  "tags": "gradians gon degrees surveying angle converter",
+  "rank": 684,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/grad-to-deg/core.js",
+  "route": "/tools/grad-to-deg/",
+  "maxInputBytes": 512,
+  "offline": true
+}

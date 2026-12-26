@@ -1,0 +1,15 @@
+{
+  "id": "wheatstone-bridge",
+  "name": "Wheatstone bridge calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Solve balanced unknown resistance Rx = R3·R2/R1 or bridge output voltage Vg across resistors.",
+  "tags": "wheatstone bridge sensor strain gauge resistance balance voltage electronics calculator",
+  "rank": 766,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/wheatstone-bridge/core.js",
+  "route": "/tools/wheatstone-bridge/",
+  "maxInputBytes": 512,
+  "offline": true
+}

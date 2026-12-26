@@ -1,0 +1,15 @@
+{
+  "id": "x509-oid-lookup",
+  "name": "X.509 & PKI ASN.1 OID lookup",
+  "category": "Security & Crypto",
+  "icon": "shield",
+  "description": "Search common X.509 certificate, signature algorithm, elliptic curve, and EKU ASN.1 OIDs offline.",
+  "tags": "x509 oid asn1 pki tls certificate rsa ecdsa ed25519 eku lookup",
+  "rank": 962,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/security/x509-oid-lookup/core.js",
+  "route": "/tools/x509-oid-lookup/",
+  "maxInputBytes": 512,
+  "offline": true
+}

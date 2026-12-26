@@ -1,0 +1,15 @@
+{
+  "id": "otp-uri-parser",
+  "name": "OTPAuth URI parser & builder",
+  "category": "Security & Crypto",
+  "icon": "lock",
+  "description": "Inspect and validate otpauth:// TOTP/HOTP 2FA URIs (masking secrets by default) or build them.",
+  "tags": "otpauth totp hotp 2fa mfa authenticator uri qr parse build security",
+  "rank": 235,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/security/otp-uri-parser/core.js",
+  "route": "/tools/otp-uri-parser/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

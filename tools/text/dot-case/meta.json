@@ -1,0 +1,15 @@
+{
+  "id": "dot-case",
+  "name": "dot.case converter",
+  "category": "Text",
+  "icon": "case",
+  "description": "Convert phrases, camelCase, or file keys into clean lowercase dot.case.",
+  "tags": "dot case notation keys config properties identifier",
+  "rank": 440,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/dot-case/core.js",
+  "route": "/tools/dot-case/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

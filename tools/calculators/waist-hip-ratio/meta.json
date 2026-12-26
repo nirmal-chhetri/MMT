@@ -1,0 +1,15 @@
+{
+  "id": "waist-hip-ratio",
+  "name": "Waist-to-hip ratio (WHR) calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate Waist-to-Hip Ratio (WHR) and WHO health risk category in inches or centimeters.",
+  "tags": "waist hip ratio whr who health risk body composition fitness calculator",
+  "rank": 776,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/waist-hip-ratio/core.js",
+  "route": "/tools/waist-hip-ratio/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "prefix-suffix-lines",
+  "name": "Prefix & suffix lines",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Prepend or append strings to every line, or format bullets and quotes.",
+  "tags": "prefix suffix lines prepend append bullets quote wrap",
+  "rank": 172,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/prefix-suffix-lines/core.js",
+  "route": "/tools/prefix-suffix-lines/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

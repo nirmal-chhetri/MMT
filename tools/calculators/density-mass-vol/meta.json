@@ -1,0 +1,15 @@
+{
+  "id": "density-mass-vol",
+  "name": "Density, mass & volume calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Solve ρ = m/V for density (kg/m³ & g/cm³), mass, or volume with specific gravity.",
+  "tags": "density mass volume rho specific gravity materials chemistry physics calculator",
+  "rank": 398,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/density-mass-vol/core.js",
+  "route": "/tools/density-mass-vol/",
+  "maxInputBytes": 512,
+  "offline": true
+}

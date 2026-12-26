@@ -1,0 +1,15 @@
+{
+  "id": "http-cache-control-gen",
+  "name": "HTTP Cache-Control header builder",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Build RFC 9111 Cache-Control headers for hashed static assets, SWR APIs, or sensitive no-store pages.",
+  "tags": "cache-control http header immutable max-age stale-while-revalidate no-store cdn",
+  "rank": 933,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/http-cache-control-gen/core.js",
+  "route": "/tools/http-cache-control-gen/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cuid2-like-gen",
+  "name": "CUID2-style secure ID generator",
+  "category": "Developer",
+  "icon": "hash",
+  "description": "Generate lowercase letter-prefixed base36 CSPRNG IDs (HTML/CSS/URL safe, 8–64 chars) offline.",
+  "tags": "cuid2 cuid id generator base36 lowercase csprng random unique",
+  "rank": 549,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/cuid2-like-gen/core.js",
+  "route": "/tools/cuid2-like-gen/",
+  "maxInputBytes": 256,
+  "offline": true
+}

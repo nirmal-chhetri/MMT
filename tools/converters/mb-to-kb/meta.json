@@ -1,0 +1,15 @@
+{
+  "id": "mb-to-kb",
+  "name": "Megabytes to kilobytes",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert megabytes (mb) to kilobytes (kb) and related units accurately.",
+  "tags": "mb kb megabytes kilobytes storage converter",
+  "rank": 607,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/mb-to-kb/core.js",
+  "route": "/tools/mb-to-kb/",
+  "maxInputBytes": 512,
+  "offline": true
+}

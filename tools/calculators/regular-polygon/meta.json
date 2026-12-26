@@ -1,0 +1,15 @@
+{
+  "id": "regular-polygon",
+  "name": "Regular polygon calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute regular polygon area, perimeter, interior/exterior angles, apothem, and circumradius.",
+  "tags": "regular polygon hexagon octagon pentagon area apothem circumradius geometry calculator",
+  "rank": 413,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/regular-polygon/core.js",
+  "route": "/tools/regular-polygon/",
+  "maxInputBytes": 512,
+  "offline": true
+}

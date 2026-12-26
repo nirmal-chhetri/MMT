@@ -1,0 +1,15 @@
+{
+  "id": "pressure",
+  "name": "Pressure converter",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert pressure between Pascals (Pa), kPa, bar, PSI, atmospheres (atm), and mmHg (Torr).",
+  "tags": "pressure pa kpa bar psi atm mmhg torr pascal converter physics",
+  "rank": 92,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/pressure/core.js",
+  "route": "/tools/pressure/",
+  "maxInputBytes": 512,
+  "offline": true
+}

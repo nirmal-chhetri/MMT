@@ -1,0 +1,15 @@
+{
+  "id": "remove-accents",
+  "name": "Remove accents & diacritics",
+  "category": "Text",
+  "icon": "type",
+  "description": "Strip Unicode diacritics and transliterate common Latin ligatures to ASCII.",
+  "tags": "accents diacritics strip ascii normalize latin unicode",
+  "rank": 166,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/remove-accents/core.js",
+  "route": "/tools/remove-accents/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

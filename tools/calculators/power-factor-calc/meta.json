@@ -1,0 +1,15 @@
+{
+  "id": "power-factor-calc",
+  "name": "Power factor & correction capacitor",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute AC power factor, phase angle φ, reactive power Q, and capacitor kVAR to reach target PF.",
+  "tags": "power factor pf kva kw kvar reactive power phase angle capacitor correction electrical calculator",
+  "rank": 762,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/power-factor-calc/core.js",
+  "route": "/tools/power-factor-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

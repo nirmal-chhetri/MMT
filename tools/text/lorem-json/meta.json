@@ -1,0 +1,15 @@
+{
+  "id": "lorem-json",
+  "name": "Synthetic JSON generator",
+  "category": "Text",
+  "icon": "type",
+  "description": "Generate deterministic synthetic mock JSON datasets for local testing.",
+  "tags": "mock json fake data synthetic generator users products fixtures",
+  "rank": 183,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/lorem-json/core.js",
+  "route": "/tools/lorem-json/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

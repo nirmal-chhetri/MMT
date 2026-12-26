@@ -1,0 +1,15 @@
+{
+  "id": "resize",
+  "name": "Image resizer",
+  "category": "Images",
+  "icon": "resize",
+  "description": "Change dimensions and keep proportions.",
+  "tags": "dimensions photo pixels jpg jpeg png webp",
+  "rank": 11,
+  "tier": 0,
+  "template": "image",
+  "module": "./tools/images/resize/core.js",
+  "route": "/tools/resize/",
+  "maxInputBytes": 12000000,
+  "offline": true
+}

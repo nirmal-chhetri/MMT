@@ -1,0 +1,15 @@
+{
+  "id": "json-to-html-table",
+  "name": "JSON to HTML table",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Render a JSON array of objects as safely HTML-escaped semantic <table> markup.",
+  "tags": "json html table thead tbody escape convert markup",
+  "rank": 858,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/json-to-html-table/core.js",
+  "route": "/tools/json-to-html-table/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

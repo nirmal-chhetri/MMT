@@ -1,0 +1,15 @@
+{
+  "id": "phonetic-spelling-uk",
+  "name": "UK / Police & NATO phonetic",
+  "category": "Text",
+  "icon": "type",
+  "description": "Spell text using British/RAF/Police or NATO phonetic alphabets cleanly.",
+  "tags": "phonetic alphabet uk raf british police nato spelling",
+  "rank": 839,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/phonetic-spelling-uk/core.js",
+  "route": "/tools/phonetic-spelling-uk/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

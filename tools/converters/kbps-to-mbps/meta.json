@@ -1,0 +1,15 @@
+{
+  "id": "kbps-to-mbps",
+  "name": "kbps to Mbps",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert kilobits/sec (kbps) to megabits/sec (mbps) and related units accurately.",
+  "tags": "kbps mbps bandwidth network speed converter",
+  "rank": 613,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/kbps-to-mbps/core.js",
+  "route": "/tools/kbps-to-mbps/",
+  "maxInputBytes": 512,
+  "offline": true
+}

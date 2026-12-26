@@ -1,0 +1,15 @@
+{
+  "id": "remove-empty-lines",
+  "name": "Remove empty lines",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Delete blank or whitespace-only lines cleanly from text or code.",
+  "tags": "remove empty blank lines strip whitespace clean",
+  "rank": 804,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/remove-empty-lines/core.js",
+  "route": "/tools/remove-empty-lines/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

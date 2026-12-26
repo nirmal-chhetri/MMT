@@ -1,0 +1,15 @@
+{
+  "id": "hands-to-inches",
+  "name": "Hands to inches",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert hands (hh) to inches (in) and related units using exact international factors.",
+  "tags": "hands inches horse height equine converter",
+  "rank": 279,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/hands-to-inches/core.js",
+  "route": "/tools/hands-to-inches/",
+  "maxInputBytes": 512,
+  "offline": true
+}

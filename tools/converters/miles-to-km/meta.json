@@ -1,0 +1,15 @@
+{
+  "id": "miles-to-km",
+  "name": "Miles to kilometers",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert statute miles to kilometers, meters, nautical miles, yards, and feet.",
+  "tags": "miles mi km kilometers nautical meters distance converter",
+  "rank": 103,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/miles-to-km/core.js",
+  "route": "/tools/miles-to-km/",
+  "maxInputBytes": 512,
+  "offline": true
+}

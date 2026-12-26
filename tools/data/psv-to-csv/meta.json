@@ -1,0 +1,15 @@
+{
+  "id": "psv-to-csv",
+  "name": "Pipe-delimited (PSV) to CSV",
+  "category": "Data & Web",
+  "icon": "table",
+  "description": "Convert pipe-separated (PSV) files and SQL CLI tables into RFC 4180 CSV or TSV.",
+  "tags": "psv pipe delimited csv tsv sql table convert",
+  "rank": 857,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/psv-to-csv/core.js",
+  "route": "/tools/psv-to-csv/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "add-line-numbers",
+  "name": "Line number & list wrapper",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Add or strip line numbers, or wrap lines into a quoted comma-separated list.",
+  "tags": "line numbers prefix strip wrap list csv sql quote",
+  "rank": 61,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/add-line-numbers/core.js",
+  "route": "/tools/add-line-numbers/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

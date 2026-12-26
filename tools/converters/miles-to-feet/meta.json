@@ -1,0 +1,15 @@
+{
+  "id": "miles-to-feet",
+  "name": "Miles to feet",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert miles (mi) to feet (ft) and related units using exact international factors.",
+  "tags": "miles feet 5280 distance converter",
+  "rank": 263,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/miles-to-feet/core.js",
+  "route": "/tools/miles-to-feet/",
+  "maxInputBytes": 512,
+  "offline": true
+}

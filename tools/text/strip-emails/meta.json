@@ -1,0 +1,15 @@
+{
+  "id": "strip-emails",
+  "name": "Strip emails from text",
+  "category": "Text",
+  "icon": "type",
+  "description": "Remove email addresses from text or redact them with [email] placeholders.",
+  "tags": "strip remove emails redact privacy pii clean text",
+  "rank": 457,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/strip-emails/core.js",
+  "route": "/tools/strip-emails/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

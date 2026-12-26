@@ -1,0 +1,15 @@
+{
+  "id": "hreflang-tag-gen",
+  "name": "Hreflang tag generator",
+  "category": "Data & Web",
+  "icon": "link",
+  "description": "Generate international SEO HTML <link rel=\"alternate\" hreflang> or XML tags.",
+  "tags": "hreflang seo i18n locale alternate link sitemap html",
+  "rank": 513,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/hreflang-tag-gen/core.js",
+  "route": "/tools/hreflang-tag-gen/",
+  "maxInputBytes": 65536,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ev-charging-cost",
+  "name": "EV charging time & cost calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Estimate electric vehicle charging energy (kWh), cost, and charge time accounting for charger efficiency.",
+  "tags": "ev charging cost electric vehicle battery kwh charger time efficiency calculator",
+  "rank": 714,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/ev-charging-cost/core.js",
+  "route": "/tools/ev-charging-cost/",
+  "maxInputBytes": 512,
+  "offline": true
+}

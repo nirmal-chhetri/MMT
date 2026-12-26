@@ -1,0 +1,15 @@
+{
+  "id": "bmi",
+  "name": "BMI calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate Body Mass Index, WHO weight category, and healthy weight range in metric or imperial units.",
+  "tags": "bmi body mass index weight height metric imperial health who calculator",
+  "rank": 32,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/calculators/bmi/panel.js",
+  "route": "/tools/bmi/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

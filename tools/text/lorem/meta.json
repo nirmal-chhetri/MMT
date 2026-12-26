@@ -1,0 +1,15 @@
+{
+  "id": "lorem",
+  "name": "Lorem ipsum generator",
+  "category": "Text",
+  "icon": "type",
+  "description": "Generate placeholder paragraphs, sentences, or words locally with optional classic opening.",
+  "tags": "lorem ipsum placeholder dummy text paragraphs sentences words generator",
+  "rank": 39,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/text/lorem/panel.js",
+  "route": "/tools/lorem/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

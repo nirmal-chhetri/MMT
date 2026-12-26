@@ -1,0 +1,36 @@
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else {
+    root.MMT = root.MMT || {};
+    root.MMT.cores = root.MMT.cores || {};
+    root.MMT.cores["dec-to-oct"] = factory();
+  }
+}(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  const MAX_INPUT_BYTES = 512;
+  const enc = new TextEncoder();
+  function parseBig(raw) {
+    const s = raw.trim().replace(/[\s_]+/g, '');
+    const m = /^([+-])?(?:)?([0-9]+)$/i.exec(s);
+    if (!m) throw new Error(`Invalid decimal integer "${raw.trim()}".`);
+    const pfx = 10 === 16 ? '0x' : 10 === 2 ? '0b' : 10 === 8 ? '0o' : '';
+    const v = BigInt(pfx + m[2]);
+    return m[1] === '-' ? -v : v;
+  }
+  const fmt = (n, b) => (n < 0n ? '-' : '') + (n < 0n ? -n : n).toString(b).toUpperCase();
+  function convertRadix(input) {
+    if (typeof input !== 'string') throw new TypeError('Input must be a string.');
+    if (enc.encode(input).length > MAX_INPUT_BYTES) throw new Error('Input exceeds the 512 byte limit.');
+    const v = parseBig(input);
+    return { input: input.trim(), value: fmt(v, 8), decimal: v.toString(10), binary: fmt(v, 2), octal: fmt(v, 8), hex: fmt(v, 16) };
+  }
+  function run(input, mode = 'Result') {
+    const r = convertRadix(input);
+    if (mode === 'Value only') return r.value;
+    if (mode === 'JSON') return JSON.stringify(r, null, 2);
+    return [`Octal   : ${r.value}`, `Decimal : ${r.decimal}`, `Hex     : 0x${r.hex}`, `Binary  : 0b${r.binary}`, `Octal   : 0o${r.octal}`].join('\n');
+  }
+  return { MAX_INPUT_BYTES, convertRadix, run, panelConfig: {
+    sample: "493", modes: ['Result', 'Value only', 'JSON'], code: true,
+    placeholder: 'Enter decimal integer (e.g., 493)…', limitText: 'Up to 512 bytes · BigInt exact', maxInputBytes: MAX_INPUT_BYTES, run
+  } };
+}));

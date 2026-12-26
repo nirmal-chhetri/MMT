@@ -1,0 +1,15 @@
+{
+  "id": "ml-to-cups",
+  "name": "Milliliters to US cups",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert milliliters (ml) to us cups and related units using exact international factors.",
+  "tags": "ml cups cooking baking volume converter",
+  "rank": 310,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/ml-to-cups/core.js",
+  "route": "/tools/ml-to-cups/",
+  "maxInputBytes": 512,
+  "offline": true
+}

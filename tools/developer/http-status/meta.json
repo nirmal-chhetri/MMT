@@ -1,0 +1,15 @@
+{
+  "id": "http-status",
+  "name": "HTTP status code lookup",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Look up standard RFC 9110 HTTP status codes by code, class (4xx), or keyword offline.",
+  "tags": "http status code 200 404 418 502 4xx 5xx rfc9110 rest api",
+  "rank": 71,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/http-status/core.js",
+  "route": "/tools/http-status/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

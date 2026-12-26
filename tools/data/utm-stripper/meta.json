@@ -1,0 +1,15 @@
+{
+  "id": "utm-stripper",
+  "name": "Tracking & UTM parameter stripper",
+  "category": "Data & Web",
+  "icon": "link",
+  "description": "Clean URLs locally by removing utm_*, fbclid, gclid, mc_cid, and referral trackers.",
+  "tags": "utm strip tracking clean url privacy fbclid gclid",
+  "rank": 900,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/utm-stripper/core.js",
+  "route": "/tools/utm-stripper/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

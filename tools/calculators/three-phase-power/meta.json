@@ -1,0 +1,15 @@
+{
+  "id": "three-phase-power",
+  "name": "Three-phase AC power calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute balanced 3-phase real power (kW), apparent power (kVA), and reactive power (kVAR).",
+  "tags": "three phase 3-phase ac power kw kva kvar voltage current power factor electrical calculator",
+  "rank": 761,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/three-phase-power/core.js",
+  "route": "/tools/three-phase-power/",
+  "maxInputBytes": 512,
+  "offline": true
+}

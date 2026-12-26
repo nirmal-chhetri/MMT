@@ -1,0 +1,15 @@
+{
+  "id": "wavelength-freq",
+  "name": "Wavelength & frequency calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Convert between wave frequency (Hz) and wavelength (m) for light (c), sound, or custom wave speed.",
+  "tags": "wavelength frequency speed of light photon energy rf radio sound wave physics calculator",
+  "rank": 400,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/wavelength-freq/core.js",
+  "route": "/tools/wavelength-freq/",
+  "maxInputBytes": 512,
+  "offline": true
+}

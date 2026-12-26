@@ -1,0 +1,15 @@
+{
+  "id": "personal-loan-calc",
+  "name": "Personal loan & origination fee",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Compute personal loan monthly payment, origination fee deduction, net disbursement, and effective APR.",
+  "tags": "personal loan origination fee monthly payment apr installment finance calculator",
+  "rank": 711,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/personal-loan-calc/core.js",
+  "route": "/tools/personal-loan-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

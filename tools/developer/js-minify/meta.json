@@ -1,0 +1,15 @@
+{
+  "id": "js-minify",
+  "name": "JS formatter & minifier",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Minify or indent JavaScript safely while preserving strings, templates, and regexes.",
+  "tags": "javascript js minify format compress strip comments pretty",
+  "rank": 54,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/js-minify/core.js",
+  "route": "/tools/js-minify/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

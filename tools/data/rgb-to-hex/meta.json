@@ -1,0 +1,15 @@
+{
+  "id": "rgb-to-hex",
+  "name": "RGB to HEX & HSL converter",
+  "category": "Data & Web",
+  "icon": "eye",
+  "description": "Convert RGB or RGBA triplets (rgb(37, 99, 235) or 37 99 235) to HEX and HSL.",
+  "tags": "rgb rgba hex hsl color convert css",
+  "rank": 897,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/rgb-to-hex/core.js",
+  "route": "/tools/rgb-to-hex/",
+  "maxInputBytes": 16384,
+  "offline": true
+}

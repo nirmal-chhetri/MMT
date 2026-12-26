@@ -1,0 +1,15 @@
+{
+  "id": "sqcm-to-sqin",
+  "name": "Square cm to sq inches",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert square cm (cm²) to square inches (in²) and related units accurately.",
+  "tags": "sqcm sqin cm2 in2 area converter",
+  "rank": 662,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/sqcm-to-sqin/core.js",
+  "route": "/tools/sqcm-to-sqin/",
+  "maxInputBytes": 512,
+  "offline": true
+}

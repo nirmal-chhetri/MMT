@@ -1,0 +1,15 @@
+{
+  "id": "waist-height-ratio",
+  "name": "Waist-to-height ratio (WHtR) calc",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute Waist-to-Height Ratio (WHtR) and NICE/Ashwell central adiposity guidance (< 0.50 rule).",
+  "tags": "waist height ratio whtr health bmi alternative central adiposity fitness calculator",
+  "rank": 777,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/waist-height-ratio/core.js",
+  "route": "/tools/waist-height-ratio/",
+  "maxInputBytes": 512,
+  "offline": true
+}

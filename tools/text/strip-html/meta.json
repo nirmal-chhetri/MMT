@@ -1,0 +1,15 @@
+{
+  "id": "strip-html",
+  "name": "Strip HTML tags",
+  "category": "Text",
+  "icon": "code",
+  "description": "Strip HTML tags, scripts, and styles into clean plain text without DOMParser.",
+  "tags": "strip html tags plain text clean remove markup entities",
+  "rank": 60,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/strip-html/core.js",
+  "route": "/tools/strip-html/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

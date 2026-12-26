@@ -1,0 +1,15 @@
+{
+  "id": "json-to-csv",
+  "name": "JSON to CSV exporter",
+  "category": "Data & Web",
+  "icon": "table",
+  "description": "Export JSON arrays of objects to RFC 4180 CSV or TSV with optional flattening.",
+  "tags": "json csv tsv export flatten table spreadsheet array",
+  "rank": 188,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/json-to-csv/core.js",
+  "route": "/tools/json-to-csv/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

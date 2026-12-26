@@ -1,0 +1,15 @@
+{
+  "id": "diff",
+  "name": "Text diff checker",
+  "category": "Text",
+  "icon": "diff",
+  "description": "Compare two blocks of text line by line with additions and removals.",
+  "tags": "diff compare text lines changes patch merge",
+  "rank": 15,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/text/diff/panel.js",
+  "route": "/tools/diff/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

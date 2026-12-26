@@ -1,0 +1,15 @@
+{
+  "id": "ip-range-to-cidr",
+  "name": "IPv4 range to minimal CIDRs",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Convert any start–end IPv4 address range into the minimal exact list of CIDR blocks offline.",
+  "tags": "ip range to cidr ipv4 aggregate minimal blocks firewall routing",
+  "rank": 540,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/ip-range-to-cidr/core.js",
+  "route": "/tools/ip-range-to-cidr/",
+  "maxInputBytes": 256,
+  "offline": true
+}

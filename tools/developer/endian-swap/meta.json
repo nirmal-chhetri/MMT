@@ -1,0 +1,15 @@
+{
+  "id": "endian-swap",
+  "name": "Endianness byte swapper",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Swap 16-, 32-, and 64-bit hex values between big-endian and little-endian with integer values.",
+  "tags": "endian big little swap hex uint16 uint32 uint64 bytes network order",
+  "rank": 226,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/endian-swap/core.js",
+  "route": "/tools/endian-swap/",
+  "maxInputBytes": 512,
+  "offline": true
+}

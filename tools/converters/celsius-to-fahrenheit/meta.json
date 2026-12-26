@@ -1,0 +1,15 @@
+{
+  "id": "celsius-to-fahrenheit",
+  "name": "Celsius to Fahrenheit",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert temperatures between Celsius, Fahrenheit, and Kelvin with strict absolute-zero validation.",
+  "tags": "celsius fahrenheit kelvin temperature temp converter absolute zero c f k",
+  "rank": 86,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/celsius-to-fahrenheit/core.js",
+  "route": "/tools/celsius-to-fahrenheit/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "regex-flags-ref",
+  "name": "JavaScript RegExp flags inspector",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Validate and explain JavaScript RegExp flags (d, g, i, m, s, u, v, y) including ES2024 u/v rules.",
+  "tags": "regex flags regexp javascript d g i m s u v y unicode reference",
+  "rank": 534,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/regex-flags-ref/core.js",
+  "route": "/tools/regex-flags-ref/",
+  "maxInputBytes": 256,
+  "offline": true
+}

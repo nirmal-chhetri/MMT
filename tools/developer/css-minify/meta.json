@@ -1,0 +1,15 @@
+{
+  "id": "css-minify",
+  "name": "CSS formatter & minifier",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Format or minify CSS stylesheets while preserving strings and comments.",
+  "tags": "css format beautify minify compress stylesheet pretty",
+  "rank": 52,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/css-minify/core.js",
+  "route": "/tools/css-minify/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

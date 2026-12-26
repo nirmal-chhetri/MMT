@@ -1,0 +1,15 @@
+{
+  "id": "color-blindness-sim",
+  "name": "Color blindness simulator (CVD)",
+  "category": "Data & Web",
+  "icon": "eye",
+  "description": "Simulate Protanopia, Deuteranopia, Tritanopia, and Achromatopsia hex values.",
+  "tags": "color blindness cvd protanopia deuteranopia tritanopia a11y",
+  "rank": 893,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/color-blindness-sim/core.js",
+  "route": "/tools/color-blindness-sim/",
+  "maxInputBytes": 16384,
+  "offline": true
+}

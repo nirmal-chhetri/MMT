@@ -1,0 +1,15 @@
+{
+  "id": "sha256-file-hex",
+  "name": "SHA-256 text & hex-bytes verifier",
+  "category": "Security & Crypto",
+  "icon": "hash",
+  "description": "Hash UTF-8 text or raw hex bytes with pure-JS SHA-256 and optionally verify against an expected digest.",
+  "tags": "sha256 hex bytes file chunk verify checksum digest fips180",
+  "rank": 946,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/security/sha256-file-hex/core.js",
+  "route": "/tools/sha256-file-hex/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

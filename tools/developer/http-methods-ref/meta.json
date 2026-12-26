@@ -1,0 +1,15 @@
+{
+  "id": "http-methods-ref",
+  "name": "HTTP methods & idempotency reference",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Look up RFC 9110 HTTP methods (GET, POST, PUT, PATCH, DELETE) with safe, idempotent, and cacheable flags.",
+  "tags": "http methods verbs get post put patch delete options safe idempotent rest",
+  "rank": 932,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/http-methods-ref/core.js",
+  "route": "/tools/http-methods-ref/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "json-to-toml",
+  "name": "JSON to TOML converter",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Serialize JSON objects and nested tables into valid TOML configuration.",
+  "tags": "json toml config cargo pyproject rust convert",
+  "rank": 489,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/json-to-toml/core.js",
+  "route": "/tools/json-to-toml/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

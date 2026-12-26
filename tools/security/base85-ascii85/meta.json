@@ -1,0 +1,15 @@
+{
+  "id": "base85-ascii85",
+  "name": "Ascii85 / Base85 encoder & decoder",
+  "category": "Security & Crypto",
+  "icon": "code",
+  "description": "Encode and decode Adobe Ascii85 (<~...~> with z zero compression) and Z85 offline.",
+  "tags": "ascii85 base85 z85 adobe postscript pdf binary encode decode",
+  "rank": 960,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/security/base85-ascii85/core.js",
+  "route": "/tools/base85-ascii85/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

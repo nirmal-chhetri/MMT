@@ -1,0 +1,15 @@
+{
+  "id": "gallons-to-liters",
+  "name": "Gallons to liters",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert US and UK imperial gallons to liters, milliliters, quarts, pints, and fluid ounces.",
+  "tags": "gallons liters us uk imperial quarts pints ml fl oz volume converter",
+  "rank": 105,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/gallons-to-liters/core.js",
+  "route": "/tools/gallons-to-liters/",
+  "maxInputBytes": 512,
+  "offline": true
+}

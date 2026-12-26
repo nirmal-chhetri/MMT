@@ -1,0 +1,15 @@
+{
+  "id": "bandwidth-transfer",
+  "name": "Transfer time calculator",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Estimate file download or upload duration from file size (SI/IEC) and network bandwidth.",
+  "tags": "bandwidth transfer time download upload speed mbps gb gib network converter",
+  "rank": 126,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/bandwidth-transfer/core.js",
+  "route": "/tools/bandwidth-transfer/",
+  "maxInputBytes": 512,
+  "offline": true
+}

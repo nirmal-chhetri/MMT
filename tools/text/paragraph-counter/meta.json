@@ -1,0 +1,15 @@
+{
+  "id": "paragraph-counter",
+  "name": "Paragraph counter",
+  "category": "Text",
+  "icon": "type",
+  "description": "Count paragraphs, average words per paragraph, and inspect per-paragraph lengths.",
+  "tags": "paragraph counter prose writing stats structure",
+  "rank": 435,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/paragraph-counter/core.js",
+  "route": "/tools/paragraph-counter/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

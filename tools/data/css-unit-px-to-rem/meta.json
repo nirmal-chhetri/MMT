@@ -1,0 +1,15 @@
+{
+  "id": "css-unit-px-to-rem",
+  "name": "CSS px ↔ rem batch converter",
+  "category": "Data & Web",
+  "icon": "eye",
+  "description": "Convert px values in CSS rules or lists to rem (16px root) and back cleanly.",
+  "tags": "css px rem em units convert responsive typography",
+  "rank": 888,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/css-unit-px-to-rem/core.js",
+  "route": "/tools/css-unit-px-to-rem/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

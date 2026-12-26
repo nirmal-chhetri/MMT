@@ -1,0 +1,15 @@
+{
+  "id": "pe-ratio",
+  "name": "P/E ratio calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute stock Price-to-Earnings (P/E) ratio, earnings yield, or implied target share price.",
+  "tags": "pe ratio price earnings eps stock valuation earnings yield investing calculator",
+  "rank": 353,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/pe-ratio/core.js",
+  "route": "/tools/pe-ratio/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "doppler-shift",
+  "name": "Acoustic Doppler shift calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute observed wave frequency and shift for approaching or receding sound sources and observers.",
+  "tags": "doppler effect shift frequency sound acoustic siren velocity physics calculator",
+  "rank": 769,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/doppler-shift/core.js",
+  "route": "/tools/doppler-shift/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "extract-quoted",
+  "name": "Quoted string extractor",
+  "category": "Text",
+  "icon": "search",
+  "description": "Extract double-quoted, single-quoted, backtick, or curly-quoted strings.",
+  "tags": "extract quoted strings quotes literals parse code",
+  "rank": 463,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/extract-quoted/core.js",
+  "route": "/tools/extract-quoted/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "extract-ip-v6",
+  "name": "IPv6 address extractor",
+  "category": "Text",
+  "icon": "search",
+  "description": "Extract valid full and compressed IPv6 addresses from logs and configs.",
+  "tags": "extract ipv6 ip address network logs parser cidr",
+  "rank": 462,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/extract-ip-v6/core.js",
+  "route": "/tools/extract-ip-v6/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

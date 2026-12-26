@@ -1,0 +1,15 @@
+{
+  "id": "bitmask-calc",
+  "name": "Bitmask & bitwise calculator",
+  "category": "Developer",
+  "icon": "hash",
+  "description": "Evaluate bitwise AND, OR, XOR, NOT, and shift operations (32/64-bit) and list set bit flags.",
+  "tags": "bitwise bitmask binary hex flags and or xor not shift popcount",
+  "rank": 225,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/bitmask-calc/core.js",
+  "route": "/tools/bitmask-calc/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

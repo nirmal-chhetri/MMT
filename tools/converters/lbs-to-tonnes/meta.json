@@ -1,0 +1,15 @@
+{
+  "id": "lbs-to-tonnes",
+  "name": "Pounds to metric tonnes",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert pounds (lb) to metric tonnes (t) and related units using exact international factors.",
+  "tags": "lbs pounds metric tonnes weight converter",
+  "rank": 297,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/lbs-to-tonnes/core.js",
+  "route": "/tools/lbs-to-tonnes/",
+  "maxInputBytes": 512,
+  "offline": true
+}

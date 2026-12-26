@@ -1,0 +1,15 @@
+{
+  "id": "reverse-words-only",
+  "name": "Reverse word order",
+  "category": "Text",
+  "icon": "type",
+  "description": "Reverse the order of words in each line or across the full text.",
+  "tags": "reverse words order sentence flip backwards text",
+  "rank": 821,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/reverse-words-only/core.js",
+  "route": "/tools/reverse-words-only/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

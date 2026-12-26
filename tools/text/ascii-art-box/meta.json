@@ -1,0 +1,15 @@
+{
+  "id": "ascii-art-box",
+  "name": "ASCII & Unicode text box",
+  "category": "Text",
+  "icon": "type",
+  "description": "Frame multi-line text inside Unicode single, double, rounded, or ASCII boxes.",
+  "tags": "ascii box frame border banner comment unicode art",
+  "rank": 182,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/ascii-art-box/core.js",
+  "route": "/tools/ascii-art-box/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

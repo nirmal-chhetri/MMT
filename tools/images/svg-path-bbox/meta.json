@@ -1,0 +1,15 @@
+{
+  "id": "svg-path-bbox",
+  "name": "SVG path bounding box calculator",
+  "category": "Images",
+  "icon": "image",
+  "description": "Calculate exact SVG path d=\"...\" bounding boxes (M/L/H/V/C/Q/S/T/A/Z) with Bezier extrema offline.",
+  "tags": "svg path d bbox bounding box bezier viewbox vector geometry",
+  "rank": 597,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/images/svg-path-bbox/core.js",
+  "route": "/tools/svg-path-bbox/",
+  "maxInputBytes": 65536,
+  "offline": true
+}

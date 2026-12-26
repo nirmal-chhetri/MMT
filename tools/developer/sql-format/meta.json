@@ -1,0 +1,15 @@
+{
+  "id": "sql-format",
+  "name": "SQL formatter",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Format or minify SQL queries while preserving strings and comments.",
+  "tags": "sql query format beautify minify postgres mysql sqlite",
+  "rank": 43,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/developer/sql-format/core.js",
+  "route": "/tools/sql-format/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

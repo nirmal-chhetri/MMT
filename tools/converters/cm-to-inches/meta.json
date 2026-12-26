@@ -1,0 +1,15 @@
+{
+  "id": "cm-to-inches",
+  "name": "Centimeters to inches",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert between centimeters, inches, feet and inches, meters, and millimeters with exact international factors.",
+  "tags": "cm inches feet height length converter metric imperial ft in",
+  "rank": 84,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/cm-to-inches/core.js",
+  "route": "/tools/cm-to-inches/",
+  "maxInputBytes": 512,
+  "offline": true
+}

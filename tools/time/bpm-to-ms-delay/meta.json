@@ -1,0 +1,15 @@
+{
+  "id": "bpm-to-ms-delay",
+  "name": "BPM to audio delay ms & LFO Hz",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Calculate exact note delay milliseconds (whole to 1/32, dotted, triplet) and LFO Hz from music BPM.",
+  "tags": "bpm delay ms audio music daw reverb lfo hz tempo note",
+  "rank": 980,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/time/bpm-to-ms-delay/core.js",
+  "route": "/tools/bpm-to-ms-delay/",
+  "maxInputBytes": 256,
+  "offline": true
+}

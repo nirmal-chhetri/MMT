@@ -1,0 +1,15 @@
+{
+  "id": "csv-to-ndjson",
+  "name": "CSV to NDJSON converter",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Convert RFC 4180 CSV files into streaming NDJSON / JSON Lines records.",
+  "tags": "csv ndjson jsonl stream logs convert export",
+  "rank": 875,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/csv-to-ndjson/core.js",
+  "route": "/tools/csv-to-ndjson/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

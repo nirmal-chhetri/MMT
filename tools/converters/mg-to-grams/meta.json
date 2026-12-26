@@ -1,0 +1,15 @@
+{
+  "id": "mg-to-grams",
+  "name": "Milligrams to grams",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert milligrams (mg) to grams (g) and related units using exact international factors.",
+  "tags": "mg milligrams grams dosage mass converter",
+  "rank": 283,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/mg-to-grams/core.js",
+  "route": "/tools/mg-to-grams/",
+  "maxInputBytes": 512,
+  "offline": true
+}

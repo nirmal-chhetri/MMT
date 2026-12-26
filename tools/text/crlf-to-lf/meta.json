@@ -1,0 +1,15 @@
+{
+  "id": "crlf-to-lf",
+  "name": "CRLF to LF line endings",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Normalize Windows CRLF (\\r\\n) and legacy CR (\\r) line endings to Unix LF (\\n).",
+  "tags": "crlf lf line endings unix windows normalize git",
+  "rank": 808,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/crlf-to-lf/core.js",
+  "route": "/tools/crlf-to-lf/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

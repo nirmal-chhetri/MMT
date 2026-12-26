@@ -1,0 +1,15 @@
+{
+  "id": "percent",
+  "name": "Percentage calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Find a percentage of any number.",
+  "tags": "math tip",
+  "rank": 6,
+  "tier": 0,
+  "template": "numbers",
+  "module": "./tools/calculators/percent/core.js",
+  "route": "/tools/percent/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

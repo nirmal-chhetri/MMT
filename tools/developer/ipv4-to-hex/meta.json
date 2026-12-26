@@ -1,0 +1,15 @@
+{
+  "id": "ipv4-to-hex",
+  "name": "IPv4 to hexadecimal converter",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Convert dotted IPv4 addresses into 0x-prefixed, dotted, and uppercase 32-bit hexadecimal.",
+  "tags": "ipv4 to hex 32bit network address convert",
+  "rank": 922,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/ipv4-to-hex/core.js",
+  "route": "/tools/ipv4-to-hex/",
+  "maxInputBytes": 256,
+  "offline": true
+}

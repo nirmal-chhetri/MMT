@@ -1,0 +1,15 @@
+{
+  "id": "rss-feed-gen",
+  "name": "RSS 2.0 feed generator",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Generate valid, XML-escaped RSS 2.0 feeds from channel metadata and item lines.",
+  "tags": "rss feed xml syndication blog podcast generator",
+  "rank": 504,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/rss-feed-gen/core.js",
+  "route": "/tools/rss-feed-gen/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

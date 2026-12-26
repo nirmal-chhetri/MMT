@@ -1,0 +1,15 @@
+{
+  "id": "ipv6-validator",
+  "name": "IPv6 validator & RFC 5952 canonicalizer",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Validate IPv6 addresses (incl. :: and IPv4-mapped), expand/compress per RFC 5952, and classify scope.",
+  "tags": "ipv6 validate compress expand rfc5952 rfc4291 canonical scope address",
+  "rank": 542,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/ipv6-validator/core.js",
+  "route": "/tools/ipv6-validator/",
+  "maxInputBytes": 256,
+  "offline": true
+}

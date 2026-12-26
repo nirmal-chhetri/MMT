@@ -1,0 +1,15 @@
+{
+  "id": "us-tons-to-tonnes",
+  "name": "US short tons to tonnes",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert us short tons to metric tonnes (t) and related units using exact international factors.",
+  "tags": "us short tons metric tonnes converter",
+  "rank": 299,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/us-tons-to-tonnes/core.js",
+  "route": "/tools/us-tons-to-tonnes/",
+  "maxInputBytes": 512,
+  "offline": true
+}

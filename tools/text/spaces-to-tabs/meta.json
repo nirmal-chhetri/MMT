@@ -1,0 +1,15 @@
+{
+  "id": "spaces-to-tabs",
+  "name": "Spaces to tabs converter",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Convert leading indentation spaces (2 or 4 spaces) into tab characters.",
+  "tags": "spaces tabs indent unexpand code formatting",
+  "rank": 807,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/spaces-to-tabs/core.js",
+  "route": "/tools/spaces-to-tabs/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

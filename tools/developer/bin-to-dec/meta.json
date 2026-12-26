@@ -1,0 +1,15 @@
+{
+  "id": "bin-to-dec",
+  "name": "Binary to decimal converter",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Convert arbitrary-precision binary integers to Decimal offline with BigInt accuracy.",
+  "tags": "binary to decimal base2 base10 convert bigint",
+  "rank": 902,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/bin-to-dec/core.js",
+  "route": "/tools/bin-to-dec/",
+  "maxInputBytes": 512,
+  "offline": true
+}

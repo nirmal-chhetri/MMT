@@ -1,0 +1,15 @@
+{
+  "id": "atm-to-psi",
+  "name": "Atmospheres to PSI",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert atmospheres (atm) to psi and related units using exact international factors.",
+  "tags": "atm atmospheres psi pressure converter",
+  "rank": 335,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/atm-to-psi/core.js",
+  "route": "/tools/atm-to-psi/",
+  "maxInputBytes": 512,
+  "offline": true
+}

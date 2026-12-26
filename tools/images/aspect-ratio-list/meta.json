@@ -1,0 +1,15 @@
+{
+  "id": "aspect-ratio-list",
+  "name": "Standard display & video aspect ratios",
+  "category": "Images",
+  "icon": "image",
+  "description": "Search common photo, video, cinema, and monitor aspect ratios with exact pixel resolutions offline.",
+  "tags": "aspect ratio 16:9 4:3 21:9 9:16 1:1 resolution display video cinema",
+  "rank": 986,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/images/aspect-ratio-list/core.js",
+  "route": "/tools/aspect-ratio-list/",
+  "maxInputBytes": 512,
+  "offline": true
+}

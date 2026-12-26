@@ -1,0 +1,15 @@
+{
+  "id": "hsts-header-gen",
+  "name": "HSTS header builder & preload checker",
+  "category": "Security & Crypto",
+  "icon": "shield",
+  "description": "Build Strict-Transport-Security headers and verify hstspreload.org 1-year preload eligibility.",
+  "tags": "hsts strict-transport-security https preload max-age header security",
+  "rank": 570,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/security/hsts-header-gen/core.js",
+  "route": "/tools/hsts-header-gen/",
+  "maxInputBytes": 256,
+  "offline": true
+}

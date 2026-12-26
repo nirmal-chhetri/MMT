@@ -1,0 +1,15 @@
+{
+  "id": "css-flexbox-gen",
+  "name": "CSS Flexbox layout builder",
+  "category": "Data & Web",
+  "icon": "eye",
+  "description": "Generate ready-to-paste CSS Flexbox container rules for common UI layout patterns.",
+  "tags": "css flexbox flex center navbar row column layout",
+  "rank": 889,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/css-flexbox-gen/core.js",
+  "route": "/tools/css-flexbox-gen/",
+  "maxInputBytes": 16384,
+  "offline": true
+}

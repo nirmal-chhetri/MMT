@@ -1,0 +1,15 @@
+{
+  "id": "character-count",
+  "name": "Character counter",
+  "category": "Text",
+  "icon": "type",
+  "description": "Count characters, UTF-8 bytes, code points, words, and lines locally.",
+  "tags": "character count length utf8 bytes codepoints letters",
+  "rank": 161,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/character-count/core.js",
+  "route": "/tools/character-count/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

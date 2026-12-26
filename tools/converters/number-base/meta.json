@@ -1,0 +1,15 @@
+{
+  "id": "number-base",
+  "name": "Number base converter",
+  "category": "Converters",
+  "icon": "code",
+  "description": "Convert integers with arbitrary precision between binary, octal, decimal, and hex.",
+  "tags": "binary octal decimal hex hexadecimal base bigint radix",
+  "rank": 25,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/converters/number-base/panel.js",
+  "route": "/tools/number-base/",
+  "maxInputBytes": 4096,
+  "offline": true
+}

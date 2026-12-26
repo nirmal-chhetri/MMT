@@ -1,0 +1,15 @@
+{
+  "id": "crc8-checksum",
+  "name": "CRC-8 (SMBus / Maxim / AUTOSAR)",
+  "category": "Security & Crypto",
+  "icon": "hash",
+  "description": "Compute exact 8-bit CRC-8/SMBus, CRC-8/MAXIM-DOW (1-Wire), and CRC-8/AUTOSAR checksums offline.",
+  "tags": "crc8 smbus maxim 1wire autosar checksum embedded i2c 8bit",
+  "rank": 954,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/security/crc8-checksum/core.js",
+  "route": "/tools/crc8-checksum/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

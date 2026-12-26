@@ -1,0 +1,15 @@
+{
+  "id": "xpath-like-extract",
+  "name": "XML tag path extractor",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Query nested XML elements by slash path (/root/item/name or //item) without DOMParser.",
+  "tags": "xml xpath path query extract tags pure js selector",
+  "rank": 881,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/xpath-like-extract/core.js",
+  "route": "/tools/xpath-like-extract/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

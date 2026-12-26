@@ -1,0 +1,15 @@
+{
+  "id": "orbital-period",
+  "name": "Kepler orbital period calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute satellite orbital period T = 2π√(a³/GM) and mean orbital speed from semi-major axis and mass.",
+  "tags": "orbital period kepler third law satellite orbit space astrophysics physics calculator",
+  "rank": 771,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/orbital-period/core.js",
+  "route": "/tools/orbital-period/",
+  "maxInputBytes": 512,
+  "offline": true
+}

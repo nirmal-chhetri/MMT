@@ -1,0 +1,15 @@
+{
+  "id": "editorconfig-gen",
+  "name": ".editorconfig file generator",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Generate clean LF-enforced .editorconfig templates for JS/TS, Python, Go, or polyglot repos.",
+  "tags": "editorconfig indent lf utf8 formatting style vscode repo config",
+  "rank": 554,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/editorconfig-gen/core.js",
+  "route": "/tools/editorconfig-gen/",
+  "maxInputBytes": 512,
+  "offline": true
+}

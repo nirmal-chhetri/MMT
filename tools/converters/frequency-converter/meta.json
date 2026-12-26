@@ -1,0 +1,15 @@
+{
+  "id": "frequency-converter",
+  "name": "Frequency converter",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert frequency between Hz, kHz, MHz, GHz, RPM, and radians per second (rad/s).",
+  "tags": "frequency hz khz mhz ghz rpm rad/s hertz angular signal converter",
+  "rank": 120,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/frequency-converter/core.js",
+  "route": "/tools/frequency-converter/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "utm-builder",
+  "name": "UTM link builder",
+  "category": "Data & Web",
+  "icon": "link",
+  "description": "Build clean UTM campaign links or inspect existing UTM parameters locally.",
+  "tags": "utm campaign url builder marketing source medium analytics",
+  "rank": 195,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/utm-builder/core.js",
+  "route": "/tools/utm-builder/",
+  "maxInputBytes": 16384,
+  "offline": true
+}

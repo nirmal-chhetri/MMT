@@ -1,0 +1,15 @@
+{
+  "id": "luggage-linear-dim",
+  "name": "Airline luggage linear dimensions check",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Sum suitcase L + W + H linear dimensions and check standard 62 in (158 cm) checked & 45 in carry-on caps.",
+  "tags": "luggage suitcase linear inches cm airline carry on checked baggage travel calculator",
+  "rank": 796,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/luggage-linear-dim/core.js",
+  "route": "/tools/luggage-linear-dim/",
+  "maxInputBytes": 512,
+  "offline": true
+}

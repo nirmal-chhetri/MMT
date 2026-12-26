@@ -1,0 +1,15 @@
+{
+  "id": "apple-cocoa-time",
+  "name": "Apple Cocoa / Core Data timestamp",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Convert Apple Cocoa / NSDate / Core Data seconds (since 2001-01-01) to UTC & Unix and back.",
+  "tags": "apple cocoa nsdate coredata ios macos plist 2001 timestamp utc",
+  "rank": 584,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/time/apple-cocoa-time/core.js",
+  "route": "/tools/apple-cocoa-time/",
+  "maxInputBytes": 256,
+  "offline": true
+}

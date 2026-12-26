@@ -1,0 +1,15 @@
+{
+  "id": "reading-level-ari",
+  "name": "Automated Readability Index (ARI)",
+  "category": "Text",
+  "icon": "search",
+  "description": "Compute Automated Readability Index (ARI), Coleman-Liau grade, and age range.",
+  "tags": "readability ari coleman liau grade level writing stats",
+  "rank": 849,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/reading-level-ari/core.js",
+  "route": "/tools/reading-level-ari/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

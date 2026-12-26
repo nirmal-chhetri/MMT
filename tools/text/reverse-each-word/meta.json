@@ -1,0 +1,15 @@
+{
+  "id": "reverse-each-word",
+  "name": "Reverse letters in each word",
+  "category": "Text",
+  "icon": "type",
+  "description": "Reverse characters inside every word while preserving word order and spacing.",
+  "tags": "reverse each word characters mirror letters unicode",
+  "rank": 822,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/reverse-each-word/core.js",
+  "route": "/tools/reverse-each-word/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

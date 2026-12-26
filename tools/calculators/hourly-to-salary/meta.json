@@ -1,0 +1,15 @@
+{
+  "id": "hourly-to-salary",
+  "name": "Hourly to salary calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Convert hourly wage to annual, monthly, biweekly, weekly, and daily salary or reverse.",
+  "tags": "hourly wage salary annual monthly biweekly paycheck income calculator",
+  "rank": 345,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/hourly-to-salary/core.js",
+  "route": "/tools/hourly-to-salary/",
+  "maxInputBytes": 512,
+  "offline": true
+}

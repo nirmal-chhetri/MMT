@@ -1,0 +1,15 @@
+{
+  "id": "xml-attribute-extract",
+  "name": "XML attribute extractor",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Extract all or named attributes from XML elements without DOMParser.",
+  "tags": "xml attribute extract parser scrape tags pure js",
+  "rank": 880,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/xml-attribute-extract/core.js",
+  "route": "/tools/xml-attribute-extract/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

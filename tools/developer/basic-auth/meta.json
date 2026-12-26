@@ -1,0 +1,15 @@
+{
+  "id": "basic-auth",
+  "name": "HTTP Basic Auth header tool",
+  "category": "Developer",
+  "icon": "lock",
+  "description": "Encode username:password to an RFC 7617 Authorization: Basic header or decode it locally.",
+  "tags": "basic auth http authorization header rfc7617 base64 credentials encode decode",
+  "rank": 75,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/basic-auth/core.js",
+  "route": "/tools/basic-auth/",
+  "maxInputBytes": 16384,
+  "offline": true
+}

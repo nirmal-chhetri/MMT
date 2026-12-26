@@ -1,0 +1,15 @@
+{
+  "id": "jwt-claim-times",
+  "name": "JWT exp / nbf / iat inspector",
+  "category": "Developer",
+  "icon": "lock",
+  "description": "Inspect JWT or JSON claim timestamps (iat, nbf, exp, auth_time) and expiry status offline.",
+  "tags": "jwt exp iat nbf claims timestamp expiry token inspect decode",
+  "rank": 224,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/jwt-claim-times/core.js",
+  "route": "/tools/jwt-claim-times/",
+  "maxInputBytes": 32768,
+  "offline": true
+}

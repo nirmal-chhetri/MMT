@@ -1,0 +1,15 @@
+{
+  "id": "due-date-calc",
+  "name": "Pregnancy due date calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Estimate pregnancy due date, conception date, and trimester milestones using Naegele’s rule (UTC).",
+  "tags": "pregnancy due date naegele rule lmp conception trimester weeks maternity health calculator",
+  "rank": 429,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/due-date-calc/core.js",
+  "route": "/tools/due-date-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

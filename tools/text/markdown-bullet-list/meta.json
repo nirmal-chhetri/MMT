@@ -1,0 +1,15 @@
+{
+  "id": "markdown-bullet-list",
+  "name": "Markdown bullet list",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Turn plain lines into clean Markdown unordered lists (-, *, or +).",
+  "tags": "markdown bullet list unordered format dash asterisk",
+  "rank": 815,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/markdown-bullet-list/core.js",
+  "route": "/tools/markdown-bullet-list/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

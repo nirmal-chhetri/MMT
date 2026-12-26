@@ -1,0 +1,15 @@
+{
+  "id": "macro-split",
+  "name": "Macronutrient split calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate daily protein, carbohydrate, and fat grams and calories from daily kcal and macro ratios.",
+  "tags": "macro split macronutrients protein carbs fat calories nutrition diet fitness calculator",
+  "rank": 424,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/macro-split/core.js",
+  "route": "/tools/macro-split/",
+  "maxInputBytes": 512,
+  "offline": true
+}

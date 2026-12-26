@@ -1,0 +1,15 @@
+{
+  "id": "letter-frequency",
+  "name": "Letter frequency analyzer",
+  "category": "Text",
+  "icon": "search",
+  "description": "Analyze letter and character frequencies with percentages and bar charts.",
+  "tags": "letter frequency character distribution cipher histogram",
+  "rank": 432,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/letter-frequency/core.js",
+  "route": "/tools/letter-frequency/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "psi-to-kpa",
+  "name": "PSI to kPa",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert psi to kilopascals (kpa) and related units accurately.",
+  "tags": "psi kpa tire pressure converter",
+  "rank": 657,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/psi-to-kpa/core.js",
+  "route": "/tools/psi-to-kpa/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "svg-to-data-uri",
+  "name": "SVG to Data URI encoder",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Encode safe SVG markup into compact CSS url() or Base64 Data URIs and decode back.",
+  "tags": "svg data uri css background url base64 encode decode inline",
+  "rank": 205,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/svg-to-data-uri/core.js",
+  "route": "/tools/svg-to-data-uri/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

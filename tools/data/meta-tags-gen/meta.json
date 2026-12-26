@@ -1,0 +1,15 @@
+{
+  "id": "meta-tags-gen",
+  "name": "HTML meta tags generator",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Generate properly escaped SEO, Open Graph, and Twitter Card HTML meta tags.",
+  "tags": "meta tags seo open graph og twitter card html head",
+  "rank": 197,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/meta-tags-gen/core.js",
+  "route": "/tools/meta-tags-gen/",
+  "maxInputBytes": 16384,
+  "offline": true
+}

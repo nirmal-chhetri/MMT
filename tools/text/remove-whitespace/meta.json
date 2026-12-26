@@ -1,0 +1,15 @@
+{
+  "id": "remove-whitespace",
+  "name": "Whitespace cleaner",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Trim lines, collapse extra spaces, remove blank lines, or convert tabs.",
+  "tags": "whitespace trim spaces blank lines tabs clean strip format",
+  "rank": 48,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/text/remove-whitespace/core.js",
+  "route": "/tools/remove-whitespace/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cm-to-mm",
+  "name": "Centimeters to millimeters",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert centimeters (cm) to millimeters (mm) and related units using exact international factors.",
+  "tags": "cm mm metric length converter",
+  "rank": 254,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/cm-to-mm/core.js",
+  "route": "/tools/cm-to-mm/",
+  "maxInputBytes": 512,
+  "offline": true
+}

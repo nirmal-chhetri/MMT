@@ -1,0 +1,15 @@
+{
+  "id": "emergency-fund",
+  "name": "Emergency fund calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Size your emergency reserve by monthly expenses and target months, with shortfall and timeline.",
+  "tags": "emergency fund savings runway months expenses safety net personal finance calculator",
+  "rank": 358,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/emergency-fund/core.js",
+  "route": "/tools/emergency-fund/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ico-sizes-ref",
+  "name": "Favicon, ICO, PWA & OS icon sizes chart",
+  "category": "Images",
+  "icon": "image",
+  "description": "Look up standard favicon.ico, Apple Touch Icon, PWA manifest, Windows, and macOS icon pixel sizes.",
+  "tags": "ico favicon pwa manifest apple-touch-icon app icon sizes reference",
+  "rank": 999,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/images/ico-sizes-ref/core.js",
+  "route": "/tools/ico-sizes-ref/",
+  "maxInputBytes": 512,
+  "offline": true
+}

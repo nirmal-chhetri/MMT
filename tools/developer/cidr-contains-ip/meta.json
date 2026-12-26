@@ -1,0 +1,15 @@
+{
+  "id": "cidr-contains-ip",
+  "name": "CIDR IP membership checker",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Check whether one or more IPv4 addresses fall inside a given IPv4 CIDR block offline.",
+  "tags": "cidr contains ip ipv4 match subnet firewall allowlist network check",
+  "rank": 539,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/cidr-contains-ip/core.js",
+  "route": "/tools/cidr-contains-ip/",
+  "maxInputBytes": 16384,
+  "offline": true
+}

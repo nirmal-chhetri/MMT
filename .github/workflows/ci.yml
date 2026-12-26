@@ -1,0 +1,76 @@
+name: MMT CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify (${{ matrix.os }} / Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: "22"
+            run_browser: false
+          - os: ubuntu-latest
+            node: "24"
+            run_browser: true
+          - os: windows-latest
+            node: "24"
+            run_browser: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Build catalog, shards & static MPA dist/
+        run: node scripts/build.mjs
+
+      - name: Ensure committed catalog/manifest.json and shards/ are up to date
+        shell: bash
+        run: git diff --exit-code catalog/manifest.json shards/
+
+      - name: Run unit & contract tests
+        run: node --test
+
+      - name: Validate catalog, CSP headers, privacy lint & cold-load budgets
+        run: node scripts/validate-catalog.mjs --require-dist --strict-ranks
+
+      - name: Generate harness status & token-budget report
+        run: node scripts/harness.mjs report
+
+      - name: Run headless CDP browser verification (HTTP MPA + file://)
+        if: ${{ matrix.run_browser }}
+        shell: bash
+        run: |
+          if [ -n "${CHROME_PATH:-}" ] || [ -n "${CHROME_BIN:-}" ] \
+            || command -v google-chrome >/dev/null 2>&1 \
+            || command -v google-chrome-stable >/dev/null 2>&1 \
+            || command -v chromium >/dev/null 2>&1 \
+            || command -v chromium-browser >/dev/null 2>&1 \
+            || [ -x "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" ] \
+            || [ -x "/c/Program Files/Microsoft/Edge/Application/msedge.exe" ] \
+            || [ -x "/c/Program Files/Google/Chrome/Application/chrome.exe" ]; then
+            node scripts/verify-browser.mjs
+          else
+            echo "::error::No Chromium/Chrome/Edge binary detected on ${{ matrix.os }}"
+            exit 1
+          fi

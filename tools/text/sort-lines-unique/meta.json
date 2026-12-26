@@ -1,0 +1,15 @@
+{
+  "id": "sort-lines-unique",
+  "name": "Sort & deduplicate lines",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Sort lines A–Z or Z–A while removing duplicate and blank entries in one step.",
+  "tags": "sort unique deduplicate lines clean alphabetical",
+  "rank": 825,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/sort-lines-unique/core.js",
+  "route": "/tools/sort-lines-unique/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "gib-to-tib",
+  "name": "Gibibytes to tebibytes",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert gibibytes (gib) to tebibytes (tib) and related units accurately.",
+  "tags": "gib tib iec binary storage converter",
+  "rank": 610,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/gib-to-tib/core.js",
+  "route": "/tools/gib-to-tib/",
+  "maxInputBytes": 512,
+  "offline": true
+}

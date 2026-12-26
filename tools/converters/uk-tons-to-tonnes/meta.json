@@ -1,0 +1,15 @@
+{
+  "id": "uk-tons-to-tonnes",
+  "name": "UK long tons to tonnes",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert uk long tons to metric tonnes (t) and related units using exact international factors.",
+  "tags": "uk long imperial tons metric tonnes converter",
+  "rank": 300,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/uk-tons-to-tonnes/core.js",
+  "route": "/tools/uk-tons-to-tonnes/",
+  "maxInputBytes": 512,
+  "offline": true
+}

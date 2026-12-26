@@ -1,0 +1,15 @@
+{
+  "id": "uppercase-first",
+  "name": "Capitalize first letter",
+  "category": "Text",
+  "icon": "case",
+  "description": "Capitalize the first letter of each word, line, or sentence cleanly.",
+  "tags": "capitalize uppercase first letter word line case",
+  "rank": 437,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/uppercase-first/core.js",
+  "route": "/tools/uppercase-first/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

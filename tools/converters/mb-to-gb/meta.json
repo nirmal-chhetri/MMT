@@ -1,0 +1,15 @@
+{
+  "id": "mb-to-gb",
+  "name": "Megabytes to gigabytes",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert megabytes (mb) to gigabytes (gb) and related units accurately.",
+  "tags": "mb gb megabytes gigabytes storage converter",
+  "rank": 603,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/mb-to-gb/core.js",
+  "route": "/tools/mb-to-gb/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "seconds-to-hms",
+  "name": "Seconds to HH:MM:SS converter",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Convert raw seconds into HH:MM:SS, days + clock time, minutes, and decimal hours offline.",
+  "tags": "seconds to hh:mm:ss duration clock days hours minutes convert",
+  "rank": 587,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/time/seconds-to-hms/core.js",
+  "route": "/tools/seconds-to-hms/",
+  "maxInputBytes": 256,
+  "offline": true
+}

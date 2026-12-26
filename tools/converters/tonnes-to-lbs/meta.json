@@ -1,0 +1,15 @@
+{
+  "id": "tonnes-to-lbs",
+  "name": "Metric tonnes to pounds",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert metric tonnes (t) to pounds (lb) and related units using exact international factors.",
+  "tags": "tonnes pounds lbs freight weight converter",
+  "rank": 296,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/tonnes-to-lbs/core.js",
+  "route": "/tools/tonnes-to-lbs/",
+  "maxInputBytes": 512,
+  "offline": true
+}

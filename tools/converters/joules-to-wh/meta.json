@@ -1,0 +1,15 @@
+{
+  "id": "joules-to-wh",
+  "name": "Joules to Watt-hours",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert joules (j) to watt-hours (wh) and related units accurately.",
+  "tags": "joules wh watt hours energy converter",
+  "rank": 644,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/joules-to-wh/core.js",
+  "route": "/tools/joules-to-wh/",
+  "maxInputBytes": 512,
+  "offline": true
+}

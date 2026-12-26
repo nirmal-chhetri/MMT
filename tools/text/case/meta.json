@@ -1,0 +1,15 @@
+{
+  "id": "case",
+  "name": "Case converter",
+  "category": "Text",
+  "icon": "case",
+  "description": "Change text to upper, lower or title case.",
+  "tags": "uppercase lowercase capitalize",
+  "rank": 9,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/text/case/core.js",
+  "route": "/tools/case/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

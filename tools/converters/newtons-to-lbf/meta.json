@@ -1,0 +1,15 @@
+{
+  "id": "newtons-to-lbf",
+  "name": "Newtons to pounds-force",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert newtons (n) to pounds-force (lbf) and related units using exact international factors.",
+  "tags": "newtons lbf pounds force physics converter",
+  "rank": 337,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/newtons-to-lbf/core.js",
+  "route": "/tools/newtons-to-lbf/",
+  "maxInputBytes": 512,
+  "offline": true
+}

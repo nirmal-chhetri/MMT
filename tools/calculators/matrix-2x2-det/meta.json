@@ -1,0 +1,15 @@
+{
+  "id": "matrix-2x2-det",
+  "name": "2×2 matrix determinant & inverse",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute determinant, trace, and inverse matrix of any 2×2 matrix [[a, b], [c, d]].",
+  "tags": "matrix 2x2 determinant inverse trace linear algebra math calculator",
+  "rank": 380,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/matrix-2x2-det/core.js",
+  "route": "/tools/matrix-2x2-det/",
+  "maxInputBytes": 512,
+  "offline": true
+}

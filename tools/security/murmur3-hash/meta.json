@@ -1,0 +1,15 @@
+{
+  "id": "murmur3-hash",
+  "name": "MurmurHash3 (32-bit) generator",
+  "category": "Security & Crypto",
+  "icon": "hash",
+  "description": "Compute exact MurmurHash3_x86_32 non-cryptographic hashes with optional custom seed offline.",
+  "tags": "murmur3 murmurhash3 32bit hash seed bloom filter non-crypto",
+  "rank": 950,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/security/murmur3-hash/core.js",
+  "route": "/tools/murmur3-hash/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

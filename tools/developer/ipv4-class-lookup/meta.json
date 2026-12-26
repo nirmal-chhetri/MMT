@@ -1,0 +1,15 @@
+{
+  "id": "ipv4-class-lookup",
+  "name": "Legacy IPv4 class (A–E) lookup",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Identify legacy classful IPv4 class (A, B, C, D, E), default mask, and RFC 1918 private status.",
+  "tags": "ipv4 class a b c d e classful network default mask lookup",
+  "rank": 927,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/ipv4-class-lookup/core.js",
+  "route": "/tools/ipv4-class-lookup/",
+  "maxInputBytes": 256,
+  "offline": true
+}

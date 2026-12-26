@@ -1,0 +1,15 @@
+{
+  "id": "camel-case",
+  "name": "camelCase converter",
+  "category": "Text",
+  "icon": "case",
+  "description": "Convert snake_case, kebab-case, and spaced words into JavaScript camelCase.",
+  "tags": "camel case javascript variable identifier lowerCamelCase",
+  "rank": 446,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/camel-case/core.js",
+  "route": "/tools/camel-case/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

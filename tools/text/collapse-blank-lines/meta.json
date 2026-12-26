@@ -1,0 +1,15 @@
+{
+  "id": "collapse-blank-lines",
+  "name": "Collapse multiple blank lines",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Reduce runs of 2+ consecutive blank lines into a single blank line.",
+  "tags": "collapse blank lines normalize spacing paragraphs clean",
+  "rank": 832,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/collapse-blank-lines/core.js",
+  "route": "/tools/collapse-blank-lines/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

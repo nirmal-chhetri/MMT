@@ -1,0 +1,15 @@
+{
+  "id": "tel-sms-link-gen",
+  "name": "Tel & SMS link generator",
+  "category": "Data & Web",
+  "icon": "link",
+  "description": "Create RFC 3966 tel: and sms: links with normalized E.164 phone numbers and HTML.",
+  "tags": "tel sms phone link e164 mobile html anchor click-to-call",
+  "rank": 508,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/tel-sms-link-gen/core.js",
+  "route": "/tools/tel-sms-link-gen/",
+  "maxInputBytes": 32768,
+  "offline": true
+}

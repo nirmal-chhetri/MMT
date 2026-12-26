@@ -1,0 +1,15 @@
+{
+  "id": "tbsp-to-tsp",
+  "name": "Tablespoons to teaspoons",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert tablespoons, teaspoons, milliliters, fluid ounces, and cups for cooking measurements.",
+  "tags": "tbsp tsp tablespoons teaspoons ml cups fl oz cooking kitchen converter",
+  "rank": 111,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/tbsp-to-tsp/core.js",
+  "route": "/tools/tbsp-to-tsp/",
+  "maxInputBytes": 512,
+  "offline": true
+}

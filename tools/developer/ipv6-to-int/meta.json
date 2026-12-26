@@ -1,0 +1,15 @@
+{
+  "id": "ipv6-to-int",
+  "name": "IPv6 to 128-bit integer converter",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Convert any compressed or expanded IPv6 address into its exact unsigned 128-bit BigInt decimal & hex.",
+  "tags": "ipv6 to integer uint128 bigint decimal hex address",
+  "rank": 929,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/ipv6-to-int/core.js",
+  "route": "/tools/ipv6-to-int/",
+  "maxInputBytes": 256,
+  "offline": true
+}

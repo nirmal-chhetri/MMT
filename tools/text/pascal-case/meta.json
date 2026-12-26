@@ -1,0 +1,15 @@
+{
+  "id": "pascal-case",
+  "name": "PascalCase converter",
+  "category": "Text",
+  "icon": "case",
+  "description": "Convert identifiers, file names, or titles into clean PascalCase class names.",
+  "tags": "pascal case upper camel class component type identifier",
+  "rank": 443,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/pascal-case/core.js",
+  "route": "/tools/pascal-case/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

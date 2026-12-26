@@ -1,0 +1,15 @@
+{
+  "id": "base-log-change",
+  "name": "Logarithm change-of-base calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Evaluate log_b(x) via change of base with step-by-step ln(x)/ln(b) and log10(x)/log10(b) ratios.",
+  "tags": "change of base logarithm formula ln log10 step by step algebra math calculator",
+  "rank": 748,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/base-log-change/core.js",
+  "route": "/tools/base-log-change/",
+  "maxInputBytes": 512,
+  "offline": true
+}

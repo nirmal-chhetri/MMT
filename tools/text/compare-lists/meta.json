@@ -1,0 +1,15 @@
+{
+  "id": "compare-lists",
+  "name": "Compare two lists",
+  "category": "Text",
+  "icon": "search",
+  "description": "Compare two newline lists and report items in both, only A, and only B.",
+  "tags": "compare lists diff set operations overlap missing",
+  "rank": 468,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/compare-lists/core.js",
+  "route": "/tools/compare-lists/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

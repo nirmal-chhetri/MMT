@@ -1,0 +1,15 @@
+{
+  "id": "keep-duplicate-lines",
+  "name": "Keep only duplicate lines",
+  "category": "Text",
+  "icon": "search",
+  "description": "Extract lines that appear more than once (opposite of deduplicate).",
+  "tags": "duplicate lines find repeated keep only filter",
+  "rank": 826,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/keep-duplicate-lines/core.js",
+  "route": "/tools/keep-duplicate-lines/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

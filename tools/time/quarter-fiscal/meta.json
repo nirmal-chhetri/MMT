@@ -1,0 +1,15 @@
+{
+  "id": "quarter-fiscal",
+  "name": "Calendar & fiscal quarter finder",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Determine calendar Q1–Q4, custom fiscal year/quarter, quarter date bounds, and day progress.",
+  "tags": "quarter fiscal year fy q1 q2 q3 q4 finance calendar accounting date",
+  "rank": 249,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/time/quarter-fiscal/core.js",
+  "route": "/tools/quarter-fiscal/",
+  "maxInputBytes": 256,
+  "offline": true
+}

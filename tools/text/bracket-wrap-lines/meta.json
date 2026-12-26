@@ -1,0 +1,15 @@
+{
+  "id": "bracket-wrap-lines",
+  "name": "Wrap lines in brackets",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Surround each line with (...), [...], {...}, or <...> brackets cleanly.",
+  "tags": "bracket wrap lines parentheses braces angle surround",
+  "rank": 814,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/bracket-wrap-lines/core.js",
+  "route": "/tools/bracket-wrap-lines/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

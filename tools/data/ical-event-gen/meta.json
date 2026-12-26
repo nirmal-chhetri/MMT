@@ -1,0 +1,15 @@
+{
+  "id": "ical-event-gen",
+  "name": "iCalendar (.ics) event generator",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Generate RFC 5545 iCalendar (.ics) VEVENT invitations with UTC timestamps.",
+  "tags": "ical ics calendar event vevent invite schedule rfc5545",
+  "rank": 506,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/ical-event-gen/core.js",
+  "route": "/tools/ical-event-gen/",
+  "maxInputBytes": 65536,
+  "offline": true
+}

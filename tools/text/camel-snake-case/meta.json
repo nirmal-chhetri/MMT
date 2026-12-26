@@ -1,0 +1,15 @@
+{
+  "id": "camel-snake-case",
+  "name": "camelCase & snake_case",
+  "category": "Text",
+  "icon": "case",
+  "description": "Convert identifiers between camelCase, PascalCase, snake_case, and kebab-case.",
+  "tags": "camel pascal snake kebab screaming identifier variable case",
+  "rank": 165,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/camel-snake-case/core.js",
+  "route": "/tools/camel-snake-case/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

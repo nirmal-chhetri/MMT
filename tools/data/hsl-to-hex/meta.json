@@ -1,0 +1,15 @@
+{
+  "id": "hsl-to-hex",
+  "name": "HSL to HEX & RGB converter",
+  "category": "Data & Web",
+  "icon": "eye",
+  "description": "Convert CSS HSL values (hsl(217 91% 60%) or 217, 91%, 60%) to HEX and RGB.",
+  "tags": "hsl hex rgb color convert css palette",
+  "rank": 896,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/hsl-to-hex/core.js",
+  "route": "/tools/hsl-to-hex/",
+  "maxInputBytes": 16384,
+  "offline": true
+}

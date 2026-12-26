@@ -1,0 +1,15 @@
+{
+  "id": "hex-to-utf8",
+  "name": "Hex bytes to UTF-8 text",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Decode hex byte sequences (spaced, 0x, or %XX) into strict UTF-8 text offline.",
+  "tags": "hex to utf8 decode bytes unicode emoji string",
+  "rank": 909,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/hex-to-utf8/core.js",
+  "route": "/tools/hex-to-utf8/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "csv-header-rename",
+  "name": "CSV header renamer",
+  "category": "Data & Web",
+  "icon": "table",
+  "description": "Rename CSV column headers via old:new mappings or snake_case / camelCase rules.",
+  "tags": "csv header rename columns snake camel transform table",
+  "rank": 852,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/csv-header-rename/core.js",
+  "route": "/tools/csv-header-rename/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

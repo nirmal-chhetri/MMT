@@ -1,0 +1,15 @@
+{
+  "id": "timezone-convert",
+  "name": "World timezone converter",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Convert an ISO 8601 timestamp or Unix epoch across major IANA world timezones offline.",
+  "tags": "timezone world clock utc iana est pst cet ist jst convert date time",
+  "rank": 76,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/time/timezone-convert/core.js",
+  "route": "/tools/timezone-convert/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

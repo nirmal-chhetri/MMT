@@ -1,0 +1,15 @@
+{
+  "id": "knots-to-kmh",
+  "name": "Knots to km/h",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert knots (kn) to kilometers/hr (km/h) and related units accurately.",
+  "tags": "knots km/h marine aviation speed converter",
+  "rank": 627,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/knots-to-kmh/core.js",
+  "route": "/tools/knots-to-kmh/",
+  "maxInputBytes": 512,
+  "offline": true
+}

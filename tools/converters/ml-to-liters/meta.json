@@ -1,0 +1,15 @@
+{
+  "id": "ml-to-liters",
+  "name": "Milliliters to liters",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert milliliters (ml) to liters (l) and related units using exact international factors.",
+  "tags": "ml liters metric volume liquid converter",
+  "rank": 306,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/ml-to-liters/core.js",
+  "route": "/tools/ml-to-liters/",
+  "maxInputBytes": 512,
+  "offline": true
+}

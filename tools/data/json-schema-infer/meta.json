@@ -1,0 +1,15 @@
+{
+  "id": "json-schema-infer",
+  "name": "JSON Schema generator",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Infer a Draft 2020-12 JSON Schema with types, formats, and required fields.",
+  "tags": "json schema infer generator draft 2020-12 validation",
+  "rank": 497,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/json-schema-infer/core.js",
+  "route": "/tools/json-schema-infer/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

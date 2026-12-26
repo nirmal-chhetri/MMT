@@ -1,0 +1,15 @@
+{
+  "id": "nm-to-ftlb",
+  "name": "N·m to ft·lb",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert newton-meters (n·m) to foot-pounds (ft·lb) and related units accurately.",
+  "tags": "nm ft-lb torque wrench automotive converter",
+  "rank": 653,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/nm-to-ftlb/core.js",
+  "route": "/tools/nm-to-ftlb/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "celsius-to-kelvin",
+  "name": "Celsius to Kelvin",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert Celsius to Kelvin and Fahrenheit with exact absolute-zero validation.",
+  "tags": "celsius kelvin temperature c to k absolute zero physics converter",
+  "rank": 326,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/celsius-to-kelvin/core.js",
+  "route": "/tools/celsius-to-kelvin/",
+  "maxInputBytes": 512,
+  "offline": true
+}

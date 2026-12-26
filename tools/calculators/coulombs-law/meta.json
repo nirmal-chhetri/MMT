@@ -1,0 +1,15 @@
+{
+  "id": "coulombs-law",
+  "name": "Coulomb’s law electrostatic force",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute electrostatic force F = k|q1·q2|/r² in Newtons (charges in µC, distance in meters).",
+  "tags": "coulombs law electrostatic force electric charge microcoulomb physics electromagnetism calculator",
+  "rank": 757,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/coulombs-law/core.js",
+  "route": "/tools/coulombs-law/",
+  "maxInputBytes": 512,
+  "offline": true
+}

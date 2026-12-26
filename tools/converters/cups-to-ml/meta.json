@@ -1,0 +1,15 @@
+{
+  "id": "cups-to-ml",
+  "name": "Cups to milliliters",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert US and metric cups to milliliters, liters, fluid ounces, tablespoons, and teaspoons.",
+  "tags": "cups ml milliliters cooking baking metric cup tbsp tsp fl oz converter",
+  "rank": 110,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/cups-to-ml/core.js",
+  "route": "/tools/cups-to-ml/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "regex-cheat-lookup",
+  "name": "Regex syntax cheatsheet lookup",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Search regular expression tokens, anchors, quantifiers, lookarounds, and character classes offline.",
+  "tags": "regex regexp cheatsheet syntax lookahead lookbehind character class reference",
+  "rank": 535,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/regex-cheat-lookup/core.js",
+  "route": "/tools/regex-cheat-lookup/",
+  "maxInputBytes": 512,
+  "offline": true
+}

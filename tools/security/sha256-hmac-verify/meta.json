@@ -1,0 +1,15 @@
+{
+  "id": "sha256-hmac-verify",
+  "name": "HMAC-SHA256 webhook verifier",
+  "category": "Security & Crypto",
+  "icon": "shield",
+  "description": "Compute and constant-time verify pure-JS HMAC-SHA256 signatures (hex, sha256=, Base64) offline.",
+  "tags": "hmac sha256 verify webhook signature constant time crypto auth",
+  "rank": 556,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/security/sha256-hmac-verify/core.js",
+  "route": "/tools/sha256-hmac-verify/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

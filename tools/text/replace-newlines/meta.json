@@ -1,0 +1,15 @@
+{
+  "id": "replace-newlines",
+  "name": "Replace newlines",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Replace line breaks with spaces, literal \\n escapes, HTML <br>, or commas.",
+  "tags": "replace newlines single line escape br comma flatten",
+  "rank": 831,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/replace-newlines/core.js",
+  "route": "/tools/replace-newlines/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

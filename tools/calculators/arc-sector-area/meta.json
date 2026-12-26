@@ -1,0 +1,15 @@
+{
+  "id": "arc-sector-area",
+  "name": "Arc length & sector area calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute circular arc length, sector area, chord length, and segment area from radius and angle.",
+  "tags": "arc length sector area chord circular segment radius angle geometry calculator",
+  "rank": 417,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/arc-sector-area/core.js",
+  "route": "/tools/arc-sector-area/",
+  "maxInputBytes": 512,
+  "offline": true
+}

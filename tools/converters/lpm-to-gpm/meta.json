@@ -1,0 +1,15 @@
+{
+  "id": "lpm-to-gpm",
+  "name": "L/min to US GPM",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert liters/min (l/min) to us gal/min (gpm) and related units accurately.",
+  "tags": "lpm gpm flow rate pump hydraulic converter",
+  "rank": 637,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/lpm-to-gpm/core.js",
+  "route": "/tools/lpm-to-gpm/",
+  "maxInputBytes": 512,
+  "offline": true
+}

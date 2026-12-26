@@ -1,0 +1,15 @@
+{
+  "id": "remove-punctuation",
+  "name": "Remove punctuation",
+  "category": "Text",
+  "icon": "type",
+  "description": "Strip or replace punctuation marks while optionally keeping hyphens or apostrophes.",
+  "tags": "remove strip punctuation symbols clean text",
+  "rank": 167,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/remove-punctuation/core.js",
+  "route": "/tools/remove-punctuation/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

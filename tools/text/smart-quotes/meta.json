@@ -1,0 +1,15 @@
+{
+  "id": "smart-quotes",
+  "name": "Smart quotes converter",
+  "category": "Text",
+  "icon": "type",
+  "description": "Convert straight quotes and dashes to curly typography or straighten back.",
+  "tags": "smart curly straight quotes typography em dash ellipsis",
+  "rank": 181,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/smart-quotes/core.js",
+  "route": "/tools/smart-quotes/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

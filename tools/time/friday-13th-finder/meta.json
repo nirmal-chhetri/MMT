@@ -1,0 +1,15 @@
+{
+  "id": "friday-13th-finder",
+  "name": "Friday the 13th date finder",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Find every Friday the 13th in any calendar year or year range (up to 100-year span) offline.",
+  "tags": "friday 13th calendar dates finder year range",
+  "rank": 971,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/time/friday-13th-finder/core.js",
+  "route": "/tools/friday-13th-finder/",
+  "maxInputBytes": 256,
+  "offline": true
+}

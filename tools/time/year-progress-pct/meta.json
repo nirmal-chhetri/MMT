@@ -1,0 +1,15 @@
+{
+  "id": "year-progress-pct",
+  "name": "Year progress percentage & bar",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Compute exact calendar year completion percentage, ASCII progress bar, and remaining days offline.",
+  "tags": "year progress percentage bar calendar days elapsed remaining leap",
+  "rank": 985,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/time/year-progress-pct/core.js",
+  "route": "/tools/year-progress-pct/",
+  "maxInputBytes": 256,
+  "offline": true
+}

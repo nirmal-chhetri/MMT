@@ -1,0 +1,15 @@
+{
+  "id": "json-array-dedupe",
+  "name": "JSON array deduplicator",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Deduplicate primitives or objects in a JSON array by deep value or key field.",
+  "tags": "json array dedupe unique objects primitives clean",
+  "rank": 868,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/json-array-dedupe/core.js",
+  "route": "/tools/json-array-dedupe/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

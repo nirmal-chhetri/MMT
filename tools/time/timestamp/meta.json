@@ -1,0 +1,15 @@
+{
+  "id": "timestamp",
+  "name": "Timestamp converter",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Convert Unix timestamps in seconds or milliseconds to ISO 8601 and UTC.",
+  "tags": "unix epoch timestamp iso8601 utc date time converter",
+  "rank": 14,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/time/timestamp/panel.js",
+  "route": "/tools/timestamp/",
+  "maxInputBytes": 4096,
+  "offline": true
+}

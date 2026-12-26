@@ -1,0 +1,15 @@
+{
+  "id": "torr-to-atm",
+  "name": "Torr to atmospheres",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert torr to atmospheres (atm) and related units accurately.",
+  "tags": "torr atm vacuum chemistry pressure converter",
+  "rank": 660,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/torr-to-atm/core.js",
+  "route": "/tools/torr-to-atm/",
+  "maxInputBytes": 512,
+  "offline": true
+}

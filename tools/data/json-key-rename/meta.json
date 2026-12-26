@@ -1,0 +1,15 @@
+{
+  "id": "json-key-rename",
+  "name": "JSON recursive key renamer",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Rename JSON keys recursively via custom old:new rules or camelCase/snake_case.",
+  "tags": "json rename keys transform camelcase snakecase refactor",
+  "rank": 494,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/json-key-rename/core.js",
+  "route": "/tools/json-key-rename/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

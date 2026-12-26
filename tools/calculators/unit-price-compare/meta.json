@@ -1,0 +1,15 @@
+{
+  "id": "unit-price-compare",
+  "name": "Unit price comparison calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Compare product prices normalized per 100 g, kg, oz, L, or item count to find the best value.",
+  "tags": "unit price compare grocery shopping best value per kg per oz savings calculator",
+  "rank": 160,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/calculators/unit-price-compare/core.js",
+  "route": "/tools/unit-price-compare/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

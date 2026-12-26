@@ -1,0 +1,15 @@
+{
+  "id": "strip-urls",
+  "name": "Strip URLs from text",
+  "category": "Text",
+  "icon": "type",
+  "description": "Remove http/https/www links from text or replace them with a placeholder.",
+  "tags": "strip remove urls links clean text redact",
+  "rank": 456,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/strip-urls/core.js",
+  "route": "/tools/strip-urls/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

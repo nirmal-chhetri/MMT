@@ -1,0 +1,60 @@
+.regex-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.regex-pattern-wrap {
+  flex: 1 1 260px;
+}
+.regex-flags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.regex-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: Consolas, monospace;
+  cursor: pointer;
+}
+#workspace .regex-flag input {
+  width: auto;
+  margin: 0;
+}
+.regex-preview {
+  padding: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: .875rem/1.7 Consolas, monospace;
+  max-height: 260px;
+  overflow: auto;
+}
+.regex-preview mark {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: inherit;
+  border-radius: 3px;
+  padding: 1px 0;
+}
+.regex-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 220px;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+}
+.regex-list li {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  font: .84rem/1.5 Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.regex-meta {
+  color: var(--muted);
+  margin-right: 8px;
+}

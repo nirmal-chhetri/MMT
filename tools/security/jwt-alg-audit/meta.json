@@ -1,0 +1,15 @@
+{
+  "id": "jwt-alg-audit",
+  "name": "JWT header & algorithm security auditor",
+  "category": "Security & Crypto",
+  "icon": "shield",
+  "description": "Audit JWT headers locally for alg:none, jku/x5u SSRF risks, embedded jwk, kid traversal, and weak alg.",
+  "tags": "jwt header audit alg none jku x5u kid security vulnerability lint",
+  "rank": 566,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/security/jwt-alg-audit/core.js",
+  "route": "/tools/jwt-alg-audit/",
+  "maxInputBytes": 32768,
+  "offline": true
+}

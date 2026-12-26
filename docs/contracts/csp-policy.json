@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "MMT Content Security Policy and HTTP security header contract across file:// meta baseline and Cloudflare Pages _headers deployment.",
+  "baselineMetaPolicy": {
+    "appliesTo": ["index.html", "file:// local checkout"],
+    "directives": {
+      "default-src": ["'none'"],
+      "script-src": ["'self'"],
+      "style-src": ["'self'"],
+      "font-src": ["'self'"],
+      "img-src": ["'self'", "blob:"],
+      "connect-src": ["'none'"],
+      "base-uri": ["'none'"],
+      "form-action": ["'none'"]
+    },
+    "serialized": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'",
+    "referrer": "no-referrer",
+    "metaLimitations": [
+      "HTML <meta http-equiv=\"Content-Security-Policy\"> cannot enforce frame-ancestors.",
+      "File-origin execution (file://) relies on HTTP deployment headers on Cloudflare Pages for clickjacking protection."
+    ]
+  },
+  "httpHeaders": {
+    "defaultDocument": {
+      "appliesTo": ["/*", "/index.html", "/tools/*"],
+      "Content-Security-Policy": {
+        "directives": {
+          "default-src": ["'none'"],
+          "script-src": ["'self'"],
+          "style-src": ["'self'"],
+          "font-src": ["'self'"],
+          "img-src": ["'self'", "blob:"],
+          "worker-src": ["'self'"],
+          "connect-src": ["'none'"],
+          "base-uri": ["'none'"],
+          "form-action": ["'none'"],
+          "frame-ancestors": ["'none'"]
+        },
+        "serialized": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+      },
+      "Referrer-Policy": "no-referrer",
+      "X-Content-Type-Options": "nosniff",
+      "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    },
+    "adrGatedExceptions": {
+      "wasmToolRoute": {
+        "requiresADR": true,
+        "scope": "Explicitly approved WASM tool routes or worker scripts only; never global.",
+        "directives": {
+          "default-src": ["'none'"],
+          "script-src": ["'self'", "'wasm-unsafe-eval'"],
+          "style-src": ["'self'"],
+          "font-src": ["'self'"],
+          "img-src": ["'self'", "blob:"],
+          "worker-src": ["'self'"],
+          "connect-src": ["'none'"],
+          "base-uri": ["'none'"],
+          "form-action": ["'none'"],
+          "frame-ancestors": ["'none'"]
+        }
+      },
+      "serviceWorkerScript": {
+        "requiresADR": true,
+        "scope": "/sw.js HTTP response header only; HTML documents keep connect-src 'none'.",
+        "directives": {
+          "default-src": ["'none'"],
+          "script-src": ["'self'"],
+          "connect-src": ["'self'"]
+        }
+      }
+    }
+  },
+  "invariants": {
+    "forbiddenTokens": [
+      "'unsafe-inline'",
+      "'unsafe-eval'",
+      "*",
+      "http:",
+      "https:",
+      "data:"
+    ],
+    "documentConnectSrcMustBeNone": true,
+    "httpDocumentMustForbidFraming": "frame-ancestors 'none'"
+  },
+  "hostingCapabilities": {
+    "cloudflarePages": {
+      "customHeadersFile": "_headers",
+      "supportsFrameAncestorsNone": true,
+      "freeTier": "$0/month unlimited bandwidth, 20,000 files/deployment, 25 MiB max file size"
+    },
+    "githubPages": {
+      "customHeadersFile": null,
+      "supportsFrameAncestorsNone": false,
+      "residualRisk": "GitHub Pages does not emit custom HTTP response headers; frame-ancestors 'none' cannot be enforced there."
+    }
+  }
+}

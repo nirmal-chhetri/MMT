@@ -1,0 +1,15 @@
+{
+  "id": "roi",
+  "name": "ROI & CAGR calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate net gain, return on investment (ROI %), return multiple, and annualized CAGR % over a period.",
+  "tags": "roi cagr return on investment annualized compound growth rate finance calculator",
+  "rank": 96,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/calculators/roi/core.js",
+  "route": "/tools/roi/",
+  "maxInputBytes": 512,
+  "offline": true
+}

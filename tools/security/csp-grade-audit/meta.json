@@ -1,0 +1,15 @@
+{
+  "id": "csp-grade-audit",
+  "name": "Content-Security-Policy (CSP) auditor",
+  "category": "Security & Crypto",
+  "icon": "shield",
+  "description": "Parse and grade Content-Security-Policy headers offline, flagging unsafe-inline, unsafe-eval, and wildcards.",
+  "tags": "csp content security policy audit grade xss unsafe-inline header lint",
+  "rank": 567,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/security/csp-grade-audit/core.js",
+  "route": "/tools/csp-grade-audit/",
+  "maxInputBytes": 16384,
+  "offline": true
+}

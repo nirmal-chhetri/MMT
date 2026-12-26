@@ -1,0 +1,15 @@
+{
+  "id": "pbkdf2-derive",
+  "name": "PBKDF2-HMAC-SHA256 key derivation",
+  "category": "Security & Crypto",
+  "icon": "lock",
+  "description": "Derive RFC 2898 PBKDF2-HMAC-SHA256 keys locally in pure JS with bounded iterations (1–10,000).",
+  "tags": "pbkdf2 kdf hmac sha256 key derivation salt iterations rfc2898 crypto",
+  "rank": 231,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/security/pbkdf2-derive/core.js",
+  "route": "/tools/pbkdf2-derive/",
+  "maxInputBytes": 8192,
+  "offline": true
+}

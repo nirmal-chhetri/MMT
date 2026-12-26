@@ -1,0 +1,15 @@
+{
+  "id": "factorial-calc",
+  "name": "Factorial calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute exact BigInt factorial (n!), double factorial (n!!), digit count, and trailing zeros.",
+  "tags": "factorial double factorial bigint combinatorics trailing zeros math calculator",
+  "rank": 369,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/factorial-calc/core.js",
+  "route": "/tools/factorial-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

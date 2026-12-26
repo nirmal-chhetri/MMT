@@ -1,0 +1,15 @@
+{
+  "id": "cc-to-ml",
+  "name": "Cubic cm (cc) to mL",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert cubic cm (cc) to milliliters (ml) and related units accurately.",
+  "tags": "cc ml engine medical volume converter",
+  "rank": 669,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/cc-to-ml/core.js",
+  "route": "/tools/cc-to-ml/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ascii-to-base64",
+  "name": "ASCII / UTF-8 to Base64 encoder",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Encode ASCII or UTF-8 text into standard RFC 4648 Base64 or MIME 76-char wrapped lines.",
+  "tags": "ascii to base64 utf8 encode mime rfc4648",
+  "rank": 912,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/ascii-to-base64/core.js",
+  "route": "/tools/ascii-to-base64/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

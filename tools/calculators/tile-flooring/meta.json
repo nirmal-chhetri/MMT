@@ -1,0 +1,15 @@
+{
+  "id": "tile-flooring",
+  "name": "Tile & flooring estimator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Calculate floor area, exact tile count, and waste-adjusted tile order for square or rectangular tiles.",
+  "tags": "tile flooring estimator sqft waste percentage renovation home improvement diy calculator",
+  "rank": 422,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/tile-flooring/core.js",
+  "route": "/tools/tile-flooring/",
+  "maxInputBytes": 512,
+  "offline": true
+}

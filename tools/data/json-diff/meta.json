@@ -1,0 +1,15 @@
+{
+  "id": "json-diff",
+  "name": "JSON structural diff",
+  "category": "Data & Web",
+  "icon": "diff",
+  "description": "Compare two JSON documents structurally and list added, removed, and changed paths.",
+  "tags": "json diff compare patch structural changes added removed",
+  "rank": 65,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/json-diff/core.js",
+  "route": "/tools/json-diff/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

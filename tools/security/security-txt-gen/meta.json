@@ -1,0 +1,15 @@
+{
+  "id": "security-txt-gen",
+  "name": "RFC 9116 security.txt generator",
+  "category": "Security & Crypto",
+  "icon": "shield",
+  "description": "Generate validated RFC 9116 /.well-known/security.txt files with Contact, Expires, Policy, and Canonical.",
+  "tags": "security.txt rfc9116 well-known disclosure bug bounty contact expires",
+  "rank": 572,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/security/security-txt-gen/core.js",
+  "route": "/tools/security-txt-gen/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

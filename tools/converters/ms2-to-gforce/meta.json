@@ -1,0 +1,15 @@
+{
+  "id": "ms2-to-gforce",
+  "name": "m/s² to g-force",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert meters/sec² (m/s²) to standard g-force (g) and related units accurately.",
+  "tags": "m/s2 g-force acceleration gravity converter",
+  "rank": 636,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/ms2-to-gforce/core.js",
+  "route": "/tools/ms2-to-gforce/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cidr",
+  "name": "IPv4 subnet / CIDR calculator",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Calculate IPv4 network, broadcast, netmask, wildcard, usable host range, and RFC 1918 scope.",
+  "tags": "cidr subnet ipv4 ip network mask broadcast wildcard rfc1918 rfc3021",
+  "rank": 37,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/developer/cidr/core.js",
+  "route": "/tools/cidr/",
+  "maxInputBytes": 256,
+  "offline": true
+}

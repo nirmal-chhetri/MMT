@@ -1,0 +1,15 @@
+{
+  "id": "word-wrap-indent",
+  "name": "Word wrap with hanging indent",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Wrap paragraphs to 72 or 80 columns while preserving leading indentation.",
+  "tags": "wrap indent hanging paragraph columns comment format",
+  "rank": 801,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/word-wrap-indent/core.js",
+  "route": "/tools/word-wrap-indent/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

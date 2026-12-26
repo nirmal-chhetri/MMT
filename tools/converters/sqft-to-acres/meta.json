@@ -1,0 +1,15 @@
+{
+  "id": "sqft-to-acres",
+  "name": "Square feet to acres",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert square feet (ft²) to acres and related units using exact international factors.",
+  "tags": "sqft acres lot land area converter",
+  "rank": 332,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/sqft-to-acres/core.js",
+  "route": "/tools/sqft-to-acres/",
+  "maxInputBytes": 512,
+  "offline": true
+}

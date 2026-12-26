@@ -1,0 +1,15 @@
+{
+  "id": "pearson-corr",
+  "name": "Pearson correlation (r & R²) calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute Pearson correlation coefficient (r), R², and sample covariance from (x, y) data pairs.",
+  "tags": "pearson correlation r squared covariance scatter plot statistics math calculator",
+  "rank": 735,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/pearson-corr/core.js",
+  "route": "/tools/pearson-corr/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

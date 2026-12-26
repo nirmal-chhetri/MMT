@@ -1,0 +1,15 @@
+{
+  "id": "uuid-v1-v3-v5-inspect",
+  "name": "UUID version, variant & timestamp inspector",
+  "category": "Developer",
+  "icon": "hash",
+  "description": "Inspect any UUID (v1–v8, Nil/Max), extract variant bits, and decode v1 Gregorian / v7 Unix timestamps.",
+  "tags": "uuid inspect version v1 v3 v4 v5 v7 timestamp variant rfc9562 guid",
+  "rank": 544,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/uuid-v1-v3-v5-inspect/core.js",
+  "route": "/tools/uuid-v1-v3-v5-inspect/",
+  "maxInputBytes": 256,
+  "offline": true
+}

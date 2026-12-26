@@ -1,0 +1,15 @@
+{
+  "id": "unix-to-local",
+  "name": "Unix epoch to fixed UTC offset",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Convert Unix seconds/ms to any fixed UTC±HH:MM offset (and UTC ISO-8601) deterministically offline.",
+  "tags": "unix epoch timestamp offset local time zone utc convert",
+  "rank": 966,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/time/unix-to-local/core.js",
+  "route": "/tools/unix-to-local/",
+  "maxInputBytes": 256,
+  "offline": true
+}

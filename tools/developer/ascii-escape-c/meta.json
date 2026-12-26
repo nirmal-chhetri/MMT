@@ -1,0 +1,15 @@
+{
+  "id": "ascii-escape-c",
+  "name": "C / C++ / JS string literal escaper",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Escape arbitrary text into safe double-quoted C/C++/JavaScript string literals with \\x / \\u escapes.",
+  "tags": "c cpp string literal escape quotes backslash newline hex",
+  "rank": 942,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/ascii-escape-c/core.js",
+  "route": "/tools/ascii-escape-c/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

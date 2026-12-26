@@ -1,0 +1,15 @@
+{
+  "id": "tbsp-to-ml",
+  "name": "Tablespoons to milliliters",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert us tablespoons to milliliters (ml) and related units using exact international factors.",
+  "tags": "tbsp tablespoons ml cooking converter",
+  "rank": 321,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/tbsp-to-ml/core.js",
+  "route": "/tools/tbsp-to-ml/",
+  "maxInputBytes": 512,
+  "offline": true
+}

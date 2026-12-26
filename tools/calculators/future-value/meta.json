@@ -1,0 +1,15 @@
+{
+  "id": "future-value",
+  "name": "Future value (FV) calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Compute future value of a lump sum plus optional periodic contributions at a fixed rate.",
+  "tags": "future value fv compounding time value of money annuity finance calculator",
+  "rank": 362,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/future-value/core.js",
+  "route": "/tools/future-value/",
+  "maxInputBytes": 512,
+  "offline": true
+}

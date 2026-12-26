@@ -1,0 +1,15 @@
+{
+  "id": "head-tail-lines",
+  "name": "Head & tail line slicer",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Extract the first N lines (head), last N lines (tail), or middle slice.",
+  "tags": "head tail slice lines first last unix preview",
+  "rank": 829,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/head-tail-lines/core.js",
+  "route": "/tools/head-tail-lines/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

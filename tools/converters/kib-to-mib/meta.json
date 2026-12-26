@@ -1,0 +1,15 @@
+{
+  "id": "kib-to-mib",
+  "name": "Kibibytes to mebibytes",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert kibibytes (kib) to mebibytes (mib) and related units accurately.",
+  "tags": "kib mib iec binary storage converter",
+  "rank": 608,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/kib-to-mib/core.js",
+  "route": "/tools/kib-to-mib/",
+  "maxInputBytes": 512,
+  "offline": true
+}

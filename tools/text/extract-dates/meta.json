@@ -1,0 +1,15 @@
+{
+  "id": "extract-dates",
+  "name": "Date extractor",
+  "category": "Text",
+  "icon": "search",
+  "description": "Extract ISO (YYYY-MM-DD), slash/dot numeric, and written English dates from text.",
+  "tags": "extract dates iso calendar parser text log scrape",
+  "rank": 459,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/extract-dates/core.js",
+  "route": "/tools/extract-dates/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

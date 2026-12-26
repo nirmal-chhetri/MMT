@@ -1,0 +1,15 @@
+{
+  "id": "parsecs-to-light-years",
+  "name": "Parsecs to light-years",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert parsecs (pc) to light-years (ly) and related units using exact international factors.",
+  "tags": "parsecs light years astronomy distance converter",
+  "rank": 276,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/parsecs-to-light-years/core.js",
+  "route": "/tools/parsecs-to-light-years/",
+  "maxInputBytes": 512,
+  "offline": true
+}

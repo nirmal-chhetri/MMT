@@ -1,0 +1,15 @@
+{
+  "id": "liters-to-pints",
+  "name": "Liters to US pints",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert liters (l) to us pints (pt) and related units using exact international factors.",
+  "tags": "liters pints volume liquid converter",
+  "rank": 314,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/liters-to-pints/core.js",
+  "route": "/tools/liters-to-pints/",
+  "maxInputBytes": 512,
+  "offline": true
+}

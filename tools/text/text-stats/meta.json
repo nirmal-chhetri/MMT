@@ -1,0 +1,15 @@
+{
+  "id": "text-stats",
+  "name": "Readability & word frequency",
+  "category": "Text",
+  "icon": "type",
+  "description": "Compute Flesch readability scores, grade level, and top-20 word frequencies.",
+  "tags": "readability flesch grade level word frequency stats density",
+  "rank": 57,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/text-stats/core.js",
+  "route": "/tools/text-stats/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

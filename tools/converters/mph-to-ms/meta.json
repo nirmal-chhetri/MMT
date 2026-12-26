@@ -1,0 +1,15 @@
+{
+  "id": "mph-to-ms",
+  "name": "mph to m/s",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert miles/hr (mph) to meters/sec (m/s) and related units accurately.",
+  "tags": "mph m/s speed velocity converter",
+  "rank": 624,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/mph-to-ms/core.js",
+  "route": "/tools/mph-to-ms/",
+  "maxInputBytes": 512,
+  "offline": true
+}

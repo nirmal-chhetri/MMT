@@ -1,0 +1,15 @@
+{
+  "id": "cubic-m-to-liters",
+  "name": "Cubic meters to liters",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert cubic meters (m³) to liters (l) and related units using exact international factors.",
+  "tags": "cubic meters m3 liters volume converter",
+  "rank": 325,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/cubic-m-to-liters/core.js",
+  "route": "/tools/cubic-m-to-liters/",
+  "maxInputBytes": 512,
+  "offline": true
+}

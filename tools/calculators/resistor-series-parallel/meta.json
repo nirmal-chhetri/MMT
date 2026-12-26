@@ -1,0 +1,15 @@
+{
+  "id": "resistor-series-parallel",
+  "name": "Resistors in series & parallel",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute equivalent resistance in series and parallel with SI units (mΩ, Ω, kΩ, MΩ).",
+  "tags": "resistor series parallel equivalent resistance ohms kohm electronics circuit calculator",
+  "rank": 404,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/resistor-series-parallel/core.js",
+  "route": "/tools/resistor-series-parallel/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

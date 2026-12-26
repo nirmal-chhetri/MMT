@@ -1,0 +1,15 @@
+{
+  "id": "upside-down-text",
+  "name": "Upside-down text",
+  "category": "Text",
+  "icon": "type",
+  "description": "Flip letters upside down with Unicode characters or restore flipped text.",
+  "tags": "upside down flip text inverted unicode fun",
+  "rank": 179,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/upside-down-text/core.js",
+  "route": "/tools/upside-down-text/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

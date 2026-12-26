@@ -1,0 +1,15 @@
+{
+  "id": "mach-to-kmh",
+  "name": "Mach to km/h",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert mach (isa sea lvl) to kilometers/hr (km/h) and related units accurately.",
+  "tags": "mach km/h supersonic aviation speed converter",
+  "rank": 629,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/mach-to-kmh/core.js",
+  "route": "/tools/mach-to-kmh/",
+  "maxInputBytes": 512,
+  "offline": true
+}

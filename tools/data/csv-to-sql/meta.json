@@ -1,0 +1,15 @@
+{
+  "id": "csv-to-sql",
+  "name": "CSV to SQL INSERT generator",
+  "category": "Data & Web",
+  "icon": "table",
+  "description": "Convert CSV rows into SQL INSERT INTO and CREATE TABLE statements safely.",
+  "tags": "csv sql insert create table database seed export",
+  "rank": 481,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/csv-to-sql/core.js",
+  "route": "/tools/csv-to-sql/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "snowflake-id-decode",
+  "name": "Snowflake 64-bit ID decoder",
+  "category": "Developer",
+  "icon": "hash",
+  "description": "Decode 64-bit Discord, Twitter/X, or custom-epoch Snowflake IDs into UTC timestamp, worker, and sequence.",
+  "tags": "snowflake id decode twitter discord 64bit timestamp worker sequence bigint",
+  "rank": 546,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/snowflake-id-decode/core.js",
+  "route": "/tools/snowflake-id-decode/",
+  "maxInputBytes": 256,
+  "offline": true
+}

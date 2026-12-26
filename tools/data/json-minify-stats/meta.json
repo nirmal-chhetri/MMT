@@ -1,0 +1,15 @@
+{
+  "id": "json-minify-stats",
+  "name": "JSON minify & size stats",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Minify JSON and measure exact UTF-8 byte savings, key counts, and depth.",
+  "tags": "json minify compress bytes size savings stats payload",
+  "rank": 492,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/json-minify-stats/core.js",
+  "route": "/tools/json-minify-stats/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

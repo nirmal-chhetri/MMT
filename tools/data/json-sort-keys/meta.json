@@ -1,0 +1,15 @@
+{
+  "id": "json-sort-keys",
+  "name": "JSON key sorter",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Sort JSON object keys recursively A–Z or Z–A for clean diffs and commits.",
+  "tags": "json sort keys canonical deterministic alphabetical diff",
+  "rank": 190,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/json-sort-keys/core.js",
+  "route": "/tools/json-sort-keys/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

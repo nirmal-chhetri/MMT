@@ -1,0 +1,16 @@
+{
+  "id": "regex",
+  "name": "Regex tester",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Test regular expressions with match groups and ReDoS protection.",
+  "tags": "regex regexp regular expression pattern match test flags",
+  "rank": 16,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/developer/regex/panel.js",
+  "worker": "./tools/developer/regex/regex.worker.js",
+  "route": "/tools/regex/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

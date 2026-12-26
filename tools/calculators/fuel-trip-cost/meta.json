@@ -1,0 +1,15 @@
+{
+  "id": "fuel-trip-cost",
+  "name": "Fuel & road trip cost calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Estimate fuel volume, total trip cost, and cost per mile/km for MPG or L/100km vehicles.",
+  "tags": "fuel trip cost gas mpg l/100km road trip driving mileage calculator",
+  "rank": 713,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/fuel-trip-cost/core.js",
+  "route": "/tools/fuel-trip-cost/",
+  "maxInputBytes": 512,
+  "offline": true
+}

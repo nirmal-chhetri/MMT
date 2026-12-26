@@ -1,0 +1,15 @@
+{
+  "id": "mmhg-to-kpa",
+  "name": "mmHg to kPa",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert mmhg to kilopascals (kpa) and related units accurately.",
+  "tags": "mmhg kpa blood pressure barometer converter",
+  "rank": 659,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/mmhg-to-kpa/core.js",
+  "route": "/tools/mmhg-to-kpa/",
+  "maxInputBytes": 512,
+  "offline": true
+}

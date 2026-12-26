@@ -1,0 +1,15 @@
+{
+  "id": "markdown-toc-gen",
+  "name": "Markdown TOC generator",
+  "category": "Data & Web",
+  "icon": "link",
+  "description": "Generate a GitHub-style Markdown Table of Contents from document headings.",
+  "tags": "markdown toc table of contents headings anchor links",
+  "rank": 502,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/markdown-toc-gen/core.js",
+  "route": "/tools/markdown-toc-gen/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cups-to-floz",
+  "name": "US cups to fluid ounces",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert us cups to us fluid oz and related units using exact international factors.",
+  "tags": "cups fl oz fluid ounces cooking converter",
+  "rank": 311,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/cups-to-floz/core.js",
+  "route": "/tools/cups-to-floz/",
+  "maxInputBytes": 512,
+  "offline": true
+}

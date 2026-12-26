@@ -1,0 +1,15 @@
+{
+  "id": "km-to-meters",
+  "name": "Kilometers to meters",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert kilometers (km) to meters (m) and related units using exact international factors.",
+  "tags": "km meters metric distance converter",
+  "rank": 266,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/km-to-meters/core.js",
+  "route": "/tools/km-to-meters/",
+  "maxInputBytes": 512,
+  "offline": true
+}

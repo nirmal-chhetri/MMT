@@ -1,0 +1,15 @@
+{
+  "id": "transformer-turns",
+  "name": "Transformer turns & voltage ratio",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate ideal transformer secondary voltage, turns ratio (Np/Ns), current ratio, and reflected impedance.",
+  "tags": "transformer turns ratio voltage current impedance step up step down electronics calculator",
+  "rank": 759,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/transformer-turns/core.js",
+  "route": "/tools/transformer-turns/",
+  "maxInputBytes": 512,
+  "offline": true
+}

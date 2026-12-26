@@ -1,0 +1,15 @@
+{
+  "id": "gitignore-gen",
+  "name": ".gitignore generator",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Generate clean deduplicated .gitignore files for Node, Python, Go, Rust, Java, OS, and IDEs offline.",
+  "tags": "gitignore git template node python rust go java vscode macos windows",
+  "rank": 213,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/gitignore-gen/core.js",
+  "route": "/tools/gitignore-gen/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

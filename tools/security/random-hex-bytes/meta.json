@@ -1,0 +1,15 @@
+{
+  "id": "random-hex-bytes",
+  "name": "CSPRNG random bytes & keys",
+  "category": "Security & Crypto",
+  "icon": "lock",
+  "description": "Generate cryptographically secure random bytes in Hex, Base64, Base64URL, or Uint8Array offline.",
+  "tags": "random bytes csprng key hex base64 base64url token secret crypto",
+  "rank": 233,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/security/random-hex-bytes/core.js",
+  "route": "/tools/random-hex-bytes/",
+  "maxInputBytes": 256,
+  "offline": true
+}

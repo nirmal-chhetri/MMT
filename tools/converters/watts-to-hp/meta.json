@@ -1,0 +1,15 @@
+{
+  "id": "watts-to-hp",
+  "name": "Watts to horsepower",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert power between watts, kilowatts, mechanical horsepower (hp), metric PS, and BTU/h.",
+  "tags": "watts kw horsepower hp ps metric power electrical motor converter",
+  "rank": 118,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/watts-to-hp/core.js",
+  "route": "/tools/watts-to-hp/",
+  "maxInputBytes": 512,
+  "offline": true
+}

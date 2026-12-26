@@ -1,0 +1,15 @@
+{
+  "id": "extract-phones",
+  "name": "Phone number extractor",
+  "category": "Text",
+  "icon": "search",
+  "description": "Extract international and local phone numbers from text and normalize digits.",
+  "tags": "extract phone numbers telephone contact scrape e164",
+  "rank": 460,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/extract-phones/core.js",
+  "route": "/tools/extract-phones/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ml-to-floz",
+  "name": "Milliliters to fluid oz",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert milliliters (ml) to us fluid oz and related units using exact international factors.",
+  "tags": "ml fl oz fluid ounces drinks converter",
+  "rank": 308,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/ml-to-floz/core.js",
+  "route": "/tools/ml-to-floz/",
+  "maxInputBytes": 512,
+  "offline": true
+}

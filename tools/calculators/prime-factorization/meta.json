@@ -1,0 +1,15 @@
+{
+  "id": "prime-factorization",
+  "name": "Prime factorization calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Factor integers up to 10¹² into prime powers, divisor count, and sum of divisors.",
+  "tags": "prime factorization factors canonical divisors number theory math calculator",
+  "rank": 367,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/prime-factorization/core.js",
+  "route": "/tools/prime-factorization/",
+  "maxInputBytes": 512,
+  "offline": true
+}

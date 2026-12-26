@@ -1,0 +1,15 @@
+{
+  "id": "path-case",
+  "name": "path/case converter",
+  "category": "Text",
+  "icon": "case",
+  "description": "Convert identifiers or titles into forward-slash path/case segments.",
+  "tags": "path case slash route directory url identifier",
+  "rank": 441,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/path-case/core.js",
+  "route": "/tools/path-case/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

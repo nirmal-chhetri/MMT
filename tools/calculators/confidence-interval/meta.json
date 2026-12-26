@@ -1,0 +1,15 @@
+{
+  "id": "confidence-interval",
+  "name": "Confidence interval calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate Z-based confidence interval bounds, standard error, and margin of error for a mean.",
+  "tags": "confidence interval margin of error standard error statistics z critical mean calculator",
+  "rank": 386,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/confidence-interval/core.js",
+  "route": "/tools/confidence-interval/",
+  "maxInputBytes": 512,
+  "offline": true
+}

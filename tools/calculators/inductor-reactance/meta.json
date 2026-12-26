@@ -1,0 +1,15 @@
+{
+  "id": "inductor-reactance",
+  "name": "Inductive reactance (X_L) calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Solve inductive reactance X_L = 2πfL for reactance (Ω), inductance (mH), or frequency (Hz).",
+  "tags": "inductive reactance xl inductor henry mh frequency ac impedance electronics calculator",
+  "rank": 405,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/inductor-reactance/core.js",
+  "route": "/tools/inductor-reactance/",
+  "maxInputBytes": 512,
+  "offline": true
+}

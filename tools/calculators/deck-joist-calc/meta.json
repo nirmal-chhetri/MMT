@@ -1,0 +1,15 @@
+{
+  "id": "deck-joist-calc",
+  "name": "Deck joist & decking board estimator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Estimate deck joists (16\" or 12\" OC), rim joists, and decking board count from deck dimensions.",
+  "tags": "deck joist decking boards framing spacing 16 oc carpentry diy construction calculator",
+  "rank": 792,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/deck-joist-calc/core.js",
+  "route": "/tools/deck-joist-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

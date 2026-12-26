@@ -1,0 +1,15 @@
+{
+  "id": "pomodoro-schedule",
+  "name": "Pomodoro work schedule planner",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Plan timestamped Pomodoro focus blocks, short breaks, and long breaks with exact finish time.",
+  "tags": "pomodoro timer schedule focus break productivity timebox planner",
+  "rank": 594,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/time/pomodoro-schedule/core.js",
+  "route": "/tools/pomodoro-schedule/",
+  "maxInputBytes": 256,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "morse",
+  "name": "Morse code translator",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Translate text to International Morse code and decode Morse back to text.",
+  "tags": "morse code telegraph dots dashes encode decode translator",
+  "rank": 45,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/converters/morse/core.js",
+  "route": "/tools/morse/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

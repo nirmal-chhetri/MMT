@@ -1,0 +1,15 @@
+{
+  "id": "energy",
+  "name": "Energy converter",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert energy between Joules (J), kJ, calories, kcal, Wh, kWh, BTU, and electronvolts (eV).",
+  "tags": "energy joules kj calories kcal wh kwh btu ev electronvolt converter physics",
+  "rank": 93,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/energy/core.js",
+  "route": "/tools/energy/",
+  "maxInputBytes": 512,
+  "offline": true
+}

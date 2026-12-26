@@ -1,0 +1,15 @@
+{
+  "id": "css-color-extract",
+  "name": "CSS color extractor",
+  "category": "Data & Web",
+  "icon": "eye",
+  "description": "Extract unique HEX, rgb(), hsl(), and oklch() color values from CSS stylesheets.",
+  "tags": "css color extract palette hex rgb hsl audit stylesheet",
+  "rank": 886,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/css-color-extract/core.js",
+  "route": "/tools/css-color-extract/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

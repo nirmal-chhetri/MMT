@@ -1,0 +1,15 @@
+{
+  "id": "html-entities",
+  "name": "HTML entity encoder",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Encode special characters or decode named and numeric HTML entities.",
+  "tags": "html entities encode decode escape xss amp lt gt",
+  "rank": 29,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/data/html-entities/core.js",
+  "route": "/tools/html-entities/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

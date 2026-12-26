@@ -1,0 +1,15 @@
+{
+  "id": "sample-random-lines",
+  "name": "Random line sampler",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Pick N unbiased random lines locally using Web Crypto CSPRNG (zero Math.random).",
+  "tags": "sample random lines pick subset csprng lottery",
+  "rank": 828,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/sample-random-lines/core.js",
+  "route": "/tools/sample-random-lines/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

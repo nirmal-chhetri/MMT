@@ -1,0 +1,15 @@
+{
+  "id": "wh-to-joules",
+  "name": "Watt-hours to Joules",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert watt-hours (wh) to joules (j) and related units accurately.",
+  "tags": "wh watt hours joules battery energy converter",
+  "rank": 643,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/wh-to-joules/core.js",
+  "route": "/tools/wh-to-joules/",
+  "maxInputBytes": 512,
+  "offline": true
+}

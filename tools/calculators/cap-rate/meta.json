@@ -1,0 +1,15 @@
+{
+  "id": "cap-rate",
+  "name": "Cap rate calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate real estate capitalization rate (Cap Rate), implied property value, or Net Operating Income.",
+  "tags": "cap rate capitalization real estate noi property valuation rental investing calculator",
+  "rank": 355,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/cap-rate/core.js",
+  "route": "/tools/cap-rate/",
+  "maxInputBytes": 512,
+  "offline": true
+}

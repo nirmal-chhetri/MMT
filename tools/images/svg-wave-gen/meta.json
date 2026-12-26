@@ -1,0 +1,15 @@
+{
+  "id": "svg-wave-gen",
+  "name": "SVG smooth sine wave divider generator",
+  "category": "Images",
+  "icon": "image",
+  "description": "Generate lightweight responsive SVG section wave dividers (width, height, amplitude, cycles) offline.",
+  "tags": "svg wave divider sine curve hero footer section background generator",
+  "rank": 992,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/images/svg-wave-gen/core.js",
+  "route": "/tools/svg-wave-gen/",
+  "maxInputBytes": 256,
+  "offline": true
+}

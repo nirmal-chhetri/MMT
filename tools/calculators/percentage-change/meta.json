@@ -1,0 +1,15 @@
+{
+  "id": "percentage-change",
+  "name": "Percentage change & difference",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate exact percentage increase/decrease, symmetric percentage difference, and reverse percentage.",
+  "tags": "percentage change increase decrease difference reverse percent growth delta",
+  "rank": 82,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/calculators/percentage-change/core.js",
+  "route": "/tools/percentage-change/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

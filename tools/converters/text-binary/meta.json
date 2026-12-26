@@ -1,0 +1,15 @@
+{
+  "id": "text-binary",
+  "name": "Text to binary & hex",
+  "category": "Converters",
+  "icon": "code",
+  "description": "Convert UTF-8 text to binary, hex, or decimal bytes and decode back.",
+  "tags": "binary hex decimal bytes utf8 ascii text encode decode",
+  "rank": 46,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/converters/text-binary/core.js",
+  "route": "/tools/text-binary/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

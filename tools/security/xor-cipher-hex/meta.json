@@ -1,0 +1,15 @@
+{
+  "id": "xor-cipher-hex",
+  "name": "Repeating-key XOR cipher (educational)",
+  "category": "Security & Crypto",
+  "icon": "lock",
+  "description": "Apply bytewise repeating-key XOR to text/hex for CTF, bitwise study, and protocol debugging offline.",
+  "tags": "xor cipher hex repeating key bitwise ctf educational encode decode",
+  "rank": 956,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/security/xor-cipher-hex/core.js",
+  "route": "/tools/xor-cipher-hex/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

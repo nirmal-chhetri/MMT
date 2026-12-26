@@ -1,0 +1,15 @@
+{
+  "id": "antilog-calc",
+  "name": "Antilogarithm calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute antilogarithms (b^y) for any custom base plus base-10, natural exp (e^y), and base-2.",
+  "tags": "antilog antilogarithm exponential 10^x e^x 2^x inverse log math calculator",
+  "rank": 375,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/antilog-calc/core.js",
+  "route": "/tools/antilog-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "escape-csv-field",
+  "name": "Escape CSV field",
+  "category": "Text",
+  "icon": "type",
+  "description": "Safely quote and escape strings for RFC 4180 CSV cells (quotes, commas, newlines).",
+  "tags": "escape csv field quote rfc4180 cell sanitize",
+  "rank": 810,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/escape-csv-field/core.js",
+  "route": "/tools/escape-csv-field/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

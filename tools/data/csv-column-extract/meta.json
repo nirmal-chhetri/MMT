@@ -1,0 +1,15 @@
+{
+  "id": "csv-column-extract",
+  "name": "CSV column extractor",
+  "category": "Data & Web",
+  "icon": "table",
+  "description": "Extract specific CSV columns by header name or 1-based column number.",
+  "tags": "csv column extract slice select headers filter table",
+  "rank": 187,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/csv-column-extract/core.js",
+  "route": "/tools/csv-column-extract/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

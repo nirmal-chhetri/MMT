@@ -1,0 +1,15 @@
+{
+  "id": "molarity-calc",
+  "name": "Molarity & solution concentration calc",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute molarity (mol/L), required solute mass in grams, or volume from molar mass and moles.",
+  "tags": "molarity concentration moles molar mass chemistry solution lab calculator",
+  "rank": 751,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/molarity-calc/core.js",
+  "route": "/tools/molarity-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

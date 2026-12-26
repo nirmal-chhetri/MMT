@@ -1,0 +1,15 @@
+{
+  "id": "sort-words",
+  "name": "Sort words",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Sort words alphabetically or by character length across lines or whole text.",
+  "tags": "sort words alphabetical length order list",
+  "rank": 169,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/sort-words/core.js",
+  "route": "/tools/sort-words/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "mime-types",
+  "name": "MIME type lookup",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Look up MIME content types from file extensions or find extensions by MIME type offline.",
+  "tags": "mime content-type media type extension json png svg wasm pdf lookup",
+  "rank": 72,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/mime-types/core.js",
+  "route": "/tools/mime-types/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

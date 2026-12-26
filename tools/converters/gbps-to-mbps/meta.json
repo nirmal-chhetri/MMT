@@ -1,0 +1,15 @@
+{
+  "id": "gbps-to-mbps",
+  "name": "Gbps to Mbps",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert gigabits/sec (gbps) to megabits/sec (mbps) and related units accurately.",
+  "tags": "gbps mbps fiber ethernet speed converter",
+  "rank": 615,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/gbps-to-mbps/core.js",
+  "route": "/tools/gbps-to-mbps/",
+  "maxInputBytes": 512,
+  "offline": true
+}

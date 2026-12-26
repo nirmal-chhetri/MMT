@@ -1,0 +1,15 @@
+{
+  "id": "paycheck-tax-split",
+  "name": "Paycheck tax split calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Break down gross paycheck into federal, state, FICA taxes, pre-tax retirement, and net take-home.",
+  "tags": "paycheck tax split federal state fica 401k withholding net take home calculator",
+  "rank": 347,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/paycheck-tax-split/core.js",
+  "route": "/tools/paycheck-tax-split/",
+  "maxInputBytes": 512,
+  "offline": true
+}

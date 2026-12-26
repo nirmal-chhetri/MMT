@@ -1,0 +1,15 @@
+{
+  "id": "roof-pitch-calc",
+  "name": "Roof pitch, angle & rafter calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute roof pitch (X:12), slope percentage, roof angle in degrees, and rafter hypotenuse length.",
+  "tags": "roof pitch slope rafter angle rise run carpentry framing construction calculator",
+  "rank": 790,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/roof-pitch-calc/core.js",
+  "route": "/tools/roof-pitch-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

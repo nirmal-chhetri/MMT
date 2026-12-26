@@ -1,0 +1,15 @@
+{
+  "id": "apy-to-apr",
+  "name": "APY to APR calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Convert effective Annual Percentage Yield (APY) back to nominal APR for any compounding schedule.",
+  "tags": "apy apr nominal rate effective yield compounding finance calculator",
+  "rank": 344,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/apy-to-apr/core.js",
+  "route": "/tools/apy-to-apr/",
+  "maxInputBytes": 512,
+  "offline": true
+}

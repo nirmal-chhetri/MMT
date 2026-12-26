@@ -1,0 +1,15 @@
+{
+  "id": "djb2-sdbm-hash",
+  "name": "DJB2 & SDBM classic string hashes",
+  "category": "Security & Crypto",
+  "icon": "hash",
+  "description": "Compute classic Dan Bernstein DJB2 (5381) and SDBM 32-bit non-cryptographic hashes offline.",
+  "tags": "djb2 sdbm hash 32bit bernstein string table non-crypto",
+  "rank": 951,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/security/djb2-sdbm-hash/core.js",
+  "route": "/tools/djb2-sdbm-hash/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

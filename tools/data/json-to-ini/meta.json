@@ -1,0 +1,15 @@
+{
+  "id": "json-to-ini",
+  "name": "JSON to INI config converter",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Convert JSON objects into INI [section] key=value configuration files.",
+  "tags": "json ini config properties sections settings convert",
+  "rank": 488,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/json-to-ini/core.js",
+  "route": "/tools/json-to-ini/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

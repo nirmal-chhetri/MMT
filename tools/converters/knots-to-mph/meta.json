@@ -1,0 +1,15 @@
+{
+  "id": "knots-to-mph",
+  "name": "Knots to MPH",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert nautical knots to mph, km/h, m/s, and ft/s for aviation and marine navigation.",
+  "tags": "knots kn kt mph kmh aviation marine nautical wind speed converter",
+  "rank": 115,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/knots-to-mph/core.js",
+  "route": "/tools/knots-to-mph/",
+  "maxInputBytes": 512,
+  "offline": true
+}

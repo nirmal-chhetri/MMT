@@ -1,0 +1,15 @@
+{
+  "id": "minutes-to-hours",
+  "name": "Minutes to hours converter",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Convert minutes to hours and back cleanly offline (1 hour = 60 minutes (exact)).",
+  "tags": "minutes to hours time duration convert 60 min hr",
+  "rank": 589,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/time/minutes-to-hours/core.js",
+  "route": "/tools/minutes-to-hours/",
+  "maxInputBytes": 256,
+  "offline": true
+}

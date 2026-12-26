@@ -1,0 +1,15 @@
+{
+  "id": "miles-to-yards",
+  "name": "Miles to yards",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert miles (mi) to yards (yd) and related units using exact international factors.",
+  "tags": "miles yards 1760 distance converter",
+  "rank": 265,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/miles-to-yards/core.js",
+  "route": "/tools/miles-to-yards/",
+  "maxInputBytes": 512,
+  "offline": true
+}

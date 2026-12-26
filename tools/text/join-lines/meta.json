@@ -1,0 +1,15 @@
+{
+  "id": "join-lines",
+  "name": "Join lines with delimiter",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Merge multiple lines into one string using spaces, commas, SQL quotes, or tabs.",
+  "tags": "join merge lines delimiter comma space sql single line",
+  "rank": 465,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/join-lines/core.js",
+  "route": "/tools/join-lines/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

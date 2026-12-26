@@ -1,0 +1,15 @@
+{
+  "id": "json-array-sort",
+  "name": "JSON array sorter",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Sort a JSON array of primitives or objects by property name ascending or descending.",
+  "tags": "json array sort order key property numeric ascending",
+  "rank": 869,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/json-array-sort/core.js",
+  "route": "/tools/json-array-sort/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

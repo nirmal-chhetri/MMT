@@ -1,0 +1,15 @@
+{
+  "id": "objectid-decode",
+  "name": "MongoDB ObjectId decoder",
+  "category": "Developer",
+  "icon": "hash",
+  "description": "Decode 24-hex MongoDB ObjectIds into UTC creation timestamps, 5-byte random value, and 3-byte counter.",
+  "tags": "mongodb objectid bson decode timestamp hex id database",
+  "rank": 547,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/objectid-decode/core.js",
+  "route": "/tools/objectid-decode/",
+  "maxInputBytes": 256,
+  "offline": true
+}

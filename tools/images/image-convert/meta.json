@@ -1,0 +1,15 @@
+{
+  "id": "image-convert",
+  "name": "Image format converter",
+  "category": "Images",
+  "icon": "image",
+  "description": "Convert images locally between PNG, JPEG, and WebP.",
+  "tags": "image convert png jpg jpeg webp format photo",
+  "rank": 23,
+  "tier": 0,
+  "template": "image",
+  "module": "./tools/images/image-convert/panel.js",
+  "route": "/tools/image-convert/",
+  "maxInputBytes": 12000000,
+  "offline": true
+}

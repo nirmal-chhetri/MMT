@@ -1,0 +1,15 @@
+{
+  "id": "density-converter",
+  "name": "Density converter",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert material density between kg/m³, g/cm³, kg/L, lb/ft³, lb/in³, and lb/gal.",
+  "tags": "density kg/m3 g/cm3 lb/ft3 lb/in3 specific gravity materials converter",
+  "rank": 129,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/density-converter/core.js",
+  "route": "/tools/density-converter/",
+  "maxInputBytes": 512,
+  "offline": true
+}

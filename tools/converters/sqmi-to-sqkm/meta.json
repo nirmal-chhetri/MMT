@@ -1,0 +1,15 @@
+{
+  "id": "sqmi-to-sqkm",
+  "name": "Square miles to sq km",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert square miles (mi²) to square km (km²) and related units accurately.",
+  "tags": "sqmi sqkm mi2 km2 geography area converter",
+  "rank": 666,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/sqmi-to-sqkm/core.js",
+  "route": "/tools/sqmi-to-sqkm/",
+  "maxInputBytes": 512,
+  "offline": true
+}

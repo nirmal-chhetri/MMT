@@ -1,0 +1,15 @@
+{
+  "id": "python-repr-escape",
+  "name": "Python string & repr() escaper",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Format text as safe Python single/double-quoted string literals or triple-quoted docstrings.",
+  "tags": "python repr string escape literal quotes docstring developer",
+  "rank": 943,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/python-repr-escape/core.js",
+  "route": "/tools/python-repr-escape/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

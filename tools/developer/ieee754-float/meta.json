@@ -1,0 +1,15 @@
+{
+  "id": "ieee754-float",
+  "name": "IEEE-754 float bit inspector",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Inspect IEEE-754 Float32 and Float64 sign, exponent, mantissa bits, subnormals, NaN, and hex.",
+  "tags": "ieee754 float double binary32 binary64 mantissa exponent sign hex bits",
+  "rank": 227,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/ieee754-float/core.js",
+  "route": "/tools/ieee754-float/",
+  "maxInputBytes": 256,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "xml-minify",
+  "name": "XML minifier & size stats",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Minify XML by stripping inter-tag whitespace and optional comments safely.",
+  "tags": "xml minify compress strip whitespace comments size",
+  "rank": 879,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/xml-minify/core.js",
+  "route": "/tools/xml-minify/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

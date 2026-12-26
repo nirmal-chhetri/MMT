@@ -1,0 +1,15 @@
+{
+  "id": "permissions-policy-gen",
+  "name": "Permissions-Policy header builder",
+  "category": "Security & Crypto",
+  "icon": "shield",
+  "description": "Build HTTP Permissions-Policy headers to lock down camera, microphone, geolocation, USB, and sensors.",
+  "tags": "permissions-policy feature-policy http header security camera geolocation usb",
+  "rank": 571,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/security/permissions-policy-gen/core.js",
+  "route": "/tools/permissions-policy-gen/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

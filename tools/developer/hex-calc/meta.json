@@ -1,0 +1,15 @@
+{
+  "id": "hex-calc",
+  "name": "Hexadecimal arithmetic calculator",
+  "category": "Developer",
+  "icon": "hash",
+  "description": "Perform exact arbitrary-precision hex arithmetic (+, -, *, /, %, &, |, ^, <<, >>) offline.",
+  "tags": "hex hexadecimal calculator base16 arithmetic bitwise add subtract",
+  "rank": 517,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/hex-calc/core.js",
+  "route": "/tools/hex-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

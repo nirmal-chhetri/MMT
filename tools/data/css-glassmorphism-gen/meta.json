@@ -1,0 +1,15 @@
+{
+  "id": "css-glassmorphism-gen",
+  "name": "CSS Glassmorphism generator",
+  "category": "Data & Web",
+  "icon": "eye",
+  "description": "Generate frosted-glass backdrop-filter CSS with safe translucent border and shadow.",
+  "tags": "css glassmorphism frosted glass backdrop-filter blur ui",
+  "rank": 891,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/css-glassmorphism-gen/core.js",
+  "route": "/tools/css-glassmorphism-gen/",
+  "maxInputBytes": 16384,
+  "offline": true
+}

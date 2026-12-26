@@ -1,0 +1,15 @@
+{
+  "id": "bits-to-bytes",
+  "name": "Bits to bytes",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert bits (b) to bytes (b) and related units accurately.",
+  "tags": "bits bytes binary data converter",
+  "rank": 611,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/bits-to-bytes/core.js",
+  "route": "/tools/bits-to-bytes/",
+  "maxInputBytes": 512,
+  "offline": true
+}

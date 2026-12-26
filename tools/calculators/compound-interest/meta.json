@@ -1,0 +1,15 @@
+{
+  "id": "compound-interest",
+  "name": "Compound interest calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Project future value, total contributions, and compound interest earned over time.",
+  "tags": "compound interest savings investment future value apy contribution finance",
+  "rank": 34,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/calculators/compound-interest/panel.js",
+  "route": "/tools/compound-interest/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

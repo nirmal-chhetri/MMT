@@ -1,0 +1,15 @@
+{
+  "id": "color-shades-tailwind",
+  "name": "Tailwind 50–950 shade scale",
+  "category": "Data & Web",
+  "icon": "eye",
+  "description": "Generate a full 11-step 50–950 Tailwind CSS color scale and CSS variables from 1 hex.",
+  "tags": "color shades tailwind 50 950 palette css variables tokens",
+  "rank": 895,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/color-shades-tailwind/core.js",
+  "route": "/tools/color-shades-tailwind/",
+  "maxInputBytes": 16384,
+  "offline": true
+}

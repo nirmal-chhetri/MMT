@@ -1,0 +1,15 @@
+{
+  "id": "gif-frame-budget",
+  "name": "Animated GIF frame & size budgeter",
+  "category": "Images",
+  "icon": "image",
+  "description": "Calculate total frames, frame delay ms, and estimated animated GIF vs WebP/MP4 size offline.",
+  "tags": "gif animation fps frames delay size budget webp mp4 calculator",
+  "rank": 998,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/images/gif-frame-budget/core.js",
+  "route": "/tools/gif-frame-budget/",
+  "maxInputBytes": 256,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cors-header-gen",
+  "name": "CORS response headers generator",
+  "category": "Security & Crypto",
+  "icon": "shield",
+  "description": "Generate spec-compliant CORS response headers while blocking wildcard + credentials misconfigurations.",
+  "tags": "cors access-control-allow-origin preflight headers security http api",
+  "rank": 569,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/security/cors-header-gen/core.js",
+  "route": "/tools/cors-header-gen/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ipv6-eui64-calc",
+  "name": "IPv6 SLAAC EUI-64 address generator",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Generate RFC 4291 Modified EUI-64 IPv6 addresses from any /64 prefix and 48-bit MAC address.",
+  "tags": "ipv6 slaac eui64 mac address prefix link-local rfc4291",
+  "rank": 928,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/ipv6-eui64-calc/core.js",
+  "route": "/tools/ipv6-eui64-calc/",
+  "maxInputBytes": 256,
+  "offline": true
+}

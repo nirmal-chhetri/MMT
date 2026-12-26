@@ -1,0 +1,15 @@
+{
+  "id": "cuft-to-liters",
+  "name": "Cubic feet to liters",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert cubic feet (ft³) to liters (l) and related units accurately.",
+  "tags": "cuft liters storage freezer volume converter",
+  "rank": 672,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/cuft-to-liters/core.js",
+  "route": "/tools/cuft-to-liters/",
+  "maxInputBytes": 512,
+  "offline": true
+}

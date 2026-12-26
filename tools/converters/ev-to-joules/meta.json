@@ -1,0 +1,15 @@
+{
+  "id": "ev-to-joules",
+  "name": "Electronvolts to Joules",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert electronvolts (ev) to joules (j) and related units accurately.",
+  "tags": "ev electronvolts joules quantum physics converter",
+  "rank": 648,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/ev-to-joules/core.js",
+  "route": "/tools/ev-to-joules/",
+  "maxInputBytes": 512,
+  "offline": true
+}

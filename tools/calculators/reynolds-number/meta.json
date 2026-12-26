@@ -1,0 +1,15 @@
+{
+  "id": "reynolds-number",
+  "name": "Reynolds number & flow regime calc",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute dimensionless Reynolds number Re = ρvL/μ and classify laminar, transitional, or turbulent pipe flow.",
+  "tags": "reynolds number laminar turbulent fluid mechanics pipe flow viscosity engineering calculator",
+  "rank": 772,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/reynolds-number/core.js",
+  "route": "/tools/reynolds-number/",
+  "maxInputBytes": 512,
+  "offline": true
+}

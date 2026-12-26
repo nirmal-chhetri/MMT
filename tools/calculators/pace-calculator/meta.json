@@ -1,0 +1,15 @@
+{
+  "id": "pace-calculator",
+  "name": "Running pace & split calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute running pace per km and mile, speed, and projected 5K/10K/Half/Marathon finish times.",
+  "tags": "running pace split marathon 5k 10k km mile speed jogging fitness calculator",
+  "rank": 158,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/calculators/pace-calculator/core.js",
+  "route": "/tools/pace-calculator/",
+  "maxInputBytes": 512,
+  "offline": true
+}

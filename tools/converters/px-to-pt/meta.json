@@ -1,0 +1,15 @@
+{
+  "id": "px-to-pt",
+  "name": "CSS pixels to points (pt)",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert css pixels (px) to points (pt) and related units accurately.",
+  "tags": "px pt pixels points typography css converter",
+  "rank": 688,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/px-to-pt/core.js",
+  "route": "/tools/px-to-pt/",
+  "maxInputBytes": 512,
+  "offline": true
+}

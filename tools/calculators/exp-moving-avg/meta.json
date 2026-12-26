@@ -1,0 +1,15 @@
+{
+  "id": "exp-moving-avg",
+  "name": "Exponential moving average (EMA) calc",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate Exponential Moving Average (EMA) series with smoothing factor α = 2/(N+1).",
+  "tags": "exponential moving average ema smoothing alpha finance time series statistics calculator",
+  "rank": 740,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/exp-moving-avg/core.js",
+  "route": "/tools/exp-moving-avg/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

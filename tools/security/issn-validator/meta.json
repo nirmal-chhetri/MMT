@@ -1,0 +1,15 @@
+{
+  "id": "issn-validator",
+  "name": "ISSN ISO 3297 validator",
+  "category": "Security & Crypto",
+  "icon": "shield",
+  "description": "Validate 8-character ISSN serial publication codes (NNNN-NNNC) with Mod-11 check digit offline.",
+  "tags": "issn iso3297 journal serial publication check digit mod11 validator",
+  "rank": 565,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/security/issn-validator/core.js",
+  "route": "/tools/issn-validator/",
+  "maxInputBytes": 256,
+  "offline": true
+}

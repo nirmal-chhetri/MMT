@@ -1,0 +1,15 @@
+{
+  "id": "center-text",
+  "name": "Center-align text",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Center every line inside 80, 60, or 40 columns or to the longest line.",
+  "tags": "center align text banner columns ascii formatting",
+  "rank": 449,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/center-text/core.js",
+  "route": "/tools/center-text/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

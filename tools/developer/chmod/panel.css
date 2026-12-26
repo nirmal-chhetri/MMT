@@ -1,0 +1,33 @@
+.chmod-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.chmod-col {
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 12px 14px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.chmod-col legend {
+  font-weight: 600;
+  font-size: .92rem;
+  padding: 0 4px;
+}
+.chmod-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  cursor: pointer;
+  font-weight: 460;
+}
+@media (max-width: 34rem) {
+  .chmod-grid {
+    grid-template-columns: 1fr;
+  }
+}

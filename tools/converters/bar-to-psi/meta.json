@@ -1,0 +1,15 @@
+{
+  "id": "bar-to-psi",
+  "name": "Bar to PSI",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert bar to psi and related units using exact international factors.",
+  "tags": "bar psi tire hydraulic pressure converter",
+  "rank": 334,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/bar-to-psi/core.js",
+  "route": "/tools/bar-to-psi/",
+  "maxInputBytes": 512,
+  "offline": true
+}

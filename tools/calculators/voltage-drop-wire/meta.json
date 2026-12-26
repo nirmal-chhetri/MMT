@@ -1,0 +1,15 @@
+{
+  "id": "voltage-drop-wire",
+  "name": "Wire voltage drop calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute DC / single-phase AC voltage drop and percentage loss over copper or aluminum AWG wire.",
+  "tags": "voltage drop wire awg cable copper aluminum current distance nec electrical calculator",
+  "rank": 763,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/voltage-drop-wire/core.js",
+  "route": "/tools/voltage-drop-wire/",
+  "maxInputBytes": 512,
+  "offline": true
+}

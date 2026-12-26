@@ -1,0 +1,15 @@
+{
+  "id": "t-score-calc",
+  "name": "One-sample t-statistic calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute Student’s one-sample t-score, degrees of freedom, and standard error from sample stats.",
+  "tags": "t score student t test hypothesis statistic standard error df statistics calculator",
+  "rank": 734,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/t-score-calc/core.js",
+  "route": "/tools/t-score-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

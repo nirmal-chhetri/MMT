@@ -1,0 +1,15 @@
+{
+  "id": "strip-markdown",
+  "name": "Strip Markdown formatting",
+  "category": "Text",
+  "icon": "type",
+  "description": "Convert Markdown documents into clean plain text by removing syntax markers.",
+  "tags": "strip markdown plain text clean md remove formatting",
+  "rank": 455,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/strip-markdown/core.js",
+  "route": "/tools/strip-markdown/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

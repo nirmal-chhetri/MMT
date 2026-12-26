@@ -1,0 +1,15 @@
+{
+  "id": "wrap-text",
+  "name": "Word wrap text",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Wrap long paragraphs to 40, 60, 72, or 80 columns, or unwrap hard-wrapped text.",
+  "tags": "wrap text word wrap columns 80 72 unwrap paragraphs",
+  "rank": 170,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/wrap-text/core.js",
+  "route": "/tools/wrap-text/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

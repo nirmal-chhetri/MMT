@@ -1,0 +1,15 @@
+{
+  "id": "utf8-byte-inspector",
+  "name": "UTF-8 byte & bit sequence inspector",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Inspect UTF-8 multi-byte binary layouts, continuation bytes, and byte-vs-code-unit lengths.",
+  "tags": "utf8 bytes binary bits multibyte encoding unicode surrogate inspect",
+  "rank": 524,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/utf8-byte-inspector/core.js",
+  "route": "/tools/utf8-byte-inspector/",
+  "maxInputBytes": 4096,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "split-join-text",
+  "name": "Split & join text",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Split delimited strings into lines or join lines with commas, pipes, or spaces.",
+  "tags": "split join delimiter comma pipe semicolon lines",
+  "rank": 174,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/split-join-text/core.js",
+  "route": "/tools/split-join-text/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

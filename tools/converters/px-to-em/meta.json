@@ -1,0 +1,15 @@
+{
+  "id": "px-to-em",
+  "name": "PX to EM converter",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert CSS pixels to em and percent relative to a configurable parent font size (default 16px).",
+  "tags": "px em css font size parent typography web design converter",
+  "rank": 690,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/px-to-em/core.js",
+  "route": "/tools/px-to-em/",
+  "maxInputBytes": 512,
+  "offline": true
+}

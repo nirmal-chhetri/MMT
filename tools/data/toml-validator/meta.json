@@ -1,0 +1,15 @@
+{
+  "id": "toml-validator",
+  "name": "TOML syntax validator",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Validate TOML v1.0 tables, keys, strings, booleans, numbers, and duplicate keys.",
+  "tags": "toml validate lint syntax cargo pyproject config check",
+  "rank": 877,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/toml-validator/core.js",
+  "route": "/tools/toml-validator/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

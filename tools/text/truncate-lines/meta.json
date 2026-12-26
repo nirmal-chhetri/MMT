@@ -1,0 +1,15 @@
+{
+  "id": "truncate-lines",
+  "name": "Truncate lines",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Trim every line to 40, 80, or 120 characters with optional ellipsis or custom cap.",
+  "tags": "truncate trim shorten lines ellipsis limit length",
+  "rank": 451,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/truncate-lines/core.js",
+  "route": "/tools/truncate-lines/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

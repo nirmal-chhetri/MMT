@@ -1,0 +1,15 @@
+{
+  "id": "potential-energy",
+  "name": "Potential energy calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Solve gravitational potential energy (PE = mgh), height, or mass with configurable gravity g.",
+  "tags": "potential energy gravitational mgh gravity joules physics mechanics calculator",
+  "rank": 392,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/potential-energy/core.js",
+  "route": "/tools/potential-energy/",
+  "maxInputBytes": 512,
+  "offline": true
+}

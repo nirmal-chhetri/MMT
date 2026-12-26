@@ -1,0 +1,15 @@
+{
+  "id": "jsonld-faq-gen",
+  "name": "JSON-LD FAQPage schema",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Convert Q:/A: pairs into escaped schema.org FAQPage JSON-LD structured data.",
+  "tags": "jsonld faq schema seo structured data rich snippets",
+  "rank": 511,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/jsonld-faq-gen/core.js",
+  "route": "/tools/jsonld-faq-gen/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

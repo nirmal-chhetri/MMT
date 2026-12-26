@@ -1,0 +1,15 @@
+{
+  "id": "tip",
+  "name": "Tip calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Calculate restaurant tip, bill total, and per-person split with clean cent rounding.",
+  "tags": "tip gratuity bill split restaurant per person percentage calculator",
+  "rank": 35,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/calculators/tip/panel.js",
+  "route": "/tools/tip/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

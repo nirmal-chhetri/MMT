@@ -1,0 +1,15 @@
+{
+  "id": "salary-hourly",
+  "name": "Salary to hourly converter",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Convert compensation between annual, monthly, biweekly, weekly, daily, and hourly rates with custom hours/week.",
+  "tags": "salary hourly wage pay annual monthly biweekly weekly daily income converter",
+  "rank": 98,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/calculators/salary-hourly/core.js",
+  "route": "/tools/salary-hourly/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "word-frequency",
+  "name": "Word frequency counter",
+  "category": "Text",
+  "icon": "search",
+  "description": "Count word occurrences and shares sorted by frequency or alphabetically.",
+  "tags": "word frequency count occurrences histogram stats text",
+  "rank": 431,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/word-frequency/core.js",
+  "route": "/tools/word-frequency/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

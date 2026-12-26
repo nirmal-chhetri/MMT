@@ -1,0 +1,15 @@
+{
+  "id": "depreciation-declining",
+  "name": "Declining-balance depreciation calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Compute Double Declining Balance (200%) or 150% accelerated depreciation with salvage floor.",
+  "tags": "declining balance ddb accelerated depreciation salvage book value accounting calculator",
+  "rank": 365,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/depreciation-declining/core.js",
+  "route": "/tools/depreciation-declining/",
+  "maxInputBytes": 512,
+  "offline": true
+}

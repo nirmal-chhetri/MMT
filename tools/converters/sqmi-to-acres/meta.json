@@ -1,0 +1,15 @@
+{
+  "id": "sqmi-to-acres",
+  "name": "Square miles to acres",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert square miles (mi²) to acres and related units accurately.",
+  "tags": "sqmi acres 640 land area converter",
+  "rank": 668,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/sqmi-to-acres/core.js",
+  "route": "/tools/sqmi-to-acres/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "base64-size-calc",
+  "name": "Base64 payload size overhead calculator",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Calculate exact Base64 encoded size (4*ceil(n/3)), padding bytes, and overhead percentage.",
+  "tags": "base64 size overhead bytes padding data uri bandwidth calculator",
+  "rank": 913,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/base64-size-calc/core.js",
+  "route": "/tools/base64-size-calc/",
+  "maxInputBytes": 256,
+  "offline": true
+}

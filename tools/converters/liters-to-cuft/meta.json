@@ -1,0 +1,15 @@
+{
+  "id": "liters-to-cuft",
+  "name": "Liters to cubic feet",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert liters (l) to cubic feet (ft³) and related units accurately.",
+  "tags": "liters cuft volume converter",
+  "rank": 673,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/liters-to-cuft/core.js",
+  "route": "/tools/liters-to-cuft/",
+  "maxInputBytes": 512,
+  "offline": true
+}

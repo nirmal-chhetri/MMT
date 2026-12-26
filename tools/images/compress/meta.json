@@ -1,0 +1,15 @@
+{
+  "id": "compress",
+  "name": "Image compressor",
+  "category": "Images",
+  "icon": "image",
+  "description": "Reduce file size and compare quality.",
+  "tags": "shrink jpg jpeg png webp photo",
+  "rank": 2,
+  "tier": 0,
+  "template": "image",
+  "module": "./tools/images/compress/core.js",
+  "route": "/tools/compress/",
+  "maxInputBytes": 12000000,
+  "offline": true
+}

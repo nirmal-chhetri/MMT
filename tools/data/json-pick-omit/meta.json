@@ -1,0 +1,15 @@
+{
+  "id": "json-pick-omit",
+  "name": "JSON pick & omit keys",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Keep (pick) or strip (omit) specified keys from a JSON object or array of objects.",
+  "tags": "json pick omit filter keys prune strip redact",
+  "rank": 495,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/json-pick-omit/core.js",
+  "route": "/tools/json-pick-omit/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

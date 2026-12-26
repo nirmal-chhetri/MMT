@@ -1,0 +1,15 @@
+{
+  "id": "dec-to-hex",
+  "name": "Decimal to hex converter",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Convert arbitrary-precision decimal integers to Hex offline with BigInt accuracy.",
+  "tags": "decimal to hex base10 base16 convert bigint",
+  "rank": 903,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/dec-to-hex/core.js",
+  "route": "/tools/dec-to-hex/",
+  "maxInputBytes": 512,
+  "offline": true
+}

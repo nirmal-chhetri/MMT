@@ -1,0 +1,15 @@
+{
+  "id": "iso-week-to-date",
+  "name": "ISO week date (YYYY-Www-D) to calendar",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Convert ISO 8601 week dates (YYYY-Www or YYYY-Www-D) to exact calendar dates and Mon–Sun range.",
+  "tags": "iso week date yyyy-w calendar monday sunday rfc converter",
+  "rank": 967,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/time/iso-week-to-date/core.js",
+  "route": "/tools/iso-week-to-date/",
+  "maxInputBytes": 256,
+  "offline": true
+}

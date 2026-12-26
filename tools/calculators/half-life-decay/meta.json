@@ -1,0 +1,15 @@
+{
+  "id": "half-life-decay",
+  "name": "Half-life & exponential decay calc",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute remaining quantity, decay constant λ, mean lifetime τ, and elapsed half-lives.",
+  "tags": "half life radioactive decay exponential constant mean lifetime physics chemistry calculator",
+  "rank": 754,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/half-life-decay/core.js",
+  "route": "/tools/half-life-decay/",
+  "maxInputBytes": 512,
+  "offline": true
+}

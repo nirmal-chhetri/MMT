@@ -1,0 +1,15 @@
+{
+  "id": "snells-law",
+  "name": "Snell’s law refraction calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute refraction angle (n1 sin θ1 = n2 sin θ2), Total Internal Reflection, critical and Brewster angles.",
+  "tags": "snells law refraction optics refractive index critical angle tir brewster physics calculator",
+  "rank": 401,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/snells-law/core.js",
+  "route": "/tools/snells-law/",
+  "maxInputBytes": 512,
+  "offline": true
+}

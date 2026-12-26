@@ -1,0 +1,15 @@
+{
+  "id": "json-array-chunk",
+  "name": "JSON array chunker",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Split a JSON array into fixed-size batch sub-arrays for API pagination or sharding.",
+  "tags": "json array chunk batch partition split paginate",
+  "rank": 870,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/json-array-chunk/core.js",
+  "route": "/tools/json-array-chunk/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

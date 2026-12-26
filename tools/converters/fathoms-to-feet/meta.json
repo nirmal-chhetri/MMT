@@ -1,0 +1,15 @@
+{
+  "id": "fathoms-to-feet",
+  "name": "Fathoms to feet",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert fathoms (ftm) to feet (ft) and related units using exact international factors.",
+  "tags": "fathoms feet ocean depth nautical converter",
+  "rank": 277,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/fathoms-to-feet/core.js",
+  "route": "/tools/fathoms-to-feet/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "list-intersection",
+  "name": "List intersection (A ∩ B)",
+  "category": "Text",
+  "icon": "search",
+  "description": "Return only items appearing in both List A and List B.",
+  "tags": "list intersection common shared items overlap set",
+  "rank": 469,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/list-intersection/core.js",
+  "route": "/tools/list-intersection/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

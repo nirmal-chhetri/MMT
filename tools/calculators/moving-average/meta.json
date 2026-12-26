@@ -1,0 +1,15 @@
+{
+  "id": "moving-average",
+  "name": "Simple moving average (SMA) calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute sliding Simple Moving Average (SMA) series for any window period k across a data series.",
+  "tags": "simple moving average sma rolling window time series finance statistics calculator",
+  "rank": 739,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/moving-average/core.js",
+  "route": "/tools/moving-average/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

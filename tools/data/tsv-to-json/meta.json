@@ -1,0 +1,15 @@
+{
+  "id": "tsv-to-json",
+  "name": "TSV to JSON converter",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Convert tab-separated (TSV) spreadsheet pastes into typed JSON objects or arrays.",
+  "tags": "tsv tab separated json excel paste spreadsheet convert",
+  "rank": 484,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/tsv-to-json/core.js",
+  "route": "/tools/tsv-to-json/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

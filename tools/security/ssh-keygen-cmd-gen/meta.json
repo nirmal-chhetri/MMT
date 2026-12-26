@@ -1,0 +1,15 @@
+{
+  "id": "ssh-keygen-cmd-gen",
+  "name": "Hardened ssh-keygen command builder",
+  "category": "Security & Crypto",
+  "icon": "lock",
+  "description": "Generate modern OpenSSH ssh-keygen commands (Ed25519, FIDO2 Ed25519-SK, RSA-4096) with 100 KDF rounds.",
+  "tags": "ssh-keygen ed25519 fido2 rsa openssh key command security cli",
+  "rank": 963,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/security/ssh-keygen-cmd-gen/core.js",
+  "route": "/tools/ssh-keygen-cmd-gen/",
+  "maxInputBytes": 512,
+  "offline": true
+}

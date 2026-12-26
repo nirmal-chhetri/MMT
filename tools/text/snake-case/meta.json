@@ -1,0 +1,15 @@
+{
+  "id": "snake-case",
+  "name": "snake_case converter",
+  "category": "Text",
+  "icon": "case",
+  "description": "Convert camelCase, kebab-case, and phrases into Python/SQL snake_case.",
+  "tags": "snake case underscore python sql column identifier",
+  "rank": 445,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/snake-case/core.js",
+  "route": "/tools/snake-case/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cuin-to-cc",
+  "name": "Cubic inches to cc",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert cubic inches (in³) to cubic cm (cc) and related units accurately.",
+  "tags": "cuin cc cid engine displacement converter",
+  "rank": 671,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/cuin-to-cc/core.js",
+  "route": "/tools/cuin-to-cc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

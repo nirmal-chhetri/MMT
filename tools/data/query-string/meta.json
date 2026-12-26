@@ -1,0 +1,15 @@
+{
+  "id": "query-string",
+  "name": "URL query string parser",
+  "category": "Data & Web",
+  "icon": "link",
+  "description": "Parse URL query parameters into JSON or build encoded query strings.",
+  "tags": "url query string params searchparams json parse build",
+  "rank": 42,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/data/query-string/core.js",
+  "route": "/tools/query-string/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "title-case-mla",
+  "name": "MLA title case converter",
+  "category": "Text",
+  "icon": "case",
+  "description": "Format academic titles using MLA 9th Edition capitalization rules.",
+  "tags": "title case mla academic citation headline bibliography",
+  "rank": 447,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/title-case-mla/core.js",
+  "route": "/tools/title-case-mla/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

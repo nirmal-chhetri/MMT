@@ -1,0 +1,15 @@
+{
+  "id": "dilution-c1v1",
+  "name": "Dilution calculator (C1V1 = C2V2)",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Solve stock solution dilutions C1V1 = C2V2 for required stock volume, final concentration, or final volume.",
+  "tags": "dilution c1v1 c2v2 stock solution concentration buffer chemistry lab calculator",
+  "rank": 752,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/dilution-c1v1/core.js",
+  "route": "/tools/dilution-c1v1/",
+  "maxInputBytes": 512,
+  "offline": true
+}

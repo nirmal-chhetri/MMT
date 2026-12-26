@@ -1,0 +1,15 @@
+{
+  "id": "base64url",
+  "name": "Base64URL encoder",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Encode and decode UTF-8 text using RFC 4648 §5 URL-safe Base64URL without padding.",
+  "tags": "base64url url safe rfc4648 jwt encode decode utf8",
+  "rank": 206,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/base64url/core.js",
+  "route": "/tools/base64url/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

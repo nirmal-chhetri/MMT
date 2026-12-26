@@ -1,0 +1,15 @@
+{
+  "id": "target-heart-rate",
+  "name": "Target heart rate zone calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute Max HR (Fox & Tanaka) and 5 aerobic training zones using %Max HR or Karvonen HRR.",
+  "tags": "target heart rate zones karvonen max hr bpm cardio running fitness health calculator",
+  "rank": 426,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/target-heart-rate/core.js",
+  "route": "/tools/target-heart-rate/",
+  "maxInputBytes": 512,
+  "offline": true
+}

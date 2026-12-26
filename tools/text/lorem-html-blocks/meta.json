@@ -1,0 +1,15 @@
+{
+  "id": "lorem-html-blocks",
+  "name": "Lorem HTML blocks generator",
+  "category": "Text",
+  "icon": "type",
+  "description": "Generate clean semantic HTML5 placeholder sections, articles, lists, and cards.",
+  "tags": "lorem html placeholder semantic mockup blocks generator",
+  "rank": 847,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/lorem-html-blocks/core.js",
+  "route": "/tools/lorem-html-blocks/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

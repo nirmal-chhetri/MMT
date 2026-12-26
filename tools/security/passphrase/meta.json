@@ -1,0 +1,15 @@
+{
+  "id": "passphrase",
+  "name": "Diceware passphrase generator",
+  "category": "Security & Crypto",
+  "icon": "lock",
+  "description": "Generate memorable Diceware passphrases locally with CSPRNG word selection and exact entropy.",
+  "tags": "passphrase diceware password words csprng entropy security generator",
+  "rank": 66,
+  "tier": 1,
+  "template": "custom",
+  "module": "./tools/security/passphrase/panel.js",
+  "route": "/tools/passphrase/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

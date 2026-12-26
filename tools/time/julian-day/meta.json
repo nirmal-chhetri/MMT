@@ -1,0 +1,15 @@
+{
+  "id": "julian-day",
+  "name": "Julian Day & MJD converter",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Convert Gregorian UTC dates to astronomical Julian Day (JD), JDN, and Modified Julian Date (MJD).",
+  "tags": "julian day jd jdn mjd modified julian astronomy gregorian utc epoch",
+  "rank": 245,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/time/julian-day/core.js",
+  "route": "/tools/julian-day/",
+  "maxInputBytes": 256,
+  "offline": true
+}

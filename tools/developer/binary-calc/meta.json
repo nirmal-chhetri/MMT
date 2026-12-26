@@ -1,0 +1,15 @@
+{
+  "id": "binary-calc",
+  "name": "Binary arithmetic calculator",
+  "category": "Developer",
+  "icon": "hash",
+  "description": "Perform exact arbitrary-precision binary arithmetic (+, -, *, /, %, &, |, ^, <<, >>) offline.",
+  "tags": "binary calculator base2 arithmetic bitwise add subtract multiply divide",
+  "rank": 516,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/binary-calc/core.js",
+  "route": "/tools/binary-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

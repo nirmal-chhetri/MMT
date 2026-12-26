@@ -1,0 +1,15 @@
+{
+  "id": "gallons-to-quarts",
+  "name": "US gallons to quarts",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert us gallons (gal) to us quarts (qt) and related units using exact international factors.",
+  "tags": "gallons quarts liquid volume converter",
+  "rank": 319,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/gallons-to-quarts/core.js",
+  "route": "/tools/gallons-to-quarts/",
+  "maxInputBytes": 512,
+  "offline": true
+}

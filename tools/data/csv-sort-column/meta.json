@@ -1,0 +1,15 @@
+{
+  "id": "csv-sort-column",
+  "name": "CSV sort by column",
+  "category": "Data & Web",
+  "icon": "table",
+  "description": "Sort CSV data rows ascending or descending by header name or column index.",
+  "tags": "csv sort column order numeric ascending descending table",
+  "rank": 478,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/csv-sort-column/core.js",
+  "route": "/tools/csv-sort-column/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

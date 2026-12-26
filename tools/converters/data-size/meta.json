@@ -1,0 +1,15 @@
+{
+  "id": "data-size",
+  "name": "Data size converter",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert bytes across SI decimal (KB, MB, GB, TB) and IEC binary (KiB, MiB, GiB, TiB) storage units accurately.",
+  "tags": "data size bytes kb kib mb mib gb gib tb tib si iec decimal binary storage converter",
+  "rank": 88,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/data-size/core.js",
+  "route": "/tools/data-size/",
+  "maxInputBytes": 512,
+  "offline": true
+}

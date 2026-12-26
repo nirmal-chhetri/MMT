@@ -1,0 +1,15 @@
+{
+  "id": "aspect-ratio",
+  "name": "Aspect ratio calculator",
+  "category": "Calculators",
+  "icon": "resize",
+  "description": "Simplify pixel ratios, scale dimensions proportionally, and check presets.",
+  "tags": "aspect ratio resolution width height 16:9 4:3 resize",
+  "rank": 30,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/calculators/aspect-ratio/panel.js",
+  "route": "/tools/aspect-ratio/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

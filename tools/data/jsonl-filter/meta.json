@@ -1,0 +1,15 @@
+{
+  "id": "jsonl-filter",
+  "name": "JSONL / NDJSON filter",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Filter NDJSON / JSON Lines logs by dot-path rules (key=val, key!=val, key~sub).",
+  "tags": "jsonl ndjson filter logs query json lines grep",
+  "rank": 498,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/jsonl-filter/core.js",
+  "route": "/tools/jsonl-filter/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

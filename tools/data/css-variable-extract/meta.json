@@ -1,0 +1,15 @@
+{
+  "id": "css-variable-extract",
+  "name": "CSS custom property extractor",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Extract all --custom-property declarations and var(--...) references from CSS.",
+  "tags": "css variables custom properties tokens design system extract",
+  "rank": 887,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/css-variable-extract/core.js",
+  "route": "/tools/css-variable-extract/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

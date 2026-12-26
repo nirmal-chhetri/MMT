@@ -1,0 +1,15 @@
+{
+  "id": "charles-law",
+  "name": "Charles’s law (V1/T1 = V2/T2) calc",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Solve isobaric thermal gas expansion using Charles’s Law V1/T1 = V2/T2 with Kelvin/Celsius support.",
+  "tags": "charles law gas volume temperature kelvin celsius isobaric chemistry physics calculator",
+  "rank": 756,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/charles-law/core.js",
+  "route": "/tools/charles-law/",
+  "maxInputBytes": 512,
+  "offline": true
+}

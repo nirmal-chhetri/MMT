@@ -1,0 +1,15 @@
+{
+  "id": "punycode-inspect",
+  "name": "IDN / Punycode homograph inspector",
+  "category": "Developer",
+  "icon": "lock",
+  "description": "Inspect domain labels for xn-- Punycode, mixed-script confusables, and non-ASCII phishing risks.",
+  "tags": "punycode idn domain homograph spoof security dns inspect",
+  "rank": 916,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/punycode-inspect/core.js",
+  "route": "/tools/punycode-inspect/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "extract-emails-urls",
+  "name": "Email & URL extractor",
+  "category": "Text",
+  "icon": "search",
+  "description": "Extract deduplicated emails, URLs, and IPv4 addresses locally.",
+  "tags": "extract email url link ipv4 scrape list deduplicate",
+  "rank": 49,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/text/extract-emails-urls/core.js",
+  "route": "/tools/extract-emails-urls/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

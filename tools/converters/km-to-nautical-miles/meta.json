@@ -1,0 +1,15 @@
+{
+  "id": "km-to-nautical-miles",
+  "name": "Kilometers to nautical miles",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert kilometers (km) to nautical miles and related units using exact international factors.",
+  "tags": "km nautical miles marine aviation converter",
+  "rank": 269,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/km-to-nautical-miles/core.js",
+  "route": "/tools/km-to-nautical-miles/",
+  "maxInputBytes": 512,
+  "offline": true
+}

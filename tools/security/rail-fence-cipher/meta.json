@@ -1,0 +1,15 @@
+{
+  "id": "rail-fence-cipher",
+  "name": "Rail Fence transposition cipher",
+  "category": "Security & Crypto",
+  "icon": "lock",
+  "description": "Encode and decode zig-zag Rail Fence transposition ciphers (2–20 rails) offline.",
+  "tags": "rail fence cipher transposition zigzag classical crypto educational",
+  "rank": 958,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/security/rail-fence-cipher/core.js",
+  "route": "/tools/rail-fence-cipher/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

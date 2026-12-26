@@ -1,0 +1,15 @@
+{
+  "id": "acronym-generator",
+  "name": "Acronym & initials generator",
+  "category": "Text",
+  "icon": "case",
+  "description": "Build clean uppercase acronyms or dotted initials from phrases (one per line).",
+  "tags": "acronym initials abbreviation generator title phrase",
+  "rank": 848,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/acronym-generator/core.js",
+  "route": "/tools/acronym-generator/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "svg-viewbox-calc",
+  "name": "SVG viewBox & padding calculator",
+  "category": "Images",
+  "icon": "image",
+  "description": "Compute padded, scaled, or centered SVG viewBox attributes and reduced aspect ratios offline.",
+  "tags": "svg viewbox padding scale aspect ratio coordinates vector calculator",
+  "rank": 596,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/images/svg-viewbox-calc/core.js",
+  "route": "/tools/svg-viewbox-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

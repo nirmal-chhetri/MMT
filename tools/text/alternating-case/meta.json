@@ -1,0 +1,15 @@
+{
+  "id": "alternating-case",
+  "name": "Alternating case converter",
+  "category": "Text",
+  "icon": "case",
+  "description": "Convert text into alternating lowercase/uppercase letters (aLtErNaTiNg).",
+  "tags": "alternating case mocking spongebob sponge case letters",
+  "rank": 438,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/alternating-case/core.js",
+  "route": "/tools/alternating-case/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

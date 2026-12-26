@@ -1,0 +1,15 @@
+{
+  "id": "css-triangle-gen",
+  "name": "CSS triangle & arrow generator",
+  "category": "Data & Web",
+  "icon": "eye",
+  "description": "Generate pure-CSS border triangles or clip-path arrows for tooltips and popovers.",
+  "tags": "css triangle arrow tooltip border clip-path shape",
+  "rank": 890,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/css-triangle-gen/core.js",
+  "route": "/tools/css-triangle-gen/",
+  "maxInputBytes": 16384,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "count-duplicates",
+  "name": "Count duplicate lines (uniq -c)",
+  "category": "Text",
+  "icon": "search",
+  "description": "Count occurrences of every line like Unix sort | uniq -c sorted by count.",
+  "tags": "count duplicates uniq frequency lines log histogram",
+  "rank": 827,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/count-duplicates/core.js",
+  "route": "/tools/count-duplicates/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

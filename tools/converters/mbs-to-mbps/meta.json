@@ -1,0 +1,15 @@
+{
+  "id": "mbs-to-mbps",
+  "name": "MB/s to Mbps",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert megabytes/sec (mb/s) to megabits/sec (mbps) and related units accurately.",
+  "tags": "mb/s mbps download speed bandwidth converter",
+  "rank": 617,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/mbs-to-mbps/core.js",
+  "route": "/tools/mbs-to-mbps/",
+  "maxInputBytes": 512,
+  "offline": true
+}

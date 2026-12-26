@@ -1,0 +1,15 @@
+{
+  "id": "css-clip-path-gen",
+  "name": "CSS clip-path shape generator",
+  "category": "Data & Web",
+  "icon": "eye",
+  "description": "Generate CSS clip-path polygon, circle, ellipse, and inset declarations.",
+  "tags": "css clip-path polygon hexagon octagon star shape mask",
+  "rank": 892,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/css-clip-path-gen/core.js",
+  "route": "/tools/css-clip-path-gen/",
+  "maxInputBytes": 16384,
+  "offline": true
+}

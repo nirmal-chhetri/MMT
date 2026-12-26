@@ -1,0 +1,10 @@
+# Build output (generated deterministically by `node scripts/build.mjs`;
+# `shards/` and `catalog/manifest.json` stay committed so `file://` index.html works out of the box)
+dist/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

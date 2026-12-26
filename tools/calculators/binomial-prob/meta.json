@@ -1,0 +1,15 @@
+{
+  "id": "binomial-prob",
+  "name": "Binomial probability calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute exact binomial PMF P(X = k), cumulative CDF P(X <= k), P(X >= k), mean, and variance.",
+  "tags": "binomial distribution probability pmf cdf trials statistics math calculator",
+  "rank": 730,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/binomial-prob/core.js",
+  "route": "/tools/binomial-prob/",
+  "maxInputBytes": 512,
+  "offline": true
+}

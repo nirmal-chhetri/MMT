@@ -1,0 +1,15 @@
+{
+  "id": "retirement-nest-egg",
+  "name": "Retirement nest egg calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Project retirement savings growth from starting balance, monthly contributions, return rate, and years.",
+  "tags": "retirement nest egg 401k ira savings projection compound growth investing calculator",
+  "rank": 360,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/retirement-nest-egg/core.js",
+  "route": "/tools/retirement-nest-egg/",
+  "maxInputBytes": 512,
+  "offline": true
+}

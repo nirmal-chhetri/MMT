@@ -1,0 +1,15 @@
+{
+  "id": "csv-merge-columns",
+  "name": "CSV merge columns",
+  "category": "Data & Web",
+  "icon": "table",
+  "description": "Combine two or more CSV columns into a new column with a custom delimiter.",
+  "tags": "csv merge combine concat columns join table",
+  "rank": 853,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/csv-merge-columns/core.js",
+  "route": "/tools/csv-merge-columns/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

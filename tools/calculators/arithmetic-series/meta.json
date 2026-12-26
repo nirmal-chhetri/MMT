@@ -1,0 +1,15 @@
+{
+  "id": "arithmetic-series",
+  "name": "Arithmetic sequence & series calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute the Nth term a_n and partial sum S_n of an arithmetic progression.",
+  "tags": "arithmetic sequence series progression nth term sum algebra math calculator",
+  "rank": 728,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/arithmetic-series/core.js",
+  "route": "/tools/arithmetic-series/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "quarts-to-cups",
+  "name": "US quarts to cups",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert us quarts (qt) to us cups and related units using exact international factors.",
+  "tags": "quarts cups cooking baking converter",
+  "rank": 318,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/quarts-to-cups/core.js",
+  "route": "/tools/quarts-to-cups/",
+  "maxInputBytes": 512,
+  "offline": true
+}

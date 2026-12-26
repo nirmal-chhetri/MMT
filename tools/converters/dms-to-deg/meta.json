@@ -1,0 +1,15 @@
+{
+  "id": "dms-to-deg",
+  "name": "DMS to decimal degrees",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert degrees, minutes, and seconds (D° M' S\") to decimal degrees and radians.",
+  "tags": "dms decimal degrees coordinates latitude longitude gps converter",
+  "rank": 686,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/dms-to-deg/core.js",
+  "route": "/tools/dms-to-deg/",
+  "maxInputBytes": 512,
+  "offline": true
+}

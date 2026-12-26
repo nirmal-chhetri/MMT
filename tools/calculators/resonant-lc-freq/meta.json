@@ -1,0 +1,15 @@
+{
+  "id": "resonant-lc-freq",
+  "name": "LC resonant frequency calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute tank circuit resonant frequency f = 1/(2π√LC) and characteristic impedance √(L/C).",
+  "tags": "lc resonant frequency tank circuit inductor capacitor rf filter electronics calculator",
+  "rank": 767,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/resonant-lc-freq/core.js",
+  "route": "/tools/resonant-lc-freq/",
+  "maxInputBytes": 512,
+  "offline": true
+}

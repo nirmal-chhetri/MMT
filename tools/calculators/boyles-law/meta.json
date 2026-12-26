@@ -1,0 +1,15 @@
+{
+  "id": "boyles-law",
+  "name": "Boyle’s law (P1V1 = P2V2) calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Solve isothermal ideal gas compression and expansion using Boyle’s Law P1V1 = P2V2.",
+  "tags": "boyles law gas pressure volume isothermal compression chemistry physics calculator",
+  "rank": 755,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/boyles-law/core.js",
+  "route": "/tools/boyles-law/",
+  "maxInputBytes": 512,
+  "offline": true
+}

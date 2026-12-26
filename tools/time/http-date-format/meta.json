@@ -1,0 +1,15 @@
+{
+  "id": "http-date-format",
+  "name": "HTTP-date (IMF-fixdate) formatter",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Format and parse RFC 9110 IMF-fixdate HTTP headers (Date, Last-Modified, Expires) in GMT.",
+  "tags": "http date imf-fixdate rfc9110 rfc7231 last-modified expires header gmt",
+  "rank": 581,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/time/http-date-format/core.js",
+  "route": "/tools/http-date-format/",
+  "maxInputBytes": 256,
+  "offline": true
+}

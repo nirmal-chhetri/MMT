@@ -1,0 +1,15 @@
+{
+  "id": "markdown-to-html-text",
+  "name": "Markdown to HTML converter",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Convert Markdown to escaped semantic HTML blocking unsafe raw tags and scripts.",
+  "tags": "markdown html converter safe escape semantic markup",
+  "rank": 501,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/markdown-to-html-text/core.js",
+  "route": "/tools/markdown-to-html-text/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

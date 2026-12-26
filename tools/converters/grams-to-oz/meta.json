@@ -1,0 +1,15 @@
+{
+  "id": "grams-to-oz",
+  "name": "Grams to ounces",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert grams to ounces, troy ounces, pounds, kilograms, and milligrams accurately.",
+  "tags": "grams g oz ounces troy lb pounds kg mg mass weight converter",
+  "rank": 109,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/grams-to-oz/core.js",
+  "route": "/tools/grams-to-oz/",
+  "maxInputBytes": 512,
+  "offline": true
+}

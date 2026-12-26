@@ -1,0 +1,15 @@
+{
+  "id": "fps-to-mph",
+  "name": "ft/s to mph",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert feet/sec (ft/s) to miles/hr (mph) and related units accurately.",
+  "tags": "ft/s fps mph ballistics speed converter",
+  "rank": 625,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/fps-to-mph/core.js",
+  "route": "/tools/fps-to-mph/",
+  "maxInputBytes": 512,
+  "offline": true
+}

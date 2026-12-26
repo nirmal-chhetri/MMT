@@ -1,0 +1,15 @@
+{
+  "id": "ebay-margin-calc",
+  "name": "eBay seller profit & fee calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Compute eBay final value fee, per-order fee, shipping cost, net profit, and margin percentage.",
+  "tags": "ebay fee profit margin seller marketplace shipping reseller ecommerce calculator",
+  "rank": 723,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/ebay-margin-calc/core.js",
+  "route": "/tools/ebay-margin-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

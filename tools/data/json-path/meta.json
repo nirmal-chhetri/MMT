@@ -1,0 +1,15 @@
+{
+  "id": "json-path",
+  "name": "JSON path & key extractor",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Extract JSON paths, unique keys, flattened maps, or query a dot/bracket path.",
+  "tags": "json path jsonpath keys flatten query extract dot notation",
+  "rank": 51,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/json-path/core.js",
+  "route": "/tools/json-path/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

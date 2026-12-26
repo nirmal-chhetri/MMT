@@ -1,0 +1,15 @@
+{
+  "id": "normal-pdf-cdf",
+  "name": "Normal PDF & CDF calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute Gaussian probability density f(x), cumulative CDF P(X <= x), and survival P(X > x).",
+  "tags": "normal distribution gaussian pdf cdf bell curve probability statistics calculator",
+  "rank": 732,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/normal-pdf-cdf/core.js",
+  "route": "/tools/normal-pdf-cdf/",
+  "maxInputBytes": 512,
+  "offline": true
+}

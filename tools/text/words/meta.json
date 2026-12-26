@@ -1,0 +1,15 @@
+{
+  "id": "words",
+  "name": "Word counter",
+  "category": "Text",
+  "icon": "type",
+  "description": "Count words, characters and reading time.",
+  "tags": "length lines statistics",
+  "rank": 1,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/text/words/core.js",
+  "route": "/tools/words/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

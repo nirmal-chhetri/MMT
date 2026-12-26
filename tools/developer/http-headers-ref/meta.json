@@ -1,0 +1,15 @@
+{
+  "id": "http-headers-ref",
+  "name": "HTTP headers reference",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Search standard HTTP request, response, caching, CORS, and security headers offline.",
+  "tags": "http headers csp hsts cors cache-control etag security reference",
+  "rank": 212,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/http-headers-ref/core.js",
+  "route": "/tools/http-headers-ref/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

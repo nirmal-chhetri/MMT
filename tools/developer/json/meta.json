@@ -1,0 +1,15 @@
+{
+  "id": "json",
+  "name": "JSON formatter",
+  "category": "Developer",
+  "icon": "braces",
+  "description": "Format, validate or minify JSON.",
+  "tags": "pretty print beautify compact",
+  "rank": 3,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/developer/json/core.js",
+  "route": "/tools/json/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "unescape-csv-field",
+  "name": "Unescape CSV field",
+  "category": "Text",
+  "icon": "type",
+  "description": "Decode RFC 4180 quoted CSV fields back into raw unescaped text.",
+  "tags": "unescape csv field decode quotes rfc4180 cell",
+  "rank": 811,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/unescape-csv-field/core.js",
+  "route": "/tools/unescape-csv-field/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

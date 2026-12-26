@@ -1,0 +1,15 @@
+{
+  "id": "cfm-to-m3h",
+  "name": "CFM to m³/h",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert cubic ft/min (cfm) to cubic m/hr (m³/h) and related units accurately.",
+  "tags": "cfm m3/h hvac airflow ventilation converter",
+  "rank": 639,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/cfm-to-m3h/core.js",
+  "route": "/tools/cfm-to-m3h/",
+  "maxInputBytes": 512,
+  "offline": true
+}

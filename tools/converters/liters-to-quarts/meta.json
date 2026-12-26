@@ -1,0 +1,15 @@
+{
+  "id": "liters-to-quarts",
+  "name": "Liters to US quarts",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert liters (l) to us quarts (qt) and related units using exact international factors.",
+  "tags": "liters quarts volume cooking converter",
+  "rank": 316,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/liters-to-quarts/core.js",
+  "route": "/tools/liters-to-quarts/",
+  "maxInputBytes": 512,
+  "offline": true
+}

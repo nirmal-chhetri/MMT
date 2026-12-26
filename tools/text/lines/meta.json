@@ -1,0 +1,15 @@
+{
+  "id": "lines",
+  "name": "Line sorter",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Sort lines or remove duplicates.",
+  "tags": "order unique list",
+  "rank": 21,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/text/lines/core.js",
+  "route": "/tools/lines/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

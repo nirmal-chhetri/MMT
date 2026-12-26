@@ -1,0 +1,15 @@
+{
+  "id": "extract-domains",
+  "name": "Domain & hostname extractor",
+  "category": "Text",
+  "icon": "search",
+  "description": "Extract unique hostnames and root domains from URLs, emails, and logs.",
+  "tags": "extract domains hostnames urls emails network scrape",
+  "rank": 461,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/extract-domains/core.js",
+  "route": "/tools/extract-domains/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

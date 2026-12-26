@@ -1,0 +1,15 @@
+{
+  "id": "ini-validator",
+  "name": "INI config validator",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Validate INI configuration files for malformed sections, bad assignments, and duplicates.",
+  "tags": "ini config validate lint sections keys check",
+  "rank": 878,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/ini-validator/core.js",
+  "route": "/tools/ini-validator/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

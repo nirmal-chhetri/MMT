@@ -1,0 +1,15 @@
+{
+  "id": "hms-to-seconds",
+  "name": "HH:MM:SS to total seconds",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Convert HH:MM:SS or Dd HH:MM:SS clock durations into exact total seconds, ms, minutes, and hours.",
+  "tags": "hh:mm:ss to seconds duration time convert minutes milliseconds",
+  "rank": 588,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/time/hms-to-seconds/core.js",
+  "route": "/tools/hms-to-seconds/",
+  "maxInputBytes": 256,
+  "offline": true
+}

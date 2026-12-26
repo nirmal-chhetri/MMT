@@ -1,0 +1,15 @@
+{
+  "id": "pints-to-cups",
+  "name": "US pints to cups",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert us pints (pt) to us cups and related units using exact international factors.",
+  "tags": "pints cups cooking baking converter",
+  "rank": 317,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/pints-to-cups/core.js",
+  "route": "/tools/pints-to-cups/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "complex-arithmetic",
+  "name": "Complex number calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Add, subtract, multiply, and divide complex numbers with modulus and polar argument.",
+  "tags": "complex number imaginary arithmetic a+bi polar modulus argument algebra calculator",
+  "rank": 383,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/complex-arithmetic/core.js",
+  "route": "/tools/complex-arithmetic/",
+  "maxInputBytes": 512,
+  "offline": true
+}

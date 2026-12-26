@@ -1,0 +1,15 @@
+{
+  "id": "rot13-caesar",
+  "name": "ROT13 & Caesar cipher",
+  "category": "Text",
+  "icon": "lock",
+  "description": "Encode or decode text with ROT13, ROT47, Atbash, and Caesar shift ciphers.",
+  "tags": "rot13 rot47 caesar cipher atbash shift encode decode",
+  "rank": 58,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/rot13-caesar/core.js",
+  "route": "/tools/rot13-caesar/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

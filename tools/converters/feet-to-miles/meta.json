@@ -1,0 +1,15 @@
+{
+  "id": "feet-to-miles",
+  "name": "Feet to miles",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert feet (ft) to miles (mi) and related units using exact international factors.",
+  "tags": "feet miles altitude distance converter",
+  "rank": 264,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/feet-to-miles/core.js",
+  "route": "/tools/feet-to-miles/",
+  "maxInputBytes": 512,
+  "offline": true
+}

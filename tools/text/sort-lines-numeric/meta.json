@@ -1,0 +1,15 @@
+{
+  "id": "sort-lines-numeric",
+  "name": "Sort lines numerically",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Sort lines by leading or embedded numbers ascending or descending.",
+  "tags": "sort lines numeric numbers ascending descending version",
+  "rank": 824,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/sort-lines-numeric/core.js",
+  "route": "/tools/sort-lines-numeric/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

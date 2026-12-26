@@ -1,0 +1,15 @@
+{
+  "id": "fullwidth-halfwidth",
+  "name": "Fullwidth ↔ Halfwidth text",
+  "category": "Text",
+  "icon": "type",
+  "description": "Convert ASCII between fullwidth CJK aesthetic characters (ＡＢＣ) and halfwidth.",
+  "tags": "fullwidth halfwidth vaporwave cjk width unicode ascii",
+  "rank": 841,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/fullwidth-halfwidth/core.js",
+  "route": "/tools/fullwidth-halfwidth/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

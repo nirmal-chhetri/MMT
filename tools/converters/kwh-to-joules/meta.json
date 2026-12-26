@@ -1,0 +1,15 @@
+{
+  "id": "kwh-to-joules",
+  "name": "kWh to Joules",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert kilowatt-hours (kWh) to Joules, kJ, MJ, Wh, kcal, and BTU.",
+  "tags": "kwh joules j kj mj wh btu kcal electricity energy converter",
+  "rank": 117,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/kwh-to-joules/core.js",
+  "route": "/tools/kwh-to-joules/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "mortgage",
+  "name": "Mortgage calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Calculate monthly mortgage payment, total interest, and total cost from loan amount, APR, and term.",
+  "tags": "mortgage home loan monthly payment apr amortization interest finance calculator",
+  "rank": 131,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/calculators/mortgage/core.js",
+  "route": "/tools/mortgage/",
+  "maxInputBytes": 512,
+  "offline": true
+}

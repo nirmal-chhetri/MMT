@@ -1,0 +1,15 @@
+{
+  "id": "gb-to-mb",
+  "name": "Gigabytes to megabytes",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert gigabytes (gb) to megabytes (mb) and related units accurately.",
+  "tags": "gb mb gigabytes megabytes storage converter",
+  "rank": 606,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/gb-to-mb/core.js",
+  "route": "/tools/gb-to-mb/",
+  "maxInputBytes": 512,
+  "offline": true
+}

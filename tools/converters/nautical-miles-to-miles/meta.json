@@ -1,0 +1,15 @@
+{
+  "id": "nautical-miles-to-miles",
+  "name": "Nautical miles to miles",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert nautical miles to miles (mi) and related units using exact international factors.",
+  "tags": "nautical miles statute miles navigation converter",
+  "rank": 270,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/nautical-miles-to-miles/core.js",
+  "route": "/tools/nautical-miles-to-miles/",
+  "maxInputBytes": 512,
+  "offline": true
+}

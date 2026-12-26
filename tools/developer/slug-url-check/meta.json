@@ -1,0 +1,15 @@
+{
+  "id": "slug-url-check",
+  "name": "URL slug validator & normalizer",
+  "category": "Developer",
+  "icon": "tag",
+  "description": "Audit URL slugs for SEO hygiene (lowercase, single hyphens, length, reserved words) and suggest fixes.",
+  "tags": "slug url seo validator normalize kebab path check permalink",
+  "rank": 550,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/slug-url-check/core.js",
+  "route": "/tools/slug-url-check/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

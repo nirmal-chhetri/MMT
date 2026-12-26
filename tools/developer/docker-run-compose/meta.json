@@ -1,0 +1,15 @@
+{
+  "id": "docker-run-compose",
+  "name": "Docker run to Compose",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Convert a docker run command into a clean compose.yaml service definition offline.",
+  "tags": "docker compose yaml container run ports volumes env devops",
+  "rank": 214,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/docker-run-compose/core.js",
+  "route": "/tools/docker-run-compose/",
+  "maxInputBytes": 16384,
+  "offline": true
+}

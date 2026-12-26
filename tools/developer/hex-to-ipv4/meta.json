@@ -1,0 +1,15 @@
+{
+  "id": "hex-to-ipv4",
+  "name": "Hexadecimal to IPv4 converter",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Convert 32-bit hexadecimal values (0xc0a80101 or c0.a8.01.01) into dotted IPv4 addresses.",
+  "tags": "hex to ipv4 32bit network address convert",
+  "rank": 923,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/hex-to-ipv4/core.js",
+  "route": "/tools/hex-to-ipv4/",
+  "maxInputBytes": 256,
+  "offline": true
+}

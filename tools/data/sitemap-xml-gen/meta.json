@@ -1,0 +1,15 @@
+{
+  "id": "sitemap-xml-gen",
+  "name": "sitemap.xml generator",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Generate valid XML sitemaps from a list of URLs with strict escaping.",
+  "tags": "sitemap xml seo urls generator google crawler",
+  "rank": 198,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/sitemap-xml-gen/core.js",
+  "route": "/tools/sitemap-xml-gen/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

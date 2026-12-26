@@ -1,0 +1,15 @@
+{
+  "id": "extract-numbers",
+  "name": "Number extractor",
+  "category": "Text",
+  "icon": "search",
+  "description": "Extract integers and decimals from text and compute their sum and average.",
+  "tags": "extract numbers integers decimals sum stats scrape",
+  "rank": 176,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/extract-numbers/core.js",
+  "route": "/tools/extract-numbers/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

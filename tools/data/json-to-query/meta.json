@@ -1,0 +1,15 @@
+{
+  "id": "json-to-query",
+  "name": "JSON ↔ URL query string",
+  "category": "Data & Web",
+  "icon": "link",
+  "description": "Convert JSON objects into encoded URL query strings and parse query strings back.",
+  "tags": "json query string url params form encode decode",
+  "rank": 490,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/json-to-query/core.js",
+  "route": "/tools/json-to-query/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

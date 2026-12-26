@@ -1,0 +1,15 @@
+{
+  "id": "base64-to-ascii",
+  "name": "Base64 to ASCII / UTF-8 decoder",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Decode standard Base64 text into UTF-8 or strict 7-bit ASCII offline.",
+  "tags": "base64 to ascii utf8 decode string rfc4648",
+  "rank": 911,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/base64-to-ascii/core.js",
+  "route": "/tools/base64-to-ascii/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

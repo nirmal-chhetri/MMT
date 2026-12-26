@@ -1,0 +1,15 @@
+{
+  "id": "tsp-to-ml",
+  "name": "Teaspoons to milliliters",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert us teaspoons to milliliters (ml) and related units using exact international factors.",
+  "tags": "tsp teaspoons ml cooking converter",
+  "rank": 323,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/tsp-to-ml/core.js",
+  "route": "/tools/tsp-to-ml/",
+  "maxInputBytes": 512,
+  "offline": true
+}

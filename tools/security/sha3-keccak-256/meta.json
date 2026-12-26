@@ -1,0 +1,15 @@
+{
+  "id": "sha3-keccak-256",
+  "name": "SHA3-256 & Keccak-256 hash",
+  "category": "Security & Crypto",
+  "icon": "hash",
+  "description": "Compute pure-JS FIPS 202 SHA3-256 and Ethereum Keccak-256 digests offline with zero network calls.",
+  "tags": "sha3 keccak 256 fips202 ethereum hash digest sponge crypto offline",
+  "rank": 557,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/security/sha3-keccak-256/core.js",
+  "route": "/tools/sha3-keccak-256/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "gross-net-pay",
+  "name": "Gross to net pay calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Estimate take-home net pay from gross income and tax rate, or reverse gross needed for a target net.",
+  "tags": "gross net pay take home paycheck salary tax deductions calculator",
+  "rank": 136,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/calculators/gross-net-pay/core.js",
+  "route": "/tools/gross-net-pay/",
+  "maxInputBytes": 512,
+  "offline": true
+}

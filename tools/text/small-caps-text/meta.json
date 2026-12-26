@@ -1,0 +1,15 @@
+{
+  "id": "small-caps-text",
+  "name": "Unicode Small Caps",
+  "category": "Text",
+  "icon": "case",
+  "description": "Convert lowercase Latin letters into Unicode Small Capitals (ꜱᴍᴀʟʟ ᴄᴀᴘꜱ).",
+  "tags": "small caps unicode typography fancy letters text",
+  "rank": 842,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/small-caps-text/core.js",
+  "route": "/tools/small-caps-text/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

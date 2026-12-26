@@ -1,0 +1,15 @@
+{
+  "id": "fraction",
+  "name": "Fraction, GCD & LCM calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Convert decimals to reduced fractions and mixed numbers, simplify fractions, or compute GCD and LCM.",
+  "tags": "fraction decimal simplify mixed number gcd lcm rational math calculator",
+  "rank": 81,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/calculators/fraction/core.js",
+  "route": "/tools/fraction/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

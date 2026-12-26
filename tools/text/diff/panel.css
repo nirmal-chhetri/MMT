@@ -1,0 +1,73 @@
+.diff-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.diff-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.diff-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+#workspace .diff-toggle input {
+  width: auto;
+  margin: 0;
+}
+.diff-actions {
+  display: flex;
+  gap: 10px;
+}
+.diff-panel {
+  margin-top: 18px;
+}
+.diff-output {
+  font: .875rem/1.6 Consolas, monospace;
+  overflow: auto;
+  max-height: 460px;
+  background: var(--paper);
+}
+.diff-line {
+  display: grid;
+  grid-template-columns: 44px 44px 20px minmax(0, 1fr);
+  padding: 2px 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.diff-num {
+  color: var(--muted);
+  font-size: .78rem;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+.diff-sign {
+  font-weight: 700;
+  user-select: none;
+}
+.diff-add {
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+}
+.diff-add .diff-sign {
+  color: var(--success);
+}
+.diff-remove {
+  background: color-mix(in srgb, var(--literal) 13%, transparent);
+}
+.diff-remove .diff-sign {
+  color: var(--literal);
+}
+@media (max-width: 47.99rem) {
+  .diff-line {
+    grid-template-columns: 32px 32px 16px minmax(0, 1fr);
+    padding: 2px 8px;
+    font-size: .8125rem;
+  }
+}

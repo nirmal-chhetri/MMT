@@ -1,0 +1,15 @@
+{
+  "id": "ipv4-validator",
+  "name": "IPv4 validator & scope classifier",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Strictly validate IPv4 addresses (rejecting leading zeros) and classify private/reserved RFC ranges.",
+  "tags": "ipv4 validate rfc1918 private public cgnat loopback multicast network",
+  "rank": 541,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/ipv4-validator/core.js",
+  "route": "/tools/ipv4-validator/",
+  "maxInputBytes": 256,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "json-to-php-array",
+  "name": "JSON to PHP array",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Convert JSON payloads into short-syntax [...] or legacy array(...) PHP code.",
+  "tags": "json php array codegen associative syntax convert",
+  "rank": 861,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/json-to-php-array/core.js",
+  "route": "/tools/json-to-php-array/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

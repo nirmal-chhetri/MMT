@@ -1,0 +1,15 @@
+{
+  "id": "hmac",
+  "name": "HMAC generator",
+  "category": "Security & Crypto",
+  "icon": "lock",
+  "description": "Compute HMAC-SHA256, HMAC-SHA384, and HMAC-SHA512 signatures locally in hex and Base64.",
+  "tags": "hmac sha256 sha384 sha512 mac signature key crypto authentication",
+  "rank": 38,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/security/hmac/panel.js",
+  "route": "/tools/hmac/",
+  "maxInputBytes": 1000000,
+  "offline": true
+}

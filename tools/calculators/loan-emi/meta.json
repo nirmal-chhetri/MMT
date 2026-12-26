@@ -1,0 +1,15 @@
+{
+  "id": "loan-emi",
+  "name": "Loan & EMI calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Calculate monthly loan EMI, total interest, and total payment for any rate including 0% financing.",
+  "tags": "loan emi mortgage payment interest amortization finance calculator",
+  "rank": 33,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/calculators/loan-emi/panel.js",
+  "route": "/tools/loan-emi/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

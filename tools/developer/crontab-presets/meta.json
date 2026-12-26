@@ -1,0 +1,15 @@
+{
+  "id": "crontab-presets",
+  "name": "Crontab schedule presets lookup",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Search common 5-field Unix crontab schedules, @macros, and field syntax offline.",
+  "tags": "cron crontab schedule presets linux unix job timer macro reference",
+  "rank": 532,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/crontab-presets/core.js",
+  "route": "/tools/crontab-presets/",
+  "maxInputBytes": 512,
+  "offline": true
+}

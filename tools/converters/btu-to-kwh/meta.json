@@ -1,0 +1,15 @@
+{
+  "id": "btu-to-kwh",
+  "name": "BTU to kWh",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert btu (it) to kilowatt-hours (kwh) and related units accurately.",
+  "tags": "btu kwh hvac heating energy converter",
+  "rank": 645,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/btu-to-kwh/core.js",
+  "route": "/tools/btu-to-kwh/",
+  "maxInputBytes": 512,
+  "offline": true
+}

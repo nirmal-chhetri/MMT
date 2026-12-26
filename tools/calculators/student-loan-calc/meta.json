@@ -1,0 +1,15 @@
+{
+  "id": "student-loan-calc",
+  "name": "Student loan repayment calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Calculate monthly student loan payment, total interest, and time saved with optional extra payment.",
+  "tags": "student loan repayment amortization extra payment interest education finance calculator",
+  "rank": 710,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/student-loan-calc/core.js",
+  "route": "/tools/student-loan-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

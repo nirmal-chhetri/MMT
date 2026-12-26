@@ -1,0 +1,15 @@
+{
+  "id": "bold-italic-unicode",
+  "name": "Unicode Bold & Italic text",
+  "category": "Text",
+  "icon": "case",
+  "description": "Style ASCII text using Mathematical Alphanumeric bold, italic, and monospace.",
+  "tags": "bold italic monospace unicode math alphanumeric font",
+  "rank": 843,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/bold-italic-unicode/core.js",
+  "route": "/tools/bold-italic-unicode/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

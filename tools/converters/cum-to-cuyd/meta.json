@@ -1,0 +1,15 @@
+{
+  "id": "cum-to-cuyd",
+  "name": "Cubic meters to cubic yards",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert cubic meters (m³) to cubic yards (yd³) and related units accurately.",
+  "tags": "cum cuyd concrete mulch volume converter",
+  "rank": 677,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/cum-to-cuyd/core.js",
+  "route": "/tools/cum-to-cuyd/",
+  "maxInputBytes": 512,
+  "offline": true
+}

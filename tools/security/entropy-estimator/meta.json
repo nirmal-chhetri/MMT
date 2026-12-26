@@ -1,0 +1,15 @@
+{
+  "id": "entropy-estimator",
+  "name": "Shannon entropy calculator",
+  "category": "Security & Crypto",
+  "icon": "hash",
+  "description": "Compute exact Shannon entropy (bits/byte and bits/char), total information bits, and redundancy offline.",
+  "tags": "shannon entropy randomness bits byte information theory secret detection",
+  "rank": 574,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/security/entropy-estimator/core.js",
+  "route": "/tools/entropy-estimator/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

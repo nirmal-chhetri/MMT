@@ -1,0 +1,15 @@
+{
+  "id": "markdown-numbered-list",
+  "name": "Markdown numbered list",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Convert lines into sequential 1. 2. 3. Markdown ordered lists cleanly.",
+  "tags": "markdown numbered ordered list sequence steps format",
+  "rank": 816,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/markdown-numbered-list/core.js",
+  "route": "/tools/markdown-numbered-list/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

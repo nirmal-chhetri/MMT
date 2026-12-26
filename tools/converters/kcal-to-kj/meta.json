@@ -1,0 +1,15 @@
+{
+  "id": "kcal-to-kj",
+  "name": "Kilocalories to kilojoules",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert kilocalories (kcal) to kilojoules (kj) and related units using exact international factors.",
+  "tags": "kcal calories kj kilojoules nutrition converter",
+  "rank": 339,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/kcal-to-kj/core.js",
+  "route": "/tools/kcal-to-kj/",
+  "maxInputBytes": 512,
+  "offline": true
+}

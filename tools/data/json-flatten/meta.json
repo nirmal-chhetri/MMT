@@ -1,0 +1,15 @@
+{
+  "id": "json-flatten",
+  "name": "JSON flatten & unflatten",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Flatten nested JSON objects to dot-notation keys and unflatten back safely.",
+  "tags": "json flatten unflatten dot notation nested keys object",
+  "rank": 189,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/json-flatten/core.js",
+  "route": "/tools/json-flatten/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "unicode-inspect",
+  "name": "Unicode code point inspector",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Inspect Unicode code points (U+XXXX), UTF-8 bytes, UTF-16 code units, and astral surrogate pairs.",
+  "tags": "unicode codepoint utf8 utf16 surrogate emoji hex inspect",
+  "rank": 209,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/unicode-inspect/core.js",
+  "route": "/tools/unicode-inspect/",
+  "maxInputBytes": 4096,
+  "offline": true
+}

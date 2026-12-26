@@ -1,0 +1,15 @@
+{
+  "id": "kg-to-lbs",
+  "name": "Kilograms to pounds",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert between kilograms, pounds, ounces, stone, and grams with compound lb + oz and stone breakdowns.",
+  "tags": "kg lbs pounds kilograms ounces oz stone mass weight converter metric imperial",
+  "rank": 83,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/kg-to-lbs/core.js",
+  "route": "/tools/kg-to-lbs/",
+  "maxInputBytes": 512,
+  "offline": true
+}

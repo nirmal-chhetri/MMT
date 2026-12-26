@@ -1,0 +1,15 @@
+{
+  "id": "oz-to-kg",
+  "name": "Ounces to kilograms",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert ounces (oz) to kilograms (kg) and related units using exact international factors.",
+  "tags": "oz ounces kg weight converter",
+  "rank": 293,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/oz-to-kg/core.js",
+  "route": "/tools/oz-to-kg/",
+  "maxInputBytes": 512,
+  "offline": true
+}

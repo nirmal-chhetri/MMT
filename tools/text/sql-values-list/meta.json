@@ -1,0 +1,15 @@
+{
+  "id": "sql-values-list",
+  "name": "SQL VALUES tuple list",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Format delimited lines into SQL VALUES (...), (...) tuples with safe escaping.",
+  "tags": "sql values tuple insert rows database escape list",
+  "rank": 820,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/sql-values-list/core.js",
+  "route": "/tools/sql-values-list/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

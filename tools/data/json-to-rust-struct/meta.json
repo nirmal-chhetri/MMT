@@ -1,0 +1,15 @@
+{
+  "id": "json-to-rust-struct",
+  "name": "JSON to Rust serde struct",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Generate Rust structs with #[derive(Serialize, Deserialize)] from sample JSON.",
+  "tags": "json rust struct serde derive codegen types",
+  "rank": 864,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/json-to-rust-struct/core.js",
+  "route": "/tools/json-to-rust-struct/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

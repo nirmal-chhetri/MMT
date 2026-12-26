@@ -1,0 +1,15 @@
+{
+  "id": "base64",
+  "name": "Base64 encoder",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Encode or decode UTF-8 text.",
+  "tags": "unicode utf8",
+  "rank": 10,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/developer/base64/core.js",
+  "route": "/tools/base64/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

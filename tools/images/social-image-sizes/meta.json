@@ -1,0 +1,15 @@
+{
+  "id": "social-image-sizes",
+  "name": "Open Graph & social image sizes reference",
+  "category": "Images",
+  "icon": "image",
+  "description": "Look up recommended Open Graph, Twitter/X, YouTube, LinkedIn, and Instagram image pixel sizes offline.",
+  "tags": "social media image size open graph og twitter youtube linkedin instagram banner",
+  "rank": 988,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/images/social-image-sizes/core.js",
+  "route": "/tools/social-image-sizes/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "nm-to-inlb",
+  "name": "N·m to in·lb",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert newton-meters (n·m) to inch-pounds (in·lb) and related units accurately.",
+  "tags": "nm in-lb torque fasteners converter",
+  "rank": 655,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/nm-to-inlb/core.js",
+  "route": "/tools/nm-to-inlb/",
+  "maxInputBytes": 512,
+  "offline": true
+}

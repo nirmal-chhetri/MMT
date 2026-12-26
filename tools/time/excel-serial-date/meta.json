@@ -1,0 +1,15 @@
+{
+  "id": "excel-serial-date",
+  "name": "Excel serial date converter",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Convert Excel serial numbers (1900 Windows + 1904 Mac systems) to ISO-8601 dates and back.",
+  "tags": "excel serial date spreadsheet 1900 1904 lotus bug csv convert",
+  "rank": 582,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/time/excel-serial-date/core.js",
+  "route": "/tools/excel-serial-date/",
+  "maxInputBytes": 256,
+  "offline": true
+}

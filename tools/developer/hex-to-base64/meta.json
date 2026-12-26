@@ -1,0 +1,15 @@
+{
+  "id": "hex-to-base64",
+  "name": "Hex to Base64 byte converter",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Encode raw hex byte sequences into standard Base64 or unpadded Base64URL offline.",
+  "tags": "hex to base64 base64url bytes binary encode convert crypto",
+  "rank": 526,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/hex-to-base64/core.js",
+  "route": "/tools/hex-to-base64/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

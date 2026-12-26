@@ -1,0 +1,15 @@
+{
+  "id": "scientific-notation",
+  "name": "Scientific & engineering notation",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Convert numbers between decimal, scientific notation (a × 10^b), and engineering SI prefixes.",
+  "tags": "scientific notation engineering si prefix exponent mantissa decimal convert",
+  "rank": 80,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/calculators/scientific-notation/core.js",
+  "route": "/tools/scientific-notation/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

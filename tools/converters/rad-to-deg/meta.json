@@ -1,0 +1,15 @@
+{
+  "id": "rad-to-deg",
+  "name": "Radians to degrees",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert radians (rad) to degrees (°) and related units accurately.",
+  "tags": "radians degrees trig angle converter",
+  "rank": 682,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/rad-to-deg/core.js",
+  "route": "/tools/rad-to-deg/",
+  "maxInputBytes": 512,
+  "offline": true
+}

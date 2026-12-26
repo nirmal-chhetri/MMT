@@ -1,0 +1,15 @@
+{
+  "id": "stock-return-calc",
+  "name": "Stock return calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Compute total stock gain, percentage return, dividend return, and annualized return.",
+  "tags": "stock return profit loss shares dividends capital gain investing calculator",
+  "rank": 701,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/stock-return-calc/core.js",
+  "route": "/tools/stock-return-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

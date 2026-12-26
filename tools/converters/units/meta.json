@@ -1,0 +1,15 @@
+{
+  "id": "units",
+  "name": "Unit converter",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert length, weight and temperature.",
+  "tags": "mass distance kg lb miles km celsius fahrenheit",
+  "rank": 5,
+  "tier": 0,
+  "template": "numbers",
+  "module": "./tools/converters/units/core.js",
+  "route": "/tools/units/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

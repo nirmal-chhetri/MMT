@@ -1,0 +1,15 @@
+{
+  "id": "remove-duplicate-words",
+  "name": "Remove duplicate words",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Remove repeated consecutive words or deduplicate all words across text.",
+  "tags": "duplicate words repeated dedupe unique clean text",
+  "rank": 168,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/remove-duplicate-words/core.js",
+  "route": "/tools/remove-duplicate-words/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

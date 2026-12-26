@@ -1,0 +1,15 @@
+{
+  "id": "graphql-format",
+  "name": "GraphQL query & SDL formatter",
+  "category": "Developer",
+  "icon": "braces",
+  "description": "Pretty-print or minify GraphQL queries and SDL schemas cleanly offline without external parsers.",
+  "tags": "graphql gql format prettify minify query schema sdl",
+  "rank": 934,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/graphql-format/core.js",
+  "route": "/tools/graphql-format/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

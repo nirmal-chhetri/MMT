@@ -1,0 +1,15 @@
+{
+  "id": "imp-gal-to-liters",
+  "name": "UK imperial gal to liters",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert uk imperial gal to liters (l) and related units accurately.",
+  "tags": "imperial gallons uk liters fuel volume converter",
+  "rank": 678,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/imp-gal-to-liters/core.js",
+  "route": "/tools/imp-gal-to-liters/",
+  "maxInputBytes": 512,
+  "offline": true
+}

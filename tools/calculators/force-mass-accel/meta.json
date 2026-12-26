@@ -1,0 +1,15 @@
+{
+  "id": "force-mass-accel",
+  "name": "Force, mass & acceleration (F = ma)",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Solve Newton’s Second Law (F = ma) for force in Newtons, acceleration in m/s², or mass in kg.",
+  "tags": "force mass acceleration newton f=ma dynamics physics mechanics calculator",
+  "rank": 395,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/force-mass-accel/core.js",
+  "route": "/tools/force-mass-accel/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "extract-hashtags",
+  "name": "Hashtag & mention extractor",
+  "category": "Text",
+  "icon": "search",
+  "description": "Extract deduplicated #hashtags and @mentions from social posts or notes.",
+  "tags": "extract hashtags mentions twitter social tags parse",
+  "rank": 177,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/extract-hashtags/core.js",
+  "route": "/tools/extract-hashtags/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "matrix-3x3-det",
+  "name": "3×3 matrix determinant & inverse",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute determinant, trace, and exact cofactor inverse of any 3×3 matrix.",
+  "tags": "matrix 3x3 determinant inverse cofactor linear algebra math calculator",
+  "rank": 381,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/matrix-3x3-det/core.js",
+  "route": "/tools/matrix-3x3-det/",
+  "maxInputBytes": 512,
+  "offline": true
+}

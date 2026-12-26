@@ -1,0 +1,15 @@
+{
+  "id": "html-meta-extract",
+  "name": "HTML <meta> tag extractor",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Extract <title>, <meta> name/property tags, and canonical link from HTML head.",
+  "tags": "html meta title seo canonical og extract inspect",
+  "rank": 884,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/html-meta-extract/core.js",
+  "route": "/tools/html-meta-extract/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

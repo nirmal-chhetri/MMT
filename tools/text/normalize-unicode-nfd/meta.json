@@ -1,0 +1,15 @@
+{
+  "id": "normalize-unicode-nfd",
+  "name": "Unicode NFD normalizer",
+  "category": "Text",
+  "icon": "type",
+  "description": "Decompose precomposed Unicode characters into canonical NFD or NFKD sequences.",
+  "tags": "unicode normalize nfd nfkd decompose combining marks",
+  "rank": 834,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/normalize-unicode-nfd/core.js",
+  "route": "/tools/normalize-unicode-nfd/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

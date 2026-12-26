@@ -1,0 +1,15 @@
+{
+  "id": "bar-to-kpa",
+  "name": "Bar to kPa",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert bar to kilopascals (kpa) and related units accurately.",
+  "tags": "bar kpa hydraulic pressure converter",
+  "rank": 658,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/bar-to-kpa/core.js",
+  "route": "/tools/bar-to-kpa/",
+  "maxInputBytes": 512,
+  "offline": true
+}

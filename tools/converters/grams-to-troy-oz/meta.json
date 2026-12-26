@@ -1,0 +1,15 @@
+{
+  "id": "grams-to-troy-oz",
+  "name": "Grams to troy ounces",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert grams (g) to troy ounces (ozt) and related units using exact international factors.",
+  "tags": "grams troy ounces gold silver converter",
+  "rank": 304,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/grams-to-troy-oz/core.js",
+  "route": "/tools/grams-to-troy-oz/",
+  "maxInputBytes": 512,
+  "offline": true
+}

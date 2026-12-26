@@ -1,0 +1,15 @@
+{
+  "id": "constant-case",
+  "name": "CONSTANT_CASE converter",
+  "category": "Text",
+  "icon": "case",
+  "description": "Convert variables and phrases into UPPER_SNAKE CONSTANT_CASE identifiers.",
+  "tags": "constant case screaming snake env var macro uppercase",
+  "rank": 442,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/constant-case/core.js",
+  "route": "/tools/constant-case/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

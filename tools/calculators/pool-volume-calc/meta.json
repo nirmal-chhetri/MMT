@@ -1,0 +1,15 @@
+{
+  "id": "pool-volume-calc",
+  "name": "Swimming pool volume calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute rectangular or round swimming pool water volume in US gallons, liters, and cubic meters.",
+  "tags": "swimming pool volume gallons liters rectangular round backyard home calculator",
+  "rank": 795,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/pool-volume-calc/core.js",
+  "route": "/tools/pool-volume-calc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

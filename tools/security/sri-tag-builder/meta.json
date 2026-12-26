@@ -1,0 +1,15 @@
+{
+  "id": "sri-tag-builder",
+  "name": "SRI <script> & <link> tag builder",
+  "category": "Security & Crypto",
+  "icon": "shield",
+  "description": "Build escaped HTML <script> and <link> tags with validated SRI integrity, crossorigin, and referrerpolicy.",
+  "tags": "sri integrity script link tag crossorigin html builder security",
+  "rank": 568,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/security/sri-tag-builder/core.js",
+  "route": "/tools/sri-tag-builder/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

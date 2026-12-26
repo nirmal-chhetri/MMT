@@ -1,0 +1,15 @@
+{
+  "id": "btu-room-size",
+  "name": "Room BTU HVAC calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Estimate air conditioner / heater BTU capacity, cooling tons, and kW by room dimensions and exposure.",
+  "tags": "btu room size hvac air conditioner cooling tons heating capacity home calculator",
+  "rank": 423,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/btu-room-size/core.js",
+  "route": "/tools/btu-room-size/",
+  "maxInputBytes": 512,
+  "offline": true
+}

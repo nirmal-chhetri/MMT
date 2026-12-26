@@ -1,0 +1,15 @@
+{
+  "id": "month-days-count",
+  "name": "Days in month & weekday breakdown",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Count exact days, weekdays, and weekend days for any YYYY-MM month or full year offline.",
+  "tags": "days in month calendar february leap year weekdays count",
+  "rank": 970,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/time/month-days-count/core.js",
+  "route": "/tools/month-days-count/",
+  "maxInputBytes": 256,
+  "offline": true
+}

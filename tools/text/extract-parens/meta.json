@@ -1,0 +1,15 @@
+{
+  "id": "extract-parens",
+  "name": "Bracket & parentheses extractor",
+  "category": "Text",
+  "icon": "search",
+  "description": "Extract contents inside (...), [...], or {...} pairs with nesting support.",
+  "tags": "extract parentheses brackets braces delimiters parse",
+  "rank": 464,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/extract-parens/core.js",
+  "route": "/tools/extract-parens/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

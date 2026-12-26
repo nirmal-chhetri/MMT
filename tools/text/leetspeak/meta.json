@@ -1,0 +1,15 @@
+{
+  "id": "leetspeak",
+  "name": "Leetspeak (1337) converter",
+  "category": "Text",
+  "icon": "type",
+  "description": "Convert plain text to classic or advanced 1337speak and decode back to text.",
+  "tags": "leetspeak 1337 hacker text converter decode encode",
+  "rank": 474,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/leetspeak/core.js",
+  "route": "/tools/leetspeak/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

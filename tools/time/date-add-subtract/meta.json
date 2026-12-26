@@ -1,0 +1,15 @@
+{
+  "id": "date-add-subtract",
+  "name": "Date add & subtract calculator",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Add or subtract years, months, weeks, and days from a calendar date with exact month-end clamping.",
+  "tags": "date add subtract offset calendar months weeks days utc leap year",
+  "rank": 239,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/time/date-add-subtract/core.js",
+  "route": "/tools/date-add-subtract/",
+  "maxInputBytes": 512,
+  "offline": true
+}

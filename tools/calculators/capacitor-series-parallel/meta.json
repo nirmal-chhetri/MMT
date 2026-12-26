@@ -1,0 +1,15 @@
+{
+  "id": "capacitor-series-parallel",
+  "name": "Capacitors in series & parallel",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute equivalent capacitance in series and parallel with SI units (pF, nF, µF, mF, F).",
+  "tags": "capacitor series parallel equivalent capacitance pf nf uf electronics circuit calculator",
+  "rank": 403,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/capacitor-series-parallel/core.js",
+  "route": "/tools/capacitor-series-parallel/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

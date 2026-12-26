@@ -1,0 +1,15 @@
+{
+  "id": "ordinal-to-date",
+  "name": "Day-of-year (YYYY-DDD) to calendar date",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Convert ISO 8601 ordinal dates (YYYY-DDD) back into YYYY-MM-DD calendar dates with leap-year validation.",
+  "tags": "ordinal day of year doy to date yyyy-ddd calendar converter",
+  "rank": 969,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/time/ordinal-to-date/core.js",
+  "route": "/tools/ordinal-to-date/",
+  "maxInputBytes": 256,
+  "offline": true
+}

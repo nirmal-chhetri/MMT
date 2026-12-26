@@ -1,0 +1,15 @@
+{
+  "id": "cc-to-cuin",
+  "name": "Cubic cm (cc) to cu in",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert cubic cm (cc) to cubic inches (in³) and related units accurately.",
+  "tags": "cc cuin engine displacement converter",
+  "rank": 670,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/cc-to-cuin/core.js",
+  "route": "/tools/cc-to-cuin/",
+  "maxInputBytes": 512,
+  "offline": true
+}

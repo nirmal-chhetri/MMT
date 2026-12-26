@@ -1,0 +1,15 @@
+{
+  "id": "iban-validator",
+  "name": "IBAN ISO 13616 Mod-97 validator",
+  "category": "Security & Crypto",
+  "icon": "shield",
+  "description": "Validate IBAN structure, country length (60+ countries), and ISO 7064 Mod-97-10 checksum offline.",
+  "tags": "iban iso13616 mod97 sepa bank account validator checksum format",
+  "rank": 561,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/security/iban-validator/core.js",
+  "route": "/tools/iban-validator/",
+  "maxInputBytes": 256,
+  "offline": true
+}

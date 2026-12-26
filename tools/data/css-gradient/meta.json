@@ -1,0 +1,15 @@
+{
+  "id": "css-gradient",
+  "name": "CSS gradient generator",
+  "category": "Data & Web",
+  "icon": "eye",
+  "description": "Generate linear, radial, and conic CSS gradient rules from angles and stops.",
+  "tags": "css gradient linear radial conic color stops background",
+  "rank": 200,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/css-gradient/core.js",
+  "route": "/tools/css-gradient/",
+  "maxInputBytes": 8192,
+  "offline": true
+}

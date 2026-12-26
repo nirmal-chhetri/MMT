@@ -1,0 +1,15 @@
+{
+  "id": "tb-to-gb",
+  "name": "Terabytes to gigabytes",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert terabytes (tb) to gigabytes (gb) and related units accurately.",
+  "tags": "tb gb terabytes gigabytes storage converter",
+  "rank": 605,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/tb-to-gb/core.js",
+  "route": "/tools/tb-to-gb/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "grep-regex-lines",
+  "name": "Regex line filter (egrep)",
+  "category": "Text",
+  "icon": "search",
+  "description": "Filter or exclude lines matching a safe regular expression with line numbers.",
+  "tags": "grep egrep regex filter lines match exclude log",
+  "rank": 830,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/grep-regex-lines/core.js",
+  "route": "/tools/grep-regex-lines/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

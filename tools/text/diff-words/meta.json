@@ -1,0 +1,15 @@
+{
+  "id": "diff-words",
+  "name": "Word-level diff checker",
+  "category": "Text",
+  "icon": "search",
+  "description": "Compare two passages word by word and highlight inline insertions and removals.",
+  "tags": "diff words compare inline text changes additions removals",
+  "rank": 184,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/diff-words/core.js",
+  "route": "/tools/diff-words/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ipv4-wildcard-mask",
+  "name": "IPv4 ACL wildcard mask calculator",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Convert IPv4 CIDR prefixes (/24) or subnet masks (255.255.255.0) to Cisco/OSPF wildcard masks.",
+  "tags": "wildcard mask subnet acl cisco ospf ipv4 inverse mask",
+  "rank": 926,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/ipv4-wildcard-mask/core.js",
+  "route": "/tools/ipv4-wildcard-mask/",
+  "maxInputBytes": 256,
+  "offline": true
+}

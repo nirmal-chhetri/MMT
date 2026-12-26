@@ -1,0 +1,15 @@
+{
+  "id": "tabs-to-spaces",
+  "name": "Tabs to spaces converter",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Expand tab characters into 2, 4, or 8 spaces using tab stops or fixed width.",
+  "tags": "tabs spaces expand indent code formatting whitespace",
+  "rank": 806,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/tabs-to-spaces/core.js",
+  "route": "/tools/tabs-to-spaces/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

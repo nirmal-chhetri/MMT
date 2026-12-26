@@ -1,0 +1,15 @@
+{
+  "id": "dedupe-chars",
+  "name": "Deduplicate characters",
+  "category": "Text",
+  "icon": "type",
+  "description": "Collapse repeated consecutive characters or keep each unique character once.",
+  "tags": "deduplicate characters collapse repeated letters unique",
+  "rank": 452,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/dedupe-chars/core.js",
+  "route": "/tools/dedupe-chars/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "url-decode-all",
+  "name": "Recursive URL percent decoder",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Decode single- or double-encoded URL percent strings (+ as space optional) with iteration count.",
+  "tags": "url decode recursive double encoded percent query string",
+  "rank": 914,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/url-decode-all/core.js",
+  "route": "/tools/url-decode-all/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

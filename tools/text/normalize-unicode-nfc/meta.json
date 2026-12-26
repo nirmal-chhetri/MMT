@@ -1,0 +1,15 @@
+{
+  "id": "normalize-unicode-nfc",
+  "name": "Unicode NFC normalizer",
+  "category": "Text",
+  "icon": "type",
+  "description": "Normalize decomposed Unicode characters into canonical composed NFC or NFKC.",
+  "tags": "unicode normalize nfc nfkc composed canonical utf8",
+  "rank": 833,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/normalize-unicode-nfc/core.js",
+  "route": "/tools/normalize-unicode-nfc/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

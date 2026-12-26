@@ -1,0 +1,15 @@
+{
+  "id": "color-palette",
+  "name": "Color palette generator",
+  "category": "Data & Web",
+  "icon": "eye",
+  "description": "Generate 10-step tint/shade scales and harmonious color schemes from any HEX.",
+  "tags": "color palette shades tints complementary analogous triadic css",
+  "rank": 203,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/color-palette/core.js",
+  "route": "/tools/color-palette/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

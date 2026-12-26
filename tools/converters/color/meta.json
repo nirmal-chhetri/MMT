@@ -1,0 +1,15 @@
+{
+  "id": "color",
+  "name": "Color converter",
+  "category": "Converters",
+  "icon": "color",
+  "description": "Pick a color and get HEX, RGB and HSL.",
+  "tags": "colour palette picker",
+  "rank": 7,
+  "tier": 0,
+  "template": "color",
+  "module": "./tools/converters/color/core.js",
+  "route": "/tools/color/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

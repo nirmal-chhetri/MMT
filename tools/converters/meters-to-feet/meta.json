@@ -1,0 +1,15 @@
+{
+  "id": "meters-to-feet",
+  "name": "Meters to feet",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert meters to feet, inches, yards, centimeters, and kilometers accurately.",
+  "tags": "meters m feet ft inches yards cm length distance converter",
+  "rank": 107,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/meters-to-feet/core.js",
+  "route": "/tools/meters-to-feet/",
+  "maxInputBytes": 512,
+  "offline": true
+}

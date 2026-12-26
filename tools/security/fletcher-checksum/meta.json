@@ -1,0 +1,15 @@
+{
+  "id": "fletcher-checksum",
+  "name": "Fletcher-16 & Fletcher-32 checksum",
+  "category": "Security & Crypto",
+  "icon": "hash",
+  "description": "Compute RFC 1146 / ISO Fletcher-16 and Fletcher-32 error-detection checksums offline.",
+  "tags": "fletcher fletcher16 fletcher32 checksum embedded error detection",
+  "rank": 955,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/security/fletcher-checksum/core.js",
+  "route": "/tools/fletcher-checksum/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

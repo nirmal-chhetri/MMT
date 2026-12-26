@@ -1,0 +1,15 @@
+{
+  "id": "grams-to-carats",
+  "name": "Grams to carats",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert grams (g) to carats (ct) and related units using exact international factors.",
+  "tags": "grams carats diamonds gemstones converter",
+  "rank": 302,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/grams-to-carats/core.js",
+  "route": "/tools/grams-to-carats/",
+  "maxInputBytes": 512,
+  "offline": true
+}

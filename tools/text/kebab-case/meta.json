@@ -1,0 +1,15 @@
+{
+  "id": "kebab-case",
+  "name": "kebab-case converter",
+  "category": "Text",
+  "icon": "case",
+  "description": "Convert identifiers, CSS classes, and titles into lowercase kebab-case.",
+  "tags": "kebab case hyphen dash css class slug param-case",
+  "rank": 444,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/kebab-case/core.js",
+  "route": "/tools/kebab-case/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

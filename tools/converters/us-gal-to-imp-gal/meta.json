@@ -1,0 +1,15 @@
+{
+  "id": "us-gal-to-imp-gal",
+  "name": "US gallons to UK imperial gal",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert us gallons to uk imperial gal and related units accurately.",
+  "tags": "us gallons uk imperial gallons volume converter",
+  "rank": 680,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/us-gal-to-imp-gal/core.js",
+  "route": "/tools/us-gal-to-imp-gal/",
+  "maxInputBytes": 512,
+  "offline": true
+}

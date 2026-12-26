@@ -1,0 +1,15 @@
+{
+  "id": "weekend-days-count",
+  "name": "Weekend & weekday counter between dates",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Count exact Saturdays, Sundays, and Mon–Fri weekdays between any two calendar dates in O(1) math.",
+  "tags": "weekend days saturday sunday weekdays count date range calendar",
+  "rank": 972,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/time/weekend-days-count/core.js",
+  "route": "/tools/weekend-days-count/",
+  "maxInputBytes": 256,
+  "offline": true
+}

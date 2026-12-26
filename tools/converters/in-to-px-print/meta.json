@@ -1,0 +1,15 @@
+{
+  "id": "in-to-px-print",
+  "name": "Inches to print pixels",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert physical inches to pixels at any print DPI (default 300 DPI) plus CSS 96 DPI.",
+  "tags": "inches pixels print dpi 300dpi photo resolution graphic design converter",
+  "rank": 692,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/in-to-px-print/core.js",
+  "route": "/tools/in-to-px-print/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ldap-filetime",
+  "name": "Windows FILETIME / LDAP timestamp",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Convert 64-bit Windows NT / Active Directory LDAP FILETIME (100ns since 1601) to UTC and back.",
+  "tags": "ldap filetime windows nt active directory 1601 timestamp bigint utc",
+  "rank": 583,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/time/ldap-filetime/core.js",
+  "route": "/tools/ldap-filetime/",
+  "maxInputBytes": 256,
+  "offline": true
+}

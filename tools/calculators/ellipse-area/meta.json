@@ -1,0 +1,15 @@
+{
+  "id": "ellipse-area",
+  "name": "Ellipse area & perimeter calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate ellipse area, Ramanujan perimeter approximation, eccentricity, and focal distance.",
+  "tags": "ellipse oval area perimeter ramanujan eccentricity foci semi-major geometry calculator",
+  "rank": 412,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/ellipse-area/core.js",
+  "route": "/tools/ellipse-area/",
+  "maxInputBytes": 512,
+  "offline": true
+}

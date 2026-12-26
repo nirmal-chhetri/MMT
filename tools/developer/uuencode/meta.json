@@ -1,0 +1,15 @@
+{
+  "id": "uuencode",
+  "name": "UUencode & UUdecode converter",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Encode and decode classic POSIX UUencoded blocks (begin 644 ... end) offline.",
+  "tags": "uuencode uudecode posix unix email binary text encode decode",
+  "rank": 529,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/uuencode/core.js",
+  "route": "/tools/uuencode/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ipv4-ipv6",
+  "name": "IPv6 compressor & expander",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Compress IPv6 addresses per RFC 5952, expand to full 32-hex form, handle IPv4-mapped ::ffff:, and classify scope.",
+  "tags": "ipv6 ipv4 rfc5952 compress expand address network mapped scope",
+  "rank": 74,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/ipv4-ipv6/core.js",
+  "route": "/tools/ipv4-ipv6/",
+  "maxInputBytes": 256,
+  "offline": true
+}

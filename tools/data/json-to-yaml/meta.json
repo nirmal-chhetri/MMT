@@ -1,0 +1,15 @@
+{
+  "id": "json-to-yaml",
+  "name": "JSON to YAML converter",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Convert JSON payloads into clean, readable YAML with proper scalar quoting.",
+  "tags": "json yaml yml config convert kubernetes docker",
+  "rank": 487,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/json-to-yaml/core.js",
+  "route": "/tools/json-to-yaml/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

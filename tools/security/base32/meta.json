@@ -1,0 +1,15 @@
+{
+  "id": "base32",
+  "name": "Base32 & Base58 encoder",
+  "category": "Security & Crypto",
+  "icon": "code",
+  "description": "Encode and decode UTF-8 text using RFC 4648 Base32 or Bitcoin Base58 locally.",
+  "tags": "base32 base58 rfc4648 bitcoin encode decode utf8",
+  "rank": 69,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/security/base32/core.js",
+  "route": "/tools/base32/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

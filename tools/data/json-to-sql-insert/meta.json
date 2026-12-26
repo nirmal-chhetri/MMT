@@ -1,0 +1,15 @@
+{
+  "id": "json-to-sql-insert",
+  "name": "JSON to SQL INSERT generator",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Generate escaped SQL INSERT INTO statements from a JSON object or array.",
+  "tags": "json sql insert table database seed query export",
+  "rank": 859,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/json-to-sql-insert/core.js",
+  "route": "/tools/json-to-sql-insert/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

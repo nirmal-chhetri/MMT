@@ -1,0 +1,15 @@
+{
+  "id": "pace-split-table",
+  "name": "Running race pace split table (5K–Marathon)",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Generate projected finish times (1K, 5K, 10K, Half, Marathon) from a target min/km or min/mi pace.",
+  "tags": "running pace split table 5k 10k half marathon km mile finish time",
+  "rank": 979,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/time/pace-split-table/core.js",
+  "route": "/tools/pace-split-table/",
+  "maxInputBytes": 256,
+  "offline": true
+}

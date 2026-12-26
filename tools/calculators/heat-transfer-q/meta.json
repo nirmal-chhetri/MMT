@@ -1,0 +1,15 @@
+{
+  "id": "heat-transfer-q",
+  "name": "Specific heat energy (Q = mcΔT) calc",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate thermal energy Q = mcΔT in Joules, kJ, kcal, and BTU with water/metal specific heat presets.",
+  "tags": "heat transfer specific heat q=mcdt calorimetry joules btu thermodynamics physics calculator",
+  "rank": 775,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/heat-transfer-q/core.js",
+  "route": "/tools/heat-transfer-q/",
+  "maxInputBytes": 512,
+  "offline": true
+}

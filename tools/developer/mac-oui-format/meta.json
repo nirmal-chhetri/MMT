@@ -1,0 +1,15 @@
+{
+  "id": "mac-oui-format",
+  "name": "MAC OUI prefix & vendor checker",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Extract and format 24-bit IEEE OUI prefixes and identify common virtualization & reserved OUIs.",
+  "tags": "mac oui prefix vendor ieee vmware docker qemu virtualbox multicast",
+  "rank": 543,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/mac-oui-format/core.js",
+  "route": "/tools/mac-oui-format/",
+  "maxInputBytes": 256,
+  "offline": true
+}

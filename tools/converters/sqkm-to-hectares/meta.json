@@ -1,0 +1,15 @@
+{
+  "id": "sqkm-to-hectares",
+  "name": "Square km to hectares",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert square km (km²) to hectares (ha) and related units accurately.",
+  "tags": "sqkm hectares land area converter",
+  "rank": 667,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/sqkm-to-hectares/core.js",
+  "route": "/tools/sqkm-to-hectares/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ngram-extractor",
+  "name": "N-gram extractor",
+  "category": "Text",
+  "icon": "search",
+  "description": "Extract word bigrams, trigrams, 4-grams, or character n-grams with counts.",
+  "tags": "ngram bigram trigram phrases nlp tokenize frequency",
+  "rank": 433,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/ngram-extractor/core.js",
+  "route": "/tools/ngram-extractor/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

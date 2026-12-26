@@ -1,0 +1,15 @@
+{
+  "id": "contrast",
+  "name": "Contrast checker",
+  "category": "Data & Web",
+  "icon": "eye",
+  "description": "Check WCAG 2.2 color contrast ratios for normal and large text.",
+  "tags": "wcag contrast accessibility a11y color ratio aa aaa",
+  "rank": 20,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/data/contrast/panel.js",
+  "route": "/tools/contrast/",
+  "maxInputBytes": 1024,
+  "offline": true
+}

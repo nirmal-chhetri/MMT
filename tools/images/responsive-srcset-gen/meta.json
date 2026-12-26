@@ -1,0 +1,15 @@
+{
+  "id": "responsive-srcset-gen",
+  "name": "Responsive <img srcset> & <picture> builder",
+  "category": "Images",
+  "icon": "image",
+  "description": "Generate CLS-free responsive <img> srcset/sizes and AVIF/WebP <picture> markup offline.",
+  "tags": "srcset responsive image picture avif webp sizes cls html markup",
+  "rank": 599,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/images/responsive-srcset-gen/core.js",
+  "route": "/tools/responsive-srcset-gen/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

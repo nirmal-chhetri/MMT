@@ -1,0 +1,15 @@
+{
+  "id": "xxhash32-hash",
+  "name": "xxHash32 fast checksum generator",
+  "category": "Security & Crypto",
+  "icon": "hash",
+  "description": "Compute exact pure-JS xxHash32 checksums (seed 0 or custom) matching the reference specification.",
+  "tags": "xxhash xxhash32 hash checksum fast non-crypto 32bit",
+  "rank": 952,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/security/xxhash32-hash/core.js",
+  "route": "/tools/xxhash32-hash/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

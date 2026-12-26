@@ -1,0 +1,15 @@
+{
+  "id": "lcm-gcd-multi",
+  "name": "Multi-number LCM & GCD calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute exact Greatest Common Divisor (GCD) and Least Common Multiple (LCM) for a list of integers.",
+  "tags": "lcm gcd gcf hcf least common multiple greatest common divisor list math calculator",
+  "rank": 368,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/lcm-gcd-multi/core.js",
+  "route": "/tools/lcm-gcd-multi/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

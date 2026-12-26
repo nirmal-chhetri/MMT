@@ -1,0 +1,15 @@
+{
+  "id": "nato-phonetic",
+  "name": "NATO phonetic alphabet",
+  "category": "Text",
+  "icon": "type",
+  "description": "Convert text into NATO phonetic code words and decode NATO back to text.",
+  "tags": "nato phonetic alphabet alpha bravo charlie aviation spell",
+  "rank": 59,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/nato-phonetic/core.js",
+  "route": "/tools/nato-phonetic/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

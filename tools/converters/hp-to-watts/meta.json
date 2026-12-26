@@ -1,0 +1,15 @@
+{
+  "id": "hp-to-watts",
+  "name": "Horsepower to Watts",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert horsepower (hp) to watts (w) and related units accurately.",
+  "tags": "hp horsepower watts motor power converter",
+  "rank": 650,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/hp-to-watts/core.js",
+  "route": "/tools/hp-to-watts/",
+  "maxInputBytes": 512,
+  "offline": true
+}

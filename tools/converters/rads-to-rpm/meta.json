@@ -1,0 +1,15 @@
+{
+  "id": "rads-to-rpm",
+  "name": "rad/s to RPM",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert radians/sec (rad/s) to rpm (rev/min) and related units accurately.",
+  "tags": "rad/s rpm angular velocity motor converter",
+  "rank": 632,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/rads-to-rpm/core.js",
+  "route": "/tools/rads-to-rpm/",
+  "maxInputBytes": 512,
+  "offline": true
+}

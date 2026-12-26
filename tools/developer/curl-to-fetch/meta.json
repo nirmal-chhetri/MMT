@@ -1,0 +1,15 @@
+{
+  "id": "curl-to-fetch",
+  "name": "cURL to Fetch converter",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Convert curl commands (-X, -H, -d, -u) into clean JavaScript Fetch API code offline.",
+  "tags": "curl fetch javascript http request api snippet convert",
+  "rank": 211,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/curl-to-fetch/core.js",
+  "route": "/tools/curl-to-fetch/",
+  "maxInputBytes": 32768,
+  "offline": true
+}

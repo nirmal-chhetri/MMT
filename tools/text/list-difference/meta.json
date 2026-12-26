@@ -1,0 +1,15 @@
+{
+  "id": "list-difference",
+  "name": "List difference (A − B)",
+  "category": "Text",
+  "icon": "search",
+  "description": "Find items in List A missing from List B, B minus A, or symmetric difference.",
+  "tags": "list difference subtract exclude delta symmetric set",
+  "rank": 470,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/list-difference/core.js",
+  "route": "/tools/list-difference/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

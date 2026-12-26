@@ -1,0 +1,15 @@
+{
+  "id": "lbs-to-stone",
+  "name": "Pounds to stone",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert pounds (lb) to stone (st) and related units using exact international factors.",
+  "tags": "lbs pounds stone uk weight converter",
+  "rank": 288,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/lbs-to-stone/core.js",
+  "route": "/tools/lbs-to-stone/",
+  "maxInputBytes": 512,
+  "offline": true
+}

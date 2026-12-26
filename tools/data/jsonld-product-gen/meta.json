@@ -1,0 +1,15 @@
+{
+  "id": "jsonld-product-gen",
+  "name": "JSON-LD Product schema",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Generate schema.org Product & Offer JSON-LD markup safely escaped for HTML.",
+  "tags": "jsonld product offer price ecommerce schema seo",
+  "rank": 512,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/jsonld-product-gen/core.js",
+  "route": "/tools/jsonld-product-gen/",
+  "maxInputBytes": 65536,
+  "offline": true
+}

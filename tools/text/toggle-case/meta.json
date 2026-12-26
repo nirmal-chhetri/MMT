@@ -1,0 +1,15 @@
+{
+  "id": "toggle-case",
+  "name": "Toggle & invert case",
+  "category": "Text",
+  "icon": "case",
+  "description": "Swap every uppercase letter to lowercase and every lowercase letter to uppercase.",
+  "tags": "toggle invert swap case caps lock fix reverse case",
+  "rank": 439,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/toggle-case/core.js",
+  "route": "/tools/toggle-case/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

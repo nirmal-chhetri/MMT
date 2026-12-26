@@ -1,0 +1,15 @@
+{
+  "id": "html-ul-list-gen",
+  "name": "HTML <ul> list generator",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Convert plain text lines into safely HTML-escaped <ul><li> markup.",
+  "tags": "html ul li unordered list markup generator escape",
+  "rank": 818,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/html-ul-list-gen/core.js",
+  "route": "/tools/html-ul-list-gen/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

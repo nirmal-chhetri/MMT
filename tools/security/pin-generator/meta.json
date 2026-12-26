@@ -1,0 +1,15 @@
+{
+  "id": "pin-generator",
+  "name": "Unbiased numeric PIN generator",
+  "category": "Security & Crypto",
+  "icon": "lock",
+  "description": "Generate unbiased cryptographically secure numeric PINs (4–16 digits) using rejection sampling.",
+  "tags": "pin numeric passcode csprng unbiased generator security offline",
+  "rank": 234,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/security/pin-generator/core.js",
+  "route": "/tools/pin-generator/",
+  "maxInputBytes": 256,
+  "offline": true
+}

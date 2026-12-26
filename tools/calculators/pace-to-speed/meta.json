@@ -1,0 +1,15 @@
+{
+  "id": "pace-to-speed",
+  "name": "Running pace ↔ speed converter",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Convert running pace (min/km or min/mile) to km/h, mph, m/s, and marathon finish projection.",
+  "tags": "running pace speed min/km min/mi kmh mph marathon track fitness calculator",
+  "rank": 780,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/pace-to-speed/core.js",
+  "route": "/tools/pace-to-speed/",
+  "maxInputBytes": 512,
+  "offline": true
+}

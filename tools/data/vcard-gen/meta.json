@@ -1,0 +1,15 @@
+{
+  "id": "vcard-gen",
+  "name": "vCard (.vcf) contact generator",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Build RFC 6350 vCard 4.0 or 3.0 contact cards locally from key-value fields.",
+  "tags": "vcard vcf contact card address book qr export",
+  "rank": 505,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/vcard-gen/core.js",
+  "route": "/tools/vcard-gen/",
+  "maxInputBytes": 65536,
+  "offline": true
+}

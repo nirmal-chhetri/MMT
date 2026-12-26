@@ -1,0 +1,15 @@
+{
+  "id": "ndjson-json",
+  "name": "NDJSON & JSON Lines converter",
+  "category": "Data & Web",
+  "icon": "braces",
+  "description": "Convert NDJSON / JSON Lines streams to JSON arrays and back locally.",
+  "tags": "ndjson jsonl json lines stream logs array convert",
+  "rank": 193,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/ndjson-json/core.js",
+  "route": "/tools/ndjson-json/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

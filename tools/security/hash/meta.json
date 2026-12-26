@@ -1,0 +1,15 @@
+{
+  "id": "hash",
+  "name": "Hash generator",
+  "category": "Security & Crypto",
+  "icon": "hash",
+  "description": "Compute SHA-256, SHA-1, SHA-384, and SHA-512 digests locally.",
+  "tags": "hash sha256 sha512 sha1 sha384 digest checksum crypto",
+  "rank": 13,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/security/hash/panel.js",
+  "route": "/tools/hash/",
+  "maxInputBytes": 1000000,
+  "offline": true
+}

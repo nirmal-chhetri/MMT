@@ -1,0 +1,15 @@
+{
+  "id": "dec-to-oct",
+  "name": "Decimal to octal converter",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Convert arbitrary-precision decimal integers to Octal offline with BigInt accuracy.",
+  "tags": "decimal to octal base10 base8 chmod convert",
+  "rank": 908,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/developer/dec-to-oct/core.js",
+  "route": "/tools/dec-to-oct/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ascii-only-filter",
+  "name": "ASCII-only text filter",
+  "category": "Text",
+  "icon": "type",
+  "description": "Keep only printable ASCII characters (0x20–0x7E) or transliterate smart punctuation.",
+  "tags": "ascii filter strip non-ascii printable clean encoding",
+  "rank": 835,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/ascii-only-filter/core.js",
+  "route": "/tools/ascii-only-filter/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

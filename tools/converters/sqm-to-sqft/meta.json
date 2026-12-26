@@ -1,0 +1,15 @@
+{
+  "id": "sqm-to-sqft",
+  "name": "Square meters to square feet",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert square meters (m²) and square feet (ft²) along with square yards, square inches, and acres.",
+  "tags": "sqm sqft m2 ft2 square meters feet floor area real estate converter",
+  "rank": 112,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/converters/sqm-to-sqft/core.js",
+  "route": "/tools/sqm-to-sqft/",
+  "maxInputBytes": 512,
+  "offline": true
+}

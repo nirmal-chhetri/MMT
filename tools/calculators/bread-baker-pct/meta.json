@@ -1,0 +1,15 @@
+{
+  "id": "bread-baker-pct",
+  "name": "Bread baker’s percentage calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute dough ingredient weights from flour weight, hydration %, salt %, and yeast/starter %.",
+  "tags": "bread bakers percentage sourdough hydration flour dough baking recipe kitchen calculator",
+  "rank": 799,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/bread-baker-pct/core.js",
+  "route": "/tools/bread-baker-pct/",
+  "maxInputBytes": 512,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "bra-size-convert",
+  "name": "Bra size US / UK / EU / FR",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert bra band and cup sizes across US, UK, EU, FR, and AU sizing systems.",
+  "tags": "bra size us uk eu fr au band cup apparel converter",
+  "rank": 694,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/bra-size-convert/core.js",
+  "route": "/tools/bra-size-convert/",
+  "maxInputBytes": 512,
+  "offline": true
+}

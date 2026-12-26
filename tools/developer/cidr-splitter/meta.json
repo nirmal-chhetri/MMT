@@ -1,0 +1,15 @@
+{
+  "id": "cidr-splitter",
+  "name": "IPv4 CIDR subnet splitter",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Split an IPv4 CIDR block into equal smaller subnets by target prefix length offline.",
+  "tags": "cidr subnet split ipv4 supernet divide network prefix",
+  "rank": 216,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/developer/cidr-splitter/core.js",
+  "route": "/tools/cidr-splitter/",
+  "maxInputBytes": 256,
+  "offline": true
+}

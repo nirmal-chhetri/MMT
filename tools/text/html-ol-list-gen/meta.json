@@ -1,0 +1,15 @@
+{
+  "id": "html-ol-list-gen",
+  "name": "HTML <ol> list generator",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Convert plain text lines into safely HTML-escaped <ol><li> ordered lists.",
+  "tags": "html ol li ordered list markup generator escape",
+  "rank": 819,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/html-ol-list-gen/core.js",
+  "route": "/tools/html-ol-list-gen/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

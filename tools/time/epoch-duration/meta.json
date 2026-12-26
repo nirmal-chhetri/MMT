@@ -1,0 +1,15 @@
+{
+  "id": "epoch-duration",
+  "name": "Duration & time converter",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Parse seconds, ms, HH:MM:SS, human durations, or ISO 8601 into unit equivalents.",
+  "tags": "duration time seconds milliseconds hhmmss iso8601 hours minutes convert",
+  "rank": 50,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/time/epoch-duration/core.js",
+  "route": "/tools/epoch-duration/",
+  "maxInputBytes": 4096,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "kbps-to-kbs",
+  "name": "kbps to KB/s",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert kilobits/sec (kbps) to kilobytes/sec (kb/s) and related units accurately.",
+  "tags": "kbps kb/s audio stream bitrate converter",
+  "rank": 618,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/kbps-to-kbs/core.js",
+  "route": "/tools/kbps-to-kbs/",
+  "maxInputBytes": 512,
+  "offline": true
+}

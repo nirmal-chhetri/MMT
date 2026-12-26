@@ -1,0 +1,15 @@
+{
+  "id": "age-on-planets",
+  "name": "Age on solar system planets",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Calculate your orbital age and days until next birthday across all 8 solar system planets.",
+  "tags": "planets age mercury venus mars jupiter saturn uranus neptune orbital astronomy",
+  "rank": 250,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/time/age-on-planets/core.js",
+  "route": "/tools/age-on-planets/",
+  "maxInputBytes": 256,
+  "offline": true
+}

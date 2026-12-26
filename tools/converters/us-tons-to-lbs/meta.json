@@ -1,0 +1,15 @@
+{
+  "id": "us-tons-to-lbs",
+  "name": "US short tons to pounds",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert us short tons to pounds (lb) and related units using exact international factors.",
+  "tags": "us short tons pounds 2000 lb converter",
+  "rank": 298,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/us-tons-to-lbs/core.js",
+  "route": "/tools/us-tons-to-lbs/",
+  "maxInputBytes": 512,
+  "offline": true
+}

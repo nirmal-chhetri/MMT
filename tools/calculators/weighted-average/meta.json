@@ -1,0 +1,15 @@
+{
+  "id": "weighted-average",
+  "name": "Weighted average calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate weighted mean from value:weight pairs alongside unweighted average and total weight.",
+  "tags": "weighted average mean grade portfolio score weights statistics math calculator",
+  "rank": 387,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/weighted-average/core.js",
+  "route": "/tools/weighted-average/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

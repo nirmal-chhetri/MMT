@@ -1,0 +1,15 @@
+{
+  "id": "base64-to-hex",
+  "name": "Base64 to Hex byte converter",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Decode raw Base64 or Base64URL binary payloads directly to lowercase or uppercase hex bytes.",
+  "tags": "base64 to hex bytes binary decode convert crypto hash",
+  "rank": 525,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/developer/base64-to-hex/core.js",
+  "route": "/tools/base64-to-hex/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

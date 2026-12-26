@@ -1,0 +1,15 @@
+{
+  "id": "rule-of-72",
+  "name": "Rule of 72 calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Estimate investment doubling time with Rule of 72, Rule of 70, and exact logarithmic formula.",
+  "tags": "rule of 72 doubling time compound growth rate finance investing calculator",
+  "rank": 139,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/calculators/rule-of-72/core.js",
+  "route": "/tools/rule-of-72/",
+  "maxInputBytes": 512,
+  "offline": true
+}

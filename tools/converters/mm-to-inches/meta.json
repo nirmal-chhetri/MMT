@@ -1,0 +1,15 @@
+{
+  "id": "mm-to-inches",
+  "name": "Millimeters to inches",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert millimeters (mm) to inches (in) and related units using exact international factors.",
+  "tags": "mm inches length metric imperial converter",
+  "rank": 251,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/converters/mm-to-inches/core.js",
+  "route": "/tools/mm-to-inches/",
+  "maxInputBytes": 512,
+  "offline": true
+}

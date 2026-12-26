@@ -1,0 +1,15 @@
+{
+  "id": "syllable-counter",
+  "name": "Syllable & haiku counter",
+  "category": "Text",
+  "icon": "type",
+  "description": "Estimate English syllables per word and line plus Flesch reading ease.",
+  "tags": "syllable counter haiku readability flesch poetry words",
+  "rank": 436,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/syllable-counter/core.js",
+  "route": "/tools/syllable-counter/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

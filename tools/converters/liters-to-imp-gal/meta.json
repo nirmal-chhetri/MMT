@@ -1,0 +1,15 @@
+{
+  "id": "liters-to-imp-gal",
+  "name": "Liters to UK imperial gal",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert liters (l) to uk imperial gal and related units accurately.",
+  "tags": "liters imperial gallons uk volume converter",
+  "rank": 679,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/liters-to-imp-gal/core.js",
+  "route": "/tools/liters-to-imp-gal/",
+  "maxInputBytes": 512,
+  "offline": true
+}

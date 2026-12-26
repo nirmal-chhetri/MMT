@@ -1,0 +1,15 @@
+{
+  "id": "text-to-slug-batch",
+  "name": "Batch slug generator",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Turn a list of titles into clean kebab-case, snake_case, or unique URL slugs.",
+  "tags": "slug batch bulk urls filenames kebab snake deduplicate",
+  "rank": 185,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/text-to-slug-batch/core.js",
+  "route": "/tools/text-to-slug-batch/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

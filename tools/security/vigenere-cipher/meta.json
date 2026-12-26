@@ -1,0 +1,15 @@
+{
+  "id": "vigenere-cipher",
+  "name": "Vigenère classical cipher",
+  "category": "Security & Crypto",
+  "icon": "lock",
+  "description": "Encrypt and decrypt text with the classical polyalphabetic Vigenère cipher preserving case offline.",
+  "tags": "vigenere cipher classical polyalphabetic crypto educational encode decode",
+  "rank": 957,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/security/vigenere-cipher/core.js",
+  "route": "/tools/vigenere-cipher/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

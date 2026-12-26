@@ -1,0 +1,15 @@
+{
+  "id": "keyword-density",
+  "name": "SEO keyword density checker",
+  "category": "Text",
+  "icon": "search",
+  "description": "Compute 1-word and 2-word keyword density percentages excluding stop words.",
+  "tags": "keyword density seo frequency words copywriting audit",
+  "rank": 850,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/keyword-density/core.js",
+  "route": "/tools/keyword-density/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

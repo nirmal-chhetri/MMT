@@ -1,0 +1,15 @@
+{
+  "id": "concrete-volume",
+  "name": "Concrete volume & bag estimator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Estimate slab concrete volume in cubic yards, cubic meters, and 80 lb / 60 lb premix bags.",
+  "tags": "concrete slab volume cubic yards bags construction diy patio footing calculator",
+  "rank": 420,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/concrete-volume/core.js",
+  "route": "/tools/concrete-volume/",
+  "maxInputBytes": 512,
+  "offline": true
+}

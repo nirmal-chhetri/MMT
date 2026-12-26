@@ -1,0 +1,15 @@
+{
+  "id": "json-to-markdown",
+  "name": "JSON to Markdown table",
+  "category": "Data & Web",
+  "icon": "table",
+  "description": "Turn a JSON array of objects into an escaped GitHub-Flavored Markdown table.",
+  "tags": "json markdown table gfm github docs export",
+  "rank": 491,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/data/json-to-markdown/core.js",
+  "route": "/tools/json-to-markdown/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "svg-sanitize",
+  "name": "SVG sanitizer",
+  "category": "Images",
+  "icon": "shield",
+  "description": "Strip scripts, event handlers, and unsafe links from SVG markup.",
+  "tags": "svg sanitize xss clean xml vector",
+  "rank": 24,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/images/svg-sanitize/core.js",
+  "route": "/tools/svg-sanitize/",
+  "maxInputBytes": 500000,
+  "offline": true
+}

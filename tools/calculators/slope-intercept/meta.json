@@ -1,0 +1,15 @@
+{
+  "id": "slope-intercept",
+  "name": "Slope & y-intercept calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Find line slope (m), y-intercept (b), x-intercept, angle, and equation from two points.",
+  "tags": "slope intercept linear equation y=mx+b line two points algebra geometry calculator",
+  "rank": 376,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/calculators/slope-intercept/core.js",
+  "route": "/tools/slope-intercept/",
+  "maxInputBytes": 512,
+  "offline": true
+}

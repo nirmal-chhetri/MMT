@@ -1,0 +1,15 @@
+{
+  "id": "dollar-cost-avg",
+  "name": "Dollar-cost averaging calculator",
+  "category": "Calculators",
+  "icon": "tag",
+  "description": "Compute average cost basis per share, total shares accumulated, and break-even price across buys.",
+  "tags": "dollar cost averaging dca average share price cost basis stock crypto investing calculator",
+  "rank": 702,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/dollar-cost-avg/core.js",
+  "route": "/tools/dollar-cost-avg/",
+  "maxInputBytes": 2048,
+  "offline": true
+}

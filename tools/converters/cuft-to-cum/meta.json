@@ -1,0 +1,15 @@
+{
+  "id": "cuft-to-cum",
+  "name": "Cubic feet to cubic meters",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert cubic feet (ft³) to cubic meters (m³) and related units accurately.",
+  "tags": "cuft cum ft3 m3 shipping volume converter",
+  "rank": 674,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/converters/cuft-to-cum/core.js",
+  "route": "/tools/cuft-to-cum/",
+  "maxInputBytes": 512,
+  "offline": true
+}

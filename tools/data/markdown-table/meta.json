@@ -1,0 +1,15 @@
+{
+  "id": "markdown-table",
+  "name": "CSV to Markdown table",
+  "category": "Data & Web",
+  "icon": "table",
+  "description": "Convert CSV or TSV data into cleanly aligned GitHub-flavored Markdown tables.",
+  "tags": "csv tsv markdown table gfm align convert spreadsheet",
+  "rank": 64,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/data/markdown-table/core.js",
+  "route": "/tools/markdown-table/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

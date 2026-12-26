@@ -1,0 +1,15 @@
+{
+  "id": "sort-lines-length",
+  "name": "Sort lines by length",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Order lines from shortest to longest or longest to shortest by code-point length.",
+  "tags": "sort lines length shortest longest order list",
+  "rank": 823,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/text/sort-lines-length/core.js",
+  "route": "/tools/sort-lines-length/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

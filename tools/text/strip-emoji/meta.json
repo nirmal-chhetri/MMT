@@ -1,0 +1,15 @@
+{
+  "id": "strip-emoji",
+  "name": "Remove emoji from text",
+  "category": "Text",
+  "icon": "type",
+  "description": "Strip Unicode emoji, skin-tone modifiers, flags, and variation selectors cleanly.",
+  "tags": "strip remove emoji pictographs unicode clean text",
+  "rank": 458,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/text/strip-emoji/core.js",
+  "route": "/tools/strip-emoji/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "json-to-graphql-sdl",
+  "name": "JSON to GraphQL SDL types",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Infer GraphQL Schema Definition Language (type / input) definitions from JSON.",
+  "tags": "json graphql sdl schema type input codegen api",
+  "rank": 867,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/data/json-to-graphql-sdl/core.js",
+  "route": "/tools/json-to-graphql-sdl/",
+  "maxInputBytes": 250000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "hex-escape",
+  "name": "Unicode & string escape",
+  "category": "Developer",
+  "icon": "code",
+  "description": "Escape and unescape JavaScript/JSON Unicode sequences and control chars.",
+  "tags": "unicode escape unescape json string utf16 codepoint surrogate",
+  "rank": 47,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/developer/hex-escape/core.js",
+  "route": "/tools/hex-escape/",
+  "maxInputBytes": 200000,
+  "offline": true
+}

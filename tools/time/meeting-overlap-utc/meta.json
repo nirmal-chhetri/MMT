@@ -1,0 +1,15 @@
+{
+  "id": "meeting-overlap-utc",
+  "name": "UTC timezone meeting overlap finder",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Find overlapping working hours across 2–6 UTC timezone offsets (e.g., UTC-5, UTC+0, UTC+5:30).",
+  "tags": "meeting overlap timezone utc offset remote team working hours scheduler",
+  "rank": 595,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/time/meeting-overlap-utc/core.js",
+  "route": "/tools/meeting-overlap-utc/",
+  "maxInputBytes": 512,
+  "offline": true
+}

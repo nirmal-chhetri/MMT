@@ -1,0 +1,15 @@
+{
+  "id": "lean-body-mass",
+  "name": "Lean body mass (Boer/James/Hume)",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Estimate lean body mass (LBM) and fat mass using Boer, Hume, and James formulas from weight and height.",
+  "tags": "lean body mass lbm boer hume james body fat muscle composition health calculator",
+  "rank": 778,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/lean-body-mass/core.js",
+  "route": "/tools/lean-body-mass/",
+  "maxInputBytes": 512,
+  "offline": true
+}

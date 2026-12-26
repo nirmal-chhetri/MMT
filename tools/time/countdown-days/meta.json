@@ -1,0 +1,15 @@
+{
+  "id": "countdown-days",
+  "name": "Days countdown calculator",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Count exact UTC days, weeks, hours, and minutes until (or since) any target calendar date.",
+  "tags": "countdown days until date remaining deadline target calendar utc",
+  "rank": 240,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/time/countdown-days/core.js",
+  "route": "/tools/countdown-days/",
+  "maxInputBytes": 256,
+  "offline": true
+}

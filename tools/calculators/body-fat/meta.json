@@ -1,0 +1,15 @@
+{
+  "id": "body-fat",
+  "name": "Body fat % (US Navy) calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Estimate body fat percentage and ACE fitness category using the US Navy circumference method.",
+  "tags": "body fat percentage us navy waist neck hip fitness health calculator",
+  "rank": 156,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/calculators/body-fat/core.js",
+  "route": "/tools/body-fat/",
+  "maxInputBytes": 512,
+  "offline": true
+}

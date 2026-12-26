@@ -1,0 +1,15 @@
+{
+  "id": "age-in-seconds",
+  "name": "Age in days, hours, minutes & seconds",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Calculate exact elapsed days, hours, minutes, seconds, and milestone dates (1 billion seconds) from DOB.",
+  "tags": "age in seconds billion seconds milestone days hours minutes birthday",
+  "rank": 973,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/time/age-in-seconds/core.js",
+  "route": "/tools/age-in-seconds/",
+  "maxInputBytes": 256,
+  "offline": true
+}

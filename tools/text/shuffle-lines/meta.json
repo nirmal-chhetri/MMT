@@ -1,0 +1,15 @@
+{
+  "id": "shuffle-lines",
+  "name": "Shuffle lines & words",
+  "category": "Text",
+  "icon": "lines",
+  "description": "Randomize line or word order locally using cryptographic randomness.",
+  "tags": "shuffle randomize lines words list picker fisher yates",
+  "rank": 175,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/text/shuffle-lines/core.js",
+  "route": "/tools/shuffle-lines/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

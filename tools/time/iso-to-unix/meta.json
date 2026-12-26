@@ -1,0 +1,15 @@
+{
+  "id": "iso-to-unix",
+  "name": "ISO-8601 with offset to Unix epoch",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Parse ISO-8601 / RFC 3339 datetimes with Z or ±HH:MM timezone offsets to Unix seconds and UTC.",
+  "tags": "iso8601 rfc3339 offset timezone to unix epoch seconds milliseconds",
+  "rank": 579,
+  "tier": 2,
+  "template": "text",
+  "module": "./tools/time/iso-to-unix/core.js",
+  "route": "/tools/iso-to-unix/",
+  "maxInputBytes": 256,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "rectangle-calculator",
+  "name": "Rectangle calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate rectangle area, perimeter, diagonal length, and aspect ratio from width and height.",
+  "tags": "rectangle square area perimeter diagonal width height geometry calculator",
+  "rank": 143,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/calculators/rectangle-calculator/core.js",
+  "route": "/tools/rectangle-calculator/",
+  "maxInputBytes": 512,
+  "offline": true
+}

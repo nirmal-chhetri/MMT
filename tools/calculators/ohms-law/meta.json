@@ -1,0 +1,15 @@
+{
+  "id": "ohms-law",
+  "name": "Ohm's law calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Solve voltage (V), current (I), resistance (R), and power (P) from any two known values with SI prefixes.",
+  "tags": "ohms law voltage current resistance power v i r p electronics circuit calculator",
+  "rank": 149,
+  "tier": 1,
+  "template": "text",
+  "module": "./tools/calculators/ohms-law/core.js",
+  "route": "/tools/ohms-law/",
+  "maxInputBytes": 512,
+  "offline": true
+}

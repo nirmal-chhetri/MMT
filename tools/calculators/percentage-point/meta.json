@@ -1,0 +1,15 @@
+{
+  "id": "percentage-point",
+  "name": "Percentage points vs basis points",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compare two percentages in percentage points (pp), basis points (bps), and relative % change.",
+  "tags": "percentage points pp basis points bps relative change interest rate finance math calculator",
+  "rank": 741,
+  "tier": 3,
+  "template": "text",
+  "module": "./tools/calculators/percentage-point/core.js",
+  "route": "/tools/percentage-point/",
+  "maxInputBytes": 512,
+  "offline": true
+}
