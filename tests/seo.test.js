@@ -28,6 +28,18 @@ test('build rejects ambiguous canonical URLs', async () => {
   }
 });
 
+test('the homepage escapes optional Google verification and omits it on previews', async () => {
+  const { renderHubHtml } = await import('../scripts/lib/html-templates.mjs');
+  const hub = { tools: [], baseUrl: 'https://site.example', sponsorUrl: '#', metaCsp: '' };
+  const tag = 'google-site-verification';
+  assert.ok(!renderHubHtml(hub).includes(tag));
+  const configured = { ...hub, googleVerification: 'example_Token-1' };
+  const head = renderHubHtml(configured).split('</head>')[0];
+  assert.ok(head.includes(`<meta name="${tag}" content="example_Token-1">`));
+  assert.ok(!renderHubHtml({ ...configured, baseUrl: 'https://mmt.invalid' }).includes(tag));
+  assert.ok(renderHubHtml({ ...hub, googleVerification: '"><img>' }).includes('&quot;&gt;&lt;img&gt;'));
+});
+
 test('tool metadata, sample text and breadcrumb values cannot create markup', async () => {
   const { renderToolHtml } = await import('../scripts/lib/html-templates.mjs');
   const text = '</script><img src=x onerror=alert(1)>';

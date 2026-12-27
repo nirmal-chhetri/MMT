@@ -214,6 +214,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
     renderHubHtml({
       tools: hubTier0Tools,
       totalTools: tools.length,
+      googleVerification: process.env.MMT_GOOGLE_SITE_VERIFICATION,
       categories: CATEGORIES,
       baseUrl,
       sponsorUrl,

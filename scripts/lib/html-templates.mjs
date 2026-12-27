@@ -99,6 +99,7 @@ function renderFilterOptions(categories, selectedCategory) {
 export function renderHubHtml({
   tools,
   totalTools = tools.length,
+  googleVerification,
   categories = CATEGORIES,
   baseUrl,
   sponsorUrl,
@@ -106,6 +107,9 @@ export function renderHubHtml({
   omitDeadMpaSections = true
 }) {
   const cleanBase = baseUrl.replace(/\/+$/, '');
+  const verification = googleVerification && !new URL(cleanBase).hostname.endsWith('.invalid')
+    ? `<meta name="google-site-verification" content="${escapeHtml(googleVerification)}">\n`
+    : '';
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -138,7 +142,7 @@ export function renderHubHtml({
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${escapeHtml(metaCsp)}">
 <meta name="referrer" content="no-referrer">
-${searchMeta('MMT | Free offline tools for PDFs, images, text and code', jsonLd.description, jsonLd.url)}
+${verification}${searchMeta('MMT | Free offline tools for PDFs, images, text and code', jsonLd.description, jsonLd.url)}
 <link rel="icon" href="./mark.svg">
 <link rel="stylesheet" href="./styles.css">
 <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>

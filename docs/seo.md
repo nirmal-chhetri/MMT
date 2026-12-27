@@ -20,6 +20,12 @@ On the live host, check that alternate hosts and HTTP redirect to the preferred 
 
 Verify the domain in Google Search Console and Bing Webmaster Tools. Submit `/sitemap.xml`, inspect a sample of category and tool URLs, and check which canonical each engine selected. Monitor impressions, clicks, queries, indexing exclusions and field performance. Improve tools with weak results by checking actual search intent, adding worked examples and addressing missing functionality. Keep private files and user inputs out of reporting.
 
+## Google Search Console
+
+Use the URL-prefix property for [MMT](https://mmt-tools.pages.dev/). In Cloudflare Pages production settings, keep `MMT_GOOGLE_SITE_VERIFICATION` set to the public `content` value from Google's HTML tag. Leave it unset for previews. The build adds the tag to the homepage only. Keep it in place after verification so Google can recheck ownership.
+
+Submit [sitemap.xml](https://mmt-tools.pages.dev/sitemap.xml) under **Sitemaps**. Each production build updates it automatically. Check **Page indexing** for exclusions and use **URL inspection** to investigate individual tools.
+
 ## Reproduce the Lighthouse SEO audit
 
 Use an installed Chromium browser. Set `CHROME_PATH` to the browser executable if needed. The optional Lighthouse installation goes outside the project.
