@@ -49,4 +49,8 @@ The existing bundled workers ship in Git. The static site build requires no data
 
 ## Ongoing releases
 
+After a merge to `main`, open **Workers & Pages → mmt → Deployments**. Check that the production commit matches the latest commit on GitHub. Open **Details** and confirm that the catalog and SEO checks passed for the production URL.
+
+If a push does not start a build, check **GitHub Settings → Applications → Installed GitHub Apps → Cloudflare Workers and Pages → Configure**. Under **Only select repositories**, make sure `nirmal-chhetri/MMT` is listed. Preserve any other selections. In Pages, confirm the repository, production branch and automatic deployments under **Settings → Build**. See [Cloudflare’s Git troubleshooting guide](https://developers.cloudflare.com/pages/configuration/git-integration/troubleshooting/) if the connection warning persists.
+
 Use pull requests, require passing GitHub checks before merging to main, and test each Pages preview. Git integration deploys independently of GitHub Actions. Protect the production branch against direct pushes if available. For a broken release, [roll back in Pages](https://developers.cloudflare.com/pages/configuration/rollbacks/) to a known-good production deployment for the same domain, then correct the source on GitHub before the next deployment.
