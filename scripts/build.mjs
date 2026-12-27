@@ -132,16 +132,18 @@ function relatedTools(tools) {
     .slice(0, 5).map(({ t }) => t);
 }
 
-function buildSitemapXml({ baseUrl, categories, records }) {
+function writeSitemaps(distDir, baseUrl, records) {
   const urls = [
     `${baseUrl}/`,
-    ...categories.map(cat => `${baseUrl}/categories/${categoryToSlug(cat)}/`),
+    ...CATEGORIES.map(cat => `${baseUrl}/categories/${categoryToSlug(cat)}/`),
     ...records.map(rec => `${baseUrl}/tools/${rec.meta.id}/`)
   ];
   const entries = urls
     .map(loc => `  <url><loc>${escapeXml(loc)}</loc></url>`)
     .join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+  writeFileEnsuringDir(path.join(distDir, 'sitemap.xml'), xml);
+  writeFileEnsuringDir(path.join(distDir, 'sitemap.txt'), urls.join('\n') + '\n');
 }
 
 export function runBuild(rootDir = ROOT_DIR, options = {}) {
@@ -249,17 +251,14 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
     );
   }
 
-  // 4. Emit Cloudflare Pages _headers, sitemap.xml, and robots.txt
+  // 4. Emit the error page, Cloudflare headers, sitemaps and robots.txt
   writeFileEnsuringDir(path.join(distDir, '404.html'),
     '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | MMT</title>' +
     '<main><h1>Page not found</h1><p>This link may be out of date.</p>' +
     `<a href="${escapeXml(new URL(baseUrl).pathname.replace(/\/+$/, ''))}/">Browse all MMT tools</a></main></html>\n`);
   writeFileEnsuringDir(path.join(distDir, '_headers'), generateHeadersContent(policy));
-  writeFileEnsuringDir(
-    path.join(distDir, 'sitemap.xml'),
-    buildSitemapXml({ baseUrl, categories: CATEGORIES, records })
-  );
+  writeSitemaps(distDir, baseUrl, records);
   writeFileEnsuringDir(
     path.join(distDir, 'robots.txt'),
     `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap.xml\n`

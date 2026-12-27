@@ -26,6 +26,8 @@ Use the URL-prefix property for [MMT](https://mmt-tools.pages.dev/). In Cloudfla
 
 Submit [sitemap.xml](https://mmt-tools.pages.dev/sitemap.xml) under **Sitemaps**. Each production build updates it automatically. Check **Page indexing** for exclusions and use **URL inspection** to investigate individual tools.
 
+If Search Console reports **Couldn't fetch**, check the sitemap with **URL inspection → Test live URL**. Check the robots.txt report and manual actions. The build also produces [sitemap.txt](https://mmt-tools.pages.dev/sitemap.txt) as a plain-text fallback with the same URLs. The SEO check verifies both lists. Keep the XML address in robots.txt and avoid repeatedly submitting an unchanged file.
+
 ## Reproduce the Lighthouse SEO audit
 
 Use an installed Chromium browser. Set `CHROME_PATH` to the browser executable if needed. The optional Lighthouse installation goes outside the project.

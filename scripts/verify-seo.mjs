@@ -35,6 +35,10 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
     for (const tool of manifest.tools) routes.set(tool.route, tool);
     const paths = new Map([...routes.keys()].map(route => [home.href + route.slice(1), route]));
     assert.deepEqual(urls, [...paths.keys()], 'Sitemap must list every canonical route exactly once');
+    const textSitemap = await request('/sitemap.txt');
+    assert.equal(textSitemap.status, 200);
+    assert.match(textSitemap.headers.get('content-type'), /^text\/plain/);
+    assert.equal(await textSitemap.text(), urls.join('\n') + '\n', 'Text sitemap must match the XML URLs');
 
     const titles = new Map(), descriptions = new Map(), links = new Map();
     const queue = [...routes];
