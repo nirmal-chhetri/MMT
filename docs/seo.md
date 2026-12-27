@@ -16,6 +16,8 @@ The command-line URL takes precedence over the environment. Without either setti
 
 The verifier checks the expected site address, robots directives, sitemap order, HTTP responses, canonical URLs, unique titles and descriptions, headings, social metadata, JSON-LD, breadcrumbs and actual HTML links. It follows the homepage link graph without executing the app. Every tool must be reachable in two links or fewer. CI runs the same checks against a reserved test origin.
 
+Every tool should also have a link from another relevant tool. If the verifier reports a missing link, check the tool name and tags. For a useful next step that keyword matching misses, add a source and destination in the `companion` map in `scripts/build.mjs`. Both belong in the same category.
+
 On the live host, check that alternate hosts and HTTP redirect to the preferred HTTPS domain, that an unknown path responds with HTTP 404 and that no hosting setting overrides indexing. Cloudflare Pages uses the [top-level 404 page](https://developers.cloudflare.com/pages/configuration/serving-pages/) to avoid serving the homepage for every missing URL. Serve the site at the domain root so crawlers can find `/robots.txt`.
 
 Verify the domain in Google Search Console and Bing Webmaster Tools. Submit `/sitemap.xml`, inspect a sample of category and tool URLs, and check which canonical each engine selected. Monitor impressions, clicks, queries, indexing exclusions and field performance. Improve tools with weak results by checking actual search intent, adding worked examples and addressing missing functionality. Keep private files and user inputs out of reporting.
@@ -27,6 +29,8 @@ Use the URL-prefix property for [MMT](https://mmt-tools.pages.dev/). In Cloudfla
 Submit [sitemap.xml](https://mmt-tools.pages.dev/sitemap.xml) under **Sitemaps**. Each production build updates it automatically. Check **Page indexing** for exclusions and use **URL inspection** to investigate individual tools.
 
 If Search Console reports **Couldn't fetch**, check the sitemap with **URL inspection → Test live URL**. Check the robots.txt report and manual actions. The build also produces [sitemap.txt](https://mmt-tools.pages.dev/sitemap.txt) as a plain-text fallback with the same URLs. The SEO check verifies both lists. Keep the XML address in robots.txt and avoid repeatedly submitting an unchanged file.
+
+In **Settings → Crawl stats**, compare the report dates with the submission date. Check the host status and expand each response group to see the example URLs. A live inspection tests access at that moment. The examples are a sample and may predate the submission. Use **Sitemaps** to confirm processing and **Page indexing** to check indexed pages. [Google's troubleshooting guide](https://support.google.com/webmasters/answer/7451001?hl=en) explains fetch errors and retries.
 
 ## Reproduce the Lighthouse SEO audit
 

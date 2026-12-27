@@ -111,6 +111,41 @@ function copyDirFiltered(srcDir, destDir, predicate) {
   }
 }
 
+// Common next steps that a keyword match misses. Keep these in the same
+// category as the source so the "Related … tools" navigation stays accurate.
+const companion = {
+  units: 'illuminance-converter',
+  lorem: 'lorem-json',
+  'nautical-miles-to-km': 'nautical-miles-to-miles',
+  'feet-to-meters': 'fathoms-to-feet',
+  'troy-oz-to-grams': 'grains-to-grams',
+  'triangle-calculator': 'trapezoid-area',
+  'vcard-gen': 'ical-event-gen',
+  'binary-calc': 'twos-complement',
+  'ascii-table': 'ansi-escape-strip',
+  url: 'slug-url-check',
+  'cors-header-gen': 'security-txt-gen',
+  'week-number': 'gps-week-seconds',
+  'ms-to-kmh': 'kmh-to-ms',
+  'law-of-cosines': 'sinh-cosh-tanh',
+  'fuel-trip-cost': 'luggage-linear-dim',
+  'json-to-csv': 'csv-quote-all',
+  'package-json-sort': 'license-spdx-lookup',
+  'pdf-merge': 'pdf-compress',
+  'pdf-find': 'pdf-view',
+  'pdf-organize': 'pdf-reverse',
+  'pdf-crop': 'pdf-resize',
+  'pdf-nup': 'pdf-booklet',
+  'pdf-stamp': 'pdf-overlay',
+  'pdf-bates': 'pdf-number',
+  'pdf-number': 'pdf-bates',
+  'pdf-overlay': 'pdf-watermark',
+  'pdf-metadata': 'pdf-info',
+  'pdf-info': 'pdf-metadata',
+  'pdf-fill': 'pdf-flatten',
+  'pdf-outline': 'pdf-links'
+};
+
 // Rare shared terms (e.g. "markdown") are more useful than generic ones ("convert").
 function relatedTools(tools) {
   const frequency = new Map();
@@ -120,7 +155,8 @@ function relatedTools(tools) {
     terms.set(tool.id, words);
     for (const word of words) frequency.set(word, (frequency.get(word) || 0) + 1);
   }
-  return tool => tools.filter(t => t.id !== tool.id && t.category === tool.category)
+  const byId = new Map(tools.map(tool => [tool.id, tool]));
+  const matches = tool => tools.filter(t => t.id !== tool.id && t.category === tool.category)
     .map(t => {
       let score = 0;
       for (const word of terms.get(t.id)) {
@@ -130,6 +166,14 @@ function relatedTools(tools) {
     })
     .sort((a, b) => b.score - a.score || a.t.rank - b.t.rank)
     .slice(0, 5).map(({ t }) => t);
+  return tool => {
+    const links = matches(tool);
+    const next = byId.get(companion[tool.id]);
+    if (next && next.category === tool.category && next !== tool && !links.includes(next)) {
+      links.unshift(next);
+    }
+    return links;
+  };
 }
 
 function writeSitemaps(distDir, baseUrl, records) {
@@ -258,6 +302,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
     '<main><h1>Page not found</h1><p>This link may be out of date.</p>' +
     `<a href="${escapeXml(new URL(baseUrl).pathname.replace(/\/+$/, ''))}/">Browse all MMT tools</a></main></html>\n`);
   writeFileEnsuringDir(path.join(distDir, '_headers'), generateHeadersContent(policy));
+  writeFileEnsuringDir(path.join(distDir, '_redirects'), '/favicon.ico /mark.svg 301\n');
   writeSitemaps(distDir, baseUrl, records);
   writeFileEnsuringDir(
     path.join(distDir, 'robots.txt'),

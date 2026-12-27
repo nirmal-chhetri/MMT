@@ -28,6 +28,10 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
     }
     assert.equal((await robots.text()).trim(), 'User-agent: *\nAllow: /\nSitemap: ' + home.href + 'sitemap.xml');
     assert.equal((await request('/missing-mmt-tool/')).status, 404);
+    assert.match(fs.readFileSync(path.join(distDir, '_redirects'), 'utf8'), /^\/favicon\.ico \/mark\.svg 301$/m);
+    const icon = await request('/mark.svg');
+    assert.equal(icon.status, 200);
+    assert.match(icon.headers.get('content-type'), /^image\/svg\+xml/);
     assert.match(fs.readFileSync(path.join(distDir, '404.html'), 'utf8'), /content="noindex"/);
 
     const routes = new Map([['/', null]]);
@@ -95,6 +99,16 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
     }
 
     await Promise.all(Array.from({ length: 6 }, inspect));
+    const linkedByTools = new Set();
+    for (const tool of manifest.tools) {
+      const related = links.get(tool.route).filter(target => routes.get(target));
+      assert.ok(!related.includes(tool.route), 'Self link on ' + tool.route);
+      assert.equal(related.length, new Set(related).size, 'Duplicate related link on ' + tool.route);
+      for (const target of related) linkedByTools.add(target);
+    }
+    const missing = manifest.tools.filter(tool => !linkedByTools.has(tool.route));
+    assert.equal(missing.length, 0, 'Missing links from other tools: ' + missing.map(t => t.id).join(', '));
+
     const distance = new Map([['/', 0]]);
     for (const [route, depth] of distance) {
       for (const next of links.get(route)) {
