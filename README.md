@@ -8,8 +8,9 @@ Contributors are welcome to suggest tools and discuss design ideas in GitHub Iss
 
 ## Start here
 
-Open [index.html](index.html) from a local copy of the repository in a modern
-browser. All assets ship with the page. There is no install or build step.
+[Open MMT](https://mmt-tools.pages.dev/) in a modern browser. For fully offline
+access, open [index.html](index.html) from a local copy of the repository.
+All assets ship with the repository. There is no install or build step.
 Search with **Ctrl K**, **⌘ K**, or **/**, use a category, or star a favorite.
 Each tool has a bookmarkable page, such as `index.html#/json` locally or `/tools/json/` in the static MPA build. Links contain
 only the tool ID. Returning to the directory clears the open tool’s data.

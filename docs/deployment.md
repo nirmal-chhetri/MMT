@@ -2,6 +2,8 @@
 
 MMT publishes a static site from GitHub. Cloudflare serves the generated files over HTTPS. File processing stays in the browser. A complete local checkout still works without a network connection.
 
+The production project is `mmt-tools` at [https://mmt-tools.pages.dev](https://mmt-tools.pages.dev/). For routine releases from `main`, use the existing project and follow [Ongoing releases](#ongoing-releases).
+
 ## Before connecting GitHub
 
 1. Review the release changes. The release commit must include `scripts/verify-seo.mjs`, `scripts/lib/tool-examples.mjs`, the updated build scripts, tests and regenerated catalog and shards.
