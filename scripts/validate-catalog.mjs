@@ -665,6 +665,7 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
   const jsToLint = [
     path.join(rootDir, 'icons.js'),
     path.join(rootDir, 'app.js'),
+    path.join(rootDir, 'home.js'),
     path.join(rootDir, 'workspace.js'),
     path.join(rootDir, 'images.js'),
     path.join(rootDir, 'tools.js'),

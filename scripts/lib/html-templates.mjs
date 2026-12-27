@@ -5,14 +5,14 @@ const SUGGEST_URL = 'https://github.com/nirmal-chhetri/MMT/issues/new';
 export const CATEGORY_SSR_CAP = 40;
 
 const collections = {
-  text: ['Text tools', 'Count words, change case, clean up lines and compare text.'],
+  text: ['Text tools', 'Write notes, count words, change case, pick a name or compare text.'],
   developer: ['Developer tools', 'Format JSON, test regular expressions and work with code, URLs and encodings.'],
   images: ['Image tools', 'Convert, resize and compress images without uploading your photos.'],
   converters: ['Unit converters', 'Convert measurements, temperatures, file sizes and other units.'],
   calculators: ['Calculators', 'Calculate percentages, estimate costs and solve everyday math problems.'],
   security: ['Security and cryptography tools', 'Generate passwords, calculate file hashes and inspect encoded data.'],
-  time: ['Date and time tools', 'Compare dates, convert timestamps and work across time zones.'],
-  data: ['Data and web tools', 'Convert CSV files, prepare tables and work with web formats.'],
+  time: ['Date and time tools', 'Start a countdown or stopwatch, compare dates and convert timestamps across time zones.'],
+  data: ['Data and web tools', 'Create QR codes, convert CSV files, prepare tables and work with web formats.'],
   pdf: ['PDF tools', 'Merge, split, rotate and compress PDFs, extract text or convert pages to images.']
 };
 
@@ -62,9 +62,33 @@ export function safeJsonLd(data) {
     .replace(/\u2029/g, '\\u2029');
 }
 
-function renderHeader(base) {
+// Decorative line drawings share a viewBox so the search area stays clear.
+const artwork = `<svg class="sketch" viewBox="0 0 1080 240" aria-hidden="true">
+<g transform="translate(54 76) rotate(-13 38 46)">
+  <rect x="-11" y="9" width="70" height="86" rx="7" fill="#a9c5ff"/>
+  <path fill="var(--paper)" d="M6 0h45l19 20v60q0 6-6 6H6q-6 0-6-6V6q0-6 6-6Z"/>
+  <path d="M50 1v14q0 6 6 6h13M14 19h18M14 34h41M14 47h26M14 60h13"/>
+  <circle cx="59" cy="66" r="21" fill="#c4f4de"/>
+  <path d="m50 66 6 6 12-13" stroke-width="3"/>
+</g>
+<g transform="translate(942 67) rotate(13 39 48)">
+  <rect x="7" y="5" width="77" height="93" rx="11" fill="#aac4fc"/>
+  <rect width="77" height="93" rx="11" fill="var(--paper)"/>
+  <rect x="11" y="12" width="55" height="21" rx="4" fill="#dce9ff"/>
+  <path d="M16 49h10m-5-5v10m26-5h10M17 67l8 8m0-8-8 8"/>
+  <rect x="40" y="60" width="26" height="22" rx="6" fill="#ffdb8a"/>
+  <path d="M48 69h10m-10 5h10"/>
+</g>
+<path d="M153 39v18m-9-9h18M903 172v16m-8-8h16M23 67l-8-9m21 1-3-13m1004 72 13-4m-8 17 12 3"/>
+<circle cx="171" cy="150" r="5" fill="#ffda8c"/><circle cx="916" cy="58" r="5" fill="#b4efdc"/>
+</svg>`;
+
+function renderHeader(base, home = false) {
+  const search = `<div class="search" role="search"><i data-icon="search"></i><input id="query" name="search" type="search" aria-label="Search tools" placeholder="Search tools…" spellcheck="false" autocomplete="off" aria-keyshortcuts="Control+k Meta+k /"><kbd>Ctrl K</kbd><button class="icon-button" id="reset-query" aria-label="Clear search" hidden><i data-icon="close"></i></button><div id="matches" hidden></div></div>`;
+  const links = `<nav class="jump" aria-label="Directory"><a href="#popular">Popular</a><a href="#categories">Categories</a><a href="#all">All tools</a></nav>`;
   return `<a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap bar"><a class="brand" href="${base}/" aria-label="MMT home"><img width="35" height="31" src="${base}/mark.svg" alt="">MMT</a><div class="search" role="search"><i data-icon="search"></i><input id="query" name="search" type="search" aria-label="Search tools" placeholder="Search tools…" spellcheck="false" autocomplete="off" aria-keyshortcuts="Control+k Meta+k /"><kbd>Ctrl K</kbd><button class="icon-button" id="reset-query" aria-label="Clear search" hidden><i data-icon="close"></i></button><div id="matches" hidden></div></div><div class="controls"><button id="privacy" aria-label="Runs locally. How MMT protects your privacy"><i data-icon="shield"></i><span>Runs locally</span></button><button class="icon-button" id="theme" aria-label="Toggle dark mode" aria-pressed="false"><i data-icon="moon"></i></button><a class="icon-button" href="${GITHUB_URL}" target="_blank" rel="noopener" aria-label="MMT on GitHub (opens in a new tab)"><i data-icon="github"></i></a></div></div></header>`;
+<header><div class="wrap bar"><a class="brand" href="${base}/" aria-label="MMT home"><img width="35" height="31" src="${base}/mark.svg" alt="">MMT</a>${home ? links : search}<div class="controls"><button id="privacy" aria-label="Runs locally. How MMT protects your privacy"><i data-icon="shield"></i><span>Runs locally</span></button><button class="icon-button" id="theme" aria-label="Toggle dark mode" aria-pressed="false"><i data-icon="moon"></i></button><a class="icon-button" href="${GITHUB_URL}" target="_blank" rel="noopener" aria-label="MMT on GitHub (opens in a new tab)"><i data-icon="github"></i></a></div></div>
+${home ? `<div class="welcome"><div class="wrap">${artwork}<h1 id="heading">Free tools for everyday tasks</h1><p>Search ${home} tools. Your files stay on your device.</p>${search}</div></div>` : ''}</header>`;
 }
 
 function renderFooter(sponsorUrl) {
@@ -96,7 +120,49 @@ function renderFilterOptions(categories, selectedCategory) {
   return options.join('');
 }
 
+// Editorial picks, independent of the loading order and without visitor tracking.
+const popular = [
+  ['pdf-merge', 'Combine documents'], ['compress', 'Reduce image size'],
+  ['words', 'Count words and characters'], ['qr-code', 'Create a scannable PNG'],
+  ['password', 'Make a strong password'], ['json', 'Format and validate'],
+  ['percent', 'Find a percentage'], ['countdown-timer', 'Set a time limit']
+];
+const categoryIcons = {
+  text: 'type', developer: 'code', images: 'image', converters: 'swap', calculators: 'percent',
+  security: 'lock', time: 'clock', data: 'table', pdf: 'copy'
+};
+
+export function renderHomeStart(catalog, offline = false) {
+  const byId = new Map(catalog.map(t => [t.id, t]));
+  const picks = popular.map(([id, action]) => {
+    const tool = byId.get(id);
+    if (!tool) return '';
+    const icon = id === 'qr-code' ? 'qr' : tool.icon;
+    const href = offline ? '#/' + id : './tools/' + id + '/';
+    return `<a href="${href}"><i data-icon="${icon}"></i><span>${escapeHtml(tool.name)}<small>${action}</small></span></a>`;
+  });
+  const links = CATEGORIES.map(category => {
+    const slug = categoryToSlug(category);
+    const count = catalog.filter(t => t.category === category).length;
+    const href = offline ? '#all' : './categories/' + slug + '/';
+    return `<a href="${href}"><i data-icon="${categoryIcons[slug]}"></i><span>${escapeHtml(category)}</span><small>${count} tools</small><i data-icon="chevron"></i></a>`;
+  });
+  const header = renderHeader('.', catalog.length.toLocaleString('en-US'));
+  return `${offline ? header.replace('href="./"', 'href="#/"') : header}
+<main class="wrap" id="main" tabindex="-1">
+<section id="directory" aria-labelledby="heading">
+<noscript>Enable JavaScript in your browser to use the local tools.</noscript>
+<div class="collections">
+<h2 id="popular">Popular tools</h2>
+<div class="picks">${picks.join('\n')}</div>
+<h2 id="categories">Categories</h2>
+<div class="topics">${links.join('\n')}</div>
+</div>
+<h2 id="all" tabindex="-1">All tools</h2>`;
+}
+
 export function renderHubHtml({
+  catalog = null,
   tools,
   totalTools = tools.length,
   googleVerification,
@@ -147,16 +213,14 @@ ${verification}${searchMeta('MMT | Free offline tools for PDFs, images, text and
 <link rel="stylesheet" href="./styles.css">
 <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
 <script defer src="./icons.js"></script>
-<script defer src="./shards/tier-0.js"></script>
+<link rel="stylesheet" href="./home.css">
+<script defer src="./shards/home.js"></script>
 <script defer src="./app.js"></script>
+<script defer src="./home.js"></script>
 </head>
 <body>
-${renderHeader('.')}
-<main class="wrap" id="main" tabindex="-1">
-<section id="directory" aria-labelledby="heading">
-<h1 class="sr-only" id="heading">MMT free offline browser tools</h1>
-<noscript>Enable JavaScript in your browser to use the local tools.</noscript>
-<div class="nav"><nav aria-label="Tool collections"><button id="explore" aria-pressed="true">All tools <span class="total">${totalTools}</span></button><button id="favorites" aria-pressed="false"><i data-icon="star"></i>Favorites</button></nav><div class="options"><label class="filter"><i data-icon="filter"></i><span id="category-name">All categories</span><i data-icon="chevron"></i><select id="filters" aria-label="Filter by category"><option value="All categories" selected>All categories</option></select></label><div class="views" role="group" aria-label="Layout"><button id="grid" class="icon-button" aria-label="Grid view" aria-pressed="true"><i data-icon="grid"></i></button><button id="list" class="icon-button" aria-label="List view" aria-pressed="false"><i data-icon="list"></i></button></div></div></div>
+${renderHomeStart(catalog || tools)}
+<div class="nav"><nav aria-label="Tool collections"><button id="explore" aria-pressed="true">Browse <span class="total">${totalTools}</span></button><button id="favorites" aria-pressed="false"><i data-icon="star"></i>Favorites</button></nav><div class="options"><label class="filter"><i data-icon="filter"></i><span id="category-name">All categories</span><i data-icon="chevron"></i><select id="filters" aria-label="Filter by category"><option value="All categories" selected>All categories</option></select></label><div class="views" role="group" aria-label="Layout"><button id="grid" class="icon-button" aria-label="Grid view" aria-pressed="true"><i data-icon="grid"></i></button><button id="list" class="icon-button" aria-label="List view" aria-pressed="false"><i data-icon="list"></i></button></div></div></div>
 <p id="feedback" class="sr-only" role="status"></p>
 <div id="groups">
 ${sections.join('\n')}
@@ -164,7 +228,6 @@ ${sections.join('\n')}
 <div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset"></button></div>
 </section>${hiddenEditor}
 </main>
-<nav class="wrap category-links" aria-label="Browse by category">${categories.map(c => `<a href="./categories/${categoryToSlug(c)}/">${escapeHtml(c)}</a>`).join('')}</nav>
 ${renderFooter(sponsorUrl)}${omitDeadMpaSections ? '' : '\n' + TOOL_ROW_TEMPLATE}
 ${renderDialog(sponsorUrl)}
 </body>
@@ -248,6 +311,21 @@ ${renderDialog(sponsorUrl)}
 `;
 }
 
+const taskTitles = {
+  'qr-code': 'Free QR Code Generator for Links and Text | PNG Download',
+  'countdown-timer': 'Countdown Timer with Alarm | Hours, Minutes and Seconds',
+  stopwatch: 'Online Stopwatch with Lap and Split Times',
+  'random-number': 'Random Number Generator | Choose a Minimum and Maximum',
+  'name-picker': 'Random Name Picker | Draw Names from a List',
+  notepad: 'Free Online Notepad | Write and Save Text Files',
+  compress: 'Image Compressor for JPG, PNG and WebP',
+  'pdf-merge': 'Merge PDF Files in Your Browser',
+  words: 'Word Counter | Characters and Reading Time',
+  json: 'JSON Formatter and Validator',
+  password: 'Password Generator with Strength Estimates',
+  percent: 'Percentage Calculator'
+};
+
 export function renderToolHtml({
   record,
   siblings,
@@ -304,6 +382,10 @@ export function renderToolHtml({
   if (record.flags.includes('i')) {
     scripts.push('<script defer src="../../images.js"></script>');
   }
+  if (record.flags.includes('u')) {
+    styles.push('<link rel="stylesheet" href="../../tools/utilities.css">');
+    scripts.push('<script defer src="../../tools/utilities.js"></script>');
+  }
   if (record.hasCore) {
     scripts.push(`<script defer src="../../tools/${record.catDir}/${tool.id}/core.js"></script>`);
   }
@@ -332,7 +414,8 @@ export function renderToolHtml({
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${escapeHtml(metaCsp)}">
 <meta name="referrer" content="no-referrer">
-${searchMeta(tool.name + (tool.name.length > 36 ? ' | MMT' : ' | Free offline tool | MMT'),
+${searchMeta(Object.hasOwn(taskTitles, tool.id) ? taskTitles[tool.id] + ' | MMT' :
+    tool.name + (tool.name.length > 36 ? ' | MMT' : ' | Free offline tool | MMT'),
     tool.description + (tool.description.length < 100 && !/offline|locally|on your device/i.test(tool.description)
       ? ' Runs offline in your browser. Your data stays on your device.' : ''), jsonLd.url)}
 <link rel="icon" href="../../mark.svg">

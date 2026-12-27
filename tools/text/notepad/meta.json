@@ -1,0 +1,15 @@
+{
+  "id": "notepad",
+  "name": "Online notepad",
+  "category": "Text",
+  "icon": "type",
+  "description": "Write plain text, check the word count and save a UTF-8 text file on your device.",
+  "tags": "notepad notes scratchpad memo text editor write txt draft pad",
+  "rank": 1048,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/text/notepad/panel.js",
+  "route": "/tools/notepad/",
+  "maxInputBytes": 400000,
+  "offline": true
+}

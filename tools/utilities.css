@@ -1,0 +1,30 @@
+#workspace.utility {
+  max-width: 700px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-block: 22px;
+  min-height: 0;
+}
+.utility .pair { margin: 0; }
+.utility .panel-actions { gap: 18px; flex-wrap: wrap; }
+.utility button { min-height: 44px; }
+.utility .primary { padding-inline: 22px; }
+.utility output, .utility [role=timer] {
+  text-align: center;
+  font-size: clamp(1.6rem, 7vw, 3.6rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+  padding: 24px 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.utility p { font-size: .91rem; color: var(--secondary); }
+.utility canvas { width: min(100%, 360px); margin: auto; image-rendering: pixelated; }
+.utility ol { padding-left: 2rem; font-variant-numeric: tabular-nums; }
+.utility li { padding: 9px; border-bottom: 1px solid var(--line); }
+.utility .check-row { gap: 8px; }

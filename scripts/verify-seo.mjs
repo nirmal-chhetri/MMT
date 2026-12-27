@@ -34,6 +34,8 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
     assert.match(icon.headers.get('content-type'), /^image\/svg\+xml/);
     assert.match(fs.readFileSync(path.join(distDir, '404.html'), 'utf8'), /content="noindex"/);
 
+    const featured = new Set();
+    const examples = new Set();
     const routes = new Map([['/', null]]);
     for (const c of manifest.categories) routes.set('/categories/' + categoryToSlug(c) + '/', null);
     for (const tool of manifest.tools) routes.set(tool.route, tool);
@@ -79,6 +81,19 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
         if (tool) {
           assert.equal(heading, escapeHtml(tool.name));
           assert.ok(html.includes('<p class="intro">' + escapeHtml(tool.description) + '</p>'), route);
+          if (html.includes('<section class="usage">')) examples.add(tool.id);
+        } else if (route === '/') {
+          for (const category of manifest.categories) {
+            const count = manifest.tools.filter(t => t.category === category).length;
+            const slug = categoryToSlug(category);
+            assert.ok(html.includes(`href="./categories/${slug}/"><i`), 'Missing category link for ' + category);
+            assert.ok(html.includes(`<span>${escapeHtml(category)}</span><small>${count} tools</small>`), category);
+          }
+          const picks = html.split('<div class="picks">')[1]?.split('</div>')[0] || '';
+          const ids = [...picks.matchAll(/href="\.\/tools\/([a-z0-9-]+)\/"/g)].map(m => m[1]);
+          ids.forEach(id => featured.add(id));
+          assert.equal(ids.length, 8);
+          assert.equal(featured.size, 8, 'Expected eight distinct popular tools');
         }
         if (route !== '/') {
           const trail = data.find(block => block['@type'] === 'BreadcrumbList')?.itemListElement;
@@ -101,6 +116,7 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
     await Promise.all(Array.from({ length: 6 }, inspect));
     const linkedByTools = new Set();
     for (const tool of manifest.tools) {
+      if (tool.tier === 0 || featured.has(tool.id)) assert.ok(examples.has(tool.id), tool.route + ' needs an example');
       const related = links.get(tool.route).filter(target => routes.get(target));
       assert.ok(!related.includes(tool.route), 'Self link on ' + tool.route);
       assert.equal(related.length, new Set(related).size, 'Duplicate related link on ' + tool.route);

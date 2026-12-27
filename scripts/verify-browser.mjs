@@ -418,6 +418,58 @@ async function createTabSession(cdp, baseUrl, sessionRegistry) {
   };
 }
 
+async function verifyUtilities(tab, baseUrl) {
+  const click = selector => tab.evalJs(`document.querySelector('#workspace ${selector}').click()`);
+  const run = async (id, check) => {
+    await tab.navigateTo(baseUrl + '/tools/' + id + '/');
+    await tab.assertZeroNewRequests(id, check);
+  };
+  await run('random-number', async () => {
+    await tab.setFieldValue('#workspace input', '101');
+    await click('.primary');
+    assert.match(await tab.evalJs('document.querySelector("#notice").textContent'), /Minimum/);
+    await tab.setFieldValue('#workspace input', '100');
+    await click('.primary');
+    assert.equal(await tab.evalJs('document.querySelector("output").value'), '100');
+  });
+  await run('name-picker', async () => {
+    await tab.setFieldValue('textarea', '  Alex\n\n');
+    await click('input');
+    await click('.primary');
+    assert.equal(await tab.evalJs('document.querySelector("output").value'), 'Alex');
+    assert.equal(await tab.evalJs('document.querySelector("textarea").value'), '');
+  });
+  await run('notepad', async () => {
+    await tab.setFieldValue('textarea', 'Hello world');
+    assert.match(await tab.evalJs('document.querySelector("#workspace p").textContent'), /2 words/);
+    assert.equal(await tab.evalJs('document.querySelector("#workspace .primary").disabled'), false);
+  });
+  await run('qr-code', async () => {
+    await tab.setFieldValue('textarea', 'https://example.org/');
+    await click('.primary');
+    assert.ok(await tab.evalJs('document.querySelector("canvas").width >= 720'));
+    await tab.setFieldValue('textarea', 'x'.repeat(513));
+    await click('.primary');
+    assert.ok(await tab.evalJs('document.querySelector("canvas").hidden'));
+  });
+  await run('stopwatch', async () => {
+    await click('.primary');
+    await tab.waitFor('document.querySelector("[role=timer]").textContent !== "00:00:00.00"');
+    await click('.link');
+    await click('.primary');
+    assert.equal(await tab.evalJs('document.querySelectorAll("#workspace li").length'), 1);
+    await click('button:last-child');
+    assert.equal(await tab.evalJs('document.querySelector("[role=timer]").textContent'), '00:00:00.00');
+  });
+  await run('countdown-timer', async () => {
+    await tab.setFieldValue('label:nth-child(2) input', '0');
+    await tab.setFieldValue('label:nth-child(3) input', '1');
+    await click('.primary');
+    await tab.waitFor('document.querySelector("#notice").textContent === "Time is up."', 4000, 'timer completion');
+    assert.equal(await tab.evalJs('document.querySelector("[role=timer]").textContent'), '00:00:00');
+  });
+}
+
 async function main() {
   if (!fs.existsSync(DIST_DIR)) {
     throw new Error('dist/ directory is missing. Run "node scripts/build.mjs" before browser verification.');
@@ -546,6 +598,8 @@ async function main() {
     console.log('1/8 Verifying HTTP MPA Hub, multi-shard #load-more, partitioned search, and category #load-more...');
     await mainTab.navigateTo(`${baseUrl}/`, 'http');
     const hubTotal = await mainTab.evalJs('document.querySelector(".total")?.textContent');
+    assert.equal(await mainTab.evalJs('document.querySelectorAll(".picks a").length'), 8);
+    assert.equal(await mainTab.evalJs('document.querySelectorAll(".topics a").length'), manifest.categories.length);
     assert.equal(hubTotal, String(allTools.length), `Hub must display ${allTools.length} tools`);
     const initialCardCount = await mainTab.evalJs('document.querySelectorAll("#groups article").length');
     assert.equal(initialCardCount, tier0Tools.length, `Hub cold load must render ${tier0Tools.length} Tier-0 SSR cards`);
@@ -605,6 +659,7 @@ async function main() {
         assert.equal(matchInfo.hidden, false, 'Hub #matches must open for unloaded high-rank search hit');
         assert.ok(matchInfo.text.includes(lastCatalogTool.name), `Hub #matches must show ${lastCatalogTool.name}`);
         assert.equal(matchInfo.hasLink, true, `Hub #matches must link to /tools/${lastCatalogTool.id}/`);
+        assert.ok(await mainTab.evalJs('document.querySelector(".empty").getClientRects().length === 0'));
         await mainTab.evalJs('document.querySelector("#reset-query").click()');
       });
 
@@ -903,6 +958,11 @@ async function main() {
     // 7. file:// local checkout: #/regex fallback, #/hash pure-JS SHA-256, and deep-link to final sub-shard tool
     console.log('7/8 Verifying file:// local checkout (#/regex, #/hash, and multi-shard deep-link)...');
     const fileIndexUrl = pathToFileURL(path.join(ROOT_DIR, 'index.html')).href;
+    await mainTab.navigateTo(fileIndexUrl, 'file');
+    await mainTab.evalJs('document.querySelector(".topics a").click()');
+    await mainTab.waitFor(`document.querySelectorAll('#groups article:not([hidden])').length === ${allTools.filter(t => t.category === 'Text').length}`,
+      8000, 'file category includes every text tool');
+    await mainTab.navigateTo('about:blank', 'file', 0);
     await mainTab.navigateTo(`${fileIndexUrl}#/regex`, 'file');
     await mainTab.waitFor('document.querySelectorAll(".regex-list li").length === 2', 5000, 'file:// #/regex bounded fallback matches');
     assert.match(await mainTab.evalJs('document.querySelector("#workspace").textContent'), /file:\/\/ safe mode/);
@@ -939,6 +999,8 @@ async function main() {
       );
       await mainTab.assertCleanState(`file:// deep-link #/${lastCatalogTool.id}`);
     }
+
+    await verifyUtilities(mainTab, baseUrl);
 
     // 8. Full concurrent 4-tab sweep across ALL catalog tools: HTTP MPA (360x800) + file://
     console.log(`8/8 Running full ${allTools.length}-tool sweep across ${CONCURRENT_TABS} concurrent CDP tabs (HTTP MPA 360x800 + file://)...`);

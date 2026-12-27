@@ -1,0 +1,15 @@
+{
+  "id": "name-picker",
+  "name": "Random name picker",
+  "category": "Text",
+  "icon": "list",
+  "description": "Pick a name from a list and optionally remove each winner before the next draw.",
+  "tags": "random name picker raffle winner draw choose list team",
+  "rank": 1047,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/text/name-picker/panel.js",
+  "route": "/tools/name-picker/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "stopwatch",
+  "name": "Stopwatch",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Measure elapsed time and record lap times and cumulative splits to the hundredth of a second.",
+  "tags": "stopwatch stop watch lap timer online running split clock",
+  "rank": 1045,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/time/stopwatch/panel.js",
+  "route": "/tools/stopwatch/",
+  "maxInputBytes": 128,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "countdown-timer",
+  "name": "Countdown timer",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Set a countdown in hours, minutes and seconds. Pause, resume or repeat it.",
+  "tags": "timer countdown online kitchen study pomodoro alarm seconds",
+  "rank": 1044,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/time/countdown-timer/panel.js",
+  "route": "/tools/countdown-timer/",
+  "maxInputBytes": 128,
+  "offline": true
+}

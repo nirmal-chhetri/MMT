@@ -1,5 +1,6 @@
 // Small line icons share a 24-unit grid. The controls provide their accessible names.
 const paths = {
+  qr: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4m-7-1v1m7-7v.1M6.5 6.5h.1m10.9 0h.1m-11 11h.1',
   back: 'M20 12H4m6-6-6 6 6 6',
   filter: 'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
   chevron: 'm6 9 6 6 6-6',

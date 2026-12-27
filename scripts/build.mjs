@@ -12,6 +12,7 @@ import { toolExample } from './lib/tool-examples.mjs';
 import {
   escapeXml,
   renderCategoryHtml,
+  renderHomeStart,
   renderHubHtml,
   renderToolHtml
 } from './lib/html-templates.mjs';
@@ -114,6 +115,12 @@ function copyDirFiltered(srcDir, destDir, predicate) {
 // Common next steps that a keyword match misses. Keep these in the same
 // category as the source so the "Related … tools" navigation stays accurate.
 const companion = {
+  'url-parser': 'qr-code',
+  'stopwatch-lap-math': 'stopwatch',
+  'countdown-days': 'countdown-timer',
+  percent: 'random-number',
+  'sample-random-lines': 'name-picker',
+  words: 'notepad',
   units: 'illuminance-converter',
   lorem: 'lorem-json',
   'nautical-miles-to-km': 'nautical-miles-to-miles',
@@ -228,7 +235,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   fs.rmSync(distDir, { recursive: true, force: true });
   fs.mkdirSync(distDir, { recursive: true });
 
-  for (const staticFile of ['styles.css', 'icons.js', 'app.js', 'workspace.js', 'images.js', 'mark.svg']) {
+  for (const staticFile of ['styles.css', 'home.css', 'home.js', 'icons.js', 'app.js', 'workspace.js', 'images.js', 'mark.svg']) {
     const src = path.join(rootDir, staticFile);
     if (fs.existsSync(src)) {
       copyFileEnsuringDir(src, path.join(distDir, staticFile));
@@ -246,6 +253,11 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   // 3. Emit Hub (Tier-0 SSR cap to protect 100 KiB cold-load budget), Category, and Tool MPA HTML pages
   const tools = records.map(r => r.meta);
   const hubTier0Tools = tools.filter(t => t.tier === 0);
+  const offlinePath = path.join(rootDir, 'index.html');
+  const offline = fs.readFileSync(offlinePath, 'utf8');
+  const updated = offline.replace(/<!-- home:start -->[\s\S]*?<!-- home:end -->/,
+    () => '<!-- home:start -->\n' + renderHomeStart(tools, true) + '\n<!-- home:end -->');
+  if (updated !== offline) writeFileEnsuringDir(offlinePath, updated);
   const pickRelated = relatedTools(tools);
   // Category pages already contain the first 40 cards. Avoid shipping the
   // homepage's unrelated tools and use that space for a complete HTML index.
@@ -255,9 +267,15 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   };
   writeFileEnsuringDir(path.join(distDir, 'shards', 'categories.js'),
     'window.MMT_CATALOG = ' + JSON.stringify(categoryIndex) + ';\n');
+  // Reuse the 50 server-rendered cards instead of shipping their contents twice.
+  const homeIndex = { ...categoryIndex, totalTools: tools.length,
+    tags: Object.fromEntries(hubTier0Tools.map(t => [t.id, t.tags])) };
+  writeFileEnsuringDir(path.join(distDir, 'shards', 'home.js'),
+    'window.MMT_CATALOG = ' + JSON.stringify(homeIndex) + ';\n');
   writeFileEnsuringDir(
     path.join(distDir, 'index.html'),
     renderHubHtml({
+      catalog: tools,
       tools: hubTier0Tools,
       totalTools: tools.length,
       googleVerification: process.env.MMT_GOOGLE_SITE_VERIFICATION,

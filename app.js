@@ -9,7 +9,6 @@ CAT.push(o);TM.set(o.id,o);return o;
 }
 for(const t of(RC.tuples||[]))addT(t);
 const TOT=Math.max(RC.totalTools||0,CAT.length);
-if(M&&!PT&&!PC){const m=/^#\/([a-z0-9-]{2,48})$/.exec(location.hash);if(m&&(TM.has(m[1])||AM[m[1]]))location.replace(B+'/tools/'+m[1]+'/');}
 const Q=$('#query'),FL=$('#filters'),GR=$('#groups'),DR=$('#directory'),ED=$('#editor'),PN=$('#pin'),EM=$('.empty'),RS=$('#reset'),TH=$('#theme'),EX=$('#explore'),FV=$('#favorites'),DL=$('dialog'),WS=$('#workspace'),NT=$('#notice'),MT=$('#matches'),LM=$('#load-more');
 let AT=null,CL=null,DQ='',OF=false,NV=0,LC=null,SR=null,SQ=null,SB=null,CTOT=0;
 const pf=k=>{try{return localStorage.getItem('mmt.'+k);}catch{return null;}};
@@ -97,7 +96,7 @@ for(const a of ex){
 const m=/\/tools\/([a-z0-9-]+)\/?$/.exec(a.querySelector('.open-tool')?.getAttribute('href')||'');
 if(!m)continue;
 let t=TM.get(m[1]);
-if(!t){const nm=a.querySelector('strong')?.textContent||m[1],ds=a.querySelector('.description')?.textContent||'';t={id:m[1],name:nm,category:PC||a.closest('section')?.querySelector('h2')?.textContent.trim()||'',icon:'code',description:ds,tags:'',rank:CAT.length+1,keywords:(m[1]+' '+nm+' '+PC+' '+ds).toLowerCase()};CAT.push(t);TM.set(t.id,t);}
+if(!t)t=addT([m[1],a.querySelector('strong')?.textContent||m[1],0,0,a.querySelector('.description')?.textContent,RC.tags?.[m[1]]],[PC||a.closest('section')?.querySelector('h2')?.textContent.trim()],['code']);
 t.row=a;const b=a.querySelector('.save');if(b)favBtn(b,t);else a.append(saveBtn(t));
 }
 syncMore();return;
@@ -141,7 +140,7 @@ const p=new Promise((r,j)=>{const s=mk('script');s.src=src;s.onload=r;s.onerror=
 SC.set(src,p);return p;
 }
 const loadIdx=()=>SR?Promise.resolve(SR):SQ||(SQ=(W.MMT_SEARCH_INDEX?Promise.resolve():loadJs(B+'/shards/search-index.js')).then(()=>{const n=W.MMT_SEARCH_INDEX?.next;return n?.length?Promise.all(n.map(p=>loadJs(rel(p)))):0;}).then(parseIdx).catch(()=>(SQ=null)));
-const primeIdx=()=>loadIdx().then(()=>{if(Q?.value.trim())srch();});
+const primeIdx=()=>loadIdx().then(idx=>{if(idx&&Q?.value.trim())srch();});
 function score(e,q,ts){
 const nl=e.name.toLowerCase(),cl=e.category.toLowerCase(),tl=e.tags.toLowerCase();
 let s=100/Math.log2((e.rank||1)+1);
@@ -154,8 +153,9 @@ const dropCss=()=>{for(const e of D.querySelectorAll('link[data-mmt-tool-css]'))
 async function loadAssets(id,sig){
 const a=AM[id];if(!a)return null;
 const[cd,tp,fl='',wr=null]=a,dir=B+'/tools/'+cd+'/'+id;
-if(cd==='pdf'||fl.includes('s')){const l=mk('link');l.rel='stylesheet';l.href=(cd==='pdf'?B+'/pdf':dir)+'/panel.css';l.dataset.mmtToolCss=id;D.head.append(l);}
+if(cd==='pdf'||/[su]/.test(fl)){const l=mk('link');l.rel='stylesheet';l.href=fl.includes('u')?B+'/tools/utilities.css':(cd==='pdf'?B+'/pdf':dir)+'/panel.css';l.dataset.mmtToolCss=id;D.head.append(l);}
 const d=[];
+if(fl.includes('u')&&!MM.utilities)d.push(loadJs(B+'/tools/utilities.js'));
 if(cd==='pdf')d.push(loadJs(B+'/pdf/panel.js'));
 if(fl.includes('i')&&!MM.imageLib)d.push(loadJs(B+'/images.js'));
 if(fl.includes('c')&&!MM.cores?.[id])d.push(loadJs(dir+'/core.js'));
@@ -204,18 +204,19 @@ if(!Q)return;if($('#reset-query'))$('#reset-query').hidden=!Q.value;if($('kbd'))
 Q.placeholder=OF&&!AT?'Search favorites…':'Search tools…';if(MT)MT.hidden=true;
 if(!AT){DQ=Q.value;filt();}
 const raw=Q.value.trim();if(!MT||!raw)return;
-if(!AT&&!PC&&!SR&&PS.length){primeIdx();return;}
-const q=raw.toLowerCase(),ts=q.split(/\s+/),src=(AT||PC)?(SR||CAT):(SR||[]).filter(i=>!TM.has(i.id));
-const list=src.filter(i=>mq(i,ts)).sort((a,b)=>score(b,q,ts)-score(a,q,ts)||(a.rank||1)-(b.rank||1)).slice(0,20);
+if(!AT&&!PC&&!SR&&PS.length&&!SQ){primeIdx();return;}
+const q=raw.toLowerCase(),ts=q.split(/\s+/),src=SR||CAT;
+const list=src.filter(i=>mq(i,ts)&&(AT||PC||((!OF||SV.has(i.id))&&(!FL?.selectedIndex||FL.value===i.category)))).sort((a,b)=>score(b,q,ts)-score(a,q,ts)||(a.rank||1)-(b.rank||1));
+if(!AT&&MM.results)return MM.results(list);
 if(!AT&&!PC&&!list.length)return;
 MT.replaceChildren();
-for(const i of list){const a=mk('a');a.href=href(i.id);a.append(icon(i.icon),i.name);a.onclick=()=>{if(!M)clrQ();};MT.append(a);}
+for(const i of list.slice(0,20)){const a=mk('a');a.href=href(i.id);a.append(icon(i.icon),i.name);a.onclick=()=>{if(!M)clrQ();};MT.append(a);}
 if(!MT.childElementCount)MT.textContent='No matching tools';MT.hidden=false;
 }
 function clrQ(){if(!Q)return;Q.value='';srch();Q.focus();}
 addIcons(D);
 on($('.skip'),'click',e=>{e.preventDefault();$('#main')?.focus();});
-if(Q){Q.oninput=srch;Q.onfocus=()=>{primeIdx();srch();};on(Q.closest('.search'),'focusout',e=>{if(!e.currentTarget.contains(e.relatedTarget)&&MT)MT.hidden=true;});}
+if(Q){Q.oninput=srch;Q.onfocus=()=>{primeIdx();srch();};on(Q.closest('.search'),'focusout',e=>{if((AT||!MM.results)&&!e.currentTarget.contains(e.relatedTarget)&&MT)MT.hidden=true;});}
 if($('kbd')&&/Mac|iPad|iPhone/.test(navigator.platform))$('kbd').textContent='⌘ K';
 on($('#reset-query'),'click',clrQ);
 on(D,'keydown',e=>{
@@ -232,7 +233,7 @@ if(i!==-1){e.preventDefault();if(e.key==='ArrowDown')l[(i+1)%l.length].focus();e
 }
 }
 if(e.target!==Q||!Q?.value.trim())return;
-const f=AT?MT?.querySelector('a'):(GR?.querySelector('article:not([hidden]) a')||MT?.querySelector('a'));
+const f=(!MT?.hidden&&MT?.querySelector('a'))||GR?.querySelector('article:not([hidden]) a');
 if(e.key==='Enter')f?.click();
 if(e.key==='ArrowDown'&&f){e.preventDefault();f.focus();}
 });
@@ -248,7 +249,7 @@ const a=AM[PT],tp=a?.[1]||R.dataset.template||(typeof toolPanels!=='undefined'&&
 AT=t;favBtn(PN,t);mount(t,tp,a?.[3]||R.dataset.worker||null);focusT($('#tool-title'));
 }else{
 buildDir();
-if(FL)FL.onchange=async()=>{if(M&&(PC||FL.value==='PDF')){location.href=FL.selectedIndex===0?B+'/':B+'/categories/'+slug(FL.value)+'/';return;}if(FL.value==='PDF')try{await pdfShards();}catch{if(EM)EM.hidden=false;}filt();};
+if(FL)FL.onchange=()=>{if(M){location.href=FL.selectedIndex===0?B+'/':B+'/categories/'+slug(FL.value)+'/';return;}filt();};
 on(EX,'click',()=>showCol(false));on(FV,'click',()=>showCol(true));
 on(RS,'click',()=>{showCol(OF&&SV.size>0&&Boolean(Q?.value.trim()));Q?.focus();});
 if(M)filt();else{on(W,'hashchange',nav);nav();}

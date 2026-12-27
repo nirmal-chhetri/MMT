@@ -2,6 +2,20 @@
 
 MMT publishes a static directory, one page per category and one per tool. The root checkout is for offline use. Deploy **dist/** for search engines. Do not use a hash URL such as `index.html#/json` as a public canonical.
 
+## Maintaining the directory
+
+The home page has three sections. Popular tools is an editorial selection. Categories lists every collection with its current count. All tools supports search, favorites and browsing in batches. Catalog rank controls loading order. MMT does not collect visitor-level usage data.
+
+The layout draws on [RapidTables](https://www.rapidtables.com/) for task shortcuts and category browsing, [iLovePDF](https://www.ilovepdf.com/) for concise action descriptions and [PDF24](https://tools.pdf24.org/en/) for direct links to individual tools. [RapidSearch](https://rapidsearch.io/tools/), [Online Stopwatch](https://www.online-stopwatch.com/) and [RANDOM.ORG](https://www.random.org/) helped identify recurring tasks missing from MMT. These are qualitative observations, not a search-volume study.
+
+1. Review the top queries and landing pages in Search Console when traffic data becomes available. Look for common tasks with weak results or a missing feature. Prioritize durable, distinct tasks that can run locally.
+2. Edit `popular` in `scripts/lib/html-templates.mjs` to change the eight choices. Keep descriptions specific. Update a tool's existing page when multiple phrases describe the same task. Follow Google's guidance on [useful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) and [descriptive titles](https://developers.google.com/search/docs/appearance/title-link).
+3. Add a worked example in `scripts/lib/tool-examples.mjs`. The SEO test requires an example on every featured tool and every initial directory card. Verify each example with synthetic data. Keep the route stable when improving wording.
+4. Run the build below. The same renderer generates the hosted page and the section between the home markers in `index.html`. Commit that file with the manifest and shards. Hosted cards reuse their server-rendered metadata. The checkout keeps the full first batch for offline use.
+5. Verify search for a late entry such as **Online notepad** before loading extra batches. Check a category and a favorite on both the hosted page and the offline checkout. Run `node scripts/verify-browser.mjs` for the full browser sweep.
+
+Each hosted category links to its entire catalog using [crawlable HTML links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable), even when the interactive list loads more cards on demand. Search engines can discover these pages without running search or clicking a button.
+
 ## Build for a verified domain
 
 Set **MMT_PUBLIC_URL** to the final HTTPS origin in the production hosting environment. Use a domain you control. The example below uses a reserved domain that must be replaced before deployment.

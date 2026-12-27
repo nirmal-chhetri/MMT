@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "totalTools": 1042,
+  "totalTools": 1048,
   "categories": [
     "Text",
     "Developer",
@@ -101,7 +101,7 @@
       "tier": 3,
       "rankRange": [
         601,
-        1042
+        1048
       ],
       "path": "./shards/tier-3-1.js",
       "maxBytes": 65536,
@@ -129,7 +129,7 @@
           "shardId": "3-3",
           "rankRange": [
             961,
-            1042
+            1048
           ],
           "path": "./shards/tier-3-3.js",
           "maxBytes": 65536
@@ -15776,6 +15776,96 @@
       "module": "./tools/pdf/pdf-runs/panel.js",
       "route": "/tools/pdf-runs/",
       "maxInputBytes": 26214400,
+      "offline": true
+    },
+    {
+      "id": "qr-code",
+      "name": "QR code generator",
+      "category": "Data & Web",
+      "icon": "grid",
+      "description": "Turn a link or plain text into a scannable QR code and download it as a PNG.",
+      "tags": "qr code maker url link generator image barcode png",
+      "rank": 1043,
+      "tier": 3,
+      "template": "custom",
+      "module": "./tools/data/qr-code/panel.js",
+      "route": "/tools/qr-code/",
+      "maxInputBytes": 512,
+      "offline": true
+    },
+    {
+      "id": "countdown-timer",
+      "name": "Countdown timer",
+      "category": "Time & Date",
+      "icon": "clock",
+      "description": "Set a countdown in hours, minutes and seconds. Pause, resume or repeat it.",
+      "tags": "timer countdown online kitchen study pomodoro alarm seconds",
+      "rank": 1044,
+      "tier": 3,
+      "template": "custom",
+      "module": "./tools/time/countdown-timer/panel.js",
+      "route": "/tools/countdown-timer/",
+      "maxInputBytes": 128,
+      "offline": true
+    },
+    {
+      "id": "stopwatch",
+      "name": "Stopwatch",
+      "category": "Time & Date",
+      "icon": "clock",
+      "description": "Measure elapsed time and record lap times and cumulative splits to the hundredth of a second.",
+      "tags": "stopwatch stop watch lap timer online running split clock",
+      "rank": 1045,
+      "tier": 3,
+      "template": "custom",
+      "module": "./tools/time/stopwatch/panel.js",
+      "route": "/tools/stopwatch/",
+      "maxInputBytes": 128,
+      "offline": true
+    },
+    {
+      "id": "random-number",
+      "name": "Random number generator",
+      "category": "Calculators",
+      "icon": "hash",
+      "description": "Draw a random whole number between two inclusive limits, including negative numbers.",
+      "tags": "rng random integer number generator range dice rolls",
+      "rank": 1046,
+      "tier": 3,
+      "template": "custom",
+      "module": "./tools/calculators/random-number/panel.js",
+      "route": "/tools/random-number/",
+      "maxInputBytes": 128,
+      "offline": true
+    },
+    {
+      "id": "name-picker",
+      "name": "Random name picker",
+      "category": "Text",
+      "icon": "list",
+      "description": "Pick a name from a list and optionally remove each winner before the next draw.",
+      "tags": "random name picker raffle winner draw choose list team",
+      "rank": 1047,
+      "tier": 3,
+      "template": "custom",
+      "module": "./tools/text/name-picker/panel.js",
+      "route": "/tools/name-picker/",
+      "maxInputBytes": 100000,
+      "offline": true
+    },
+    {
+      "id": "notepad",
+      "name": "Online notepad",
+      "category": "Text",
+      "icon": "type",
+      "description": "Write plain text, check the word count and save a UTF-8 text file on your device.",
+      "tags": "notepad notes scratchpad memo text editor write txt draft pad",
+      "rank": 1048,
+      "tier": 3,
+      "template": "custom",
+      "module": "./tools/text/notepad/panel.js",
+      "route": "/tools/notepad/",
+      "maxInputBytes": 400000,
       "offline": true
     }
   ]
