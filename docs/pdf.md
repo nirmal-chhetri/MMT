@@ -1,6 +1,6 @@
 # PDF tools
 
-Open [index.html](../index.html) from a complete checkout, choose **PDF** under **All categories**, then open a tool. On a hosted build, go to `/categories/pdf/`. The hosted page needs to load its assets once when opened. Wait for **Ready offline** before disconnecting. Use the local checkout to switch tools or restart a worker without a connection.
+Open [index.html](../index.html) from a complete checkout, choose **PDF** under **Categories**, then open a tool. On a hosted build, go to `/categories/pdf/`. The hosted page needs to load its assets once when opened. Wait for **Ready offline** before disconnecting. Use the local checkout to switch tools or restart a worker without a connection.
 
 ## Try a round trip
 
@@ -19,7 +19,13 @@ Open [index.html](../index.html) from a complete checkout, choose **PDF** under 
 | Create | Images to PDF, blank or patterned paper, text to PDF |
 | Render | Single-page viewer, contact sheet, PDF to images, compress, grayscale |
 | Read | PDF to text, search text, list links, export bookmarks, export comments, compare text, export text positions |
-| Properties and forms | Information, edit metadata, flatten forms, export form data, fill forms |
+| Properties and forms | Information, edit or remove metadata, flatten forms, export form data, fill forms, create forms, add fields, bookmarks and viewer settings |
+| Edit and rebuild | Add headers, footers, annotations and visible signatures, combine edits, repair readable files, cover regions on rasterized pages |
+| Prepare for print | Tile a poster, straighten a scan, adjust or invert colors, rasterize pages |
+| Create documents | Camera scans, cards, applications and simple invoices |
+| Import text | DOCX, XLSX, PPTX, OpenDocument, HTML, Markdown, EPUB, RTF and EML |
+| Export text | Extractive summary with page references, Word, Excel, ODT, ODS, RTF, EPUB, HTML and Markdown |
+| Export graphics | Extract supported embedded images, export TIFF or raster-backed SVG, make picture slides for PowerPoint or ODP |
 
 Pages are numbered from 1. A blank optional range means all pages. Ranges can run backward. For example, `4-2,6` selects 4, 3, 2, then 6. Operations that modify pages in place apply once per selected page. Reorder and extract allow duplicate pages. Move files with the up and down arrows before merging. Multiple exported images and split PDFs download in a ZIP.
 
@@ -28,8 +34,10 @@ Pages are numbered from 1. A blank optional range means all pages. Ranges can ru
 - Files stay in memory on your device. The tools don't send data, visit embedded links or save files to browser storage. Clear the panel to release download links. Close the tool to stop the worker.
 - Use unencrypted files. The input limit is 25 MiB and up to 50 files. Editing supports 250 source pages total. Reading supports up to 250 pages per document. Rendered pages are limited to 12 megapixels each. Export caps are 64 MiB per file and 60 MiB of entries per ZIP. Jobs time out after 60 seconds. Use fewer pages or lower resolution on smaller devices.
 - Keep the source file. Rebuilding a document can affect forms, bookmarks, annotations, accessibility tags and signatures. Cropping and splitting spreads only change what is visible. Editing properties can leave other metadata intact. **These tools do not securely redact or sanitize documents.**
+- The redaction tool paints over specified rectangles on rendered pages and creates a new image-only PDF. Check the region and page number, including rotated pages. Review the entire result before sharing. A typed signature is a visible mark. It provides no proof of identity.
+- Text import drops formatting. Spreadsheets use cached values, email import uses selected headers and one readable body, and summaries rank existing sentences by recurring words. RTF and EML inputs are limited to 4 MB. Check page order and special characters in all exported files.
 - Compression and grayscale create image-only PDFs. Check quality and size before using a copy. Compression can increase the size of a text document. Image-based scans require OCR for text extraction. Search and comparison only inspect selectable text.
-- Print layouts and spread splitting require unrotated input pages. Stamps and margins use the underlying page coordinates. Built-in text fonts cover Western European characters. Standard PDF forms are supported, with no XFA or signing workflow. Rendering uses local system fonts where needed. Check unusual fonts and image formats in the preview.
+- Print layouts and spread splitting require unrotated input pages. Stamps and margins use the underlying page coordinates. Built-in text fonts cover Western European characters. Standard PDF forms are supported, with no XFA or certificate signing workflow. Rendering uses local system fonts where needed. Check unusual fonts and image formats in the preview.
 
 ## Maintaining the workers
 

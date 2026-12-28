@@ -17,10 +17,12 @@ for (const engine of ['edit', 'render']) {
   });
   // A file: URL cannot directly start a Worker in Chromium. Expose the
   // inert function only in that case, so the panel can build a local Blob.
+  // Preserve the byte before the PDF cross-reference line ending without trailing source whitespace.
+  const source = result.outputFiles[0].text.replace(/\x60 \n/g, '\x60\\x20\n');
   const code = '(function (run) {\n' +
     '  if (typeof document === "undefined") run();\n' +
     '  else window.MMT.pdfWorkers.' + engine + ' = run;\n' +
-    '})(function () {\n' + result.outputFiles[0].text + '});\n';
+    '})(function () {\n' + source + '});\n';
   fs.writeFileSync('pdf/' + engine + '.worker.js', code);
 }
 

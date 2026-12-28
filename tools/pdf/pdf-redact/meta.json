@@ -1,0 +1,15 @@
+{
+  "id": "pdf-redact",
+  "name": "Redact PDF regions",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Replace selected rectangles with black pixels and rebuild all pages as images. Review the output before sharing.",
+  "tags": "pdf redact blackout mask erase pixels",
+  "rank": 1063,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-redact/panel.js",
+  "route": "/tools/pdf-redact/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

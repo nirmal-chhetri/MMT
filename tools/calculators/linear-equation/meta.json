@@ -1,0 +1,15 @@
+{
+  "id": "linear-equation",
+  "name": "Linear equation solver",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Solve ax + b = cx + d and identify inconsistent or equivalent equations.",
+  "tags": "algebra linear equation x solve",
+  "rank": 1083,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/math.js",
+  "route": "/tools/linear-equation/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

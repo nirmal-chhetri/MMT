@@ -1,0 +1,15 @@
+{
+  "id": "camera",
+  "name": "Camera and webcam test",
+  "category": "Images",
+  "icon": "image",
+  "description": "Preview your camera, switch to mirror or magnifier mode and save a still image as PNG.",
+  "tags": "webcam test camera online mirror magnifier zoom photo picture snapshot",
+  "rank": 1109,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/capture.js",
+  "route": "/tools/camera/",
+  "maxInputBytes": 67108864,
+  "offline": true
+}

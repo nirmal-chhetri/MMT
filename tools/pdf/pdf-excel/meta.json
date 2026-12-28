@@ -1,0 +1,15 @@
+{
+  "id": "pdf-excel",
+  "name": "PDF to Excel",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Separate selectable text rows into cells at tabs or multiple spaces and save a new XLSX workbook.",
+  "tags": "pdf to xlsx excel spreadsheet table",
+  "rank": 1053,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-excel/panel.js",
+  "route": "/tools/pdf-excel/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

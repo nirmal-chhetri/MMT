@@ -1,0 +1,15 @@
+{
+  "id": "scoreboard",
+  "name": "Scoreboard",
+  "category": "Data & Web",
+  "icon": "list",
+  "description": "Track two teams and start or pause an elapsed game clock.",
+  "tags": "basketball soccer scores game clock timer teams",
+  "rank": 1106,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/daily.js",
+  "route": "/tools/scoreboard/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

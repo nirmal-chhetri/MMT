@@ -1,0 +1,15 @@
+{
+  "id": "text-speech",
+  "name": "Text to speech",
+  "category": "Text",
+  "icon": "type",
+  "description": "Read a passage aloud with an installed local voice when supported by your device.",
+  "tags": "voice reader tts speech speak listen text",
+  "rank": 1118,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/speech.js",
+  "route": "/tools/text-speech/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

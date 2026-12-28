@@ -1,0 +1,15 @@
+{
+  "id": "pdf-bookmark",
+  "name": "Add PDF bookmarks",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Create a new outline with a page number and a title on each line. Replaces the previous outline.",
+  "tags": "pdf add bookmark outline contents",
+  "rank": 1066,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-bookmark/panel.js",
+  "route": "/tools/pdf-bookmark/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

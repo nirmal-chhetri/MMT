@@ -1,0 +1,15 @@
+{
+  "id": "pdf-application",
+  "name": "PDF job application",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Create a cover letter and append a résumé and supporting PDFs in the order you choose.",
+  "tags": "pdf application job resume cover letter create",
+  "rank": 1145,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-application/panel.js",
+  "route": "/tools/pdf-application/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

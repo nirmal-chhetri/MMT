@@ -1,0 +1,15 @@
+{
+  "id": "pdf-form",
+  "name": "Create a PDF form",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Create a fillable PDF from one field label per line. Start a line with [] for a checkbox.",
+  "tags": "pdf blank fillable form builder checkbox",
+  "rank": 1073,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-form/panel.js",
+  "route": "/tools/pdf-form/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

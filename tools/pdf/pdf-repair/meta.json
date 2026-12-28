@@ -1,0 +1,15 @@
+{
+  "id": "pdf-repair",
+  "name": "Repair PDF structure",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Try rebuilding a readable PDF with a fresh cross-reference table. Unrecoverable pages cannot be restored.",
+  "tags": "pdf repair rewrite xref damaged",
+  "rank": 1068,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-repair/panel.js",
+  "route": "/tools/pdf-repair/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

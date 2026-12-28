@@ -1,0 +1,15 @@
+{
+  "id": "mixed-units",
+  "name": "Feet and inches or pounds and ounces",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert height and weight to and from two-part measurements.",
+  "tags": "feet inches cm meters yards miles height pounds ounces kg stones weight",
+  "rank": 1096,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/conversion.js",
+  "route": "/tools/mixed-units/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

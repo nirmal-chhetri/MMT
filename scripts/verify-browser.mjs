@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import zlib from 'node:zlib';
 import { categoryToSlug, isMainModule } from './lib/manifest.mjs';
 import { startDistServer } from './lib/static-server.mjs';
+import { CATEGORY_SSR_CAP } from './lib/html-templates.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
@@ -722,10 +723,10 @@ async function main() {
         assert.ok(!afterFav.favs.split(',').includes(sampleTier1.id));
       });
 
-      // Category MPA #load-more cap verification on /categories/converters/ (and all large categories > 40 tools)
+      // Verify loading beyond the initial server-rendered category cards.
       const largeCatEntries = manifest.categories
         .map(cat => ({ cat, slug: categoryToSlug(cat), tools: allTools.filter(t => t.category === cat) }))
-        .filter(entry => entry.tools.length > 40);
+        .filter(entry => entry.tools.length > CATEGORY_SSR_CAP);
       // Always test converters + up to 2 other large categories for speed & thoroughness
       const catsToVerify = [
         ...largeCatEntries.filter(e => e.slug === 'converters'),
@@ -745,7 +746,7 @@ async function main() {
           total: document.querySelector('.total')?.textContent,
           loadMoreVisible: Boolean(document.querySelector('#load-more') && !document.querySelector('#load-more').hidden)
         })`);
-        assert.equal(catInitial.cards, 40, `/categories/${largeCatEntry.slug}/ must cap SSR cards at 40`);
+        assert.equal(catInitial.cards, CATEGORY_SSR_CAP, 'Unexpected initial category card count');
         assert.equal(catInitial.total, String(largeCatEntry.tools.length));
         assert.equal(catInitial.loadMoreVisible, true);
 

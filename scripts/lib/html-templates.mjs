@@ -2,7 +2,7 @@ import { CATEGORIES, categoryToSlug } from './manifest.mjs';
 
 const GITHUB_URL = 'https://github.com/nirmal-chhetri/MMT';
 const SUGGEST_URL = 'https://github.com/nirmal-chhetri/MMT/issues/new';
-export const CATEGORY_SSR_CAP = 40;
+export const CATEGORY_SSR_CAP = 32;
 
 const collections = {
   text: ['Text tools', 'Write notes, count words, change case, pick a name or compare text.'],
@@ -96,7 +96,7 @@ function renderFooter(sponsorUrl) {
 }
 
 function renderDialog(sponsorUrl) {
-  return `<dialog aria-labelledby="privacy-title"><div class="row"><h2 id="privacy-title">Runs locally</h2><button id="close" class="icon-button" aria-label="Close"><i data-icon="close"></i></button></div><p>MMT processes your input in this tab. Once the page has loaded, every tool works offline. We use no trackers or remote processing services.</p><p>Closing a tool clears its working data. Copies and downloads stay where you save them. Your browser can remember favorite tool names, theme and layout on this device.</p><p>GitHub links open an external site only when you follow them. <a class="link" target="_blank" rel="noopener" href="${escapeHtml(sponsorUrl)}">Support MMT</a></p></dialog>`;
+  return `<dialog aria-labelledby="privacy-title"><div class="row"><h2 id="privacy-title">Runs locally</h2><button id="close" class="icon-button" aria-label="Close"><i data-icon="close"></i></button></div><p>MMT processes files and text in this tab without uploads or trackers. Camera, microphone, screen and location tools start only on request. Device support varies. Your browser may use network location services.</p><p>Closing a tool clears its working data. Copies and downloads stay where you save them. Your browser can remember favorite tool names, theme and layout on this device.</p><p>GitHub links open an external site only when you follow them. <a class="link" target="_blank" rel="noopener" href="${escapeHtml(sponsorUrl)}">Support MMT</a></p></dialog>`;
 }
 
 const TOOL_ROW_TEMPLATE = `<template id="tool-row"><article><a class="open-tool"><span><strong></strong><span class="description"></span></span></a><button class="save icon-button"><i data-icon="star"></i></button></article></template>`;
@@ -379,20 +379,26 @@ export function renderToolHtml({
     styles.push('<link rel="stylesheet" href="../../pdf/panel.css">');
     scripts.push('<script defer src="../../pdf/panel.js"></script>');
   }
-  if (record.flags.includes('i')) {
+  const flags = record.flags.split(':')[0];
+  if (flags.includes('i') || record.suite === 'pictures') {
+    scripts.push('<script defer src="../../tools/image-size.js"></script>');
+  }
+  if (flags.includes('i')) {
     scripts.push('<script defer src="../../images.js"></script>');
   }
-  if (record.flags.includes('u')) {
+  if (flags.includes('u')) {
     styles.push('<link rel="stylesheet" href="../../tools/utilities.css">');
     scripts.push('<script defer src="../../tools/utilities.js"></script>');
   }
   if (record.hasCore) {
     scripts.push(`<script defer src="../../tools/${record.catDir}/${tool.id}/core.js"></script>`);
   }
-  if (record.flags.includes('w')) {
+  if (flags.includes('w')) {
     scripts.push('<script defer src="../../workspace.js"></script>');
   }
-  if (record.hasPanel) {
+  if (record.suite) {
+    scripts.push(`<script defer src="../../tools/suites/${record.suite}.js"></script>`);
+  } else if (record.hasPanel) {
     scripts.push(`<script defer src="../../tools/${record.catDir}/${tool.id}/panel.js"></script>`);
   }
   scripts.push('<script defer src="../../app.js"></script>');

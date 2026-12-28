@@ -1,0 +1,15 @@
+{
+  "id": "electric-potential",
+  "name": "Charge, energy and voltage",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Relate charge in coulombs or elementary charges, voltage and energy in joules or electronvolts.",
+  "tags": "eV volts joules coulomb electric potential charge voltage electronvolt",
+  "rank": 1093,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/conversion.js",
+  "route": "/tools/electric-potential/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

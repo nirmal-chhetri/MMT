@@ -1,0 +1,15 @@
+{
+  "id": "chart-maker",
+  "name": "Chart maker",
+  "category": "Data & Web",
+  "icon": "table",
+  "description": "Create bar, line, pie, scatter and table charts from rows of values. Save a PNG.",
+  "tags": "chart online graph maker bar line pie XY scatter plot table chart data graphs",
+  "rank": 1108,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/charts.js",
+  "route": "/tools/chart-maker/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

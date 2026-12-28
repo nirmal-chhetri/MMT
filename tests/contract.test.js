@@ -175,7 +175,9 @@ test('csp-policy.json parses cleanly and enforces zero-network and anti-framing 
   assert.deepEqual(httpDoc['Content-Security-Policy'].directives['worker-src'], ["'self'"]);
   assert.equal(httpDoc['Referrer-Policy'], 'no-referrer');
   assert.equal(httpDoc['X-Content-Type-Options'], 'nosniff');
-  assert.ok(typeof httpDoc['Permissions-Policy'] === 'string' && httpDoc['Permissions-Policy'].includes('camera=()'));
+  for (const rule of ['camera=(self)', 'microphone=(self)', 'display-capture=(self)', 'geolocation=(self)', 'payment=()', 'usb=()']) {
+    assert.ok(httpDoc['Permissions-Policy'].split(', ').includes(rule));
+  }
 
   const serialize = directives => Object.entries(directives)
     .map(([k, vals]) => `${k} ${vals.join(' ')}`)
@@ -454,7 +456,8 @@ test('internal Markdown links and anchor fragments across root and docs/*.md res
   }
 });
 
-test('live catalog/manifest.json conforms to catalog-manifest.schema.json for all published tools', () => {
+test('live catalog/manifest.json conforms to catalog-manifest.schema.json for all published tools', async () => {
+  const { categoryToSlug } = await import('../scripts/lib/manifest.mjs');
   const schema = JSON.parse(fs.readFileSync(MANIFEST_SCHEMA_PATH, 'utf8'));
   const manifestPath = path.join(ROOT_DIR, 'catalog', 'manifest.json');
   assert.ok(fs.existsSync(manifestPath), 'catalog/manifest.json must exist');
@@ -506,7 +509,7 @@ test('live catalog/manifest.json conforms to catalog-manifest.schema.json for al
       assert.ok(fs.existsSync(workerPath), `missing worker on disk for ${tool.id}: ${tool.worker}`);
     }
 
-    const metaOnDisk = JSON.parse(fs.readFileSync(path.join(path.dirname(modulePath), 'meta.json'), 'utf8'));
+    const metaOnDisk = JSON.parse(fs.readFileSync(path.join(ROOT_DIR,'tools',categoryToSlug(tool.category),tool.id,'meta.json'), 'utf8'));
     assert.deepEqual(tool, metaOnDisk, `manifest entry for ${tool.id} must match meta.json`);
   }
 });
@@ -622,7 +625,9 @@ test('live shards/tier-0.js and shards/search-index.js evaluate in node:vm and s
 
       const entry = collectedAssets[tool.id];
       assert.ok(Array.isArray(entry) && entry.length === 4, `Tier ${tierDesc.tier} assets entry invalid for ${tool.id}`);
-      const [catDir, template, flags, workerPath] = entry;
+      const [catDir, template, assetFlags, workerPath] = entry;
+      const [flags, suite] = assetFlags.split(':');
+      if (suite) assert.equal(tool.module, './tools/suites/' + suite + '.js');
       assert.equal(template, tool.template);
       assert.equal(workerPath ?? undefined, tool.worker);
       const toolDir = path.join(ROOT_DIR, 'tools', catDir, tool.id);

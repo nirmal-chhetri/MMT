@@ -1,0 +1,15 @@
+{
+  "id": "html-table",
+  "name": "HTML table generator",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Create an accessible table from tab-separated rows, with a caption and column headings.",
+  "tags": "table html code generator tsv web spreadsheet",
+  "rank": 1138,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/markup.js",
+  "route": "/tools/html-table/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

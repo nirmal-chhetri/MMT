@@ -1,0 +1,15 @@
+{
+  "id": "convolution",
+  "name": "Discrete convolution calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate the full linear convolution of two finite numeric sequences.",
+  "tags": "signal convolution array discrete sequences",
+  "rank": 1085,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/math.js",
+  "route": "/tools/convolution/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

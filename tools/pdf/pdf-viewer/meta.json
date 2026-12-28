@@ -1,0 +1,15 @@
+{
+  "id": "pdf-viewer",
+  "name": "PDF viewer preferences",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Set the default page layout and opening panel in compatible PDF readers.",
+  "tags": "pdf preferences view bookmarks layout",
+  "rank": 1065,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-viewer/panel.js",
+  "route": "/tools/pdf-viewer/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "pdf-from-eml",
+  "name": "Email to PDF",
+  "category": "PDF",
+  "icon": "type",
+  "description": "Save the headers and readable body of a local EML email as a PDF. Attachments and remote images are omitted.",
+  "tags": "email to pdf eml message print mail export",
+  "rank": 1151,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-from-eml/panel.js",
+  "route": "/tools/pdf-from-eml/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

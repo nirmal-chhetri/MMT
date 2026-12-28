@@ -1,0 +1,15 @@
+{
+  "id": "pdf-sign",
+  "name": "Sign PDF with a typed name",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Place a visible typed signature on one page. This does not certify identity or add a digital certificate.",
+  "tags": "pdf electronic signature sign name",
+  "rank": 1070,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-sign/panel.js",
+  "route": "/tools/pdf-sign/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

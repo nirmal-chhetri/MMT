@@ -1,0 +1,15 @@
+{
+  "id": "pdf-odt",
+  "name": "PDF to ODT",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Export selectable text for editing in an OpenDocument word processor.",
+  "tags": "pdf to odt libreoffice writer text",
+  "rank": 1055,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-odt/panel.js",
+  "route": "/tools/pdf-odt/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

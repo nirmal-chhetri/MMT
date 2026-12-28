@@ -1,0 +1,15 @@
+{
+  "id": "pdf-adjust",
+  "name": "Adjust PDF colors",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Adjust brightness, contrast and saturation on rasterized PDF pages.",
+  "tags": "pdf brightness contrast saturation color filter",
+  "rank": 1060,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-adjust/panel.js",
+  "route": "/tools/pdf-adjust/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

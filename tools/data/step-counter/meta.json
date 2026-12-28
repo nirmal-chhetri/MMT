@@ -1,0 +1,15 @@
+{
+  "id": "step-counter",
+  "name": "Step counter",
+  "category": "Data & Web",
+  "icon": "grid",
+  "description": "Estimate steps, distance and calories from phone motion while the page is active.",
+  "tags": "pedometer step counter walking accelerometer distance",
+  "rank": 1131,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/devices.js",
+  "route": "/tools/step-counter/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

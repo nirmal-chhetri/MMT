@@ -14,6 +14,7 @@ import {
   validateToolMeta
 } from './lib/manifest.mjs';
 import { hostedPolicy, loadCspPolicy, validateHeadersContent } from './lib/csp.mjs';
+import { CATEGORY_SSR_CAP } from './lib/html-templates.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MAX_JS_BYTES = 40960;
@@ -670,7 +671,7 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
     path.join(rootDir, 'images.js'),
     path.join(rootDir, 'tools.js'),
     path.join(rootDir, 'pdf', 'panel.js'),
-    ...['common', 'edit', 'render'].map(name => path.join(rootDir, 'scripts', 'pdf', name + '.mjs')),
+    ...['common', 'edit', 'render', 'output', 'layouts', 'import', 'bitmap', 'summary', 'plain'].map(name => path.join(rootDir, 'scripts', 'pdf', name + '.mjs')),
     ...walkFiles(path.join(rootDir, 'tools'), name => name.endsWith('.js') && !name.endsWith('.test.js'))
   ].filter(p => fs.existsSync(p));
 
@@ -789,10 +790,10 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
         errors.push(`dist/categories/${slug}/index.html is missing`);
       } else {
         const catCount = discovered.filter(r => r.meta.category === cat).length;
-        if (catCount > 40) {
+        if (catCount > CATEGORY_SSR_CAP) {
           const catHtml = fs.readFileSync(catHtmlPath, 'utf8');
           if (!/\bid=["']load-more["']/.test(catHtml)) {
-            errors.push(`dist/categories/${slug}/index.html: missing #load-more button for ${catCount} tools (> 40 SSR cap)`);
+            errors.push(`dist/categories/${slug}/index.html: missing #load-more button for ${catCount} tools`);
           }
         }
       }

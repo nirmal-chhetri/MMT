@@ -1,0 +1,15 @@
+{
+  "id": "virtual-guitar",
+  "name": "Virtual guitar",
+  "category": "Data & Web",
+  "icon": "lines",
+  "description": "Pluck individual strings or strum common guitar chord shapes.",
+  "tags": "guitar chord string strum instrument sound",
+  "rank": 1117,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/audio.js",
+  "route": "/tools/virtual-guitar/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

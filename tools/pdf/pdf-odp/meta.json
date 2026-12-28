@@ -1,0 +1,15 @@
+{
+  "id": "pdf-odp",
+  "name": "PDF to ODP",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Convert rendered pages to image slides for OpenDocument presentations.",
+  "tags": "pdf to odp libreoffice impress slides",
+  "rank": 1057,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-odp/panel.js",
+  "route": "/tools/pdf-odp/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

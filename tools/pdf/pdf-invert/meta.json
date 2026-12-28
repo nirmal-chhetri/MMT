@@ -1,0 +1,15 @@
+{
+  "id": "pdf-invert",
+  "name": "Invert PDF colors",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Create an image-only PDF with reversed colors for dark reading.",
+  "tags": "pdf invert negative color raster",
+  "rank": 1059,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-invert/panel.js",
+  "route": "/tools/pdf-invert/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

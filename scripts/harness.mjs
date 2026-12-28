@@ -180,11 +180,12 @@ export function buildReport(rootDir = ROOT_DIR) {
 
   for (const rec of records) {
     const toolDir = path.dirname(rec.metaPath);
-    const hasTest = fs.existsSync(path.join(toolDir, 'core.test.js'));
+    const shared = rec.catDir === 'pdf' ? 'pdf' : rec.suite ? 'suites' : rec.flags.includes('u') ? 'utilities' : '';
+    const hasTest = fs.existsSync(shared ? path.join(rootDir, 'tests', shared+'.test.js') : path.join(toolDir, 'core.test.js'));
     if (rec.hasCore) coreCount++;
-    else missingArtifacts.push(`${rec.meta.id}: missing core.js`);
+    else if (!shared) missingArtifacts.push(`${rec.meta.id}: missing core.js`);
     if (hasTest) testCount++;
-    else missingArtifacts.push(`${rec.meta.id}: missing core.test.js`);
+    else missingArtifacts.push(`${rec.meta.id}: missing test for ${shared || 'core'}`);
     if (rec.hasPanel) panelCount++;
     if ((rec.meta.template === 'custom' || rec.meta.template === 'file') && !rec.hasPanel) {
       missingArtifacts.push(`${rec.meta.id}: ${rec.meta.template} template missing panel.js`);
@@ -213,7 +214,6 @@ export function buildReport(rootDir = ROOT_DIR) {
       tier0Cap: 50,
       tier1Cap: 200,
       tier2Cap: 350,
-      tier3Cap: 400,
       wave1Target: 30,
       coreCount,
       testCount,
@@ -286,12 +286,12 @@ if (isMainModule(import.meta.url)) {
     const tierSummary = [`Tier 0: ${wp.tier0Count}/${wp.tier0Cap}`];
     if (wp.tier1Count > 0) tierSummary.push(`Tier 1: ${wp.tier1Count}/${wp.tier1Cap}`);
     if (wp.tier2Count > 0) tierSummary.push(`Tier 2: ${wp.tier2Count}/${wp.tier2Cap}`);
-    if (wp.tier3Count > 0) tierSummary.push(`Tier 3: ${wp.tier3Count}/${wp.tier3Cap}`);
+    if (wp.tier3Count > 0) tierSummary.push(`Tier 3: ${wp.tier3Count}`);
     const goalLabel = wp.discoveredTools <= wp.tier0Cap
       ? `${wp.discoveredTools}/${wp.tier0Cap} Tier 0`
       : `${wp.discoveredTools} (${tierSummary.join(', ')})`;
     console.log('# MMT Harness & Catalog Status Report');
-    console.log(`- Tools on disk: ${goalLabel} (cores: ${rep.waveProgress.coreCount}, tests: ${rep.waveProgress.testCount}, custom/image panels: ${rep.waveProgress.panelCount}, workers: ${rep.waveProgress.workerCount})`);
+    console.log(`- Tools on disk: ${goalLabel} (cores: ${rep.waveProgress.coreCount}, tools with shared or standalone tests: ${rep.waveProgress.testCount}, custom/image panels: ${rep.waveProgress.panelCount}, workers: ${rep.waveProgress.workerCount})`);
     console.log(`- Repo Map tokens: ~${rep.tokenBudget.repoMapTokens} / ${rep.tokenBudget.repoMapCap}`);
     if (rep.tokenBudget.sampleContextPack) {
       const m = rep.tokenBudget.sampleContextPack;

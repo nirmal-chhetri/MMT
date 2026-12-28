@@ -1,0 +1,15 @@
+{
+  "id": "click-counter",
+  "name": "Click counter",
+  "category": "Data & Web",
+  "icon": "list",
+  "description": "Keep a running tally, undo counts and reset with a single tap.",
+  "tags": "tally click counter count up down",
+  "rank": 1104,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/daily.js",
+  "route": "/tools/click-counter/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

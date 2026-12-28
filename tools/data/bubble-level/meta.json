@@ -1,0 +1,15 @@
+{
+  "id": "bubble-level",
+  "name": "Bubble level",
+  "category": "Data & Web",
+  "icon": "grid",
+  "description": "Check approximate tilt along both axes with your mobile device.",
+  "tags": "leveler spirit level bubble level tilt slope orientation",
+  "rank": 1130,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/devices.js",
+  "route": "/tools/bubble-level/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

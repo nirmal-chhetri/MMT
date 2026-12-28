@@ -1,0 +1,15 @@
+{
+  "id": "pdf-annotate",
+  "name": "Annotate PDF",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Add a sticky note comment to a PDF page at a chosen location.",
+  "tags": "pdf annotation note comment",
+  "rank": 1071,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-annotate/panel.js",
+  "route": "/tools/pdf-annotate/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

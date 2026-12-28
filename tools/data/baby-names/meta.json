@@ -1,0 +1,15 @@
+{
+  "id": "baby-names",
+  "name": "Baby name picker",
+  "category": "Data & Web",
+  "icon": "list",
+  "description": "Browse a small curated list of names by initial and choose a random suggestion.",
+  "tags": "baby boy girl names picker generator suggestions",
+  "rank": 1107,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/daily.js",
+  "route": "/tools/baby-names/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

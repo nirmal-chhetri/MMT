@@ -1,0 +1,15 @@
+{
+  "id": "svg-editor",
+  "name": "SVG editor and viewer",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Preview basic SVG shapes and paths with solid fills. Export a PNG or safe SVG.",
+  "tags": "svg to png jpg viewer editor raster convert image vector",
+  "rank": 1135,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/markup.js",
+  "route": "/tools/svg-editor/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

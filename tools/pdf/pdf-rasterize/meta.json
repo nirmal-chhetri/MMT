@@ -1,0 +1,15 @@
+{
+  "id": "pdf-rasterize",
+  "name": "Rasterize PDF",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Rebuild visible pages as a new image-only PDF at your chosen resolution.",
+  "tags": "pdf image rasterize flatten print",
+  "rank": 1061,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-rasterize/panel.js",
+  "route": "/tools/pdf-rasterize/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

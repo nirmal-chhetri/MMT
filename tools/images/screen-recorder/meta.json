@@ -1,0 +1,15 @@
+{
+  "id": "screen-recorder",
+  "name": "Screen recorder and screenshot",
+  "category": "Images",
+  "icon": "image",
+  "description": "Record a shared tab, window or screen without audio, or capture a still PNG.",
+  "tags": "screen video recorder screenshot screen capture monitor tab share",
+  "rank": 1110,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/capture.js",
+  "route": "/tools/screen-recorder/",
+  "maxInputBytes": 67108864,
+  "offline": true
+}

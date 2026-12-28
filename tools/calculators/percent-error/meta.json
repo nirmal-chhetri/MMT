@@ -1,0 +1,15 @@
+{
+  "id": "percent-error",
+  "name": "Percent error calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compare an experimental reading to an accepted value using absolute and relative error.",
+  "tags": "percent error percentage reference measured",
+  "rank": 1082,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/math.js",
+  "route": "/tools/percent-error/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

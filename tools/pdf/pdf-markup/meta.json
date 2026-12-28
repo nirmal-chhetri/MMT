@@ -1,0 +1,15 @@
+{
+  "id": "pdf-markup",
+  "name": "HTML and Markdown to PDF",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Create a plain text PDF from local HTML, Markdown or EPUB content without visiting external links.",
+  "tags": "html to pdf webpage markdown epub ebook to pdf",
+  "rank": 1141,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-markup/panel.js",
+  "route": "/tools/pdf-markup/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

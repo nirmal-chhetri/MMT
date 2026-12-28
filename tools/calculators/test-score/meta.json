@@ -1,0 +1,15 @@
+{
+  "id": "test-score",
+  "name": "Test score calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate a test percentage from points earned or mistakes and show a sample letter grade.",
+  "tags": "test marks percentage grade quiz score mistakes",
+  "rank": 1080,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/math.js",
+  "route": "/tools/test-score/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

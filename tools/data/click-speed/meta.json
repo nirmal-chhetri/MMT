@@ -1,0 +1,15 @@
+{
+  "id": "click-speed",
+  "name": "Click speed test",
+  "category": "Data & Web",
+  "icon": "list",
+  "description": "Measure clicks per second over a timed round.",
+  "tags": "cps click speed test mouse tap",
+  "rank": 1105,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/daily.js",
+  "route": "/tools/click-speed/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

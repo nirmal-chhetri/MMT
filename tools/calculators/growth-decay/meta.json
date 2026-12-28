@@ -1,0 +1,15 @@
+{
+  "id": "growth-decay",
+  "name": "Exponential growth and decay",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Compute an ending amount from a starting value, rate and elapsed periods.",
+  "tags": "exponential growth decay calculator",
+  "rank": 1084,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/math.js",
+  "route": "/tools/growth-decay/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

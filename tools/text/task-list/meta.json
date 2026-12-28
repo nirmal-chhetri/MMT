@@ -1,0 +1,15 @@
+{
+  "id": "task-list",
+  "name": "To-do list",
+  "category": "Text",
+  "icon": "list",
+  "description": "Make a checklist, mark items done and download a text copy for later.",
+  "tags": "to do list todo tasks notes checklist organizer",
+  "rank": 1102,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/daily.js",
+  "route": "/tools/task-list/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

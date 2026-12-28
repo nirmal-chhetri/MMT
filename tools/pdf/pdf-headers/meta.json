@@ -1,0 +1,15 @@
+{
+  "id": "pdf-headers",
+  "name": "PDF header and footer",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Add a running header and footer to selected PDF pages.",
+  "tags": "pdf add header footer stamp",
+  "rank": 1064,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-headers/panel.js",
+  "route": "/tools/pdf-headers/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

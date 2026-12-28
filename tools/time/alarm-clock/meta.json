@@ -1,0 +1,15 @@
+{
+  "id": "alarm-clock",
+  "name": "Online alarm clock",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Choose a local alarm time with a sound and a visual alert while the tab stays open.",
+  "tags": "wake up alarm clock online reminder sound",
+  "rank": 1101,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/clocks.js",
+  "route": "/tools/alarm-clock/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

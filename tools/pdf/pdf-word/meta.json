@@ -1,0 +1,15 @@
+{
+  "id": "pdf-word",
+  "name": "PDF to Word",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Export selectable text and page breaks to an editable DOCX. Complex layout and images are omitted.",
+  "tags": "pdf to docx word text office",
+  "rank": 1052,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-word/panel.js",
+  "route": "/tools/pdf-word/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

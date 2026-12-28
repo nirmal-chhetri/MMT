@@ -1,0 +1,15 @@
+{
+  "id": "sound-amplifier",
+  "name": "Sound amplifier",
+  "category": "Data & Web",
+  "icon": "clock",
+  "description": "Listen to microphone audio through headphones with adjustable gain and a peak limiter.",
+  "tags": "amplify sound microphone boost audio volume gain monitor",
+  "rank": 1113,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/capture.js",
+  "route": "/tools/sound-amplifier/",
+  "maxInputBytes": 67108864,
+  "offline": true
+}

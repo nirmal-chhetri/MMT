@@ -1,0 +1,15 @@
+{
+  "id": "pdf-invoice",
+  "name": "PDF invoice generator",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Enter customer and seller details and itemized prices to download a simple invoice with totals.",
+  "tags": "pdf invoice bill receipt items price",
+  "rank": 1074,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-invoice/panel.js",
+  "route": "/tools/pdf-invoice/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

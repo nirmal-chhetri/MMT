@@ -1,0 +1,15 @@
+{
+  "id": "energy-time",
+  "name": "Power and energy calculator",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert watts to energy or energy to power for a chosen time and convert battery capacity at a known voltage.",
+  "tags": "kW watts kWh Wh joules kJ seconds hours volts mAh Ah",
+  "rank": 1092,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/conversion.js",
+  "route": "/tools/energy-time/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

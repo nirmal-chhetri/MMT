@@ -1,0 +1,15 @@
+{
+  "id": "pdf-summary",
+  "name": "PDF summarizer",
+  "category": "PDF",
+  "icon": "type",
+  "description": "Find key sentences in selectable PDF text and save an extractive summary with source page numbers.",
+  "tags": "pdf summary summarize key points highlight extractive abstract text",
+  "rank": 1149,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-summary/panel.js",
+  "route": "/tools/pdf-summary/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

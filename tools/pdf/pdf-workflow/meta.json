@@ -1,0 +1,15 @@
+{
+  "id": "pdf-workflow",
+  "name": "PDF workflow",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Choose pages in order, rotate them and add optional running text in one export.",
+  "tags": "pdf workflow reorder rotate combine steps automate",
+  "rank": 1144,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-workflow/panel.js",
+  "route": "/tools/pdf-workflow/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "pdf-html",
+  "name": "PDF to HTML",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Turn selectable text into an accessible HTML file with one section per page.",
+  "tags": "pdf to html text web page",
+  "rank": 1050,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-html/panel.js",
+  "route": "/tools/pdf-html/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

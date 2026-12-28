@@ -1,0 +1,15 @@
+{
+  "id": "ppm-converter",
+  "name": "Parts per million converter",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Convert decimal concentrations, percent, ppm, ppb, ppt and mg/L with a specified solution density.",
+  "tags": "percent decimal ppb ppt ppm to mg/L chemistry concentration",
+  "rank": 1095,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/conversion.js",
+  "route": "/tools/ppm-converter/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

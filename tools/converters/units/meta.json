@@ -4,7 +4,7 @@
   "category": "Converters",
   "icon": "swap",
   "description": "Convert length, weight and temperature.",
-  "tags": "mass distance kg lb miles km celsius fahrenheit",
+  "tags": "mass distance kg lb miles km celsius fahrenheit kelvin rankine grams ounces inches feet centimeters millimeters meters yards",
   "rank": 5,
   "tier": 0,
   "template": "numbers",

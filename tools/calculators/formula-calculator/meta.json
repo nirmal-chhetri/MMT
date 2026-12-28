@@ -1,0 +1,15 @@
+{
+  "id": "formula-calculator",
+  "name": "Custom formula calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Reuse an expression with your own input value and save a table of results.",
+  "tags": "custom converter formula equation x table variable math",
+  "rank": 1078,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/expressions.js",
+  "route": "/tools/formula-calculator/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

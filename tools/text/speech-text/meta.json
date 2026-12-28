@@ -1,0 +1,15 @@
+{
+  "id": "speech-text",
+  "name": "Offline speech to text",
+  "category": "Text",
+  "icon": "type",
+  "description": "Dictate text using a browser with on-device recognition and an installed language pack.",
+  "tags": "microphone dictation speech to text voice typing recognition",
+  "rank": 1119,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/speech.js",
+  "route": "/tools/speech-text/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

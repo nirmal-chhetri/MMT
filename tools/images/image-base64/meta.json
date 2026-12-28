@@ -1,0 +1,15 @@
+{
+  "id": "image-base64",
+  "name": "Image to Base64 and back",
+  "category": "Images",
+  "icon": "image",
+  "description": "Encode a PNG, JPEG, GIF, WebP or BMP as Base64 or restore the original file from its encoded bytes.",
+  "tags": "base64 to image encode decode data URI image binary",
+  "rank": 1122,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/pictures.js",
+  "route": "/tools/image-base64/",
+  "maxInputBytes": 12582912,
+  "offline": true
+}

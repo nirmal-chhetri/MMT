@@ -1,6 +1,9 @@
 import { getDocument } from 'pdfjs-dist/build/pdf.mjs';
 import { WorkerMessageHandler } from 'pdfjs-dist/build/pdf.worker.mjs';
 import { PDFDocument } from 'pdf-lib';
+import { summarize } from './summary.mjs';
+import { exportText, slides } from './output.mjs';
+import { embedded, exportBitmap } from './bitmap.mjs';
 import { archive, pages, report, result, check, serve } from './common.mjs';
 
 // Keep the parser in this worker. Never resolve a document or its resources via URL.
@@ -29,6 +32,7 @@ async function textOf(page) {
 }
 
 async function read(id, doc, files, indices, o) {
+  const convert = ['word','excel','odt','ods','epub','rtf','html','markdown'].includes(id);
   const lines = [];
   let chars = 0;
   function append(line) {
@@ -74,10 +78,12 @@ async function read(id, doc, files, indices, o) {
       if (id === 'find') {
         const pos = text.toLowerCase().indexOf(o.query.toLowerCase());
         if (pos >= 0) append('Page ' + (i + 1) + '  ' + text.slice(Math.max(0, pos - 45), pos + o.query.length + 55));
-      } else if (text.trim()) append(text);
+      } else if (convert || id === 'summary' || text.trim()) append(text);
     }
     page.cleanup();
   }
+  if (id === 'summary') return report('summary.txt',summarize(lines,indices));
+  if (convert) return exportText(id, lines);
   check(lines.length, id === 'text' ? 'No selectable text found. Scans may need OCR.' : 'No matching items found.');
   return id === 'runs' ? report('positions.json', '[\n' + lines.join(',\n') + '\n]')
     : report(id + '.txt', lines.join(id === 'text' ? '\n\n' : '\n'));
@@ -100,8 +106,47 @@ async function draw(page, scale, gray) {
   return canvas;
 }
 
+function rectangles(raw, pages) {
+  return raw.trim().split(/\r?\n/).map((line,i) => {
+    const parts = line.split(',');
+    const [page,x,y,w,h] = parts.map(Number);
+    check(parts.length === 5 && parts.every(p => p.trim() && Number.isFinite(+p)) &&
+      Number.isInteger(page) && page >= 1 && page <= pages && x >= 0 && y >= 0 && w > 0 && h > 0 &&
+      x+w <= 100 && y+h <= 100, 'Check page and bounds on line ' + (i+1));
+    return {page,x,y,w,h};
+  });
+}
+
+function transform(canvas,id,o,regions,page) {
+  const {width:w,height:h} = canvas;
+  if (id === 'redact') {
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#000';
+    for (const r of regions.filter(r => r.page === page)) {
+      ctx.fillRect(Math.floor(r.x*w/100), Math.floor(r.y*h/100), Math.ceil(r.w*w/100)+1, Math.ceil(r.h*h/100)+1);
+    }
+    return canvas;
+  }
+  if (!['straighten','invert','adjust'].includes(id)) return canvas;
+  const out = new OffscreenCanvas(w,h), ctx = out.getContext('2d');
+  ctx.fillStyle = 'white';
+  ctx.fillRect(0,0,w,h);
+  ctx.translate(w/2,h/2);
+  if (id === 'straighten') ctx.rotate(o.tilt * Math.PI / 1800);
+  else {
+    check('filter' in ctx, 'Color filters are unavailable in this browser.');
+    ctx.filter = id === 'invert' ? 'invert(100%)' :
+      'brightness(' + o.brightness + '%) contrast(' + o.contrast + '%) saturate(' + o.saturation + '%)';
+  }
+  ctx.drawImage(canvas,-w/2,-h/2);
+  canvas.width = 1;
+  return out;
+}
+
 async function render(id, doc, indices, o) {
-  const pdf = ['compress','grayscale'].includes(id) ? await PDFDocument.create() : null;
+  const regions = id === 'redact' ? rectangles(o.regions,doc.numPages) : [];
+  const deck = ['powerpoint','odp'].includes(id) ? [] : null;
+  const pdf = ['compress','grayscale','redact','rasterize','straighten','adjust','invert'].includes(id) ? await PDFDocument.create() : null;
   const zip = archive();
   let sheet, size = 0;
   if (id === 'contact') {
@@ -115,7 +160,7 @@ async function render(id, doc, indices, o) {
     const page = await doc.getPage(i + 1);
     const { width, height } = page.getViewport({ scale: 1 });
     const scale = sheet ? Math.min(300 / width, 380 / height) : +o.dpi / 72;
-    const canvas = await draw(page, scale, id === 'grayscale' || o.color === 'Grayscale');
+    const canvas = transform(await draw(page, scale, id === 'grayscale' || o.color === 'Grayscale'),id,o,regions,i+1);
     if (sheet) {
       const ctx = sheet.getContext('2d');
       const x = (index % 3) * 320, y = Math.floor(index / 3) * 420;
@@ -123,13 +168,21 @@ async function render(id, doc, indices, o) {
       ctx.fillStyle = '#263450'; ctx.font = '14px sans-serif';
       ctx.fillText(String(i + 1), x + 12, y + 409);
     } else {
-      const type = 'image/' + (pdf ? 'jpeg' : (o.format || 'PNG').toLowerCase());
-      const blob = await canvas.convertToBlob({ type, quality: o.quality ? o.quality / 100 : 0.92 });
+      const type = 'image/' + (pdf || deck ? 'jpeg' : (o.format || 'PNG').toLowerCase());
+      const blob = o.raster ? await exportBitmap(canvas,o.raster) : await canvas.convertToBlob({ type, quality: o.quality ? o.quality / 100 : 0.92 });
+      if (o.raster) {
+        const name = 'page-' + (i+1) + '.' + o.raster.toLowerCase();
+        if(indices.length===1)return {name,blob};
+        zip.add((index+1)+'-'+name,new Uint8Array(await blob.arrayBuffer()));
+        canvas.width=1;
+        continue;
+      }
       check(blob.type === type, 'Image format unavailable in this browser. Try PNG.');
       const bytes = new Uint8Array(await blob.arrayBuffer());
       size += bytes.length;
       check(size <= 60000000, 'Output too large. Reduce resolution or select fewer pages.');
-      if (pdf) {
+      if (deck) deck.push({bytes,width,height});
+      else if (pdf) {
         const image = await pdf.embedJpg(bytes);
         pdf.addPage([width, height]).drawImage(image, { width, height });
       } else {
@@ -140,6 +193,7 @@ async function render(id, doc, indices, o) {
     }
     canvas.width = 1;
   }
+  if (deck) return slides(id,deck);
   if (sheet) return { name: 'contact-sheet.png', blob: await sheet.convertToBlob() };
   return pdf ? result(id + '.pdf', await pdf.save()) : zip.finish('images');
 }
@@ -148,7 +202,9 @@ serve(async (id, files, o) => {
   const doc = await open(files[0]);
   try {
     const indices = pages(o.page || o.pages, doc.numPages);
-    return await (['export','view','contact','compress','grayscale'].includes(id)
+    if (id === 'embedded') return await embedded(doc,indices);
+    if (id === 'tiles') return await render(id,doc,indices,o);
+    return await (['export','view','contact','compress','grayscale','redact','rasterize','straighten','adjust','invert','powerpoint','odp'].includes(id)
       ? render(id, doc, indices, o) : read(id, doc, files, indices, o));
   } finally { await doc.loadingTask.destroy(); }
 });

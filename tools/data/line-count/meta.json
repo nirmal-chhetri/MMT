@@ -1,0 +1,15 @@
+{
+  "id": "line-count",
+  "name": "Line counter",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Count total, blank and nonblank lines and measure the longest line in pasted text.",
+  "tags": "line count text blank empty newline",
+  "rank": 1139,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/markup.js",
+  "route": "/tools/line-count/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

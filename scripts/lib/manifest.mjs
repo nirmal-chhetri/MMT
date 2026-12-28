@@ -163,7 +163,7 @@ export function validateToolMeta(meta, rootDir, contextLabel = meta?.id || 'unkn
   }
   if (rootDir && (meta.template === 'custom' || meta.template === 'file') && typeof meta.category === 'string' && typeof meta.id === 'string') {
     const expectedPanel = path.join(rootDir, 'tools', categoryToSlug(meta.category), meta.id, 'panel.js');
-    if (!fs.existsSync(expectedPanel)) {
+    if (!sharedPanel(meta) && !fs.existsSync(expectedPanel)) {
       errors.push(`${contextLabel}: template "${meta.template}" requires panel.js (${path.relative(rootDir, expectedPanel).replace(/\\/g, '/')})`);
     }
   }
@@ -178,6 +178,10 @@ export function validateToolMeta(meta, rootDir, contextLabel = meta?.id || 'unkn
     errors.push(`${contextLabel}: offline must be true`);
   }
   return errors;
+}
+
+function sharedPanel(meta) {
+  return meta.template === 'custom' && /^\.\/tools\/suites\/([a-z]+)\.js$/.exec(meta.module)?.[1];
 }
 
 export function discoverTools(rootDir) {
@@ -205,8 +209,9 @@ export function discoverTools(rootDir) {
       if (!fs.existsSync(metaPath)) continue;
 
       const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+      const suite = sharedPanel(meta);
       const hasCore = fs.existsSync(path.join(toolDir, 'core.js'));
-      const hasPanel = fs.existsSync(path.join(toolDir, 'panel.js'));
+      const hasPanel = !!suite || fs.existsSync(path.join(toolDir, 'panel.js'));
       const hasPanelCss = fs.existsSync(path.join(toolDir, 'panel.css'));
       const workerFile = `${meta.id || idDir}.worker.js`;
       const hasWorkerFile = fs.existsSync(path.join(toolDir, workerFile));
@@ -219,6 +224,7 @@ export function discoverTools(rootDir) {
       if (meta.template === 'text' || meta.template === 'numbers' || meta.template === 'color') flags += 'w';
       if (meta.template === 'image') flags += 'i';
       if (['qr-code', 'countdown-timer', 'stopwatch', 'random-number', 'name-picker', 'notepad'].includes(meta.id)) flags += 'u';
+      if (suite) flags = 'u:' + suite;
 
       discovered.push({
         meta,
@@ -227,6 +233,7 @@ export function discoverTools(rootDir) {
         idDir,
         hasCore,
         hasPanel,
+        suite,
         hasPanelCss,
         workerPath,
         flags

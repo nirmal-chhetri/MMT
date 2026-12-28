@@ -1,0 +1,15 @@
+{
+  "id": "pdf-office",
+  "name": "Office to PDF text converter",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Reflow text from DOCX, XLSX, PPTX and OpenDocument files. Images and original formatting are omitted.",
+  "tags": "word to pdf excel to pdf powerpoint to pdf pptx xlsx docx odt ods odp odg libreoffice office files",
+  "rank": 1140,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-office/panel.js",
+  "route": "/tools/pdf-office/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

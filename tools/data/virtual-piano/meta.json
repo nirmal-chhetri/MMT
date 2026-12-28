@@ -1,0 +1,15 @@
+{
+  "id": "virtual-piano",
+  "name": "Virtual piano",
+  "category": "Data & Web",
+  "icon": "lines",
+  "description": "Play individual notes over two octaves with a pointer, touch or keyboard controls.",
+  "tags": "piano music keyboard notes pitch instrument",
+  "rank": 1116,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/audio.js",
+  "route": "/tools/virtual-piano/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

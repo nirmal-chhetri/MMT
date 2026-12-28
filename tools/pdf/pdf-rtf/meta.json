@@ -1,0 +1,15 @@
+{
+  "id": "pdf-rtf",
+  "name": "PDF to RTF",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Convert selectable text and page breaks to a rich text document.",
+  "tags": "pdf rich text rtf word",
+  "rank": 1051,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-rtf/panel.js",
+  "route": "/tools/pdf-rtf/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

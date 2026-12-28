@@ -1,0 +1,15 @@
+{
+  "id": "electricity-bill",
+  "name": "Electricity bill calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Estimate daily, monthly and annual electricity usage and cost from wattage and operating hours.",
+  "tags": "energy cost consumption electricity kWh power utility bill price",
+  "rank": 1089,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/math.js",
+  "route": "/tools/electricity-bill/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

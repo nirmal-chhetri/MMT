@@ -1,0 +1,15 @@
+{
+  "id": "speedometer",
+  "name": "GPS speedometer",
+  "category": "Data & Web",
+  "icon": "clock",
+  "description": "Display reported speed, maximum speed and estimated travel distance during an active session.",
+  "tags": "gps speedometer mph km/h speed trip distance location",
+  "rank": 1133,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/devices.js",
+  "route": "/tools/speedometer/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

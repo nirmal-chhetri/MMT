@@ -1,0 +1,15 @@
+{
+  "id": "color-from-image",
+  "name": "Color picker from image",
+  "category": "Images",
+  "icon": "image",
+  "description": "Sample individual pixels from a local picture and copy their RGB and hexadecimal values.",
+  "tags": "eyedropper rgb hex color picker from image photo pixel",
+  "rank": 1123,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/pictures.js",
+  "route": "/tools/color-from-image/",
+  "maxInputBytes": 12582912,
+  "offline": true
+}

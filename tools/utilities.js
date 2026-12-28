@@ -60,7 +60,75 @@
     };
   }
 
-  const api = { element, field, button, download, integer, duration, clock };
+
+  function register(ids, mount) {
+    if (typeof window === 'undefined') return;
+    for (const id of ids.split(' ')) {
+      (window.MMT.panels ??= {})[id] = { mount(root, ctx) {
+        root.classList.add('utility');
+        return mount(root, ctx);
+      }};
+    }
+  }
+
+  function choice(root, label, values) {
+    const select = field(root, label, {}, 'select');
+    for (const v of values) select.add(new Option(v, v));
+    return select;
+  }
+
+  function requireValue(ok, message) {
+    if (!ok) throw Error(message);
+  }
+  function num(v) {
+    requireValue(Number.isFinite(v), 'Check the input range and divisors.');
+    return String(+v.toPrecision(12));
+  }
+
+  // Each operation supplies field labels, initial values and a pure calculation.
+  function calculator(ids, definitions) {
+    register(ids, (root, ctx) => {
+      const operations = definitions[ctx.id];
+      const keys = Object.keys(operations);
+      const mode = keys.length > 1 ? choice(root, 'Calculation', keys) : null;
+      const controls = element('div', '', 'fields');
+      const result = element('pre', '', 'answer');
+      result.setAttribute('role', 'status');
+      let fields = [], solve;
+      const copy = button('Copy result', () => ctx.copyResult(result));
+      function update() {
+        result.textContent = '';
+        copy.disabled = true;
+        try {
+          const values = fields.map(input => {
+            if (ctx.id === 'line-count') return input.value;
+            requireValue(input.value.trim() && input.validity.valid, 'Complete each field with a valid value.');
+            return input.type === 'number' ? input.valueAsNumber : input.value.trim();
+          });
+          result.textContent = solve(...values);
+          copy.disabled = false;
+          ctx.setNotice('');
+        } catch (error) { ctx.setNotice(error.message); }
+      }
+      function build() {
+        const [spec, fn] = operations[mode?.value || keys[0]];
+        solve = fn;
+        controls.replaceChildren();
+        fields = Object.entries(spec).map(([key,v]) => {
+          if (Array.isArray(v)) return choice(controls,key,v);
+          if (typeof v === 'number') return field(controls,key,{type:'number',step:'any',value:v});
+          return field(controls,key,{rows:3,value:v,maxLength:8000,spellcheck:false},'textarea');
+        });
+        update();
+      }
+      if (mode) mode.onchange = build;
+      controls.oninput = update;
+      root.append(controls,result,copy);
+      build();
+    });
+  }
+
+  const api = { register, choice, calculator, requireValue, num, element, field, button, download, integer, duration, clock };
   if (typeof module === 'object') module.exports = api;
   else (window.MMT ??= {}).utilities = api;
 })();

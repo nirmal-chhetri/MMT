@@ -1,0 +1,15 @@
+{
+  "id": "pdf-ods",
+  "name": "PDF to ODS",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Save selectable rows as an OpenDocument spreadsheet. Check the inferred columns before use.",
+  "tags": "pdf to ods libreoffice calc spreadsheet",
+  "rank": 1056,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-ods/panel.js",
+  "route": "/tools/pdf-ods/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

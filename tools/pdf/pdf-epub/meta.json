@@ -1,0 +1,15 @@
+{
+  "id": "pdf-epub",
+  "name": "PDF to EPUB",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Reflow selectable text into an offline e-book with navigation by page.",
+  "tags": "pdf to epub ebook text",
+  "rank": 1058,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-epub/panel.js",
+  "route": "/tools/pdf-epub/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

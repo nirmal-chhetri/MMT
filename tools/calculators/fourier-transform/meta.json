@@ -1,0 +1,15 @@
+{
+  "id": "fourier-transform",
+  "name": "Fourier transform calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate real, imaginary and magnitude values for a discrete Fourier transform or its inverse.",
+  "tags": "dft fft discrete fourier transform signal frequency spectrum",
+  "rank": 1086,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/math.js",
+  "route": "/tools/fourier-transform/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

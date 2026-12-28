@@ -1,0 +1,15 @@
+{
+  "id": "voice-recorder",
+  "name": "Voice recorder",
+  "category": "Data & Web",
+  "icon": "clock",
+  "description": "Record microphone audio to a local file, with optional voice effects.",
+  "tags": "voice recorder sound audio mic record call speakerphone changer robot effects",
+  "rank": 1111,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/capture.js",
+  "route": "/tools/voice-recorder/",
+  "maxInputBytes": 67108864,
+  "offline": true
+}

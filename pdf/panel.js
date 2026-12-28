@@ -7,6 +7,25 @@
   const loaders = {};
 
   const fields = {
+    turn: ['Rotation', ['0°','90°','180°','270°']],
+    raster: ['Image format', ['SVG','TIFF']],
+    header: ['Header', 'text'], footer: ['Footer', 'text'],
+    view: ['Page layout', ['SinglePage', 'OneColumn', 'TwoColumnLeft', 'TwoColumnRight']],
+    nav: ['Opening panel', ['UseNone', 'UseOutlines', 'UseThumbs']],
+    bookmarks: ['Bookmarks · page followed by title', 'textarea', '1 Introduction\n2 Methods', true],
+    across: ['Sheets across', 2, 1, 10], down: ['Sheets down', 2, 1, 10],
+    signer: ['Name', 'text', 'Alex', true],
+    fieldname: ['Field name', 'text', 'First name', true],
+    kind: ['Field type', ['Text', 'Checkbox']],
+    boxwidth: ['Width (pt)', 140, 10, 2000], boxheight: ['Height (pt)', 24, 10, 2000],
+    labels: ['Field labels', 'textarea', 'Full name\n[] I agree', true],
+    seller: ['From', 'text', 'Business name', true], buyer: ['Bill to', 'text', 'Customer name', true],
+    currency: ['Currency', ['USD','EUR','GBP','INR','NPR','CAD','AUD']],
+    items: ['Items · description, quantity, price', 'textarea', 'Notebook, 2, 12.50', true],
+    message: ['Message', 'text', 'Happy birthday!', true],
+    brightness: ['Brightness (%)', 100, 0, 200], contrast: ['Contrast (%)', 100, 0, 200],
+    saturation: ['Saturation (%)', 100, 0, 200], tilt: ['Clockwise angle (tenths of a degree)', 0, -150, 150],
+    regions: ['One region per line · page, left %, top %, width %, height %', 'textarea', '1, 10, 15, 50, 8', true],
     pages: ['Pages', 'text', 'All pages'],
     required: ['Page sequence', 'text', 'Example: 3, 1-2, 5', true],
     page: ['Page', 1, 1, 250],
@@ -93,7 +112,7 @@
   function mount(root, ctx, action, mode, keys) {
     const id = ctx.id.slice(4);
     const pair = mode === 'pair' || mode === 'renderPair';
-    const many = pair || mode === 'multi' || mode === 'images';
+    const many = pair || mode === 'multi' || mode === 'images' || mode === 'documents';
     const engine = mode.startsWith('render') ? 'render' : 'edit';
     const form = node('form', '', 'pdf-tool');
     form.autocomplete = 'off';
@@ -162,11 +181,13 @@
 
     if (mode !== 'none') {
       const label = node('label', '', 'pdf-drop');
-      const kind = mode === 'images' ? 'images' : many ? 'PDFs' : 'a PDF';
+      const kind = mode === 'document' ? 'a document' : mode === 'images' ? 'images' : many ? 'PDFs' : 'a PDF';
       label.append(node('strong', 'Choose ' + kind + ' or drop here'));
-      const limit = pair ? '2 PDFs' : mode === 'images' ? 'Up to 50 JPEG or PNG files' : many ? '2–50 PDFs' : '1 PDF';
+      const docs = id === 'from-rtf' ? '.rtf' : id === 'from-eml' ? '.eml' : id === 'office' ? '.docx,.xlsx,.pptx,.odt,.ods,.odp,.odg' : '.htm,.html,.epub,.md';
+      const limit = mode === 'document' ? docs : mode === 'documents' ? '1–50 PDFs' : pair ? '2 PDFs' : mode === 'images' ? 'Up to 50 JPEG, WebP or PNG files' : many ? '2–50 PDFs' : '1 PDF';
       label.append(node('small', limit + '  ·  25 MB total  ·  Stays on this device'));
-      Object.assign(picker, { type: 'file', multiple: many, accept: mode === 'images' ? '.jpg,.jpeg,.png' : '.pdf' });
+      Object.assign(picker, { type: 'file', multiple: many, accept: mode === 'document' ? docs : mode === 'images' ? '.jpg,.jpeg,.png,.webp' : '.pdf' });
+      if (id === 'scan') { picker.capture = 'environment'; picker.multiple = false; }
       picker.onchange = () => { add(picker.files); picker.value = ''; };
       label.ondragover = event => { event.preventDefault(); label.classList.add('over'); };
       label.ondragleave = () => label.classList.remove('over');
@@ -182,6 +203,18 @@
       inputs.append(settings);
     }
     const hint = {
+      'from-rtf': '4 MB maximum. Western European text only. Formatting and objects are omitted.',
+      'from-eml': '4 MB maximum. Exports the first readable message body and selected headers. Check the result before sharing.',
+      summary: 'Ranks sentences by recurring words and quotes up to eight in page order. Check the full source for context.',
+      scan: 'Add one photo at a time. Mobile browsers may open the camera.',
+      office: 'Text only. Uses Western European fonts. Sheets use cached values. Formatting, graphics and formulas are omitted.',
+      markup: 'Text only. Basic markup is stripped. EPUB sections follow filename order.',
+      workflow: 'Text is placed on the original page before rotation. Omit it to only reorder and rotate.',
+      redact: 'Measure from the top left of the visible page. Example 1, 0, 0, 100, 20 blacks out the first page’s top fifth. Check every region in the downloaded copy.',
+      form: 'Use up to 20 distinct short labels in Western European text.',
+      invoice: 'Enter up to 20 lines, one item per line. Use a decimal point and up to two decimal places. Prices include any tax.',
+      repair: 'Keep your original. Check every page after recovery.',
+      sign: 'Distances are measured from the top left. This is a visual mark only.',
       organize: 'Enter the full sequence. Repeat numbers for copies and omit pages you don’t want.',
       number: 'Numbers follow the sequence you enter, starting at the chosen number.',
       write: 'The built-in font supports Western European text.',
@@ -253,7 +286,7 @@
         preview.value = text;
         output.append(preview);
         if (text.length === 50000) output.append(node('small', 'Download for the full result.'));
-      } else if (blob.type.startsWith('image/')) {
+      } else if (blob.type.startsWith('image/') && blob.type !== 'image/tiff') {
         const preview = node('img');
         preview.alt = 'Export preview';
         preview.src = url;

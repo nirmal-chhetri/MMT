@@ -12,9 +12,10 @@
 
   // Each factor is the size of one unit in meters or kilograms.
   const units = {
-    Length: { Meters: 1, Feet: 0.3048, Kilometers: 1000, Miles: 1609.344, Centimeters: 0.01, Inches: 0.0254, Yards: 0.9144 },
-    Weight: { Kilograms: 1, Grams: 0.001, Pounds: 0.45359237, Ounces: 0.028349523125 },
-    Temperature: { Celsius: '°C', Fahrenheit: '°F', Kelvin: 'K' }
+    Length: { Meters: 1, Feet: 0.3048, Kilometers: 1000, Miles: 1609.344, Centimeters: 0.01, Inches: 0.0254, Yards: 0.9144, Millimeters:.001 },
+    Weight: { Kilograms: 1, Grams: 0.001, Pounds: 0.45359237, Ounces: 0.028349523125,
+      Milligrams:1e-6, Micrograms:1e-9, Stones:6.35029318, 'Metric tons':1000 },
+    Temperature: { Celsius: '°C', Fahrenheit: '°F', Kelvin: 'K', Rankine:'°R' }
   };
 
   function convertUnit(value, quantity, from, to) {
@@ -44,11 +45,13 @@
     let celsius = value;
     if (from === 'Fahrenheit') celsius = (value - 32) * 5 / 9;
     if (from === 'Kelvin') celsius = value - 273.15;
+    if (from === 'Rankine') celsius = value * (5/9) - 273.15;
     if (celsius < -273.15 - 1e-10) throw new Error('The temperature is below absolute zero.');
     let result = celsius;
     if (from === to) result = value;
     else if (to === 'Fahrenheit') result = celsius * 9 / 5 + 32;
     else if (to === 'Kelvin') result = celsius + 273.15;
+    else if (to === 'Rankine') result = (celsius + 273.15) * 1.8;
     if (!Number.isFinite(result)) throw new Error('Try a smaller number.');
     return result === 0 ? 0 : result;
   }

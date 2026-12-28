@@ -1,0 +1,15 @@
+{
+  "id": "letter-gpa",
+  "name": "Letter grade and GPA converter",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Convert grades and GPA on a sample US 4.0 scale or calculate a credit-weighted high school GPA.",
+  "tags": "letter to gpa high school grades A B C grade point average",
+  "rank": 1081,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/math.js",
+  "route": "/tools/letter-gpa/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

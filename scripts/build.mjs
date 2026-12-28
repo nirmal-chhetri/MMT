@@ -115,6 +115,29 @@ function copyDirFiltered(srcDir, destDir, predicate) {
 // Common next steps that a keyword match misses. Keep these in the same
 // category as the source so the "Related … tools" navigation stays accurate.
 const companion = {
+  'pdf-text': 'pdf-summary',
+  'pdf-rtf': 'pdf-from-rtf',
+  'pdf-markup': 'pdf-from-eml',
+  'pdf-invert': 'pdf-grayscale',
+  'canonical-tag-gen': 'redirect-rule',
+  'csv-merge-columns': 'archive',
+  'color-palette': 'color-wheel',
+  'click-counter': 'scoreboard',
+  'photo-editor': 'paint',
+  'pdf-word': 'pdf-office',
+  'pdf-html': 'pdf-markup',
+  'pdf-export': 'pdf-embedded',
+  'pdf-images': 'pdf-scan',
+  'pdf-rotate': 'pdf-workflow',
+  'pdf-write': 'pdf-application',
+  'pdf-grayscale': 'pdf-tiles',
+  'pdf-odp': 'pdf-powerpoint',
+  'pdf-odt': 'pdf-epub',
+  'pdf-rasterize': 'pdf-redact',
+  'pdf-clean': 'pdf-repair',
+  'pdf-fillable': 'pdf-sign',
+  'pdf-comments': 'pdf-annotate',
+  'pdf-form': 'pdf-invoice',
   'url-parser': 'qr-code',
   'stopwatch-lap-math': 'stopwatch',
   'countdown-days': 'countdown-timer',
@@ -133,6 +156,7 @@ const companion = {
   url: 'slug-url-check',
   'cors-header-gen': 'security-txt-gen',
   'week-number': 'gps-week-seconds',
+  'mm-to-inches': 'mil-to-mm',
   'ms-to-kmh': 'kmh-to-ms',
   'law-of-cosines': 'sinh-cosh-tanh',
   'fuel-trip-cost': 'luggage-linear-dim',
@@ -259,7 +283,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
     () => '<!-- home:start -->\n' + renderHomeStart(tools, true) + '\n<!-- home:end -->');
   if (updated !== offline) writeFileEnsuringDir(offlinePath, updated);
   const pickRelated = relatedTools(tools);
-  // Category pages already contain the first 40 cards. Avoid shipping the
+  // Category pages already contain their first cards. Avoid shipping the
   // homepage's unrelated tools and use that space for a complete HTML index.
   const categoryIndex = {
     categories: CATEGORIES,

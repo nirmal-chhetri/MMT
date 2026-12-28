@@ -1,0 +1,15 @@
+{
+  "id": "paint",
+  "name": "Paint online",
+  "category": "Images",
+  "icon": "image",
+  "description": "Draw on a blank canvas with adjustable brush width, colors and an eraser. Save as PNG.",
+  "tags": "paint drawing whiteboard brush sketch canvas art",
+  "rank": 1121,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/pictures.js",
+  "route": "/tools/paint/",
+  "maxInputBytes": 12582912,
+  "offline": true
+}

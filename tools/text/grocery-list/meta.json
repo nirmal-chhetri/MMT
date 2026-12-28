@@ -1,0 +1,15 @@
+{
+  "id": "grocery-list",
+  "name": "Grocery list",
+  "category": "Text",
+  "icon": "list",
+  "description": "Create a shopping checklist with quantities and export a copy to a text file.",
+  "tags": "groceries shopping list items quantity food",
+  "rank": 1103,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/daily.js",
+  "route": "/tools/grocery-list/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

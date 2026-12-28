@@ -1,0 +1,15 @@
+{
+  "id": "tone-generator",
+  "name": "Tone generator",
+  "category": "Data & Web",
+  "icon": "lines",
+  "description": "Play a steady test tone with adjustable frequency, waveform and volume.",
+  "tags": "oscillator frequency sine square triangle audio hertz tone",
+  "rank": 1114,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/audio.js",
+  "route": "/tools/tone-generator/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

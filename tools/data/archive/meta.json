@@ -1,0 +1,15 @@
+{
+  "id": "archive",
+  "name": "ZIP and unzip files",
+  "category": "Data & Web",
+  "icon": "grid",
+  "description": "Create a ZIP or extract selected files from ZIP, TAR, GZ and TAR.GZ archives locally.",
+  "tags": "zip unzip compress extract archive files folders gzip tar",
+  "rank": 1147,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/archive.js",
+  "route": "/tools/archive/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

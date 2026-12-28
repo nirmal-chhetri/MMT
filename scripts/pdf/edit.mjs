@@ -1,6 +1,8 @@
 import { PDFDocument, PDFPage, degrees, rgb, StandardFonts, PDFTextField, PDFCheckBox,
   PDFDropdown, PDFOptionList, PDFRadioGroup, PDFName } from 'pdf-lib';
 import { archive, pages, report, result, check, serve } from './common.mjs';
+import { compose, customize } from './layouts.mjs';
+import { extractSource } from './import.mjs';
 
 function paper(o, landscape = o.orientation === 'Landscape') {
   const size = { A4: [595.28, 841.89], Letter: [612, 792], Legal: [612, 1008], A5: [419.53, 595.28] }[o.paper];
@@ -20,7 +22,15 @@ async function create(id, files, o) {
   const [width, height] = paper(o);
   if (id === 'images') {
     for (const file of files) {
-      const data = new Uint8Array(await file.arrayBuffer());
+      let data = new Uint8Array(await file.arrayBuffer());
+      if (String.fromCharCode(...data.slice(8,12)) === 'WEBP') {
+        const image = await createImageBitmap(file);
+        check(image.width*image.height<=16000000,'Use up to 16 megapixels.');
+        const canvas = new OffscreenCanvas(image.width,image.height);
+        canvas.getContext('2d').drawImage(image,0,0);
+        image.close();
+        data = new Uint8Array(await (await canvas.convertToBlob()).arrayBuffer());
+      }
       const png = data[0] === 137 && data[1] === 80;
       check(png || (data[0] === 255 && data[1] === 216), 'Choose PNG or JPEG files.');
       if (png) {
@@ -197,6 +207,9 @@ function formData(doc, o) {
 }
 
 async function edit(id, files, o) {
+  if (['office','markup','from-eml','from-rtf'].includes(id)) return create('write',[],{...o,body:await extractSource(files[0],id)});
+  if (id === 'scan') return create('images',files,o);
+  if (['invoice','form','card'].includes(id)) return compose(id, o, paper(o));
   if (['write', 'images', 'create'].includes(id)) return create(id, files, o);
   const docs = [];
   let total = 0;
@@ -211,6 +224,22 @@ async function edit(id, files, o) {
   const [doc, other] = docs;
   const all = doc.getPageIndices();
   const selected = pages(o.pages, all.length);
+  if (id === 'application') {
+    const out = await create('write',[],o);
+    check(out.getPageCount()+total<=250,'Use fewer than 250 pages including the letter.');
+    for(const source of docs) await copyInto(out,source,source.getPageIndices());
+    return out;
+  }
+  if (id === 'workflow') {
+    const out = await PDFDocument.create();
+    await copyInto(out,doc,selected);
+    if(o.header?.trim()) await customize('headers',out,out.getPageIndices(),{...o,footer:''},paper);
+    for(const page of out.getPages()) page.setRotation(degrees((page.getRotation().angle+parseInt(o.turn,10))%360));
+    return out;
+  }
+  if (['repair','clean','viewer','bookmark','poster','sign','annotate','fillable','headers'].includes(id)) {
+    return customize(id, doc, selected, o, paper);
+  }
   if (id === 'split') {
     check(Number.isInteger(+o.every) && +o.every > 0, 'Choose a positive group size.');
     const zip = archive();

@@ -1,0 +1,15 @@
+{
+  "id": "ruler",
+  "name": "Online ruler",
+  "category": "Data & Web",
+  "icon": "grid",
+  "description": "Calibrate a ruler against a known length and measure in pixels, inches, centimeters or millimeters.",
+  "tags": "online ruler actual size cm mm inch pixel measurement",
+  "rank": 1127,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/devices.js",
+  "route": "/tools/ruler/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

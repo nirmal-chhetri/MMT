@@ -1,0 +1,15 @@
+{
+  "id": "photo-editor",
+  "name": "Photo editor",
+  "category": "Images",
+  "icon": "image",
+  "description": "Crop, rotate and apply brightness, contrast or black and white effects to a local image.",
+  "tags": "image effects black and white photo editor image filter crop rotate",
+  "rank": 1120,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/pictures.js",
+  "route": "/tools/photo-editor/",
+  "maxInputBytes": 12582912,
+  "offline": true
+}

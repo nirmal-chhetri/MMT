@@ -1,0 +1,15 @@
+{
+  "id": "pdf-powerpoint",
+  "name": "PDF to PowerPoint",
+  "category": "PDF",
+  "icon": "copy",
+  "description": "Make one slide per PDF page with a full-page image. Slide text is flattened.",
+  "tags": "pdf to pptx powerpoint slide presentation",
+  "rank": 1054,
+  "tier": 3,
+  "template": "file",
+  "module": "./tools/pdf/pdf-powerpoint/panel.js",
+  "route": "/tools/pdf-powerpoint/",
+  "maxInputBytes": 26214400,
+  "offline": true
+}

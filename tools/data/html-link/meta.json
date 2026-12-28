@@ -1,0 +1,15 @@
+{
+  "id": "html-link",
+  "name": "HTML link generator",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Create an escaped HTML link for an HTTP or HTTPS destination with an optional new tab.",
+  "tags": "hyperlink anchor link html code generator a href",
+  "rank": 1136,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/markup.js",
+  "route": "/tools/html-link/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "hex-math",
+  "name": "Hex calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate in hexadecimal using exact integer addition, subtraction, multiplication or division.",
+  "tags": "hexadecimal calculator multiply divide hex binary arithmetic",
+  "rank": 1088,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/math.js",
+  "route": "/tools/hex-math/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

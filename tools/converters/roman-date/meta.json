@@ -1,0 +1,15 @@
+{
+  "id": "roman-date",
+  "name": "Date to Roman numerals",
+  "category": "Converters",
+  "icon": "swap",
+  "description": "Write the day, month and year in Roman numerals and choose the order.",
+  "tags": "date to roman numerals birthday year",
+  "rank": 1098,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/conversion.js",
+  "route": "/tools/roman-date/",
+  "maxInputBytes": 100000,
+  "offline": true
+}

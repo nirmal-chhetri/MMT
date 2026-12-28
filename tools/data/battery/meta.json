@@ -1,0 +1,15 @@
+{
+  "id": "battery",
+  "name": "Battery monitor",
+  "category": "Data & Web",
+  "icon": "grid",
+  "description": "Check charge, power connection and estimated battery time on supported devices.",
+  "tags": "battery charge manager energy level laptop",
+  "rank": 1132,
+  "tier": 3,
+  "template": "custom",
+  "module": "./tools/suites/devices.js",
+  "route": "/tools/battery/",
+  "maxInputBytes": 100000,
+  "offline": true
+}
