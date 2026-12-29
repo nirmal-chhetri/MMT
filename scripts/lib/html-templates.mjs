@@ -180,6 +180,7 @@ export function renderHubHtml({
   tools,
   totalTools = tools.length,
   googleVerification,
+  reviewPublisher,
   categories = CATEGORIES,
   baseUrl,
   sponsorUrl,
@@ -189,9 +190,10 @@ export function renderHubHtml({
 }) {
   const cleanBase = baseUrl.replace(/\/+$/, '');
   const ogImageUrl = `${cleanBase}/og-card.png`;
-  const verification = googleVerification && !new URL(cleanBase).hostname.endsWith('.invalid')
-    ? `<meta name="google-site-verification" content="${escapeHtml(googleVerification)}">\n`
-    : '';
+  const verification = new URL(cleanBase).hostname.endsWith('.invalid') ? '' : [
+    googleVerification && `<meta name="google-site-verification" content="${escapeHtml(googleVerification)}">\n`,
+    reviewPublisher && `<meta name="google-adsense-account" content="ca-${escapeHtml(reviewPublisher)}">\n`
+  ].filter(Boolean).join('');
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
