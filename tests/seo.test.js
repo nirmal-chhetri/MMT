@@ -313,9 +313,16 @@ test('isolated build emits SITE_PAGES, IndexNow key, and opt-in AdSense assets w
     // 2. Opt-in monetized build on verified public origin
     const pubId = 'pub-1234567890123456';
     const cmpUrl = 'https://cmp.example/tcf.js';
+    const review = { baseUrl: 'https://tools.example', adsensePubId: pubId };
+    assert.equal(runBuild(tmpRoot, review).monetized, false);
+    assert.ok(fs.existsSync(path.join(dist, 'ads.txt')));
+    assert.ok(!fs.existsSync(path.join(dist, 'ads.js')));
+    assert.throws(() => runBuild(tmpRoot, { ...review, adsenseSlot: '1234567890' }), /CMP script/);
+    assert.throws(() => runBuild(tmpRoot, { ...review, adsenseSlot: 'bad', cmpScriptUrl: cmpUrl }), /10-digit/);
     const monSummary = runBuild(tmpRoot, {
       baseUrl: 'https://tools.example',
       adsensePubId: `ca-${pubId}`,
+      adsenseSlot: '1234567890',
       cmpScriptUrl: cmpUrl
     });
     assert.equal(monSummary.monetized, true);
@@ -333,9 +340,13 @@ test('isolated build emits SITE_PAGES, IndexNow key, and opt-in AdSense assets w
     assert.ok(!headersText.includes("'unsafe-inline'"));
 
     const monToolHtml = fs.readFileSync(path.join(dist, 'tools', 'json', 'index.html'), 'utf8');
-    assert.ok(monToolHtml.includes('class="ad-slot"'));
-    assert.ok(monToolHtml.includes('data-ad-client="ca-pub-1234567890123456"'));
-    assert.ok(monToolHtml.includes(`src="${cmpUrl}"`));
+    assert.doesNotMatch(monToolHtml, /ad-slot|ads\.js|cmp\.example|googlesyndication/);
+    for (const page of ['index.html', 'categories/text/index.html']) {
+      const html = fs.readFileSync(path.join(dist, page), 'utf8');
+      assert.ok(html.includes('data-ad-unit="1234567890"'));
+      assert.ok(html.includes('data-ad-client="ca-pub-1234567890123456"'));
+      assert.ok(html.includes('src="' + cmpUrl + '"'));
+    }
 
     for (const page of SITE_PAGES) {
       const pageHtml = fs.readFileSync(path.join(dist, page.slug, 'index.html'), 'utf8');
@@ -344,14 +355,14 @@ test('isolated build emits SITE_PAGES, IndexNow key, and opt-in AdSense assets w
     }
     const monPrivacy = fs.readFileSync(path.join(dist, 'privacy', 'index.html'), 'utf8');
     assert.ok(monPrivacy.includes(pubId));
-    assert.match(monPrivacy, /IAB TCF v2\.4/);
-    assert.match(monPrivacy, /CPRA/);
+    assert.match(monPrivacy, /Global Privacy Control/);
 
     // 3. Preview (.invalid) origin ignores monetization and IndexNow key
     const previewSummary = runBuild(tmpRoot, {
       baseUrl: 'https://mmt.invalid',
       indexNowKey: 'mmt-test-indexnow-key-1234',
       adsensePubId: pubId,
+      adsenseSlot: '1234567890',
       cmpScriptUrl: cmpUrl
     });
     assert.equal(previewSummary.monetized, false);

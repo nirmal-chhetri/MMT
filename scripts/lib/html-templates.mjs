@@ -107,7 +107,7 @@ function renderFooter(sponsorUrl, base = null) {
 
 function renderDialog(sponsorUrl, base = null, monetization = null) {
   const adLead = monetization?.pubId
-    ? `This hosted deployment shows optional display ads on eligible tool pages; tool processing itself still stays on this device with zero file uploads.${base ? ` See the <a class="link" href="${base}/privacy/">Privacy Policy</a>.` : ''}`
+    ? `This hosted deployment shows optional display ads on the directory and category pages. Tool processing itself still stays on this device with zero file uploads.${base ? ` See the <a class="link" href="${base}/privacy/">Privacy Policy</a>.` : ''}`
     : 'MMT processes files and text in this tab without uploads or trackers.';
   return `<dialog aria-labelledby="privacy-title"><div class="row"><h2 id="privacy-title">Runs locally</h2><button id="close" class="icon-button" aria-label="Close"><i data-icon="close"></i></button></div><p>${adLead} Camera, microphone, screen and location tools start only on request. Device support varies. Your browser may use network location services.</p><p>Closing a tool clears its working data. Copies and downloads stay where you save them. Your browser can remember favorite tool names, theme and layout on this device.</p><p>GitHub links open an external site only when you follow them. <a class="link" target="_blank" rel="noopener" href="${escapeHtml(sponsorUrl)}">Support MMT</a></p></dialog>`;
 }
@@ -210,7 +210,7 @@ export function renderHubHtml({
     ? '\n' + renderAdHeadSnippet({ pubId: monetization.pubId, cmpScriptUrl: monetization.cmpScriptUrl, assetPrefix: './', route: '/' })
     : '';
   const adSlot = monetization?.pubId
-    ? '\n' + renderAdSlotHtml({ pubId: monetization.pubId, slotId: 'mmt-below-workspace', route: '/' })
+    ? '\n' + renderAdSlotHtml({ pubId: monetization.pubId, slotId: monetization.slotId, route: '/' })
     : '';
   const sections = [];
   for (const cat of categories) {
@@ -297,7 +297,7 @@ export function renderCategoryHtml({
     ? '\n' + renderAdHeadSnippet({ pubId: monetization.pubId, cmpScriptUrl: monetization.cmpScriptUrl, assetPrefix: '../../', route })
     : '';
   const adSlot = monetization?.pubId
-    ? '\n' + renderAdSlotHtml({ pubId: monetization.pubId, slotId: 'mmt-below-workspace', route })
+    ? '\n' + renderAdSlotHtml({ pubId: monetization.pubId, slotId: monetization.slotId, route })
     : '';
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -426,7 +426,6 @@ export function renderToolHtml({
   baseUrl,
   sponsorUrl,
   metaCsp,
-  monetization = null,
   omitDeadMpaSections = true
 }) {
   const tool = record.meta;
@@ -495,18 +494,12 @@ export function renderToolHtml({
     scripts.push(`<script defer src="../../tools/${record.catDir}/${tool.id}/panel.js"></script>`);
   }
   scripts.push('<script defer src="../../app.js"></script>');
-  if (monetization?.pubId) {
-    const adHead = renderAdHeadSnippet({ pubId: monetization.pubId, cmpScriptUrl: monetization.cmpScriptUrl, assetPrefix: '../../', route });
-    if (adHead) scripts.push(adHead);
-  }
+
 
   const neededTemplate = PANEL_TEMPLATES[tool.template] || '';
   const uniqueSiblings = siblings.filter(s => s && s.id !== tool.id && !usage.linkedIds.has(s.id));
   const siblingLinks = uniqueSiblings.length
     ? `\n<aside class="crumb siblings" aria-label="Related tools"><span>Related:</span> ${uniqueSiblings.map(s => `<a href="../../tools/${escapeHtml(s.id)}/">${escapeHtml(s.name)}</a>`).join(' · ')}</aside>`
-    : '';
-  const adSlot = monetization?.pubId
-    ? '\n' + renderAdSlotHtml({ pubId: monetization.pubId, slotId: 'mmt-below-workspace', route })
     : '';
   const workerAttr = record.workerPath ? ` data-worker="${escapeHtml(record.workerPath)}"` : '';
 
@@ -537,11 +530,11 @@ ${hiddenDirectory}<section id="editor" aria-labelledby="tool-title">
 <p class="intro">${escapeHtml(tool.description)}</p>
 <noscript>Enable JavaScript in your browser to use this local tool.</noscript>
 <div id="workspace" class="${escapeHtml(tool.template)}-workspace"></div>
-<p id="notice" role="status"></p>${usage.html}${siblingLinks}${adSlot}
+<p id="notice" role="status"></p>${usage.html}${siblingLinks}
 </section>
 </main>
 ${renderFooter(sponsorUrl, '../..')}
-${renderDialog(sponsorUrl, '../..', monetization)}${neededTemplate ? '\n' + neededTemplate : ''}
+${renderDialog(sponsorUrl, '../..')}${neededTemplate ? '\n' + neededTemplate : ''}
 </body>
 </html>
 `;

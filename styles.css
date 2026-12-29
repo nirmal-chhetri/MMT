@@ -55,6 +55,7 @@ footer .controls{margin-right:0;color:inherit}
 .site-page li+li{margin-top:6px}
 .ad-slot{margin:160px auto 24px;padding:12px;min-height:280px;border:1px solid var(--line);border-radius:9px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;overflow:hidden}
 .ad-label{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ad-frame .adsbygoogle{display:inline-block;width:250px;height:250px}
 .ad-frame{width:100%;min-height:250px;display:flex;align-items:center;justify-content:center}
 .bar,.nav,footer,.row,.panel-bar,.box-top,.box-bottom{justify-content:space-between}
 

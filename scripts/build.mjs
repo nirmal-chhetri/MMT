@@ -70,13 +70,14 @@ export function parseBuildArgs(argv) {
   let sponsorUrl = DEFAULT_SPONSOR_URL;
   let indexNowKey = process.env.MMT_INDEXNOW_KEY || null;
   let adsensePubId = process.env.MMT_ADSENSE_PUB_ID || null;
+  let adsenseSlot = process.env.MMT_ADSENSE_SLOT || null;
   let cmpScriptUrl = process.env.MMT_CMP_SCRIPT_URL || null;
 
   for (let i = 0; i < argv.length; i++) {
     const raw = argv[i];
     if (raw === '--help' || raw === '-h') {
       console.log(
-        'Usage: node scripts/build.mjs [--base-url <url>] [--sponsor-url <url>] [--indexnow-key <key>] [--adsense-pub <pub-id>] [--cmp-script <url>]'
+        'Usage: node scripts/build.mjs [--base-url <url>] [--sponsor-url <url>] [--indexnow-key <key>] [--adsense-pub <pub-id>] [--adsense-slot <unit-id>] [--cmp-script <url>]'
       );
       process.exit(0);
     }
@@ -104,6 +105,8 @@ export function parseBuildArgs(argv) {
       indexNowKey = value;
     } else if (flag === '--adsense-pub') {
       adsensePubId = value;
+    } else if (flag === '--adsense-slot') {
+      adsenseSlot = value;
     } else if (flag === '--cmp-script') {
       cmpScriptUrl = value;
     } else {
@@ -119,6 +122,7 @@ export function parseBuildArgs(argv) {
     baseUrl: normalizeHttpUrl(baseUrl, '--base-url', { stripTrailingSlash: true }),
     sponsorUrl: normalizeHttpUrl(sponsorUrl, '--sponsor-url'),
     indexNowKey: normalizedKey,
+    adsenseSlot,
     adsensePubId: normalizeAdsensePubId(adsensePubId),
     cmpScriptUrl: normalizeCmpScriptUrl(cmpScriptUrl)
   };
@@ -210,14 +214,20 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
     : null;
   const validPubId = normalizeAdsensePubId(options.adsensePubId ?? null);
   const validCmpUrl = normalizeCmpScriptUrl(options.cmpScriptUrl ?? null);
-  const monetization = !isPreview && validPubId
-    ? { pubId: validPubId, cmpScriptUrl: validCmpUrl }
+  const publisher = isPreview ? null : validPubId;
+  const slotId = String(options.adsenseSlot ?? '').trim();
+  if (!isPreview && slotId && (!publisher || !validCmpUrl || !/^\d{10}$/.test(slotId))) {
+    throw new Error('Display ads require a publisher ID, a 10-digit AdSense slot and an HTTPS CMP script');
+  }
+  const monetization = publisher && slotId
+    ? { pubId: publisher, slotId, cmpScriptUrl: validCmpUrl }
     : null;
 
   const basePolicy = loadCspPolicy(rootDir);
+  const firstPartyPolicy = hostedPolicy(basePolicy, baseUrl);
   const policy = monetization
     ? monetizedHostedPolicy(basePolicy, baseUrl, monetizedCspExtensions(monetization.pubId, monetization.cmpScriptUrl))
-    : hostedPolicy(basePolicy, baseUrl);
+    : firstPartyPolicy;
   const metaCsp = policy.baselineMetaPolicy.serialized;
   const { records, manifest, tierFiles, searchIndexFiles } = buildCatalogArtifacts(rootDir);
   const lastMod = collectLastMod(rootDir);
@@ -267,8 +277,8 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   );
 
   // Opt-in monetization assets (never emitted on default or preview builds)
+  if (publisher) writeFileEnsuringDir(path.join(distDir, 'ads.txt'), adsTxtContent(publisher));
   if (monetization) {
-    writeFileEnsuringDir(path.join(distDir, 'ads.txt'), adsTxtContent(monetization.pubId));
     writeFileEnsuringDir(path.join(distDir, 'ads.js'), ADS_LOADER_JS);
   }
 
@@ -348,8 +358,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
         knownToolIds,
         baseUrl,
         sponsorUrl,
-        metaCsp,
-        monetization,
+        metaCsp: firstPartyPolicy.baselineMetaPolicy.serialized,
         omitDeadMpaSections
       })
     );
