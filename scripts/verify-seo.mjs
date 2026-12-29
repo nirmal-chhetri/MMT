@@ -73,7 +73,8 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
       assert.ok(!preview, 'Preview builds are not indexable. Set MMT_PUBLIC_URL before building.');
       assert.equal(home.href, new URL(publicUrl.replace(/\/+$/, '') + '/').href, 'Unexpected public URL');
     }
-    assert.equal((await robots.text()).trim(), 'User-agent: *\nAllow: /\nSitemap: ' + home.href + 'sitemap-index.xml');
+    assert.equal((await robots.text()).trim(),
+      `User-agent: *\nAllow: /\nSitemap: ${home.href}sitemap.xml\nSitemap: ${home.href}sitemap-index.xml`);
     assert.equal((await request('/missing-mmt-tool/')).status, 404);
     assert.match(fs.readFileSync(path.join(distDir, '_redirects'), 'utf8'), /^\/favicon\.ico \/mark\.svg 301$/m);
     const icon = await request('/mark.svg');
@@ -205,6 +206,21 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
     }
 
     await Promise.all(Array.from({ length: 6 }, inspect));
+    // Every landing page must expose the full directory in at most two
+    // HTML links, even if a crawler has not yet fetched any sitemap.
+    const hubs = manifest.categories.map(c => '/categories/' + categoryToSlug(c) + '/');
+    for (const [route, info] of routes) {
+      if (info.kind === 'page') continue;
+      const targets = new Set(links.get(route));
+      for (const hub of hubs) {
+        if (route !== hub) assert.ok(targets.has(hub), `${route} missing link to ${hub}`);
+      }
+      if (info.kind === 'category') {
+        for (const tool of manifest.tools.filter(t => t.category === info.category)) {
+          assert.ok(targets.has(tool.route), `${route} missing link to ${tool.route}`);
+        }
+      }
+    }
     const crossSources = new Set();
     const crossTargets = new Set();
     let crossLinks = 0;
