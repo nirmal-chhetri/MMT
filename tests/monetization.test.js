@@ -275,8 +275,15 @@ test('ADS_LOADER_JS passes privacy/XSS static checks and lazy-loads only after c
   assert.equal(appendedScripts.length, 0);
 
   // Consent settles -> observer attaches, still no network script until slot enters viewport
-  tcfCb({ gdprApplies: true, eventStatus: 'tcloaded', listenerId: 7 }, true);
-  assert.equal(removedListenerId, 7);
+  const denied = { gdprApplies: true, eventStatus: 'tcloaded', listenerId: 7 };
+  tcfCb(denied, true);
+  assert.equal(observedEl, null);
+  tcfCb({ ...denied, purpose: { consents: { 1: true } }, vendor: { consents: { 755: true } } }, true);
+  assert.equal(removedListenerId, null);
+  tcfCb(denied, true);
+  ioCb([{ isIntersecting: true, target: fakeSlot }]);
+  assert.equal(appendedScripts.length, 0);
+  tcfCb({ gdprApplies: false }, true);
   assert.equal(observedEl, fakeSlot);
   assert.equal(appendedScripts.length, 0);
 
@@ -435,9 +442,8 @@ test('renderSitePageHtml renders all 6 SITE_PAGES with valid SEO metadata, JSON-
   });
   assert.match(monetizedPrivacy, /Google AdSense/);
   assert.match(monetizedPrivacy, /pub-1234567890123456/);
-  assert.match(monetizedPrivacy, /IAB TCF v2\.4/);
-  assert.match(monetizedPrivacy, /Google Consent Mode v2/);
-  assert.match(monetizedPrivacy, /Do Not Sell or Share My Personal Information/);
+  assert.match(monetizedPrivacy, /Global Privacy Control/);
+  assert.match(monetizedPrivacy, /Tool pages load neither advertising nor consent scripts/);
   assert.match(monetizedPrivacy, /locally in your browser/i);
 
   // /benchmarks/ renders exact provided stats without fabricating missing ones

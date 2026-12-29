@@ -14,7 +14,11 @@ MMT's core product commitment is local-first, privacy-preserving execution:
 
 Long-term hosting on a custom domain, accessibility testing, and ongoing maintenance can introduce recurring costs. While voluntary support and grants remain the primary funding path, a maintainer operating an independent custom domain may later choose to enable policy-compliant display advertising (Google AdSense) on that hosted origin without weakening MMT's default privacy guarantees for open-source users, preview deployments, or offline checkouts.
 
-## Decision
+## Current launch policy
+
+The [launch procedure](../deployment.md#adsense-launch) supersedes the original activation and placement details below. A publisher ID alone produces only ads.txt. Serving requires a numeric slot and CMP. Only the homepage and category pages load these scripts. The loader uses TCF signals, without a separate Consent Mode implementation.
+
+## Original decision
 
 Introduce a **strictly opt-in, default-off** hosted display monetization pathway implemented in `scripts/lib/monetization.mjs` and wired conditionally by `scripts/build.mjs`:
 

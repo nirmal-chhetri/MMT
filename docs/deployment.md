@@ -54,3 +54,37 @@ After a merge to `main`, open **Workers & Pages → mmt → Deployments**. Check
 If a push does not start a build, check **GitHub Settings → Applications → Installed GitHub Apps → Cloudflare Workers and Pages → Configure**. Under **Only select repositories**, make sure `nirmal-chhetri/MMT` is listed. Preserve any other selections. In Pages, confirm the repository, production branch and automatic deployments under **Settings → Build**. See [Cloudflare’s Git troubleshooting guide](https://developers.cloudflare.com/pages/configuration/git-integration/troubleshooting/) if the connection warning persists.
 
 Use pull requests, require passing GitHub checks before merging to main, and test each Pages preview. Git integration deploys independently of GitHub Actions. Protect the production branch against direct pushes if available. For a broken release, [roll back in Pages](https://developers.cloudflare.com/pages/configuration/rollbacks/) to a known-good production deployment for the same domain, then correct the source on GitHub before the next deployment.
+
+## AdSense launch
+
+Use Cloudflare Pages **production** variables only. Keep the existing HTTPS
+`MMT_PUBLIC_URL` unless the public domain changes. Leave preview variables unset.
+
+1. Create an [AdSense account](https://www.google.com/adsense/start/), complete
+   account details and add the public hostname under Sites. Confirm Google accepts
+   the hostname before changing any DNS or canonical URLs.
+2. For [site review](https://support.google.com/adsense/answer/7584263), choose
+   the ads.txt method. Set only `MMT_ADSENSE_PUB_ID` to the public publisher
+   ID (pub- followed by 16 digits). Rebuild and deploy. Check that /ads.txt
+   returns Google's exact seller line and no ads.js is loaded. Verify and request review.
+3. For Search Console, use `MMT_GOOGLE_SITE_VERIFICATION` for the HTML tag's
+   content value if needed. After deployment verify ownership and submit
+   /sitemap-index.xml. Track indexing separately from ad approval.
+4. Once the site is Ready, leave Auto ads off. Create a fixed 250 × 250 display
+   unit. Configure a [Google-certified CMP](https://support.google.com/adsense/answer/13554116)
+   with a standalone HTTPS script that installs the TCF API before ads.js runs.
+   Enable a persistent privacy choices control and configure applicable regional
+   opt-outs. Check the provider's additional CSP requirements and privacy disclosures.
+5. Set `MMT_ADSENSE_SLOT` to the 10-digit data-ad-slot value and
+   `MMT_CMP_SCRIPT_URL` to that script URL together. Rebuild and deploy.
+   The directory and nine categories each have one manual unit. Tool and policy
+   pages must have no ad or CMP scripts.
+6. In a fresh browser profile check desktop and narrow mobile layouts, CMP
+   controls, console CSP errors, network requests and AdSense reporting. Test
+   refusal, withdrawal and Global Privacy Control. Where GDPR applies the
+   loader checks purpose 1 and Google vendor 755 consent. Where the CMP
+   reports GDPR does not apply, configure any other restrictions in the CMP
+   and ad account. Never click your own ads. A missing TCF API blocks ad loading.
+
+To stop serving, unset the slot and CMP URL and redeploy. Keep the publisher ID
+for verification or remove it as well to drop ads.txt.

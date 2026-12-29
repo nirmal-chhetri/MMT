@@ -164,7 +164,7 @@ export function monetizedCspExtensions(pubId, cmpScriptUrl = null) {
 
 // Emitted as dist/ads.js ONLY when --adsense-pub is explicitly enabled.
 // Lazy-loads Google AdSense strictly when a manual .ad-slot nears the viewport
-// and after IAB TCF v2 / Consent Mode signals settle when a CMP is present.
+// and only after the configured CMP supplies a qualifying TCF signal.
 export const ADS_LOADER_JS = `(() => {
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -176,7 +176,7 @@ export const ADS_LOADER_JS = `(() => {
   if (!client || !/^ca-pub-\\d{16}$/.test(client)) return;
 
   const slots = Array.from(document.querySelectorAll('.ad-slot'));
-  if (!slots.length) return;
+  if (!slots.length || navigator.globalPrivacyControl === true) return;
 
   let scriptState = 'idle';
   const pendingMounts = [];
@@ -184,6 +184,7 @@ export const ADS_LOADER_JS = `(() => {
   function flushQueue() {
     while (pendingMounts.length) {
       pendingMounts.shift();
+      if (!allowed) continue;
       try {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
       } catch {}
@@ -217,51 +218,42 @@ export const ADS_LOADER_JS = `(() => {
     }
   }
 
+  // Keep listening while the slot is offscreen so a withdrawal cancels a pending mount.
+  let allowed = false;
+  let observing = false;
   function waitForConsent(done) {
-    let settled = false;
-    const finish = () => {
-      if (settled) return;
-      settled = true;
-      done();
-    };
-    if (typeof window.__tcfapi === 'function') {
-      try {
-        window.__tcfapi('addEventListener', 2, (tcData, success) => {
-          if (!success || !tcData) return;
-          if (
-            tcData.gdprApplies === false ||
-            tcData.eventStatus === 'tcloaded' ||
-            tcData.eventStatus === 'useractioncomplete'
-          ) {
-            if (tcData.listenerId != null) {
-              try {
-                window.__tcfapi('removeEventListener', 2, () => {}, tcData.listenerId);
-              } catch {}
-            }
-            finish();
-          }
-        });
-        return;
-      } catch {
-        return;
-      }
+    if (typeof window.__tcfapi !== 'function') return;
+    try {
+      window.__tcfapi('addEventListener', 2, (data, success) => {
+        allowed = Boolean(success && data && (
+          data.gdprApplies === false ||
+          (data.gdprApplies === true &&
+            ['tcloaded', 'useractioncomplete'].includes(data.eventStatus) &&
+            data.purpose?.consents?.[1] === true &&
+            data.vendor?.consents?.[755] === true)
+        ));
+        if (allowed && !observing) {
+          observing = true;
+          done();
+        }
+      });
+    } catch {
+      allowed = false;
     }
-    finish();
   }
 
   function mountSlot(slot) {
     if (!slot || slot.dataset.adLoaded === '1') return;
     const frame = slot.querySelector('.ad-frame');
     if (!frame) return;
+    const unit = frame.getAttribute('data-ad-unit') || '';
+    if (!/^\\d{10}$/.test(unit)) return;
     slot.dataset.adLoaded = '1';
 
     const ins = document.createElement('ins');
     ins.className = 'adsbygoogle';
     ins.setAttribute('data-ad-client', client);
-    const unit = frame.getAttribute('data-ad-unit') || '';
-    if (/^\\d+$/.test(unit)) {
-      ins.setAttribute('data-ad-slot', unit);
-    }
+    ins.setAttribute('data-ad-slot', unit);
     frame.appendChild(ins);
     pendingMounts.push(ins);
     loadAdsenseScript();
@@ -272,7 +264,7 @@ export const ADS_LOADER_JS = `(() => {
     const observer = new window.IntersectionObserver(
       entries => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          if (allowed && entry.isIntersecting) {
             observer.unobserve(entry.target);
             mountSlot(entry.target);
           }

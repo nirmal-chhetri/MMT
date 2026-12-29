@@ -165,12 +165,12 @@ function renderAboutBody(stats, sponsorUrl) {
 <p>MMT is published openly on <a target="_blank" rel="noopener" href="${GITHUB_URL}">GitHub</a> so anyone can audit the code, verify our <a href="../editorial-policy/">editorial and testing standards</a>, or inspect our <a href="../privacy/">privacy guarantees</a>. Core tools remain free without paywalls or subscriptions, supported by community contributions and voluntary <a target="_blank" rel="noopener" href="${escapeHtml(sponsorUrl)}">project support</a>.</p>`;
 }
 
-function renderPrivacyBody(activePubId, cmpScriptUrl) {
+function renderPrivacyBody(activePubId) {
   const adsSection = activePubId
     ? `<h2>Advertising, consent, and third-party requests</h2>
-<p>This hosted deployment enables optional Google AdSense display advertising (publisher ID <code>${escapeHtml(activePubId)}</code>) on eligible directory and tool routes to help sustain public hosting. Advertising units are strictly excluded from trust and policy pages, including About, Privacy, Contact, Editorial Policy, Terms, and Benchmarks.</p>
-<p>When display ads are enabled, Google and its certified advertising partners may set or read cookies or use local device identifiers to serve personalized or non-personalized ads, cap frequency, and measure delivery. For visitors in the European Economic Area (EEA), the United Kingdom, and Switzerland, this site supports a Google-certified IAB Transparency and Consent Framework (IAB TCF v2.4) Consent Management Platform${cmpScriptUrl ? ' configured for this deployment' : ''} alongside Google Consent Mode v2 so ad scripts wait for your consent state before loading.</p>
-<p>Visitors in applicable US states (including California under the CPRA) can exercise &ldquo;Do Not Sell or Share My Personal Information&rdquo; preferences through the site&rsquo;s privacy choices control or browser Global Privacy Control signals. Crucially, advertising scripts never receive the files, text, images, or numbers you enter into MMT tools: all tool processing still executes locally in your browser with zero file uploads. If you prefer a completely ad-free and zero-network environment, download or clone the repository and open <code>index.html</code> offline via <code>file://</code>.</p>`
+<p>This hosted deployment enables optional Google AdSense display advertising (publisher ID <code>${escapeHtml(activePubId)}</code>) on the homepage and category pages only to help sustain public hosting. Advertising units are strictly excluded from trust and policy pages, including About, Privacy, Contact, Editorial Policy, Terms, and Benchmarks.</p>
+<p>When display ads are enabled, Google and its certified advertising partners may set or read cookies or use local device identifiers to serve personalized or non-personalized ads, cap frequency, and measure delivery. The consent provider on directory pages reports your choices through the IAB Transparency and Consent Framework. A Global Privacy Control signal stops MMT from requesting ads. Learn <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from partner sites</a>.</p>
+<p>Tool pages load neither advertising nor consent scripts. Advertising scripts never receive the files, text, images, or numbers you enter into MMT tools: all tool processing still executes locally in your browser with zero file uploads. If you prefer a completely ad-free and zero-network environment, download or clone the repository and open <code>index.html</code> offline via <code>file://</code>.</p>`
     : `<h2>Zero ads, zero tracking cookies, and zero third-party requests</h2>
 <p>This deployment runs with zero advertisements, zero analytics beacons, zero tracking cookies, and zero third-party network requests. Once a page loads its own static HTML, CSS, font, and JavaScript files from this origin, entering data, running tools, copying results, and exporting files generate zero network traffic.</p>
 <p>This boundary is enforced technically through a restrictive Content Security Policy (<code>default-src 'none'</code>, <code>script-src 'self'</code>, <code>frame-ancestors 'none'</code>, and <code>connect-src</code> locked to <code>'none'</code> on disk or to this site&rsquo;s own <code>/robots.txt</code> audit path on hosted deployments) together with <code>Referrer-Policy: no-referrer</code>. You can independently verify zero network activity in your browser&rsquo;s Network panel or by disconnecting from the internet while running any tool.</p>`;
@@ -361,7 +361,7 @@ export function renderSitePageHtml({
   const preview = new URL(pageUrl).hostname.endsWith('.invalid');
   const resolvedOgImage = ogImageUrl || `${cleanBase}/og-card.png`;
   const activePubId = normalizeAdsensePubId(monetization?.pubId ?? null);
-  const cmpScriptUrl = monetization?.cmpScriptUrl ?? null;
+
   const cleanStats = normalizeStats(stats);
 
   const pageJsonLd = {
@@ -402,7 +402,7 @@ export function renderSitePageHtml({
       bodyHtml = renderAboutBody(cleanStats, sponsorUrl);
       break;
     case 'privacy':
-      bodyHtml = renderPrivacyBody(activePubId, cmpScriptUrl);
+      bodyHtml = renderPrivacyBody(activePubId);
       break;
     case 'contact':
       bodyHtml = renderContactBody(sponsorUrl);
