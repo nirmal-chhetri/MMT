@@ -1,7 +1,126 @@
 import fs from 'node:fs';
-import path from 'node:path';
+
 
 const examples = {
+  'pdf-delete': 'Enter 2,4-5 to remove three pages from a six-page file. The new document should contain the original pages 1, 3 and 6.',
+  'pdf-rotate': 'For a sideways scan on page 2, select page 2 and choose 90° clockwise. Check the top edge before rotating other pages.',
+  'pdf-images': 'Choose a front and back photo, place the front first with the arrows and select the paper size. Check both pages in the saved PDF.',
+  'pdf-view': 'Select a page number and start at 120 dpi. Increase the resolution to read small labels or reduce it if the page is too large.',
+  'pdf-reverse': 'Use this for scans that start with the last sheet. In a three-page document the saved order is 3, 2, 1.',
+  'pdf-alternate': 'Choose the fronts first and the backs second. If the first back scan belongs to the last sheet, reverse the order of the second file.',
+  'pdf-parity': 'Choose Odd for the front faces of a double-sided scan that begins on page one. Six pages give you pages 1, 3 and 5.',
+  'pdf-repeat': 'Select page 2 and set Extra pages to 2. That page will appear three times in succession, including the original.',
+  'pdf-insert': 'Choose page 1, select After and insert one blank page to put an empty sheet between the cover and the first chapter.',
+  'pdf-uncrop': 'Reset a cropped page to its original media boundaries. Check the newly visible margins for notes or other material before sharing.',
+  'pdf-resize': 'Choose A4 and portrait orientation for a stack of mixed paper sizes. Check whether any wide page has become too small to read.',
+  'pdf-spread': 'Choose Left first for a book scanned as two facing pages per image. Check the center fold before splitting the entire book.',
+  'pdf-nup': 'Choose four pages per sheet to fit eight slides onto two sheets. Check the smallest slide labels at print size.',
+  'pdf-booklet': 'Try an eight-page document. Print the imposed sheets in landscape on both sides, flip on the short edge and fold down the middle.',
+  'pdf-overlay': 'Choose the main document first and a one-page letterhead second. Start with low opacity and check whether the body text stays readable.',
+  'pdf-number': 'To skip a cover, enter 2-6 and start at 1. The second page receives the first printed number.',
+  'pdf-bates': 'Set the prefix to DOC-, the first number to 42 and minimum digits to 6. The first label should read DOC-000042.',
+  'pdf-watermark': 'Apply DRAFT at 20% opacity to a test page. Check the lightest text and any charts before marking the entire file.',
+  'pdf-stamp': 'Enter Reviewed and choose Bottom to add a short label. Check the footer for overlap with existing page numbers.',
+  'pdf-info': 'Review the listed page sizes and rotations before combining scans. Field names can help you prepare data for a fillable form.',
+  'pdf-metadata': 'Enter a document title and author, then check the downloaded file in PDF information. Blank property fields clear their existing values.',
+  'pdf-flatten': 'Fill a test field, flatten the form and reopen the saved file. Check that the value is visible and the field is no longer editable.',
+  'pdf-fields': 'Export the form data and inspect the JSON keys. Use the exact spelling and capitalization of each field name when preparing values.',
+  'pdf-fill': 'For a text field named Name, enter {"Name":"Sam"}. Check the saved copy before flattening the fields.',
+  'pdf-create': 'Choose Graph, A4 and three pages to make three sheets of printable graph paper. Use Dotted for a journal layout.',
+  'pdf-write': 'Paste a short letter with blank lines between paragraphs. Choose a paper size and check wrapping in the downloaded document.',
+  'pdf-find': 'Search for a distinctive phrase such as invoice number. If visible words do not match, check whether you can select the text in a PDF reader.',
+  'pdf-links': 'Run the report on a page containing a clickable link. Review each destination before opening it. Plain printed URLs may have no link annotation.',
+  'pdf-outline': 'Export the bookmarks of a chaptered report. Compare the outline with the contents page. A printed contents page alone does not create bookmarks.',
+  'pdf-comments': 'Try a document with a sticky note and compare the exported text with that note. Text permanently drawn onto the page is outside the comment list.',
+  'pdf-compare': 'Select the earlier file first and a revision second. Check the reported page numbers manually for changes to images or layout.',
+  'pdf-contact': 'Select pages 1-12 to review a dozen thumbnails together. Look for reversed pages, blank scans and changes in orientation.',
+  'pdf-grayscale': 'Try 150 dpi for a scan and check that colored highlights remain distinguishable. The saved pages are images, so keep the text original.',
+  'pdf-runs': 'Use a single page first. Locate a known heading in the JSON and inspect the x and y coordinates associated with its text.',
+  'pdf-markdown': 'Export a short chapter and check the page headings. Review lists and code blocks manually because line breaks can change during extraction.',
+  'pdf-html': 'Select pages with readable text and open the saved HTML locally. Check headings and line breaks before using the text on a webpage.',
+  'pdf-rtf': 'Try a letter with several paragraphs. Open the RTF in a word processor and check paragraph breaks and accented characters.',
+  'pdf-odt': 'Export a text-based report to ODT and open the result in a compatible editor. Rebuild tables and illustrations separately.',
+  'pdf-ods': 'Start with one page of tabular text and compare the exported rows with the original. Verify the columns before calculating totals.',
+  'pdf-odp': 'Choose three PDF pages for a short slide deck. Each exported slide contains a page image, so individual text boxes cannot be edited.',
+  'pdf-epub': 'Choose the pages containing a chapter and inspect the reading order on a small screen. Multi-column text may need manual correction.',
+  'pdf-invert': 'Try one page with a dark background. Check diagrams as well as text because inversion changes the colors of both.',
+  'pdf-adjust': 'For a faint scan, start with brightness at 100% and contrast at 115%. Check for missing pencil strokes before applying stronger adjustments.',
+  'pdf-rasterize': 'Use 150 dpi for a trial page. Zoom in to check the result. Rasterizing turns text and shapes into pixels and removes text selection.',
+  'pdf-straighten': 'A value of 5 turns the page clockwise by half a degree. Use −5 for the opposite tilt and inspect the corners for clipping.',
+  'pdf-headers': 'Enter a report name as the header and a revision date as the footer. Use a page range to leave the cover unchanged.',
+  'pdf-viewer': 'Select OneColumn and UseThumbs for a continuous layout with thumbnails. Some readers override the saved opening preferences.',
+  'pdf-bookmark': 'Enter 1 Introduction and 4 Results on separate lines. Open the saved bookmarks panel and confirm each entry points to the correct page.',
+  'pdf-poster': 'Set two sheets across and two down for one page. Print the four tiles at actual size to avoid shrinking the assembled poster.',
+  'pdf-annotate': 'Choose a page, enter a short note and set its position from the top left. Open the saved PDF in a viewer that displays annotations.',
+  'pdf-fillable': 'Choose Text for a name field or Checkbox for an agreement. Adjust the width and height to fit the empty space on the page.',
+  'pdf-form': 'Enter Full name on the first line and [] I agree on the second. The result has one text field and one checkbox.',
+  'pdf-invoice': 'Enter Notebook, 2, 12.50 on one line. The line total is 25.00 in the selected currency. Check the seller and buyer before sharing.',
+  'pdf-card': 'Enter a greeting, a short message and a name. If a line is too wide, shorten it or choose a larger sheet.',
+  'pdf-markup': 'Choose a saved HTML page, Markdown file or EPUB. The converter uses local text and skips remote images, styling and scripts.',
+  'pdf-workflow': 'Enter 3,1,2 to move the last page of a three-page document to the front. Leave the header blank if you only want to reorder and rotate.',
+  'pdf-application': 'Enter a cover letter and arrange the supporting PDFs in the order the recipient expects. Check the first and last pages of the combined document.',
+  'ansi-escape-strip': 'Load the sample with terminal color codes. Compare the cleaned text with the original to see which formatting sequences were removed.',
+  'invisible-chars': 'Paste two words separated by a tab. Inspect the separator before removing it. A missing tab can join two spreadsheet columns.',
+  'find-replace': 'Enter red, blue, red. Find red and replace it with green. Review both occurrences before copying the revised text.',
+  passphrase: 'Choose the word count and separator your account accepts. Generate a fresh phrase and save it privately before leaving this page.',
+  totp: 'Use a test secret to check the changing code. If a code expires too early, compare your device clock with the clock on the device checking it.',
+  'pem-inspect': 'Use a public certificate with both boundary lines intact. Inspecting its contents alone does not establish trust in the issuer.',
+  'secret-pattern-scan': 'Use the built-in synthetic sample to check how suspected credentials are flagged. A clean scan cannot guarantee that all secrets have been removed.',
+  'password-strength': 'Try a made-up phrase and compare the estimate after adding more words. Never reuse any public example as an account password.',
+  'password-policy-check': 'Choose the policy you want to check and test a fictional phrase. Review each failed condition before changing the phrase.',
+  'otp-uri-parser': 'Start with the sample authenticator link and identify the account label and issuer. Keep real setup links private.',
+  'pbkdf2-derive': 'Start with the sample parameters. Compare the output format and length with your application’s requirements. Use synthetic data for testing.',
+  'htpasswd-sha': 'Use the built-in test account to check the format your server accepts. Salted outputs can differ between runs.',
+  'jsonld-article-gen': 'Load the sample article and replace the headline, author and publication details with information visible on your page. Review the generated JSON before publishing.',
+  'rss-feed-gen': 'Start with the sample feed. Replace the channel and article links with absolute URLs and check publication dates before saving the XML.',
+  'test-score': 'For 35 correct answers on a 40-question exam, choose Correct and enter 35. The score is 87.5%.',
+  'letter-gpa': 'Choose Weighted GPA and enter A 3 and B 3 on separate lines. Equal credits give the two grades equal weight, for a GPA of 3.5.',
+  'percent-error': 'A measured value of 98 and an accepted value of 100 give 2% error. A zero reference value has no percentage error.',
+  'linear-equation': 'For 3x + 1 = x + 9, enter 3, 1, 1 and 9 in order. The solution is x = 4. Substitution gives 13 on each side.',
+  'growth-decay': 'Start with 100 and enter -5% for two periods. The first period leaves 95. The second reduces that amount to 90.25.',
+  convolution: 'Enter 1, 2, 3 as the input and 1, 1 as the kernel. Adjacent samples add to give 1, 3, 5, 3.',
+  'fourier-transform': 'Choose Forward and enter 1, 0, -1, 0. Set imaginary samples to zero. The two nonzero frequency bins each have magnitude 2.',
+  'matrix-math': 'Multiply a row containing 1 2 by a column with 5 and 6 on separate lines. The single result is 1 × 5 + 2 × 6 = 17.',
+  'hex-math': 'Add FF and 1 to get 100 in hexadecimal. This is the same as adding 255 and 1 in decimal.',
+  'electricity-bill': 'A 100 W lamp running six hours per day consumes 18 kWh in 30 days. At 0.15 per kWh, that costs 2.70 before fixed charges.',
+  'electrical-converter': 'Choose Voltage and current, then DC. Enter 12 V and 2 A for 24 W. For AC, select the phase configuration and enter the power factor.',
+  'lighting-converter': 'Use Uniform beam with 800 lumens spread over 2 square meters. Average illuminance is 400 lux when all the light reaches the area.',
+  'energy-time': 'Choose Battery capacity. A 5,000 mAh battery at 3.7 V holds about 18.5 Wh at its nominal voltage.',
+  'electric-potential': 'Choose Energy from voltage and set the charge to one coulomb. Moving it across a potential difference of 12 volts transfers 12 joules.',
+  'metric-converter': 'Choose Power and enter 1 kW to see 1,000 watts. Use Energy for quantities measured in joules or kilowatt-hours.',
+  'ppm-converter': 'Enter 1 and select %. One part in a hundred equals 10,000 parts per million. Check the density before using a mass-per-volume result.',
+  'mixed-units': 'Use Feet and inches to length. A height of 5 feet 10 inches is 70 inches, or 177.8 centimeters.',
+  'roman-date': 'Select Day Month Year and enter 25 December 2026 as separate numbers. The three parts are XXV, XII and MMXXVI.',
+  'world-clock': 'Select UTC and compare it with Kathmandu. When it is noon in UTC, it is 5:45 pm in Kathmandu. Choose Analog to see the selected time on a dial.',
+  calendar: 'Choose February 2028 to see a leap month with 29 days. Switch to Full year to compare dates across months.',
+  'grocery-list': 'Enter Rice as the item and 2 kg as the quantity. Check it off as you shop. Download the list before closing the tab.',
+  'click-counter': 'Count items in a batch with the plus control. Undo an extra count with minus, then reset before starting another batch.',
+  'click-speed': 'Choose a duration and tap to start. Ten taps over five seconds average two clicks per second. Use New round to try again.',
+  scoreboard: 'Start the game clock and update each side separately. Pause during breaks and use Reset to clear both scores and the clock.',
+  'baby-names': 'Type Ar in the prefix field to see matching names such as Arjun. Clear the prefix to draw from the entire list.',
+  'sound-amplifier': 'Connect headphones and begin at low gain. Start the microphone and raise the level gradually. Stop before removing the headphones.',
+  'tone-generator': 'Set a sine wave to 440 Hz for a steady A4 reference. Begin with low volume and stop the tone when finished.',
+  'noise-generator': 'Start at low volume. Compare white, pink and brown noise at the same setting to hear how the balance of high and low frequencies changes.',
+  'virtual-piano': 'Select A4 and then A5 to compare notes an octave apart. The higher note has twice the frequency.',
+  'virtual-guitar': 'Select Open and strum to hear six open strings. Use the individual string buttons to compare the lower E2 with the higher E4.',
+  'speech-text': 'Choose a language installed for offline recognition, then select Dictate. Speak a short sentence and stop before proofreading the transcript.',
+  paint: 'Choose a brush color and width. Drag to draw, switch to Eraser for corrections, and download the finished canvas as a PNG.',
+  'image-base64': 'Choose a small PNG to get its Base64 text. To check a round trip, decode the text and compare the downloaded image with the original.',
+  'color-from-image': 'Choose an image and tap a flat area of color to read its HEX and RGB values. Edges can contain blended pixels.',
+  'raster-converter': 'Choose a GIF and select PNG to save a still image. For a transparent source, use PNG or WebP to retain transparency.',
+  'screen-info': 'Resize the window and compare the viewport with the screen dimensions. Browser zoom can change the ratio of device pixels to CSS pixels.',
+  ruler: 'Select centimeters. Adjust pixels per inch until a 5 cm span matches a physical ruler, then leave browser zoom unchanged.',
+  flashlight: 'Choose White to light the screen or Warm for a softer tone. The display provides the light. The camera flash stays off.',
+  compass: 'Hold the device level and select Start. A heading near 90° indicates east. Magnetic interference can change the reading.',
+  'bubble-level': 'Place the device on a known level surface and start measuring. Check how close the pitch and roll readings are to zero before comparing another surface.',
+  'step-counter': 'Enter your estimated step length. At 0.75 meters per step, 100 detected steps represent about 75 meters. Carry the device as you walk.',
+  battery: 'Select Check battery. Connect the charger and look for the charging status to change. Some browsers withhold time estimates.',
+  'html-editor': 'Enter <p>Hello <strong>world</strong></p> to preview bold text inside a paragraph. The preview ignores attributes, scripts and external media.',
+  'svg-editor': 'Use the sample circle, set the longest side to 600 pixels and preview the image. Choose PNG to save a raster copy of the square drawing.',
+  'html-link': 'Enter https://example.org/ and a descriptive link label. Select New tab to include a separate browsing context with opener protection.',
+  'redirect-rule': 'Choose your server, set the old path to /before and enter the complete destination URL. Check for loops before applying the generated rule.',
+  'html-table': 'Paste tab-separated columns with headings in the first row. Add a caption that identifies the dataset before copying the table markup.',
+  'color-wheel': 'Select HEX and enter #FF0000 for red. Switch to RGB and enter 255, 0, 0 to compare the same color in another notation.',
   'pdf-summary': 'Select pages 2-5 of a report. Read each quoted sentence alongside its original page to check the context. Scanned pages need a text layer first.',
   'pdf-word': 'Try two pages of selectable text. Open the DOCX and review the paragraph breaks. Tables, pictures and columns may need to be rebuilt.',
   'pdf-office': 'For a draft from a spreadsheet, save the workbook after recalculating it. The converter reads cached cell values and reflows them as text.',
@@ -100,23 +219,15 @@ const examples = {
   'pdf-crop': 'Enter 36 points on each side to hide half an inch from every edge. Cropping does not erase hidden content.'
 };
 
-// Generated tool panels use JSON literals for their built-in examples.
-// Read only those literals, without importing or executing tool code at build time.
-export function toolExample(record) {
-  const tip = examples[record.meta.id];
+// Only the explicit example refresh command and tests execute tool code.
+const worked = JSON.parse(fs.readFileSync(new URL('./worked-examples.json', import.meta.url), 'utf8'));
+
+export function usageTip(id) {
+  return Object.hasOwn(examples, id) ? examples[id] : null;
+}
+
+export function toolExample({ meta: { id } }) {
+  const tip = usageTip(id);
   if (tip) return { tip };
-  if (!record.hasCore) return null;
-  const source = fs.readFileSync(path.join(path.dirname(record.metaPath), 'core.js'), 'utf8');
-  const block = source.match(/panelConfig:\s*\{\s*sample:\s*("(?:[^"\\]|\\.)*")\s*,\s*modes:\s*(\[[^\r\n]*?\]),/);
-  if (!block) return null;
-  try {
-    const sample = JSON.parse(block[1]);
-    const modes = JSON.parse(block[2]);
-    if (!sample.trim() || sample.length > 240 || !Array.isArray(modes) || !modes.length ||
-        !modes.every(m => typeof m === 'string') || modes[0].length > 100) return null;
-    return { sample, mode: modes[0] };
-  } catch {
-    // Other configurations use JS expressions, not JSON.
-    return null;
-  }
+  return Object.hasOwn(worked, id) ? worked[id] : null;
 }

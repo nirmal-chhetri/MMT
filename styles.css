@@ -105,6 +105,7 @@ footer .controls { margin-right: 0; color: inherit; }
 .more-tools div { columns: 15rem; column-gap: 28px; }
 .more-tools a { display: block; break-inside: avoid; padding-block: 7px; overflow-wrap: anywhere; }
 .usage { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 20px; font-size: .95rem; color: var(--secondary); }
+.usage :is(pre,p) + :is(h2,p) { margin-top: 16px; }
 .usage h2 { font-size: 1.05rem; color: var(--ink); margin-bottom: 8px; }
 .usage p, .usage pre { max-width: 76ch; line-height: 1.55; overflow-wrap: anywhere; }
 .usage pre { white-space: pre-wrap; background: var(--surface); padding: 12px; border-radius: 6px; margin-top: 8px; }

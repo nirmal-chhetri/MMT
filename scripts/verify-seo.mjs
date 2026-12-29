@@ -35,7 +35,7 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
     assert.match(fs.readFileSync(path.join(distDir, '404.html'), 'utf8'), /content="noindex"/);
 
     const featured = new Set();
-    const examples = new Set();
+    const usagePages = new Map();
     const routes = new Map([['/', null]]);
     for (const c of manifest.categories) routes.set('/categories/' + categoryToSlug(c) + '/', null);
     for (const tool of manifest.tools) routes.set(tool.route, tool);
@@ -81,7 +81,10 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
         if (tool) {
           assert.equal(heading, escapeHtml(tool.name));
           assert.ok(html.includes('<p class="intro">' + escapeHtml(tool.description) + '</p>'), route);
-          if (html.includes('<section class="usage">')) examples.add(tool.id);
+          const usage = one(/<section class="usage">([\s\S]*?)<\/section>/g);
+          assert.ok(usage.includes('<h2>') && usage.includes('<p>'), 'Missing instructions on ' + route);
+          assert.ok(!usagePages.has(usage), route + ' repeats the example on ' + usagePages.get(usage));
+          usagePages.set(usage, route);
         } else if (route === '/') {
           for (const category of manifest.categories) {
             const count = manifest.tools.filter(t => t.category === category).length;
@@ -116,7 +119,6 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
     await Promise.all(Array.from({ length: 6 }, inspect));
     const linkedByTools = new Set();
     for (const tool of manifest.tools) {
-      if (tool.tier === 0 || featured.has(tool.id)) assert.ok(examples.has(tool.id), tool.route + ' needs an example');
       const related = links.get(tool.route).filter(target => routes.get(target));
       assert.ok(!related.includes(tool.route), 'Self link on ' + tool.route);
       assert.equal(related.length, new Set(related).size, 'Duplicate related link on ' + tool.route);

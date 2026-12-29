@@ -323,8 +323,62 @@ const taskTitles = {
   words: 'Word Counter | Characters and Reading Time',
   json: 'JSON Formatter and Validator',
   password: 'Password Generator with Strength Estimates',
-  percent: 'Percentage Calculator'
+  'pdf-compress': 'Compress PDF Files with Adjustable Quality and DPI',
+  'pdf-split': 'Split a PDF into Separate Files or Page Groups',
+  'pdf-word': 'PDF to Word Converter | Export Text to DOCX',
+  'pdf-images': 'JPG, PNG and WebP to PDF Converter',
+  'pdf-extract': 'Extract Pages from a PDF by Page Number or Range',
+  'pdf-export': 'PDF to JPG, PNG or WebP Converter',
+  'pdf-summary': 'PDF Summarizer with Page References',
+  'pdf-text': 'Extract Text from PDF Pages to TXT',
+  'image-convert': 'Image Converter for JPG, PNG and WebP',
+  'scientific-calculator': 'Scientific Calculator with Degrees and Radians',
+  'graphing-calculator': 'Graphing Calculator | Plot a Function of x',
+  'camera': 'Webcam Test, Online Mirror and Camera Snapshot',
+  'speedometer': 'GPS Speedometer in km/h and mph',
+  'units': 'Unit Converter for Length, Weight and Temperature',
+  'base64': 'Base64 Encoder and Decoder for Text',
+  percent: 'Percentage Calculator | Find a Percent of a Number'
 };
+
+// Short, task-specific guidance on choices that affect the result.
+const guidance = {
+  'kelvin-to-celsius': ['Converting Kelvin to Celsius', 'Subtract 273.15 from the temperature in kelvins. A reading of 300 K gives 26.85 °C. The size of a one-kelvin change equals a one-degree change on the Celsius scale.'],
+  'kelvin-to-fahrenheit': ['Converting Kelvin to Fahrenheit', 'Multiply the temperature in kelvins by 1.8, then subtract 459.67. At 273.15 K the result is 32 °F. Each additional kelvin increases the reading by 1.8 °F.'],
+  'hmac-sha512-gen': ['Comparing message formats', 'Hex and Base64 represent the same output bytes. Select the encoding expected by your application and check that both inputs use the same line endings. Use a test key for comparisons.'],
+  'hmac-sha1-gen': ['Checking a legacy integration', 'Use the sample key and message to check the output format. A newline at the end of the message changes the result. Confirm the algorithm specified by your integration before comparing values.'],
+  'pdf-merge': ['Check the order before sharing', 'Joining a one-page cover and a four-page report gives five pages. Open pages 1, 2 and 5 to check the cover, the join and the ending. Use unencrypted files and keep the originals if they contain forms or signatures.'],
+  'pdf-compress': ['Why did my PDF get larger?', 'A text page can take less space than a picture of the same page. For scanned notes, try 120 dpi and 70% JPEG quality. Raise the resolution if small print is blurry. Compare both files at the same zoom before choosing a copy.'],
+  'pdf-word': ['When the Word file is missing text', 'Try selecting a sentence in the original PDF. If the whole page selects as an image, you may need optical character recognition first. On a two-column document, check where the end of one column meets the next.'],
+  'pdf-split': ['Splitting a file or extracting a range', 'Splitting keeps all pages in consecutive groups. If you only need a chapter, use Extract PDF pages and enter its page range. Count from the start of the file, including any unnumbered cover.'],
+  'pdf-images': ['Preparing photos for a PDF', 'Rotate sideways photos before adding them. For an A4 handout, check whether narrow details stay legible after each photo is fitted to the paper. A photo of writing stays an image.'],
+  'pdf-export': ['Choosing PNG, JPEG or WebP', 'PNG keeps diagrams and text edges sharp. JPEG is often smaller for scanned photos. Try WebP when the receiving application supports it. Doubling the resolution creates roughly four times as many pixels.'],
+  'qr-code': ['Can the QR code expire?', 'The PNG stores the link or text you entered. MMT adds no redirect or expiry date. A link can still stop working if its destination changes. Check the final address before printing a batch.'],
+  words: ['How the count works', 'Each group of characters separated by whitespace counts as one word. A hyphenated term counts once. Reading time assumes 200 words a minute and rounds up, so 450 words gives a three-minute estimate.'],
+  json: ['Formatting and validation', 'Formatting adds indentation. Minifying removes unnecessary spaces outside strings. Neither fixes invalid JSON. For example, replace {"value":1,} with {"value":1} to remove a trailing comma.'],
+  percent: ['Percentage formula', 'Divide the percentage by 100 and multiply by the original amount. For a 15% discount on 80, the saving is 0.15 × 80 = 12. Subtract 12 from 80 to get a final price of 68.'],
+  compress: ['Keeping details sharp', 'Reduce the pixel dimensions first if the image is larger than its display size. Compare thin lines and small lettering at full size. For transparent artwork, use PNG or WebP to keep a clear background.'],
+  'graphing-calculator': ['Reading a plotted curve', 'For a closer look at a turning point, narrow the range of x values and plot again. A graph samples points, so very narrow peaks and breaks can be missed. Verify important values with the formula calculator.'],
+  speedometer: ['Why speed can be unavailable', 'Location permission lets the browser provide a reading. Some devices return a position without a speed. MMT waits for a speed value and does not save coordinates. The browser may use network location services.']
+};
+
+function usageSection(tool, example) {
+  if (!example) return '';
+  const extra = Object.hasOwn(guidance, tool.id) ? guidance[tool.id] : null;
+  const parts = [];
+  if (example.tip) {
+    parts.push('<h2>How to use ' + escapeHtml(tool.name) + '</h2><p>' + escapeHtml(example.tip) + '</p>');
+  } else {
+    parts.push('<h2>Example input</h2><p>Choose <strong>' + escapeHtml(example.mode) +
+      '</strong> and try this sample.</p><pre>' + escapeHtml(example.sample) + '</pre>');
+    if (example.result) parts.push('<h2>Result</h2><pre>' + escapeHtml(example.result) + '</pre>');
+    if (example.alternatives?.length) {
+      parts.push('<p>Other modes include ' + example.alternatives.map(escapeHtml).join(', ') + '.</p>');
+    }
+  }
+  if (extra) parts.push('<h2>' + escapeHtml(extra[0]) + '</h2><p>' + escapeHtml(extra[1]) + '</p>');
+  return '<section class="usage">' + parts.join('') + '</section>';
+}
 
 export function renderToolHtml({
   record,
@@ -336,10 +390,7 @@ export function renderToolHtml({
   omitDeadMpaSections = true
 }) {
   const tool = record.meta;
-  const usage = example ? `<section class="usage"><h2>${example.tip ? 'How to use ' + escapeHtml(tool.name) : 'Example input'}</h2>${
-    example.tip ? `<p>${escapeHtml(example.tip)}</p>` :
-      `<p>Try this input with <strong>${escapeHtml(example.mode)}</strong>.</p><pre>${escapeHtml(example.sample)}</pre>`
-  }</section>` : '';
+  const usage = usageSection(tool, example);
   const cleanBase = baseUrl.replace(/\/+$/, '');
   const catSlug = categoryToSlug(tool.category);
   const appCategory = {

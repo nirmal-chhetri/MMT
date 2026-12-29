@@ -47,7 +47,7 @@ test('tool metadata, sample text and breadcrumb values cannot create markup', as
     id: 'example', category: 'Text', name: text, template: 'text', description: text, route: '/tools/example/'
   };
   const html = renderToolHtml({
-    record: { meta, flags: '', catDir: 'text' }, siblings: [], example: { sample: text, mode: text },
+    record: { meta, flags: '', catDir: 'text' }, siblings: [], example: { sample: text, mode: text, result: text, alternatives: [text] },
     baseUrl: 'https://site.example', sponsorUrl: 'https://site.example/about', metaCsp: "default-src 'none'"
   });
   assert.ok(!html.includes(text));
@@ -62,5 +62,17 @@ test('checkout examples are read as data without importing tool modules', async 
   const { toolExample } = await import('../scripts/lib/tool-examples.mjs');
   const metaPath = path.join(root, 'tools/converters/bytes-to-bits/meta.json');
   const example = toolExample({ metaPath, hasCore: true, meta: JSON.parse(fs.readFileSync(metaPath)) });
-  assert.deepEqual(example, { mode: 'Auto (B default)', sample: '32 B' });
+  assert.equal(example.mode, 'Auto (B default)');
+  assert.equal(example.sample, '32 B');
+  assert.match(example.result, /256 b/);
+});
+
+test('published worked results agree with the current tools and presets', async () => {
+  const { collectExamples } = await import('../scripts/generate-examples.mjs');
+  const saved = JSON.parse(fs.readFileSync(path.join(root,'scripts/lib/worked-examples.json'), 'utf8'));
+  const actual = collectExamples();
+  assert.deepEqual(Object.keys(saved).sort(), Object.keys(actual).sort());
+  for (const id of Object.keys(saved)) {
+    assert.deepEqual(saved[id], actual[id], id + ' needs a review and node scripts/generate-examples.mjs');
+  }
 });
