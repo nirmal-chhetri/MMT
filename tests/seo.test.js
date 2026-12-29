@@ -6,6 +6,44 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 
+test('curated next steps resolve to distinct tools across the full catalog', async () => {
+  const { nextSteps, selections, relatedTools } = await import('../scripts/lib/related-tools.mjs');
+  const { tools } = JSON.parse(fs.readFileSync(path.join(root, 'catalog/manifest.json'), 'utf8'));
+  const byId = new Map(tools.map(t => [t.id, t]));
+  const pick = relatedTools(tools);
+  for (const [source, targets] of [...Object.entries(nextSteps), ...Object.entries(selections)]) {
+    assert.ok(byId.has(source), source);
+    assert.ok(!(source in nextSteps && source in selections), source);
+    assert.equal(new Set(targets).size, targets.length, source);
+    for (const id of targets) assert.ok(id !== source && byId.has(id), source + ' → ' + id);
+    const actual = pick(byId.get(source)).map(t => t.id);
+    assert.deepEqual(actual.slice(0, targets.length), targets, source);
+    assert.ok(actual.length <= 7, source);
+  }
+  assert.ok(!pick(byId.get('html-heading-outline')).includes(byId.get('compass')));
+});
+
+test('each README workflow can be followed using related tools', async () => {
+  const { relatedTools } = await import('../scripts/lib/related-tools.mjs');
+  const { tools } = JSON.parse(fs.readFileSync(path.join(root, 'catalog/manifest.json'), 'utf8'));
+  const byId = new Map(tools.map(t => [t.id, t]));
+  const pick = relatedTools(tools);
+  const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+  const rows = readme.split('## Try a workflow')[1].split('\n## ')[0].split('\n');
+  let workflows = 0;
+  for (const row of rows) {
+    const ids = [...row.matchAll(/\]\(https:\/\/mmt-tools\.pages\.dev\/tools\/([\w-]+)\/\)/g)].map(m => m[1]);
+    if (!ids.length) continue;
+    assert.ok(ids.length >= 2, row);
+    for (const id of ids) assert.ok(byId.has(id), id);
+    for (let i = 1; i < ids.length; i++) {
+      assert.ok(pick(byId.get(ids[i - 1])).includes(byId.get(ids[i])), ids.join(' → '));
+    }
+    workflows++;
+  }
+  assert.ok(workflows >= 4);
+});
+
 test('hosted CSP permits only the configured robots path and leaves disk policy intact', async () => {
   const { loadCspPolicy, hostedPolicy, generateHeadersContent, validateHeadersContent } = await import('../scripts/lib/csp.mjs');
   const original = loadCspPolicy(root);

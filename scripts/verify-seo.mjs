@@ -205,14 +205,27 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
     }
 
     await Promise.all(Array.from({ length: 6 }, inspect));
+    const crossSources = new Set();
+    const crossTargets = new Set();
+    let crossLinks = 0;
     const toolInlinks = new Map(manifest.tools.map(tool => [tool.route, 0]));
     for (const tool of manifest.tools) {
       const related = links.get(tool.route).filter(target => routes.get(target)?.kind === 'tool');
       assert.ok(!related.includes(tool.route), 'Self link on ' + tool.route);
       assert.equal(related.length, new Set(related).size, 'Duplicate related link on ' + tool.route);
       for (const target of related) {
+        const category = routes.get(target).tool.category;
+        if (category !== tool.category) {
+          crossSources.add(tool.category);
+          crossTargets.add(category);
+          crossLinks++;
+        }
         toolInlinks.set(target, (toolInlinks.get(target) || 0) + 1);
       }
+    }
+    for (const category of manifest.categories) {
+      assert.ok(crossSources.has(category), 'No links to other categories from ' + category);
+      assert.ok(crossTargets.has(category), 'No links from other categories to ' + category);
     }
     const underlinked = manifest.tools.filter(tool => (toolInlinks.get(tool.route) || 0) < MIN_TOOL_INLINKS);
     assert.equal(
@@ -232,7 +245,7 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
     for (const route of routes.keys()) {
       assert.ok(distance.get(route) <= 2, 'Unreachable within two links of the homepage: ' + route);
     }
-    return { count: distance.size, depth: Math.max(...distance.values()), minInlinks, preview, url: home.href };
+    return { count: distance.size, depth: Math.max(...distance.values()), minInlinks, crossLinks, preview, url: home.href };
   } finally {
     server.close();
     server.closeAllConnections();
@@ -242,5 +255,5 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
 if (isMainModule(import.meta.url)) {
   const result = await verifySeo(process.cwd(), { publicUrl: process.argv[2] || process.env.MMT_PUBLIC_URL });
   console.log('SEO checks passed for ' + result.count + ' pages, max depth ' + result.depth +
-    ', min tool inlinks ' + result.minInlinks + ' at ' + result.url + (result.preview ? ' (noindex preview)' : ''));
+    ', min tool inlinks ' + result.minInlinks + ', cross-category links ' + result.crossLinks + ' at ' + result.url + (result.preview ? ' (noindex preview)' : ''));
 }

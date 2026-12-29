@@ -30,7 +30,9 @@ The command-line URL takes precedence over the environment. Without either setti
 
 The verifier checks the expected site address, robots directives, sitemap order and `<lastmod>` dates, HTTP responses, canonical URLs, unique titles (`<= 60` chars) and descriptions (`<= 155` chars), headings, social metadata (`og:image` / `twitter:image`), `Organization` and page JSON-LD, breadcrumbs, trust pages (`/about/`, `/privacy/`, `/contact/`, `/editorial-policy/`, `/terms/`, `/benchmarks/`), and actual HTML links. It follows the homepage link graph without executing the app. Every page must be reachable in two links or fewer. CI runs the same checks against a reserved test origin.
 
-Every tool must also receive at least three tool-to-tool internal links from relevant tools. If the verifier reports under-linked tools, check tool names and tags or add a curated entry in `nextSteps` or `selections` in `scripts/lib/related-tools.mjs`. Task-focused SEO titles (`<= 54` chars) and plain-data tool guides live in `scripts/lib/tool-guides.mjs`.
+Every tool must also receive at least three tool-to-tool internal links from relevant tools. If the verifier reports under-linked tools, check tool names and tags or add a curated entry in `nextSteps` or `selections` in `scripts/lib/related-tools.mjs`. Use `nextSteps` to add links before keyword matches or `selections` to replace the entire list. Keep the suggestions relevant to the task and limit the list to seven. The SEO check verifies that each category links to and receives links from other categories. The README workflows are tested against these suggestions.
+
+Task-focused SEO titles (`<= 54` chars) and plain-data tool guides live in `scripts/lib/tool-guides.mjs`.
 
 ## Accurate `<lastmod>` and IndexNow
 

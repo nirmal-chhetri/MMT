@@ -27,6 +27,19 @@ permissions and can use system location services. MMT reads speed and time,
 without saving coordinates. Sensors, local speech and some media formats depend
 on browser support. Keep a local checkout for offline navigation.
 
+## Try a workflow
+
+Copy a result or save a file before switching tools. Each link opens a fresh workspace.
+
+| Task | Steps |
+| --- | --- |
+| Check an API response | [Generate sample JSON](https://mmt-tools.pages.dev/tools/lorem-json/), [format it](https://mmt-tools.pages.dev/tools/json/), then change one value and [compare both versions](https://mmt-tools.pages.dev/tools/json-diff/). |
+| Check a design | [Pick two colors from a screenshot](https://mmt-tools.pages.dev/tools/color-from-image/) and paste their hex values into the [contrast checker](https://mmt-tools.pages.dev/tools/contrast/). |
+| Prepare an invoice | [Total your shifts](https://mmt-tools.pages.dev/tools/work-hours-calc/), [estimate an hourly rate](https://mmt-tools.pages.dev/tools/freelance-rate/), then enter the hours and agreed rate in the [PDF invoice generator](https://mmt-tools.pages.dev/tools/pdf-invoice/). |
+| Share scanned receipts | [Combine photos into a PDF](https://mmt-tools.pages.dev/tools/pdf-scan/). If the file is too large, [compress a copy](https://mmt-tools.pages.dev/tools/pdf-compress/) and [check legibility](https://mmt-tools.pages.dev/tools/pdf-view/). Compression turns text, forms and links into images. |
+
+## Project resources
+
 | I want to… | Start with |
 | --- | --- |
 | Suggest a tool | Describe [one user task](CONTRIBUTING.md#write-a-brief) in [GitHub Issues](https://github.com/nirmal-chhetri/MMT/issues). |
