@@ -29,10 +29,25 @@ try {
       const target = new URL(route, site);
       if (target.origin !== site.origin) throw new Error('Use local paths only.');
       const { lhr } = await lighthouse(target.href, {
-        port: browser.port, onlyCategories: ['seo'], logLevel: 'error', output: 'json'
+        port: browser.port,
+        onlyCategories: ['seo', 'performance', 'accessibility'],
+        logLevel: 'error',
+        output: 'json'
       }, config);
       const seo = lhr.categories.seo;
-      console.log('Lighthouse', lhr.lighthouseVersion, lhr.configSettings.formFactor, route, seo.score * 100);
+      const perf = lhr.categories.performance;
+      const a11y = lhr.categories.accessibility;
+      const lcp = lhr.audits['largest-contentful-paint']?.numericValue;
+      const cls = lhr.audits['cumulative-layout-shift']?.numericValue;
+      const tbt = lhr.audits['total-blocking-time']?.numericValue;
+      const fmtScore = cat => (cat?.score != null ? Math.round(cat.score * 100) : 'n/a');
+      const fmtMs = val => (typeof val === 'number' ? `${Math.round(val)}ms` : 'n/a');
+      const fmtCls = val => (typeof val === 'number' ? val.toFixed(3) : 'n/a');
+      console.log(
+        `Lighthouse ${lhr.lighthouseVersion} ${lhr.configSettings.formFactor} ${route} ` +
+        `SEO=${fmtScore(seo)} Perf=${fmtScore(perf)} A11y=${fmtScore(a11y)} ` +
+        `LCP=${fmtMs(lcp)} CLS=${fmtCls(cls)} TBT=${fmtMs(tbt)}`
+      );
       if (seo.score !== 1) {
         process.exitCode = 1;
         for (const { id } of seo.auditRefs) {

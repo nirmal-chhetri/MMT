@@ -3,7 +3,7 @@
   "name": "Terabytes to gigabytes",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert terabytes (tb) to gigabytes (gb) and related units accurately.",
+  "description": "Convert terabytes (TB) to gigabytes (1,000 GB per TB), megabytes (MB), and IEC tebibytes (TiB) for drive sizing.",
   "tags": "tb gb terabytes gigabytes storage converter",
   "rank": 605,
   "tier": 3,

@@ -3,7 +3,7 @@
   "name": "Markdown previewer",
   "category": "Text",
   "icon": "type",
-  "description": "Preview Markdown safely offline without HTML injection.",
+  "description": "Preview Markdown headings, lists, and code safely offline without HTML injection.",
   "tags": "markdown md preview commonmark headings links code",
   "rank": 19,
   "tier": 0,

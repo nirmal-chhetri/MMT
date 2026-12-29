@@ -3,7 +3,7 @@
   "name": "Make PDF fillable",
   "category": "PDF",
   "icon": "copy",
-  "description": "Add a named text box or checkbox to an unrotated PDF page.",
+  "description": "Add a named fillable text box or checkbox field at exact coordinates on an unrotated PDF page.",
   "tags": "pdf create form field fillable checkbox",
   "rank": 1072,
   "tier": 3,

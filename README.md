@@ -37,7 +37,7 @@ on browser support. Keep a local checkout for offline navigation.
 
 ## Work on the frontend
 
-For a public deployment, set `MMT_PUBLIC_URL` to the verified HTTPS origin, build and publish `dist/`. Unconfigured builds use **noindex**. See the [SEO launch checklist and Lighthouse checks](docs/seo.md).
+For a public deployment, set `MMT_PUBLIC_URL` to the verified HTTPS origin, build and publish `dist/`. Unconfigured builds use **noindex**. Default builds and local `file://` checkouts remain strictly zero-ads and zero-network (optional hosted IndexNow key emission and opt-in AdSense flags are off by default; see [docs/seo.md](docs/seo.md) and [ADR 001](docs/adr/001-optional-hosted-ads.md)). Static builds also emit six crawlable trust and benchmark pages (`/about/`, `/privacy/`, `/contact/`, `/editorial-policy/`, `/terms/`, `/benchmarks/`) with Git-derived `<lastmod>` sitemap dates.
 
 The frontend uses plain HTML, CSS and browser JavaScript. Shared shell scripts load in the order listed in [index.html](index.html). Per-tool modules live under `tools/<category>/<id>/`. PDF tools load a [bundled local worker](docs/pdf.md#maintaining-the-workers) only when opened. Both a local checkout (`file://`) and the static build (`dist/`) run without installing packages.
 
@@ -77,9 +77,12 @@ Run these commands from the repository root with Node.js 22 or newer (zero exter
 | Command | Purpose |
 | --- | --- |
 | `node --test` | Run unit tests (`tests/tools.test.js`, `tools/*/*/core.test.js`) and schema/CSP/server/scaffold/link contracts (`tests/contract.test.js`). |
-| `node scripts/build.mjs` | Sync committed `catalog/manifest.json` and `shards/*.js` for `file://`, and build the static MPA site into `dist/` (`_headers`, `sitemap.xml`, `robots.txt`). |
+| `node scripts/build.mjs` | Sync committed `catalog/manifest.json` and `shards/*.js` for `file://`, and build the static MPA site into `dist/` (including 6 trust/benchmark pages, `_headers`, Git-derived `<lastmod>` sitemaps, `og-card.png`, and `robots.txt`; optional `--indexnow-key`, `--adsense-pub`, `--cmp-script` default off). |
 | `node scripts/serve.mjs` | Start a local CSP-accurate HTTP preview server for `dist/` on `http://127.0.0.1:8788/` applying exact `dist/_headers` rules. |
 | `node scripts/validate-catalog.mjs --require-dist --strict-ranks` | Validate manifest freshness, contiguous ranks, static privacy/XSS lints, Cloudflare Pages `_headers`, `sitemap.xml`/`robots.txt`, JSON-LD, and per-route cold-load budgets (`<= 40 KiB` JS incl. workers, `<= 100 KiB` total). |
+| `node scripts/verify-seo.mjs <public-url>` | Audit all static routes, crawl depth `<= 2`, `<lastmod>`, `Organization` JSON-LD, `og:image`, unique titles `<= 60` chars, descriptions `<= 155` chars, and `>= 3` tool-to-tool inlinks. |
+| `node scripts/notify-indexnow.mjs --key <key> --dry-run` | Validate and preview (or submit without `--dry-run`) IndexNow URL batches from `dist/sitemap.txt` on verified HTTPS origins. |
+| `node scripts/lighthouse-seo.mjs <lighthouse-dir>` | Run desktop and mobile Lighthouse SEO, Performance (LCP/CLS/TBT), and Accessibility checks against a local `dist/` build. |
 | `node scripts/verify-browser.mjs` | Run automated multi-tab Edge/Chrome/Chromium CDP runtime, zero-network, CSP, `CLS`, XSS, `mmt.favorites`, and `360x800` mobile overflow checks across all tools on `dist/` and `file://`. |
 | `node scripts/scaffold-tool.mjs --id <id> --name "<Name>" --category "<Category>" --rank <N> --template <text\|numbers\|color\|image\|file\|custom>` | Deterministically scaffold template-specific `meta.json`, `core.js`, `core.test.js`, and optional `panel.js` / worker files under `tools/<cat-slug>/<id>/`. |
 | `node scripts/harness.mjs repomap` | Print a `<= 1,500`-token repository map for AI sessions (auto-summarizes Tiers 1–3 at scale). |

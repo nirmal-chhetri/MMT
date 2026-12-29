@@ -3,7 +3,7 @@
   "name": "Joules to electronvolts",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert joules (j) to electronvolts (ev) and related units accurately.",
+  "description": "Convert energy in joules (J) to electronvolts (eV) using the exact 2019 SI elementary charge constant, plus kilojoules (kJ).",
   "tags": "joules ev electronvolts quantum physics converter",
   "rank": 649,
   "tier": 3,

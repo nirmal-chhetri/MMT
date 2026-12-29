@@ -3,7 +3,7 @@
   "name": "Bytes to bits",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert bytes (b) to bits (b) and related units accurately.",
+  "description": "Convert bytes (B) to bits (1 B = 8 b), decimal kilobytes (KB), and binary kibibytes (KiB) for protocol and key sizes.",
   "tags": "bytes bits binary data converter",
   "rank": 612,
   "tier": 3,

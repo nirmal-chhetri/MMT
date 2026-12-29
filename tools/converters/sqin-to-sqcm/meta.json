@@ -3,7 +3,7 @@
   "name": "Square inches to sq cm",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert square inches (in²) to square cm (cm²) and related units accurately.",
+  "description": "Convert square inches (in²) to square centimeters (1 in² = 6.4516 cm²), square feet (ft²), and square meters (m²).",
   "tags": "sqin sqcm in2 cm2 area converter",
   "rank": 661,
   "tier": 3,

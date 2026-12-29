@@ -15,6 +15,8 @@ import {
 } from './lib/manifest.mjs';
 import { hostedPolicy, loadCspPolicy, validateHeadersContent } from './lib/csp.mjs';
 import { CATEGORY_SSR_CAP } from './lib/html-templates.mjs';
+import { ISO_DATE_RE } from './lib/lastmod.mjs';
+import { SITE_PAGES } from './lib/site-pages.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MAX_JS_BYTES = 40960;
@@ -377,17 +379,20 @@ function checkHtmlMetaAndDom(htmlPath, expectedMetaCsp, role = 'root') {
     const sharedIds = ['query', 'theme', 'matches', 'reset-query'];
     const dirIds = ['directory', 'filters', 'groups', 'explore', 'favorites', 'reset', 'feedback', 'category-name', 'grid', 'list'];
     const toolIds = ['editor', 'pin', 'workspace', 'notice', 'back', 'group-name', 'tool-title'];
+    const pageIds = ['theme', 'privacy', 'close', 'back', 'page-title'];
 
     const requiredIds = role === 'tool'
       ? [...sharedIds, ...toolIds]
-      : [...sharedIds, ...dirIds];
+      : role === 'page'
+        ? pageIds
+        : [...sharedIds, ...dirIds];
 
     for (const id of requiredIds) {
       if (!new RegExp(`\\bid=["']${id}["']`).test(html)) {
         errors.push(`${htmlPath}: missing required element #${id}`);
       }
     }
-    if (role !== 'tool') {
+    if (role !== 'tool' && role !== 'page') {
       for (const cls of ['empty', 'total']) {
         if (!new RegExp(`\\bclass=["'][^"']*\\b${cls}\\b`).test(html)) {
           errors.push(`${htmlPath}: missing required class .${cls}`);
@@ -403,9 +408,10 @@ function checkHtmlMetaAndDom(htmlPath, expectedMetaCsp, role = 'root') {
 
     // Validate JSON-LD structured data blocks
     const ldBlocks = [...html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)];
-    const expectedLdType = role === 'hub' ? 'WebSite' : role === 'category' ? 'CollectionPage' : 'WebApplication';
+    const allowedPageTypes = new Set(SITE_PAGES.map(p => p.schemaType));
+    const expectedLdType = role === 'hub' ? 'WebSite' : role === 'category' ? 'CollectionPage' : role === 'tool' ? 'WebApplication' : null;
     if (ldBlocks.length === 0) {
-      errors.push(`${htmlPath}: missing application/ld+json block (${expectedLdType})`);
+      errors.push(`${htmlPath}: missing application/ld+json block (${expectedLdType || 'WebPage'})`);
     } else {
       let foundType = false;
       for (const block of ldBlocks) {
@@ -414,13 +420,15 @@ function checkHtmlMetaAndDom(htmlPath, expectedMetaCsp, role = 'root') {
           if (parsed['@context'] !== 'https://schema.org') {
             errors.push(`${htmlPath}: JSON-LD @context must be https://schema.org`);
           }
-          if (parsed['@type'] === expectedLdType) foundType = true;
+          if (role === 'page' ? allowedPageTypes.has(parsed['@type']) : parsed['@type'] === expectedLdType) {
+            foundType = true;
+          }
         } catch (err) {
           errors.push(`${htmlPath}: invalid JSON-LD (${err.message})`);
         }
       }
       if (!foundType) {
-        errors.push(`${htmlPath}: JSON-LD missing @type "${expectedLdType}"`);
+        errors.push(`${htmlPath}: JSON-LD missing @type "${expectedLdType || [...allowedPageTypes].join('|')}"`);
       }
     }
   }
@@ -736,6 +744,19 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
           errors.push(`dist/sitemap.xml missing category URL ${catUrl}`);
         }
       }
+      if (sitemapBaseUrl) {
+        for (const page of SITE_PAGES) {
+          const pageUrl = `${sitemapBaseUrl}${page.route}`;
+          if (!locs.includes(pageUrl)) {
+            errors.push(`dist/sitemap.xml missing site page URL ${pageUrl}`);
+          }
+        }
+      }
+      for (const m of sitemap.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)) {
+        if (!ISO_DATE_RE.test(m[1])) {
+          errors.push(`dist/sitemap.xml contains invalid <lastmod> value "${m[1]}"`);
+        }
+      }
       const toolIdsInSitemap = locs
         .map(loc => /\/tools\/([a-z0-9-]+)\/$/.exec(loc)?.[1])
         .filter(Boolean);
@@ -743,7 +764,7 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
       if (JSON.stringify(toolIdsInSitemap) !== JSON.stringify(expectedOrder)) {
         errors.push('dist/sitemap.xml tool URLs are not ordered by ascending rank');
       }
-      const expectedCount = 1 + CATEGORIES.length + discovered.length;
+      const expectedCount = 1 + CATEGORIES.length + SITE_PAGES.length + discovered.length;
       if (locs.length !== expectedCount) {
         errors.push(`dist/sitemap.xml URL count mismatch (${locs.length} vs ${expectedCount})`);
       }
@@ -799,12 +820,21 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
         }
       }
     }
+    for (const page of SITE_PAGES) {
+      if (!fs.existsSync(path.join(distDir, page.slug, 'index.html'))) {
+        errors.push(`dist/${page.slug}/index.html is missing`);
+      }
+    }
+    if (!fs.existsSync(path.join(distDir, 'og-card.png'))) {
+      errors.push('dist/og-card.png is missing');
+    }
     for (const rec of discovered) {
       if (!fs.existsSync(path.join(distDir, 'tools', rec.meta.id, 'index.html'))) {
         errors.push(`dist/tools/${rec.meta.id}/index.html is missing`);
       }
     }
 
+    const sitePageRoutes = new Set(SITE_PAGES.map(p => `${p.slug}/index.html`));
     const distHtmlFiles = walkFiles(distDir, name => name === 'index.html');
     for (const htmlFile of distHtmlFiles) {
       const rel = (path.relative(distDir, htmlFile) || 'index.html').replace(/\\/g, '/');
@@ -812,7 +842,9 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
         ? 'hub'
         : rel.startsWith('categories/')
           ? 'category'
-          : 'tool';
+          : sitePageRoutes.has(rel)
+            ? 'page'
+            : 'tool';
       errors.push(...checkHtmlMetaAndDom(htmlFile, distPolicy.baselineMetaPolicy.serialized, role));
       const { jsBytes, totalBytes } = measureHtmlRoute(htmlFile, distDir);
       routeStats.push({ route: rel, jsBytes, totalBytes });

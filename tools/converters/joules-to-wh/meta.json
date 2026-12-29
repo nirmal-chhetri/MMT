@@ -3,7 +3,7 @@
   "name": "Joules to Watt-hours",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert joules (j) to watt-hours (wh) and related units accurately.",
+  "description": "Convert joules (J) to watt-hours (Wh = J / 3,600), kilowatt-hours (kWh), and kilojoules (kJ) for electrical work.",
   "tags": "joules wh watt hours energy converter",
   "rank": 644,
   "tier": 3,

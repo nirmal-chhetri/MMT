@@ -3,7 +3,7 @@
   "name": "Unescape CSV field",
   "category": "Text",
   "icon": "type",
-  "description": "Decode RFC 4180 quoted CSV fields back into raw unescaped text.",
+  "description": "Decode RFC 4180 quoted CSV cells and doubled quotes back into raw unescaped text line by line.",
   "tags": "unescape csv field decode quotes rfc4180 cell",
   "rank": 811,
   "tier": 3,

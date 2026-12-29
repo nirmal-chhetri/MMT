@@ -3,7 +3,7 @@
   "name": "kbps to KB/s",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert kilobits/sec (kbps) to kilobytes/sec (kb/s) and related units accurately.",
+  "description": "Convert kilobits per second (kbps) to kilobytes per second (KB/s = kbps / 8), bps, and Mbps for transfer rates.",
   "tags": "kbps kb/s audio stream bitrate converter",
   "rank": 618,
   "tier": 3,

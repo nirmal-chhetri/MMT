@@ -3,7 +3,7 @@
   "name": "Radians to degrees",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert radians (rad) to degrees (°) and related units accurately.",
+  "description": "Convert radians (rad) to degrees (deg = rad × 180/π), gradians (gon), and turns (rev) for geometry and math.",
   "tags": "radians degrees trig angle converter",
   "rank": 682,
   "tier": 3,

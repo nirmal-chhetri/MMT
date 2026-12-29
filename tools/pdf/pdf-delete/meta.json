@@ -3,7 +3,7 @@
   "name": "Delete PDF pages",
   "category": "PDF",
   "icon": "close",
-  "description": "Remove one or more pages from a copy.",
+  "description": "Remove selected pages or ranges from a PDF and download a clean copy without uploading files.",
   "tags": "pdf delete delete pdf pages",
   "rank": 1004,
   "tier": 3,

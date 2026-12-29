@@ -3,7 +3,7 @@
   "name": "Click counter",
   "category": "Data & Web",
   "icon": "list",
-  "description": "Keep a running tally, undo counts and reset with a single tap.",
+  "description": "Keep a running tally with +1 and −1 controls and reset the counter to zero with one tap.",
   "tags": "tally click counter count up down",
   "rank": 1104,
   "tier": 3,

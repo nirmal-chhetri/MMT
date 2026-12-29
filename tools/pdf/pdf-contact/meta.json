@@ -3,7 +3,7 @@
   "name": "PDF contact sheet",
   "category": "PDF",
   "icon": "grid",
-  "description": "Preview up to 36 pages together in one thumbnail grid.",
+  "description": "Render up to 36 selected PDF pages into one thumbnail contact-sheet grid for quick review.",
   "tags": "pdf contact pdf contact sheet",
   "rank": 1040,
   "tier": 3,

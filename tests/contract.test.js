@@ -992,7 +992,8 @@ test('shared asset caps, validate-catalog budgets, and dist/ outputs satisfy con
     walk(distDir);
     assert.deepEqual(leakedTests, [], 'dist/ must contain zero test files');
 
-    const expectedRoutes = 1 + manifest.categories.length + manifest.totalTools;
+    const { SITE_PAGES } = await import('../scripts/lib/site-pages.mjs');
+    const expectedRoutes = 1 + manifest.categories.length + SITE_PAGES.length + manifest.totalTools;
     assert.equal(result.routeStats.length, expectedRoutes, `expected ${expectedRoutes} dist/ routes`);
     for (const stat of result.routeStats) {
       assert.ok(stat.jsBytes <= 40960, `dist/${stat.route} JS (${stat.jsBytes} B) exceeds 40960 B`);

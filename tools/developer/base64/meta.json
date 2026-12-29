@@ -3,7 +3,7 @@
   "name": "Base64 encoder",
   "category": "Developer",
   "icon": "code",
-  "description": "Encode or decode UTF-8 text.",
+  "description": "Encode UTF-8 text to Base64 or decode Base64 strings back to readable text locally.",
   "tags": "unicode utf8",
   "rank": 10,
   "tier": 0,

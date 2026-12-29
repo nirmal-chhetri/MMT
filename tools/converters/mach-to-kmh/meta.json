@@ -3,7 +3,7 @@
   "name": "Mach to km/h",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert mach (isa sea lvl) to kilometers/hr (km/h) and related units accurately.",
+  "description": "Convert Mach numbers at ISA sea level (340.29 m/s) to kilometers per hour (km/h), mph, and meters per second (m/s).",
   "tags": "mach km/h supersonic aviation speed converter",
   "rank": 629,
   "tier": 3,

@@ -3,7 +3,7 @@
   "name": "PDF to text",
   "category": "PDF",
   "icon": "type",
-  "description": "Extract selectable text from pages into a TXT file.",
+  "description": "Extract selectable text from chosen PDF pages and save the output as a plain TXT file locally.",
   "tags": "pdf text pdf to text txt convert",
   "rank": 1010,
   "tier": 3,

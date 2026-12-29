@@ -3,7 +3,7 @@
   "name": "Cubic cm (cc) to cu in",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert cubic cm (cc) to cubic inches (in³) and related units accurately.",
+  "description": "Convert engine displacement in cubic centimeters (cc) to cubic inches (1 in³ ≈ 16.387 cc), liters (L), and milliliters (mL).",
   "tags": "cc cuin engine displacement converter",
   "rank": 670,
   "tier": 3,

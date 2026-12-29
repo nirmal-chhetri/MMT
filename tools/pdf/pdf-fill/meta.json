@@ -3,7 +3,7 @@
   "name": "Fill PDF form",
   "category": "PDF",
   "icon": "table",
-  "description": "Set standard form fields from JSON using field names and values.",
+  "description": "Populate standard PDF form fields from a JSON object mapping field names to values locally.",
   "tags": "pdf fill fill pdf form",
   "rank": 1032,
   "tier": 3,

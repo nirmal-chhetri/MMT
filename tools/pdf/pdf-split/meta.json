@@ -3,7 +3,7 @@
   "name": "Split PDF",
   "category": "PDF",
   "icon": "grid",
-  "description": "Save groups of pages as separate PDFs in a ZIP archive.",
+  "description": "Split a PDF into separate documents every N pages and download all parts in one ZIP archive.",
   "tags": "pdf split split pdf",
   "rank": 1002,
   "tier": 3,

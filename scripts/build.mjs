@@ -7,7 +7,22 @@ import {
   categoryToSlug,
   isMainModule
 } from './lib/manifest.mjs';
-import { generateHeadersContent, hostedPolicy, loadCspPolicy } from './lib/csp.mjs';
+import {
+  generateHeadersContent,
+  hostedPolicy,
+  loadCspPolicy,
+  monetizedHostedPolicy
+} from './lib/csp.mjs';
+import { collectLastMod } from './lib/lastmod.mjs';
+import {
+  ADS_LOADER_JS,
+  adsTxtContent,
+  monetizedCspExtensions,
+  normalizeAdsensePubId,
+  normalizeCmpScriptUrl
+} from './lib/monetization.mjs';
+import { relatedTools } from './lib/related-tools.mjs';
+import { SITE_PAGES, renderSitePageHtml } from './lib/site-pages.mjs';
 import { toolExample } from './lib/tool-examples.mjs';
 import {
   escapeXml,
@@ -16,6 +31,8 @@ import {
   renderHubHtml,
   renderToolHtml
 } from './lib/html-templates.mjs';
+import { normalizeIndexNowKey } from './notify-indexnow.mjs';
+import { measureHtmlRoute } from './validate-catalog.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Never publish a canonical URL for a guessed deployment.
@@ -51,11 +68,16 @@ export function normalizeHttpUrl(rawUrl, label, { stripTrailingSlash = false } =
 export function parseBuildArgs(argv) {
   let baseUrl = DEFAULT_BASE_URL;
   let sponsorUrl = DEFAULT_SPONSOR_URL;
+  let indexNowKey = process.env.MMT_INDEXNOW_KEY || null;
+  let adsensePubId = process.env.MMT_ADSENSE_PUB_ID || null;
+  let cmpScriptUrl = process.env.MMT_CMP_SCRIPT_URL || null;
 
   for (let i = 0; i < argv.length; i++) {
     const raw = argv[i];
     if (raw === '--help' || raw === '-h') {
-      console.log('Usage: node scripts/build.mjs [--base-url <url>] [--sponsor-url <url>]');
+      console.log(
+        'Usage: node scripts/build.mjs [--base-url <url>] [--sponsor-url <url>] [--indexnow-key <key>] [--adsense-pub <pub-id>] [--cmp-script <url>]'
+      );
       process.exit(0);
     }
 
@@ -78,14 +100,27 @@ export function parseBuildArgs(argv) {
       baseUrl = value;
     } else if (flag === '--sponsor-url') {
       sponsorUrl = value;
+    } else if (flag === '--indexnow-key') {
+      indexNowKey = value;
+    } else if (flag === '--adsense-pub') {
+      adsensePubId = value;
+    } else if (flag === '--cmp-script') {
+      cmpScriptUrl = value;
     } else {
       throw new Error(`Unknown option: "${flag}"`);
     }
   }
 
+  const normalizedKey = indexNowKey && String(indexNowKey).trim()
+    ? normalizeIndexNowKey(String(indexNowKey))
+    : null;
+
   return {
     baseUrl: normalizeHttpUrl(baseUrl, '--base-url', { stripTrailingSlash: true }),
-    sponsorUrl: normalizeHttpUrl(sponsorUrl, '--sponsor-url')
+    sponsorUrl: normalizeHttpUrl(sponsorUrl, '--sponsor-url'),
+    indexNowKey: normalizedKey,
+    adsensePubId: normalizeAdsensePubId(adsensePubId),
+    cmpScriptUrl: normalizeCmpScriptUrl(cmpScriptUrl)
   };
 }
 
@@ -112,148 +147,80 @@ function copyDirFiltered(srcDir, destDir, predicate) {
   }
 }
 
-// Common next steps that a keyword match misses. Keep these in the same
-// category as the source so the "Related … tools" navigation stays accurate.
-const companion = {
-  'pdf-text': 'pdf-summary',
-  'pdf-rtf': 'pdf-from-rtf',
-  'pdf-markup': 'pdf-from-eml',
-  'pdf-invert': 'pdf-grayscale',
-  'canonical-tag-gen': 'redirect-rule',
-  'csv-merge-columns': 'archive',
-  'color-palette': 'color-wheel',
-  'click-counter': 'scoreboard',
-  'photo-editor': 'paint',
-  'pdf-word': 'pdf-office',
-  'pdf-html': 'pdf-markup',
-  'pdf-export': 'pdf-embedded',
-  'pdf-images': 'pdf-scan',
-  'pdf-rotate': 'pdf-workflow',
-  'pdf-write': 'pdf-application',
-  'pdf-grayscale': 'pdf-tiles',
-  'pdf-odp': 'pdf-powerpoint',
-  'pdf-odt': 'pdf-epub',
-  'pdf-rasterize': 'pdf-redact',
-  'pdf-clean': 'pdf-repair',
-  'pdf-fillable': 'pdf-sign',
-  'pdf-comments': 'pdf-annotate',
-  'pdf-form': 'pdf-invoice',
-  'url-parser': 'qr-code',
-  'stopwatch-lap-math': 'stopwatch',
-  'countdown-days': 'countdown-timer',
-  percent: 'random-number',
-  'sample-random-lines': 'name-picker',
-  words: 'notepad',
-  units: 'illuminance-converter',
-  lorem: 'lorem-json',
-  'nautical-miles-to-km': 'nautical-miles-to-miles',
-  'feet-to-meters': 'fathoms-to-feet',
-  'troy-oz-to-grams': 'grains-to-grams',
-  'triangle-calculator': 'trapezoid-area',
-  'vcard-gen': 'ical-event-gen',
-  'binary-calc': 'twos-complement',
-  'ascii-table': 'ansi-escape-strip',
-  url: 'slug-url-check',
-  'cors-header-gen': 'security-txt-gen',
-  'week-number': 'gps-week-seconds',
-  'mm-to-inches': 'mil-to-mm',
-  'ms-to-kmh': 'kmh-to-ms',
-  'law-of-cosines': 'sinh-cosh-tanh',
-  'fuel-trip-cost': 'luggage-linear-dim',
-  'json-to-csv': 'csv-quote-all',
-  'package-json-sort': 'license-spdx-lookup',
-  'pdf-merge': 'pdf-compress',
-  'pdf-find': 'pdf-view',
-  'pdf-organize': 'pdf-reverse',
-  'pdf-crop': 'pdf-resize',
-  'pdf-nup': 'pdf-booklet',
-  'pdf-stamp': 'pdf-overlay',
-  'pdf-bates': 'pdf-number',
-  'pdf-number': 'pdf-bates',
-  'pdf-overlay': 'pdf-watermark',
-  'pdf-metadata': 'pdf-info',
-  'pdf-info': 'pdf-metadata',
-  'pdf-fill': 'pdf-flatten',
-  'pdf-outline': 'pdf-links'
-};
-
-// Rare shared terms (e.g. "markdown") are more useful than generic ones ("convert").
-function relatedTools(tools) {
-  const frequency = new Map();
-  const terms = new Map();
-  for (const tool of tools) {
-    const words = new Set((tool.name + ' ' + tool.tags).toLowerCase().match(/[a-z0-9]{2,}/g));
-    terms.set(tool.id, words);
-    for (const word of words) frequency.set(word, (frequency.get(word) || 0) + 1);
-  }
-  const byId = new Map(tools.map(tool => [tool.id, tool]));
-  const matches = tool => tools.filter(t => t.id !== tool.id && t.category === tool.category)
-    .map(t => {
-      let score = 0;
-      for (const word of terms.get(t.id)) {
-        if (terms.get(tool.id).has(word)) score += 1 / frequency.get(word);
-      }
-      return { t, score };
-    })
-    .sort((a, b) => b.score - a.score || a.t.rank - b.t.rank)
-    .slice(0, 5).map(({ t }) => t);
-  return tool => {
-    const links = matches(tool);
-    const next = byId.get(companion[tool.id]);
-    if (next && next.category === tool.category && next !== tool && !links.includes(next)) {
-      links.unshift(next);
-    }
-    return links;
-  };
-}
-
-function sitemapXml(locations, index = false) {
+function sitemapXml(entries, index = false) {
   const root = index ? 'sitemapindex' : 'urlset';
   const item = index ? 'sitemap' : 'url';
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     `<${root} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-    ...locations.map(loc => `  <${item}><loc>${escapeXml(loc)}</loc></${item}>`),
+    ...entries.map(entry => {
+      const loc = typeof entry === 'string' ? entry : entry.loc;
+      const lastmod = typeof entry === 'string' ? null : entry.lastmod;
+      const modTag = lastmod ? `<lastmod>${escapeXml(lastmod)}</lastmod>` : '';
+      return `  <${item}><loc>${escapeXml(loc)}</loc>${modTag}</${item}>`;
+    }),
     `</${root}>`,
     ''
   ].join('\n');
 }
 
-function writeSitemaps(distDir, baseUrl, records) {
+function writeSitemaps(distDir, baseUrl, records, lastMod) {
+  const mkEntry = route => ({
+    loc: `${baseUrl}${route}`,
+    lastmod: lastMod.forRoute(route)
+  });
+
   const directory = [
-    `${baseUrl}/`,
-    ...CATEGORIES.map(cat => `${baseUrl}/categories/${categoryToSlug(cat)}/`)
+    mkEntry('/'),
+    ...CATEGORIES.map(cat => mkEntry(`/categories/${categoryToSlug(cat)}/`)),
+    ...SITE_PAGES.map(page => mkEntry(page.route))
   ];
   // Keep all files at the origin root so they can list /tools/ and /categories/.
   const groups = new Map([['directory', directory]]);
   for (const cat of CATEGORIES) groups.set(categoryToSlug(cat), []);
-  const urls = [...directory];
+  const allEntries = [...directory];
   for (const { meta } of records) {
-    const url = baseUrl + meta.route;
-    groups.get(categoryToSlug(meta.category)).push(url);
-    urls.push(url);
+    const entry = mkEntry(meta.route);
+    groups.get(categoryToSlug(meta.category)).push(entry);
+    allEntries.push(entry);
   }
   const children = [];
   for (const [slug, pages] of groups) {
     if (!pages.length) continue;
     const name = 'sitemap-' + slug + '.xml';
     writeFileEnsuringDir(path.join(distDir, name), sitemapXml(pages));
-    children.push(baseUrl + '/' + name);
+    children.push({
+      loc: `${baseUrl}/${name}`,
+      lastmod: lastMod.maxDate(pages.map(p => p.lastmod))
+    });
   }
   writeFileEnsuringDir(path.join(distDir, 'sitemap-index.xml'), sitemapXml(children, true));
   // Preserve the flat feeds for existing submissions and other consumers.
-  writeFileEnsuringDir(path.join(distDir, 'sitemap.xml'), sitemapXml(urls));
-  writeFileEnsuringDir(path.join(distDir, 'sitemap.txt'), urls.join('\n') + '\n');
+  writeFileEnsuringDir(path.join(distDir, 'sitemap.xml'), sitemapXml(allEntries));
+  writeFileEnsuringDir(path.join(distDir, 'sitemap.txt'), allEntries.map(e => e.loc).join('\n') + '\n');
 }
 
 export function runBuild(rootDir = ROOT_DIR, options = {}) {
   const baseUrl = normalizeHttpUrl(options.baseUrl ?? DEFAULT_BASE_URL, 'baseUrl', { stripTrailingSlash: true });
   const sponsorUrl = normalizeHttpUrl(options.sponsorUrl ?? DEFAULT_SPONSOR_URL, 'sponsorUrl');
   const omitDeadMpaSections = options.omitDeadMpaSections ?? true;
+  const isPreview = new URL(baseUrl).hostname.endsWith('.invalid');
+  const validIndexNowKey = options.indexNowKey && String(options.indexNowKey).trim()
+    ? normalizeIndexNowKey(String(options.indexNowKey))
+    : null;
+  const validPubId = normalizeAdsensePubId(options.adsensePubId ?? null);
+  const validCmpUrl = normalizeCmpScriptUrl(options.cmpScriptUrl ?? null);
+  const monetization = !isPreview && validPubId
+    ? { pubId: validPubId, cmpScriptUrl: validCmpUrl }
+    : null;
 
-  const policy = hostedPolicy(loadCspPolicy(rootDir), baseUrl);
+  const basePolicy = loadCspPolicy(rootDir);
+  const policy = monetization
+    ? monetizedHostedPolicy(basePolicy, baseUrl, monetizedCspExtensions(monetization.pubId, monetization.cmpScriptUrl))
+    : hostedPolicy(basePolicy, baseUrl);
   const metaCsp = policy.baselineMetaPolicy.serialized;
   const { records, manifest, tierFiles, searchIndexFiles } = buildCatalogArtifacts(rootDir);
+  const lastMod = collectLastMod(rootDir);
 
   // 1. Committed catalog manifest and shards (for zero-build file:// checkout)
   writeFileEnsuringDir(
@@ -284,7 +251,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   fs.rmSync(distDir, { recursive: true, force: true });
   fs.mkdirSync(distDir, { recursive: true });
 
-  for (const staticFile of ['styles.css', 'home.css', 'home.js', 'icons.js', 'app.js', 'workspace.js', 'images.js', 'mark.svg']) {
+  for (const staticFile of ['styles.css', 'home.css', 'home.js', 'icons.js', 'app.js', 'workspace.js', 'images.js', 'mark.svg', 'og-card.png']) {
     const src = path.join(rootDir, staticFile);
     if (fs.existsSync(src)) {
       copyFileEnsuringDir(src, path.join(distDir, staticFile));
@@ -299,8 +266,15 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
     name => (name.endsWith('.js') || name.endsWith('.css')) && !TEST_FILE_RE.test(name)
   );
 
+  // Opt-in monetization assets (never emitted on default or preview builds)
+  if (monetization) {
+    writeFileEnsuringDir(path.join(distDir, 'ads.txt'), adsTxtContent(monetization.pubId));
+    writeFileEnsuringDir(path.join(distDir, 'ads.js'), ADS_LOADER_JS);
+  }
+
   // 3. Emit Hub (Tier-0 SSR cap to protect 100 KiB cold-load budget), Category, and Tool MPA HTML pages
   const tools = records.map(r => r.meta);
+  const knownToolIds = new Set(tools.map(t => t.id));
   const hubTier0Tools = tools.filter(t => t.tier === 0);
   const offlinePath = path.join(rootDir, 'index.html');
   const offline = fs.readFileSync(offlinePath, 'utf8');
@@ -321,8 +295,11 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
     tags: Object.fromEntries(hubTier0Tools.map(t => [t.id, t.tags])) };
   writeFileEnsuringDir(path.join(distDir, 'shards', 'home.js'),
     'window.MMT_CATALOG = ' + JSON.stringify(homeIndex) + ';\n');
+
+  const emittedHtmlRoutes = [];
+  const hubHtmlPath = path.join(distDir, 'index.html');
   writeFileEnsuringDir(
-    path.join(distDir, 'index.html'),
+    hubHtmlPath,
     renderHubHtml({
       catalog: tools,
       tools: hubTier0Tools,
@@ -332,15 +309,18 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
       baseUrl,
       sponsorUrl,
       metaCsp,
+      monetization,
       omitDeadMpaSections
     })
   );
+  emittedHtmlRoutes.push(['/', hubHtmlPath]);
 
   for (const category of CATEGORIES) {
     const slug = categoryToSlug(category);
     const catTools = tools.filter(t => t.category === category);
+    const catHtmlPath = path.join(distDir, 'categories', slug, 'index.html');
     writeFileEnsuringDir(
-      path.join(distDir, 'categories', slug, 'index.html'),
+      catHtmlPath,
       renderCategoryHtml({
         category,
         slug,
@@ -349,20 +329,83 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
         baseUrl,
         sponsorUrl,
         metaCsp,
+        monetization,
         omitDeadMpaSections
       })
     );
+    emittedHtmlRoutes.push([`/categories/${slug}/`, catHtmlPath]);
   }
 
   for (const record of records) {
     const siblings = pickRelated(record.meta);
+    const toolHtmlPath = path.join(distDir, 'tools', record.meta.id, 'index.html');
     writeFileEnsuringDir(
-      path.join(distDir, 'tools', record.meta.id, 'index.html'),
-      renderToolHtml({ record, siblings, example: toolExample(record), baseUrl, sponsorUrl, metaCsp, omitDeadMpaSections })
+      toolHtmlPath,
+      renderToolHtml({
+        record,
+        siblings,
+        example: toolExample(record),
+        knownToolIds,
+        baseUrl,
+        sponsorUrl,
+        metaCsp,
+        monetization,
+        omitDeadMpaSections
+      })
+    );
+    emittedHtmlRoutes.push([record.meta.route, toolHtmlPath]);
+  }
+
+  // Measure real build route peaks so /benchmarks/ publishes measured telemetry
+  let maxJsBytes = 0;
+  let maxJsRoute = null;
+  let maxTotalBytes = 0;
+  let maxTotalRoute = null;
+  for (const [route, htmlPath] of emittedHtmlRoutes) {
+    const { jsBytes, totalBytes } = measureHtmlRoute(htmlPath, distDir);
+    if (jsBytes > maxJsBytes) {
+      maxJsBytes = jsBytes;
+      maxJsRoute = route;
+    }
+    if (totalBytes > maxTotalBytes) {
+      maxTotalBytes = totalBytes;
+      maxTotalRoute = route;
+    }
+  }
+
+  const benchmarkStats = {
+    totalTools: records.length,
+    routeCount: 1 + CATEGORIES.length + SITE_PAGES.length + records.length,
+    tierCount: tierFiles.size,
+    stylesBytes: fs.existsSync(path.join(distDir, 'styles.css')) ? fs.statSync(path.join(distDir, 'styles.css')).size : null,
+    iconsBytes: fs.existsSync(path.join(distDir, 'icons.js')) ? fs.statSync(path.join(distDir, 'icons.js')).size : null,
+    maxJsBytes,
+    maxJsRoute,
+    maxTotalBytes,
+    maxTotalRoute,
+    categories: CATEGORIES.map(name => ({
+      name,
+      slug: categoryToSlug(name),
+      count: tools.filter(t => t.category === name).length
+    }))
+  };
+
+  for (const page of SITE_PAGES) {
+    writeFileEnsuringDir(
+      path.join(distDir, page.slug, 'index.html'),
+      renderSitePageHtml({
+        slug: page.slug,
+        baseUrl,
+        sponsorUrl,
+        metaCsp,
+        ogImageUrl: `${baseUrl}/og-card.png`,
+        monetization,
+        stats: benchmarkStats
+      })
     );
   }
 
-  // 4. Emit the error page, Cloudflare headers, sitemaps and robots.txt
+  // 4. Emit the error page, Cloudflare headers, sitemaps, optional IndexNow key and robots.txt
   writeFileEnsuringDir(path.join(distDir, '404.html'),
     '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | MMT</title>' +
@@ -370,7 +413,10 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
     `<a href="${escapeXml(new URL(baseUrl).pathname.replace(/\/+$/, ''))}/">Browse all MMT tools</a></main></html>\n`);
   writeFileEnsuringDir(path.join(distDir, '_headers'), generateHeadersContent(policy));
   writeFileEnsuringDir(path.join(distDir, '_redirects'), '/favicon.ico /mark.svg 301\n');
-  writeSitemaps(distDir, baseUrl, records);
+  writeSitemaps(distDir, baseUrl, records, lastMod);
+  if (!isPreview && validIndexNowKey) {
+    writeFileEnsuringDir(path.join(distDir, `${validIndexNowKey}.txt`), `${validIndexNowKey}\n`);
+  }
   writeFileEnsuringDir(
     path.join(distDir, 'robots.txt'),
     `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap-index.xml\n`
@@ -379,7 +425,10 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   return {
     toolCount: records.length,
     categoryCount: CATEGORIES.length,
-    tierCount: tierFiles.size
+    sitePageCount: SITE_PAGES.length,
+    tierCount: tierFiles.size,
+    monetized: Boolean(monetization),
+    indexNowKey: !isPreview && validIndexNowKey ? validIndexNowKey : null
   };
 }
 
@@ -391,7 +440,7 @@ if (isMainModule(import.meta.url)) {
     }
     const summary = runBuild(ROOT_DIR, opts);
     console.log(
-      `Built MMT catalog & MPA dist/: ${summary.toolCount} tools, ${summary.categoryCount} categories, ${summary.tierCount} tier shard(s).`
+      `Built MMT catalog & MPA dist/: ${summary.toolCount} tools, ${summary.categoryCount} categories, ${summary.sitePageCount} site pages, ${summary.tierCount} tier shard(s).`
     );
   } catch (err) {
     console.error(`ERROR: ${err.message}`);

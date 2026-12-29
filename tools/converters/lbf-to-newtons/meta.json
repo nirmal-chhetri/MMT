@@ -3,7 +3,7 @@
   "name": "Pounds-force to Newtons",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert pounds-force (lbf) to newtons (n) and related units using exact international factors.",
+  "description": "Convert pounds-force (lbf) to newtons (1 lbf ≈ 4.4482 N), kilonewtons (kN), and kilogram-force (kgf).",
   "tags": "lbf pounds force newtons physics converter",
   "rank": 338,
   "tier": 2,

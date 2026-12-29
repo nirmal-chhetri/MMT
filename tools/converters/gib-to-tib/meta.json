@@ -3,7 +3,7 @@
   "name": "Gibibytes to tebibytes",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert gibibytes (gib) to tebibytes (tib) and related units accurately.",
+  "description": "Convert binary gibibytes (GiB) to tebibytes (1 TiB = 1,024 GiB), mebibytes (MiB), and SI decimal terabytes (TB).",
   "tags": "gib tib iec binary storage converter",
   "rank": 610,
   "tier": 3,

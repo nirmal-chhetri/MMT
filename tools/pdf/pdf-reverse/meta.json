@@ -3,7 +3,7 @@
   "name": "Reverse PDF",
   "category": "PDF",
   "icon": "back",
-  "description": "Flip the order of all pages.",
+  "description": "Reverse the page order of an entire PDF document from last page to first locally in your browser.",
   "tags": "pdf reverse reverse pdf",
   "rank": 1012,
   "tier": 3,

@@ -3,7 +3,7 @@
   "name": "Cubic meters to liters",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert cubic meters (m³) to liters (l) and related units using exact international factors.",
+  "description": "Convert cubic meters (m³) to liters (1 m³ = 1,000 L), milliliters (mL), and US gallons (gal) accurately.",
   "tags": "cubic meters m3 liters volume converter",
   "rank": 325,
   "tier": 2,

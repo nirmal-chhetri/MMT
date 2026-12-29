@@ -3,7 +3,7 @@
   "name": "Slug generator",
   "category": "Text",
   "icon": "link",
-  "description": "Turn titles and phrases into clean, URL-friendly slugs.",
+  "description": "Turn titles and Unicode phrases into clean hyphen or underscore URL-friendly slugs.",
   "tags": "slug url permalink kebab snake normalize unicode",
   "rank": 28,
   "tier": 0,

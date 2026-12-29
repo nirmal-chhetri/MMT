@@ -3,7 +3,7 @@
   "name": "Square miles to acres",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert square miles (mi²) to acres and related units accurately.",
+  "description": "Convert square miles (mi²) to acres (1 mi² = 640 acres), hectares (ha), and square kilometers (km²) for real estate.",
   "tags": "sqmi acres 640 land area converter",
   "rank": 668,
   "tier": 3,

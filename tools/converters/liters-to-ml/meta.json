@@ -3,7 +3,7 @@
   "name": "Liters to milliliters",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert liters (l) to milliliters (ml) and related units using exact international factors.",
+  "description": "Convert liters (L) to milliliters (mL), US fluid ounces (fl oz), US cups, and cubic meters (m³).",
   "tags": "liters ml metric volume liquid converter",
   "rank": 307,
   "tier": 2,

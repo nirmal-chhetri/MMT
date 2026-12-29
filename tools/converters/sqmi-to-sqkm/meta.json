@@ -3,7 +3,7 @@
   "name": "Square miles to sq km",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert square miles (mi²) to square km (km²) and related units accurately.",
+  "description": "Convert square miles (mi²) to square kilometers (1 mi² ≈ 2.5900 km²), hectares (ha), and acres for land surveys.",
   "tags": "sqmi sqkm mi2 km2 geography area converter",
   "rank": 666,
   "tier": 3,

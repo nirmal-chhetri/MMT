@@ -3,7 +3,7 @@
   "name": "Merge PDF",
   "category": "PDF",
   "icon": "copy",
-  "description": "Join two or more documents in the order shown.",
+  "description": "Merge two to fifty PDF files into one document in your chosen order locally in your browser.",
   "tags": "pdf merge merge pdf",
   "rank": 1001,
   "tier": 3,

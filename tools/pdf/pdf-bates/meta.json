@@ -3,7 +3,7 @@
   "name": "Bates numbering",
   "category": "PDF",
   "icon": "tag",
-  "description": "Stamp a prefix and sequential padded ID onto selected pages.",
+  "description": "Apply Bates numbering with a custom prefix, starting number, and zero-padded digits to PDF pages.",
   "tags": "pdf bates bates numbering",
   "rank": 1025,
   "tier": 3,

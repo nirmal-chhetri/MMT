@@ -3,7 +3,7 @@
   "name": "US gallons to quarts",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert us gallons (gal) to us quarts (qt) and related units using exact international factors.",
+  "description": "Convert US gallons (gal) to US quarts (1 gal = 4 qt), US pints (pt), US cups, and liters (L) accurately.",
   "tags": "gallons quarts liquid volume converter",
   "rank": 319,
   "tier": 2,

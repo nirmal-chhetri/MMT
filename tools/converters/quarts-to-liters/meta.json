@@ -3,7 +3,7 @@
   "name": "US quarts to liters",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert us quarts (qt) to liters (l) and related units using exact international factors.",
+  "description": "Convert US liquid quarts (qt) to liters (L), milliliters (mL), US gallons (gal), and US pints (pt).",
   "tags": "quarts liters volume cooking converter",
   "rank": 315,
   "tier": 2,

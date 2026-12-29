@@ -3,7 +3,7 @@
   "name": "Feet and inches or pounds and ounces",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert height and weight to and from two-part measurements.",
+  "description": "Convert lengths to and from feet and inches, and convert kilograms to and from pounds and ounces.",
   "tags": "feet inches cm meters yards miles height pounds ounces kg stones weight",
   "rank": 1096,
   "tier": 3,

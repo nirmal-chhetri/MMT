@@ -3,7 +3,7 @@
   "name": "Square km to sq miles",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert square km (km²) to square miles (mi²) and related units accurately.",
+  "description": "Convert square kilometers (km²) to square miles (mi²), hectares (ha), and acres for geographic and map areas.",
   "tags": "sqkm sqmi km2 mi2 geography area converter",
   "rank": 665,
   "tier": 3,

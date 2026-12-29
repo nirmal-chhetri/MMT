@@ -3,7 +3,7 @@
   "name": "Megabytes to gigabytes",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert megabytes (mb) to gigabytes (gb) and related units accurately.",
+  "description": "Convert megabytes (MB) to decimal gigabytes (1 GB = 1,000 MB), kilobytes (KB), and IEC binary gibibytes (GiB).",
   "tags": "mb gb megabytes gigabytes storage converter",
   "rank": 603,
   "tier": 3,

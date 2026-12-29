@@ -3,7 +3,7 @@
   "name": "Click speed test",
   "category": "Data & Web",
   "icon": "list",
-  "description": "Measure clicks per second over a timed round.",
+  "description": "Measure your clicking speed in clicks per second (CPS) over a 5-, 10-, 15-, or 30-second round.",
   "tags": "cps click speed test mouse tap",
   "rank": 1105,
   "tier": 3,

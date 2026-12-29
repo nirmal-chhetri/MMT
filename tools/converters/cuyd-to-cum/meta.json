@@ -3,7 +3,7 @@
   "name": "Cubic yards to cubic meters",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert cubic yards (yd³) to cubic meters (m³) and related units accurately.",
+  "description": "Convert cubic yards (yd³) to cubic meters (1 yd³ ≈ 0.7646 m³), cubic feet (ft³), and liters (L) for concrete and mulch.",
   "tags": "cuyd cum concrete mulch volume converter",
   "rank": 676,
   "tier": 3,

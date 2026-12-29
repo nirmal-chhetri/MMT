@@ -3,7 +3,7 @@
   "name": "Bytes to kilobytes",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert bytes (b) to kilobytes (kb) and related units accurately.",
+  "description": "Convert bytes (B) to SI decimal kilobytes (1 KB = 1,000 B), binary kibibytes (1 KiB = 1,024 B), and megabytes (MB).",
   "tags": "bytes kb kib data storage converter",
   "rank": 601,
   "tier": 3,

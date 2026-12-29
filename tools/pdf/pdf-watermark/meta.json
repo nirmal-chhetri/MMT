@@ -3,7 +3,7 @@
   "name": "Watermark PDF",
   "category": "PDF",
   "icon": "type",
-  "description": "Place translucent diagonal text across selected pages.",
+  "description": "Add translucent diagonal text watermarks with configurable opacity across selected PDF pages.",
   "tags": "pdf watermark watermark pdf",
   "rank": 1026,
   "tier": 3,

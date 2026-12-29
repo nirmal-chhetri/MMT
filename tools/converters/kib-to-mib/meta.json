@@ -3,7 +3,7 @@
   "name": "Kibibytes to mebibytes",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert kibibytes (kib) to mebibytes (mib) and related units accurately.",
+  "description": "Convert IEC binary kibibytes (KiB) to mebibytes (1 MiB = 1,024 KiB), exact bytes (B), and decimal megabytes (MB).",
   "tags": "kib mib iec binary storage converter",
   "rank": 608,
   "tier": 3,

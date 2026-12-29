@@ -3,7 +3,7 @@
   "name": "CSV to XML converter",
   "category": "Data & Web",
   "icon": "code",
-  "description": "Convert CSV rows into well-formed, entity-escaped XML elements.",
+  "description": "Convert CSV rows into well-formed, entity-escaped XML element nodes or attribute records locally.",
   "tags": "csv xml export convert elements attributes feed",
   "rank": 483,
   "tier": 2,

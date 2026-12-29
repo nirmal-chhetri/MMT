@@ -3,7 +3,7 @@
   "name": "m/s to km/h",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert meters/sec (m/s) to kilometers/hr (km/h) and related units accurately.",
+  "description": "Convert meters per second (m/s) to kilometers per hour (1 m/s = 3.6 km/h), miles per hour (mph), and knots (kn).",
   "tags": "m/s km/h meters per second speed converter",
   "rank": 621,
   "tier": 3,

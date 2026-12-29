@@ -3,7 +3,7 @@
   "name": "CSS pixels to points (pt)",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert css pixels (px) to points (pt) and related units accurately.",
+  "description": "Convert CSS pixels (px) to typographic points (1 px = 0.75 pt at 96 DPI) and back for font sizing.",
   "tags": "px pt pixels points typography css converter",
   "rank": 688,
   "tier": 3,

@@ -3,7 +3,7 @@
   "name": "Reorder PDF pages",
   "category": "PDF",
   "icon": "swap",
-  "description": "Arrange or duplicate pages by entering a new sequence.",
+  "description": "Reorder, omit, or duplicate PDF pages by entering a custom page sequence locally.",
   "tags": "pdf organize reorder pdf pages sort rearrange",
   "rank": 1005,
   "tier": 3,

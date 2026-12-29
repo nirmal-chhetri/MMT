@@ -3,7 +3,7 @@
   "name": "Export PDF form data",
   "category": "PDF",
   "icon": "braces",
-  "description": "Save text, checkbox and choice values as editable JSON.",
+  "description": "Extract text, checkbox, and choice field values from a PDF form into editable JSON locally.",
   "tags": "pdf fields export pdf form data",
   "rank": 1031,
   "tier": 3,

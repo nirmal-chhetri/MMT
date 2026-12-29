@@ -3,7 +3,7 @@
   "name": "US short tons to pounds",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert us short tons to pounds (lb) and related units using exact international factors.",
+  "description": "Convert US short tons (2,000 lb) to pounds (lb), kilograms (kg), and metric tonnes (t) with exact factors.",
   "tags": "us short tons pounds 2000 lb converter",
   "rank": 298,
   "tier": 2,

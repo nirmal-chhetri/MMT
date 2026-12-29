@@ -3,7 +3,7 @@
   "name": "Liters to cubic feet",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert liters (l) to cubic feet (ft³) and related units accurately.",
+  "description": "Convert liters (L) to cubic feet (ft³), cubic meters (m³), and US gallons for appliance and aquarium capacities.",
   "tags": "liters cuft volume converter",
   "rank": 673,
   "tier": 3,

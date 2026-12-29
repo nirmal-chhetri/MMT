@@ -3,7 +3,7 @@
   "name": "m/s² to g-force",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert meters/sec² (m/s²) to standard g-force (g) and related units accurately.",
+  "description": "Convert linear acceleration in meters per second squared (m/s²) to standard gravity g-force (9.80665 m/s² per g).",
   "tags": "m/s2 g-force acceleration gravity converter",
   "rank": 636,
   "tier": 3,

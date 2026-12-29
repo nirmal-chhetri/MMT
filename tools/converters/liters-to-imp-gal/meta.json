@@ -3,7 +3,7 @@
   "name": "Liters to UK imperial gal",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert liters (l) to uk imperial gal and related units accurately.",
+  "description": "Convert liters (L) to UK imperial gallons (4.54609 L per UK gal), US gallons, and milliliters (mL) accurately.",
   "tags": "liters imperial gallons uk volume converter",
   "rank": 679,
   "tier": 3,

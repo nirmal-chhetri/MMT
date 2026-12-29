@@ -3,7 +3,7 @@
   "name": "SVG sanitizer",
   "category": "Images",
   "icon": "shield",
-  "description": "Strip scripts, event handlers, and unsafe links from SVG markup.",
+  "description": "Strip scripts, event handlers, and unsafe URLs from SVG markup cleanly offline.",
   "tags": "svg sanitize xss clean xml vector",
   "rank": 24,
   "tier": 0,

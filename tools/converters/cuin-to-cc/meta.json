@@ -3,7 +3,7 @@
   "name": "Cubic inches to cc",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert cubic inches (in³) to cubic cm (cc) and related units accurately.",
+  "description": "Convert cubic inches (in³) to cubic centimeters (1 in³ = 16.387064 cc), liters (L), and milliliters (mL) for engines.",
   "tags": "cuin cc cid engine displacement converter",
   "rank": 671,
   "tier": 3,

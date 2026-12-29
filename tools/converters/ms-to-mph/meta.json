@@ -3,7 +3,7 @@
   "name": "m/s to mph",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert meters/sec (m/s) to miles/hr (mph) and related units accurately.",
+  "description": "Convert meters per second (m/s) to miles per hour (1 mph = 0.44704 m/s), km/h, and feet per second (ft/s).",
   "tags": "m/s mph speed velocity converter",
   "rank": 623,
   "tier": 3,

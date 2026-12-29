@@ -3,7 +3,7 @@
   "name": "Export PDF comments",
   "category": "PDF",
   "icon": "lines",
-  "description": "Collect notes, markup text and author names into a report.",
+  "description": "Extract sticky notes, markup text, and author names from PDF pages into a readable report.",
   "tags": "pdf comments export pdf comments",
   "rank": 1038,
   "tier": 3,

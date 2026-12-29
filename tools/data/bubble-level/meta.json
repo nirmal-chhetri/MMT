@@ -3,7 +3,7 @@
   "name": "Bubble level",
   "category": "Data & Web",
   "icon": "grid",
-  "description": "Check approximate tilt along both axes with your mobile device.",
+  "description": "Measure approximate surface tilt along both axes using your mobile device orientation sensor.",
   "tags": "leveler spirit level bubble level tilt slope orientation",
   "rank": 1130,
   "tier": 3,

@@ -3,7 +3,7 @@
   "name": "Tablespoons to milliliters",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert us tablespoons to milliliters (ml) and related units using exact international factors.",
+  "description": "Convert US tablespoons (tbsp) to milliliters (mL), US teaspoons (tsp), US fluid ounces (fl oz), and cups.",
   "tags": "tbsp tablespoons ml cooking converter",
   "rank": 321,
   "tier": 2,

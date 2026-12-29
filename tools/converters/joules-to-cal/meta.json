@@ -3,7 +3,7 @@
   "name": "Joules to calories",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert joules (j) to calories (cal) and related units accurately.",
+  "description": "Convert joules (J) to thermochemical calories (1 cal = 4.184 J), kilocalories (kcal), and kilojoules (kJ).",
   "tags": "joules cal calories energy converter",
   "rank": 641,
   "tier": 3,

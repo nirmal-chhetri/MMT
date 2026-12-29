@@ -3,7 +3,7 @@
   "name": "BTU to kWh",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert btu (it) to kilowatt-hours (kwh) and related units accurately.",
+  "description": "Convert International Table BTU (BTU IT) to kilowatt-hours (kWh), watt-hours (Wh), and joules (J) for heating loads.",
   "tags": "btu kwh hvac heating energy converter",
   "rank": 645,
   "tier": 3,

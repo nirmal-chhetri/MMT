@@ -3,7 +3,7 @@
   "name": "Cubic cm (cc) to mL",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert cubic cm (cc) to milliliters (ml) and related units accurately.",
+  "description": "Convert cubic centimeters (cc) to milliliters (1 cc = 1 mL), liters (L), and cubic inches (in³) for dosing and engines.",
   "tags": "cc ml engine medical volume converter",
   "rank": 669,
   "tier": 3,

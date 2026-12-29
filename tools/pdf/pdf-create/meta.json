@@ -3,7 +3,7 @@
   "name": "Create blank PDF",
   "category": "PDF",
   "icon": "grid",
-  "description": "Make blank, ruled, dotted or graph paper for printing.",
+  "description": "Generate printable blank, ruled, dotted, or graph paper PDFs in A4, Letter, Legal, or A5.",
   "tags": "pdf create create blank pdf",
   "rank": 1033,
   "tier": 3,

@@ -3,7 +3,7 @@
   "name": "Hz to RPM",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert hertz (hz) to rpm (rev/min) and related units accurately.",
+  "description": "Convert frequency in hertz (Hz) to revolutions per minute (RPM = Hz × 60) and radians per second (rad/s).",
   "tags": "hz rpm frequency motor rotation converter",
   "rank": 634,
   "tier": 3,

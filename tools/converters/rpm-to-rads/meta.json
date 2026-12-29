@@ -3,7 +3,7 @@
   "name": "RPM to rad/s",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert rpm (rev/min) to radians/sec (rad/s) and related units accurately.",
+  "description": "Convert revolutions per minute (RPM) to radians per second (rad/s = RPM × π/30) and frequency in hertz (Hz).",
   "tags": "rpm rad/s angular velocity motor converter",
   "rank": 631,
   "tier": 3,

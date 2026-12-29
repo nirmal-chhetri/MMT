@@ -3,7 +3,7 @@
   "name": "US short tons to tonnes",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert us short tons to metric tonnes (t) and related units using exact international factors.",
+  "description": "Convert US short tons to metric tonnes (t), kilograms (kg), pounds (lb), and UK long tons accurately.",
   "tags": "us short tons metric tonnes converter",
   "rank": 299,
   "tier": 2,

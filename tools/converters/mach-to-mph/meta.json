@@ -3,7 +3,7 @@
   "name": "Mach to mph",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert mach (isa sea lvl) to miles/hr (mph) and related units accurately.",
+  "description": "Convert Mach speed at ISA sea level (340.29 m/s) to miles per hour (mph), km/h, and m/s for aerodynamics.",
   "tags": "mach mph supersonic aviation speed converter",
   "rank": 630,
   "tier": 3,

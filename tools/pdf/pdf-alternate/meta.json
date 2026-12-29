@@ -3,7 +3,7 @@
   "name": "Mix PDF pages",
   "category": "PDF",
   "icon": "swap",
-  "description": "Interleave two scans, optionally reversing the back side stack.",
+  "description": "Interleave pages from two PDF scans, with an option to reverse the back-side stack automatically.",
   "tags": "pdf alternate mix pdf pages",
   "rank": 1013,
   "tier": 3,

@@ -3,7 +3,7 @@
   "name": "Export PDF bookmarks",
   "category": "PDF",
   "icon": "list",
-  "description": "Read the document outline as an indented list.",
+  "description": "Extract a PDF document's bookmarks and table-of-contents outline as an indented text list.",
   "tags": "pdf outline export pdf bookmarks",
   "rank": 1037,
   "tier": 3,

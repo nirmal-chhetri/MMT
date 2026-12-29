@@ -3,7 +3,7 @@
   "name": "Kilojoules to kilocalories",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert kilojoules (kj) to kilocalories (kcal) and related units using exact international factors.",
+  "description": "Convert kilojoules (kJ) to food kilocalories (kcal = kJ / 4.184), joules (J), and watt-hours (Wh).",
   "tags": "kj kilojoules kcal calories nutrition converter",
   "rank": 340,
   "tier": 2,

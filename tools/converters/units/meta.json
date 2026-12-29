@@ -3,7 +3,7 @@
   "name": "Unit converter",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert length, weight and temperature.",
+  "description": "Convert length, weight, and temperature across metric, imperial, and SI units.",
   "tags": "mass distance kg lb miles km celsius fahrenheit kelvin rankine grams ounces inches feet centimeters millimeters meters yards",
   "rank": 5,
   "tier": 0,

@@ -3,7 +3,7 @@
   "name": "kWh to BTU",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert kilowatt-hours (kwh) to btu (it) and related units accurately.",
+  "description": "Convert kilowatt-hours (kWh) to BTU (IT) (1 kWh ≈ 3,412.14 BTU), watt-hours (Wh), and joules (J) for HVAC sizing.",
   "tags": "kwh btu hvac heating energy converter",
   "rank": 646,
   "tier": 3,

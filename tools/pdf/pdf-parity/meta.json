@@ -3,7 +3,7 @@
   "name": "Odd or even PDF pages",
   "category": "PDF",
   "icon": "filter",
-  "description": "Separate the fronts or backs of a document.",
+  "description": "Keep only odd-numbered or even-numbered PDF pages to separate double-sided scans cleanly.",
   "tags": "pdf parity odd or even pdf pages",
   "rank": 1014,
   "tier": 3,

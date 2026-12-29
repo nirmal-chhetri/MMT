@@ -3,7 +3,7 @@
   "name": "PDF to images",
   "category": "PDF",
   "icon": "image",
-  "description": "Export selected pages as PNG, JPG or WebP images.",
+  "description": "Export selected PDF pages as PNG, JPEG, or WebP images at your chosen DPI resolution locally.",
   "tags": "pdf export pdf to images png jpeg jpg webp convert",
   "rank": 1008,
   "tier": 3,

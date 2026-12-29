@@ -3,7 +3,7 @@
   "name": "Reset PDF crop",
   "category": "PDF",
   "icon": "resize",
-  "description": "Restore the full media box on selected pages.",
+  "description": "Reset crop boxes on selected PDF pages to restore the full underlying media box area locally.",
   "tags": "pdf uncrop reset pdf crop",
   "rank": 1018,
   "tier": 3,

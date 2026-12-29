@@ -3,7 +3,7 @@
   "name": "Flatten PDF forms",
   "category": "PDF",
   "icon": "lock",
-  "description": "Turn filled standard form fields into fixed page content.",
+  "description": "Flatten filled standard PDF form fields into static, non-editable page content locally.",
   "tags": "pdf flatten flatten pdf forms",
   "rank": 1030,
   "tier": 3,

@@ -3,7 +3,7 @@
   "name": "CSV to HTML table",
   "category": "Data & Web",
   "icon": "code",
-  "description": "Convert CSV into clean, HTML-escaped semantic <table> markup.",
+  "description": "Convert RFC 4180 CSV into clean, HTML-escaped semantic table markup with header and body sections.",
   "tags": "csv html table thead tbody markup escape export",
   "rank": 482,
   "tier": 2,

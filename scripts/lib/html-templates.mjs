@@ -1,4 +1,7 @@
 import { CATEGORIES, categoryToSlug } from './manifest.mjs';
+import { renderAdHeadSnippet, renderAdSlotHtml } from './monetization.mjs';
+import { SITE_PAGES } from './site-pages.mjs';
+import { taskTitles, toolGuide } from './tool-guides.mjs';
 
 const GITHUB_URL = 'https://github.com/nirmal-chhetri/MMT';
 const SUGGEST_URL = 'https://github.com/nirmal-chhetri/MMT/issues/new';
@@ -16,8 +19,10 @@ const collections = {
   pdf: ['PDF tools', 'Merge, split, rotate and compress PDFs, extract text or convert pages to images.']
 };
 
-function searchMeta(title, description, url) {
-  const preview = new URL(url).hostname.endsWith('.invalid');
+function searchMeta(title, description, url, ogImageUrl) {
+  const parsed = new URL(url);
+  const preview = parsed.hostname.endsWith('.invalid');
+  const image = ogImageUrl || `${parsed.origin}/og-card.png`;
   return `${preview ? '<meta name="robots" content="noindex">\n' : ''}<title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}">
 <link rel="canonical" href="${escapeHtml(url)}">
@@ -26,7 +31,9 @@ function searchMeta(title, description, url) {
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:url" content="${escapeHtml(url)}">
-<meta name="twitter:card" content="summary">`;
+<meta property="og:image" content="${escapeHtml(image)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${escapeHtml(image)}">`;
 }
 
 function breadcrumbs(base, category, slug, tool) {
@@ -91,12 +98,18 @@ function renderHeader(base, home = false) {
 ${home ? `<div class="welcome"><div class="wrap">${artwork}<h1 id="heading">Free tools for everyday tasks</h1><p>Search ${home} tools. Your files stay on your device.</p>${search}</div></div>` : ''}</header>`;
 }
 
-function renderFooter(sponsorUrl) {
-  return `<footer class="wrap"><span>Your files and text stay on this device.</span><span class="footer-links"><a target="_blank" rel="noopener" href="${escapeHtml(sponsorUrl)}">Support MMT <i data-icon="external"></i></a><a target="_blank" rel="noopener" href="${SUGGEST_URL}">Suggest a tool <i data-icon="external"></i></a></span></footer>`;
+function renderFooter(sponsorUrl, base = null) {
+  const trustLinks = base
+    ? SITE_PAGES.map(p => `<a href="${base}${p.route}">${escapeHtml(p.label)}</a>`).join('')
+    : '';
+  return `<footer class="wrap"><span>Your files and text stay on this device.</span><span class="footer-links">${trustLinks}<a target="_blank" rel="noopener" href="${escapeHtml(sponsorUrl)}">Support MMT <i data-icon="external"></i></a><a target="_blank" rel="noopener" href="${SUGGEST_URL}">Suggest a tool <i data-icon="external"></i></a></span></footer>`;
 }
 
-function renderDialog(sponsorUrl) {
-  return `<dialog aria-labelledby="privacy-title"><div class="row"><h2 id="privacy-title">Runs locally</h2><button id="close" class="icon-button" aria-label="Close"><i data-icon="close"></i></button></div><p>MMT processes files and text in this tab without uploads or trackers. Camera, microphone, screen and location tools start only on request. Device support varies. Your browser may use network location services.</p><p>Closing a tool clears its working data. Copies and downloads stay where you save them. Your browser can remember favorite tool names, theme and layout on this device.</p><p>GitHub links open an external site only when you follow them. <a class="link" target="_blank" rel="noopener" href="${escapeHtml(sponsorUrl)}">Support MMT</a></p></dialog>`;
+function renderDialog(sponsorUrl, base = null, monetization = null) {
+  const adLead = monetization?.pubId
+    ? `This hosted deployment shows optional display ads on eligible tool pages; tool processing itself still stays on this device with zero file uploads.${base ? ` See the <a class="link" href="${base}/privacy/">Privacy Policy</a>.` : ''}`
+    : 'MMT processes files and text in this tab without uploads or trackers.';
+  return `<dialog aria-labelledby="privacy-title"><div class="row"><h2 id="privacy-title">Runs locally</h2><button id="close" class="icon-button" aria-label="Close"><i data-icon="close"></i></button></div><p>${adLead} Camera, microphone, screen and location tools start only on request. Device support varies. Your browser may use network location services.</p><p>Closing a tool clears its working data. Copies and downloads stay where you save them. Your browser can remember favorite tool names, theme and layout on this device.</p><p>GitHub links open an external site only when you follow them. <a class="link" target="_blank" rel="noopener" href="${escapeHtml(sponsorUrl)}">Support MMT</a></p></dialog>`;
 }
 
 const TOOL_ROW_TEMPLATE = `<template id="tool-row"><article><a class="open-tool"><span><strong></strong><span class="description"></span></span></a><button class="save icon-button"><i data-icon="star"></i></button></article></template>`;
@@ -170,9 +183,11 @@ export function renderHubHtml({
   baseUrl,
   sponsorUrl,
   metaCsp,
+  monetization = null,
   omitDeadMpaSections = true
 }) {
   const cleanBase = baseUrl.replace(/\/+$/, '');
+  const ogImageUrl = `${cleanBase}/og-card.png`;
   const verification = googleVerification && !new URL(cleanBase).hostname.endsWith('.invalid')
     ? `<meta name="google-site-verification" content="${escapeHtml(googleVerification)}">\n`
     : '';
@@ -183,6 +198,20 @@ export function renderHubHtml({
     url: `${cleanBase}/`,
     description: `Explore ${totalTools.toLocaleString('en-US')} free browser tools for PDFs, images, text, code, calculations and unit conversions. Work offline and keep your files on your device.`
   };
+  const orgJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'MMT',
+    url: `${cleanBase}/`,
+    logo: `${cleanBase}/mark.svg`,
+    sameAs: [GITHUB_URL]
+  };
+  const adHead = monetization?.pubId
+    ? '\n' + renderAdHeadSnippet({ pubId: monetization.pubId, cmpScriptUrl: monetization.cmpScriptUrl, assetPrefix: './', route: '/' })
+    : '';
+  const adSlot = monetization?.pubId
+    ? '\n' + renderAdSlotHtml({ pubId: monetization.pubId, slotId: 'mmt-below-workspace', route: '/' })
+    : '';
   const sections = [];
   for (const cat of categories) {
     const catTools = tools.filter(t => t.category === cat);
@@ -208,15 +237,16 @@ export function renderHubHtml({
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${escapeHtml(metaCsp)}">
 <meta name="referrer" content="no-referrer">
-${verification}${searchMeta('MMT | Free offline tools for PDFs, images, text and code', jsonLd.description, jsonLd.url)}
+${verification}${searchMeta('MMT | Free offline tools for PDFs, images, text and code', jsonLd.description, jsonLd.url, ogImageUrl)}
 <link rel="icon" href="./mark.svg">
 <link rel="stylesheet" href="./styles.css">
 <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
+<script type="application/ld+json">${safeJsonLd(orgJsonLd)}</script>
 <script defer src="./icons.js"></script>
 <link rel="stylesheet" href="./home.css">
 <script defer src="./shards/home.js"></script>
 <script defer src="./app.js"></script>
-<script defer src="./home.js"></script>
+<script defer src="./home.js"></script>${adHead}
 </head>
 <body>
 ${renderHomeStart(catalog || tools)}
@@ -225,11 +255,11 @@ ${renderHomeStart(catalog || tools)}
 <div id="groups">
 ${sections.join('\n')}
 </div>${loadMoreBtn}
-<div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset"></button></div>
+<div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset"></button></div>${adSlot}
 </section>${hiddenEditor}
 </main>
-${renderFooter(sponsorUrl)}${omitDeadMpaSections ? '' : '\n' + TOOL_ROW_TEMPLATE}
-${renderDialog(sponsorUrl)}
+${renderFooter(sponsorUrl, '.')}${omitDeadMpaSections ? '' : '\n' + TOOL_ROW_TEMPLATE}
+${renderDialog(sponsorUrl, '.', monetization)}
 </body>
 </html>
 `;
@@ -243,12 +273,18 @@ export function renderCategoryHtml({
   baseUrl,
   sponsorUrl,
   metaCsp,
+  monetization = null,
   omitDeadMpaSections = true,
   ssrCap = CATEGORY_SSR_CAP
 }) {
   const cleanBase = baseUrl.replace(/\/+$/, '');
+  const ogImageUrl = `${cleanBase}/og-card.png`;
+  const route = `/categories/${slug}/`;
   const ssrTools = tools.slice(0, ssrCap);
   const [heading, intro] = collections[slug] || [category + ' tools', 'Use these tools in your browser.'];
+  const catTitle = heading.length <= 33
+    ? heading + ' | Free offline tools | MMT'
+    : heading + ' | MMT';
   const moreLinks = tools.slice(ssrCap)
     .sort((a, b) => a.name.localeCompare(b.name, 'en'))
     .map(t => `<a href="../../tools/${escapeHtml(t.id)}/">${escapeHtml(t.name)}</a>`).join('');
@@ -257,11 +293,17 @@ export function renderCategoryHtml({
   const loadMoreBtn = remaining > 0
     ? `\n<button class="primary" id="load-more" type="button">Load more tools (${remaining} remaining)</button>`
     : '';
+  const adHead = monetization?.pubId
+    ? '\n' + renderAdHeadSnippet({ pubId: monetization.pubId, cmpScriptUrl: monetization.cmpScriptUrl, assetPrefix: '../../', route })
+    : '';
+  const adSlot = monetization?.pubId
+    ? '\n' + renderAdSlotHtml({ pubId: monetization.pubId, slotId: 'mmt-below-workspace', route })
+    : '';
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: heading,
-    url: `${cleanBase}/categories/${slug}/`,
+    url: `${cleanBase}${route}`,
     description: `${intro} Explore ${tools.length} free tools that run offline in your browser.`
   };
 
@@ -276,14 +318,14 @@ export function renderCategoryHtml({
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${escapeHtml(metaCsp)}">
 <meta name="referrer" content="no-referrer">
-${searchMeta(heading + ' | Free offline tools | MMT', jsonLd.description, jsonLd.url)}
+${searchMeta(catTitle, jsonLd.description, jsonLd.url, ogImageUrl)}
 <link rel="icon" href="../../mark.svg">
 <link rel="stylesheet" href="../../styles.css">
 <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
 <script defer src="../../icons.js"></script>
 <script type="application/ld+json">${breadcrumbs(cleanBase, category, slug)}</script>
 <script defer src="../../shards/categories.js"></script>
-<script defer src="../../app.js"></script>
+<script defer src="../../app.js"></script>${adHead}
 </head>
 <body>
 ${renderHeader('../..')}
@@ -301,97 +343,97 @@ ${cards}
 </section>
 </div>${loadMoreBtn}
 ${moreLinks ? `<details class="more-tools"><summary>More tools A–Z (${remaining})</summary><div>${moreLinks}</div></details>` : ''}
-<div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset"></button></div>
+<div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset"></button></div>${adSlot}
 </section>${hiddenEditor}
 </main>
-${renderFooter(sponsorUrl)}${omitDeadMpaSections ? '' : '\n' + TOOL_ROW_TEMPLATE}
-${renderDialog(sponsorUrl)}
+${renderFooter(sponsorUrl, '../..')}${omitDeadMpaSections ? '' : '\n' + TOOL_ROW_TEMPLATE}
+${renderDialog(sponsorUrl, '../..', monetization)}
 </body>
 </html>
 `;
 }
 
-const taskTitles = {
-  'qr-code': 'Free QR Code Generator for Links and Text | PNG Download',
-  'countdown-timer': 'Countdown Timer with Alarm | Hours, Minutes and Seconds',
-  stopwatch: 'Online Stopwatch with Lap and Split Times',
-  'random-number': 'Random Number Generator | Choose a Minimum and Maximum',
-  'name-picker': 'Random Name Picker | Draw Names from a List',
-  notepad: 'Free Online Notepad | Write and Save Text Files',
-  compress: 'Image Compressor for JPG, PNG and WebP',
-  'pdf-merge': 'Merge PDF Files in Your Browser',
-  words: 'Word Counter | Characters and Reading Time',
-  json: 'JSON Formatter and Validator',
-  password: 'Password Generator with Strength Estimates',
-  'pdf-compress': 'Compress PDF Files with Adjustable Quality and DPI',
-  'pdf-split': 'Split a PDF into Separate Files or Page Groups',
-  'pdf-word': 'PDF to Word Converter | Export Text to DOCX',
-  'pdf-images': 'JPG, PNG and WebP to PDF Converter',
-  'pdf-extract': 'Extract Pages from a PDF by Page Number or Range',
-  'pdf-export': 'PDF to JPG, PNG or WebP Converter',
-  'pdf-summary': 'PDF Summarizer with Page References',
-  'pdf-text': 'Extract Text from PDF Pages to TXT',
-  'image-convert': 'Image Converter for JPG, PNG and WebP',
-  'scientific-calculator': 'Scientific Calculator with Degrees and Radians',
-  'graphing-calculator': 'Graphing Calculator | Plot a Function of x',
-  'camera': 'Webcam Test, Online Mirror and Camera Snapshot',
-  'speedometer': 'GPS Speedometer in km/h and mph',
-  'units': 'Unit Converter for Length, Weight and Temperature',
-  'base64': 'Base64 Encoder and Decoder for Text',
-  percent: 'Percentage Calculator | Find a Percent of a Number'
-};
+function toolPageTitle(tool) {
+  if (Object.hasOwn(taskTitles, tool.id)) {
+    return taskTitles[tool.id] + ' | MMT';
+  }
+  if (tool.name.length <= 34) {
+    return tool.name + ' | Free offline tool | MMT';
+  }
+  if (tool.name.length <= 54) {
+    return tool.name + ' | MMT';
+  }
+  return tool.name;
+}
 
-// Short, task-specific guidance on choices that affect the result.
-const guidance = {
-  'kelvin-to-celsius': ['Converting Kelvin to Celsius', 'Subtract 273.15 from the temperature in kelvins. A reading of 300 K gives 26.85 °C. The size of a one-kelvin change equals a one-degree change on the Celsius scale.'],
-  'kelvin-to-fahrenheit': ['Converting Kelvin to Fahrenheit', 'Multiply the temperature in kelvins by 1.8, then subtract 459.67. At 273.15 K the result is 32 °F. Each additional kelvin increases the reading by 1.8 °F.'],
-  'hmac-sha512-gen': ['Comparing message formats', 'Hex and Base64 represent the same output bytes. Select the encoding expected by your application and check that both inputs use the same line endings. Use a test key for comparisons.'],
-  'hmac-sha1-gen': ['Checking a legacy integration', 'Use the sample key and message to check the output format. A newline at the end of the message changes the result. Confirm the algorithm specified by your integration before comparing values.'],
-  'pdf-merge': ['Check the order before sharing', 'Joining a one-page cover and a four-page report gives five pages. Open pages 1, 2 and 5 to check the cover, the join and the ending. Use unencrypted files and keep the originals if they contain forms or signatures.'],
-  'pdf-compress': ['Why did my PDF get larger?', 'A text page can take less space than a picture of the same page. For scanned notes, try 120 dpi and 70% JPEG quality. Raise the resolution if small print is blurry. Compare both files at the same zoom before choosing a copy.'],
-  'pdf-word': ['When the Word file is missing text', 'Try selecting a sentence in the original PDF. If the whole page selects as an image, you may need optical character recognition first. On a two-column document, check where the end of one column meets the next.'],
-  'pdf-split': ['Splitting a file or extracting a range', 'Splitting keeps all pages in consecutive groups. If you only need a chapter, use Extract PDF pages and enter its page range. Count from the start of the file, including any unnumbered cover.'],
-  'pdf-images': ['Preparing photos for a PDF', 'Rotate sideways photos before adding them. For an A4 handout, check whether narrow details stay legible after each photo is fitted to the paper. A photo of writing stays an image.'],
-  'pdf-export': ['Choosing PNG, JPEG or WebP', 'PNG keeps diagrams and text edges sharp. JPEG is often smaller for scanned photos. Try WebP when the receiving application supports it. Doubling the resolution creates roughly four times as many pixels.'],
-  'qr-code': ['Can the QR code expire?', 'The PNG stores the link or text you entered. MMT adds no redirect or expiry date. A link can still stop working if its destination changes. Check the final address before printing a batch.'],
-  words: ['How the count works', 'Each group of characters separated by whitespace counts as one word. A hyphenated term counts once. Reading time assumes 200 words a minute and rounds up, so 450 words gives a three-minute estimate.'],
-  json: ['Formatting and validation', 'Formatting adds indentation. Minifying removes unnecessary spaces outside strings. Neither fixes invalid JSON. For example, replace {"value":1,} with {"value":1} to remove a trailing comma.'],
-  percent: ['Percentage formula', 'Divide the percentage by 100 and multiply by the original amount. For a 15% discount on 80, the saving is 0.15 × 80 = 12. Subtract 12 from 80 to get a final price of 68.'],
-  compress: ['Keeping details sharp', 'Reduce the pixel dimensions first if the image is larger than its display size. Compare thin lines and small lettering at full size. For transparent artwork, use PNG or WebP to keep a clear background.'],
-  'graphing-calculator': ['Reading a plotted curve', 'For a closer look at a turning point, narrow the range of x values and plot again. A graph samples points, so very narrow peaks and breaks can be missed. Verify important values with the formula calculator.'],
-  speedometer: ['Why speed can be unavailable', 'Location permission lets the browser provide a reading. Some devices return a position without a speed. MMT waits for a speed value and does not save coordinates. The browser may use network location services.']
-};
+function toolMetaDescription(description) {
+  if (description.length <= 122 && !/offline|locally|on your device/i.test(description)) {
+    return description + ' Runs offline in your browser.';
+  }
+  return description;
+}
 
-function usageSection(tool, example) {
-  if (!example) return '';
-  const extra = Object.hasOwn(guidance, tool.id) ? guidance[tool.id] : null;
+function usageSection(tool, example, guide, knownToolIds = null) {
+  const linkedIds = new Set();
   const parts = [];
-  if (example.tip) {
-    parts.push('<h2>How to use ' + escapeHtml(tool.name) + '</h2><p>' + escapeHtml(example.tip) + '</p>');
-  } else {
-    parts.push('<h2>Example input</h2><p>Choose <strong>' + escapeHtml(example.mode) +
-      '</strong> and try this sample.</p><pre>' + escapeHtml(example.sample) + '</pre>');
-    if (example.result) parts.push('<h2>Result</h2><pre>' + escapeHtml(example.result) + '</pre>');
-    if (example.alternatives?.length) {
-      parts.push('<p>Other modes include ' + example.alternatives.map(escapeHtml).join(', ') + '.</p>');
+  if (example) {
+    if (example.tip) {
+      parts.push('<h2>How to use ' + escapeHtml(tool.name) + '</h2><p>' + escapeHtml(example.tip) + '</p>');
+    } else {
+      parts.push('<h2>Example input</h2><p>Choose <strong>' + escapeHtml(example.mode) +
+        '</strong> and try this sample.</p><pre>' + escapeHtml(example.sample) + '</pre>');
+      if (example.result) parts.push('<h2>Result</h2><pre>' + escapeHtml(example.result) + '</pre>');
+      if (example.alternatives?.length) {
+        parts.push('<p>Other modes include ' + example.alternatives.map(escapeHtml).join(', ') + '.</p>');
+      }
     }
   }
-  if (extra) parts.push('<h2>' + escapeHtml(extra[0]) + '</h2><p>' + escapeHtml(extra[1]) + '</p>');
-  return '<section class="usage">' + parts.join('') + '</section>';
+  if (guide?.sections?.length) {
+    for (const sec of guide.sections) {
+      if (!sec || !sec.heading || !sec.answer) continue;
+      parts.push('<h2>' + escapeHtml(sec.heading) + '</h2><p>' + escapeHtml(sec.answer) + '</p>');
+      if (sec.table?.headers?.length && sec.table?.rows?.length) {
+        const thead = sec.table.headers.map(h => '<th scope="col">' + escapeHtml(h) + '</th>').join('');
+        const tbody = sec.table.rows
+          .map(row => '<tr>' + row.map(cell => '<td>' + escapeHtml(cell) + '</td>').join('') + '</tr>')
+          .join('');
+        parts.push('<div class="table-wrap"><table><thead><tr>' + thead + '</tr></thead><tbody>' + tbody + '</tbody></table></div>');
+      }
+      if (sec.links?.length) {
+        const validLinks = [];
+        for (const link of sec.links) {
+          if (!link || !link.id || link.id === tool.id || linkedIds.has(link.id)) continue;
+          if (knownToolIds && !knownToolIds.has(link.id)) continue;
+          linkedIds.add(link.id);
+          validLinks.push('<a href="../../tools/' + escapeHtml(link.id) + '/">' + escapeHtml(link.label || link.id) + '</a>');
+        }
+        if (validLinks.length) {
+          parts.push('<p class="guide-links">See also: ' + validLinks.join(' · ') + '</p>');
+        }
+      }
+    }
+  }
+  if (!parts.length) return { html: '', linkedIds };
+  return { html: '<section class="usage">' + parts.join('') + '</section>', linkedIds };
 }
 
 export function renderToolHtml({
   record,
   siblings,
   example,
+  guide = toolGuide(record),
+  knownToolIds = null,
   baseUrl,
   sponsorUrl,
   metaCsp,
+  monetization = null,
   omitDeadMpaSections = true
 }) {
   const tool = record.meta;
-  const usage = usageSection(tool, example);
+  const usage = usageSection(tool, example, guide, knownToolIds);
   const cleanBase = baseUrl.replace(/\/+$/, '');
+  const ogImageUrl = `${cleanBase}/og-card.png`;
+  const route = `/tools/${tool.id}/`;
   const catSlug = categoryToSlug(tool.category);
   const appCategory = {
     Developer: 'DeveloperApplication',
@@ -408,7 +450,7 @@ export function renderToolHtml({
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: tool.name,
-    url: `${cleanBase}/tools/${tool.id}/`,
+    url: `${cleanBase}${route}`,
     description: tool.description,
     isAccessibleForFree: true,
     isPartOf: { '@type': 'WebSite', name: 'MMT', url: cleanBase + '/' },
@@ -453,10 +495,18 @@ export function renderToolHtml({
     scripts.push(`<script defer src="../../tools/${record.catDir}/${tool.id}/panel.js"></script>`);
   }
   scripts.push('<script defer src="../../app.js"></script>');
+  if (monetization?.pubId) {
+    const adHead = renderAdHeadSnippet({ pubId: monetization.pubId, cmpScriptUrl: monetization.cmpScriptUrl, assetPrefix: '../../', route });
+    if (adHead) scripts.push(adHead);
+  }
 
   const neededTemplate = PANEL_TEMPLATES[tool.template] || '';
-  const siblingLinks = siblings.length
-    ? `\n<aside class="crumb siblings" aria-label="Related ${escapeHtml(tool.category)} tools"><span>Related:</span> ${siblings.map(s => `<a href="../../tools/${escapeHtml(s.id)}/">${escapeHtml(s.name)}</a>`).join(' · ')}</aside>`
+  const uniqueSiblings = siblings.filter(s => s && s.id !== tool.id && !usage.linkedIds.has(s.id));
+  const siblingLinks = uniqueSiblings.length
+    ? `\n<aside class="crumb siblings" aria-label="Related tools"><span>Related:</span> ${uniqueSiblings.map(s => `<a href="../../tools/${escapeHtml(s.id)}/">${escapeHtml(s.name)}</a>`).join(' · ')}</aside>`
+    : '';
+  const adSlot = monetization?.pubId
+    ? '\n' + renderAdSlotHtml({ pubId: monetization.pubId, slotId: 'mmt-below-workspace', route })
     : '';
   const workerAttr = record.workerPath ? ` data-worker="${escapeHtml(record.workerPath)}"` : '';
 
@@ -471,10 +521,7 @@ export function renderToolHtml({
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${escapeHtml(metaCsp)}">
 <meta name="referrer" content="no-referrer">
-${searchMeta(Object.hasOwn(taskTitles, tool.id) ? taskTitles[tool.id] + ' | MMT' :
-    tool.name + (tool.name.length > 36 ? ' | MMT' : ' | Free offline tool | MMT'),
-    tool.description + (tool.description.length < 100 && !/offline|locally|on your device/i.test(tool.description)
-      ? ' Runs offline in your browser. Your data stays on your device.' : ''), jsonLd.url)}
+${searchMeta(toolPageTitle(tool), toolMetaDescription(tool.description), jsonLd.url, ogImageUrl)}
 <link rel="icon" href="../../mark.svg">
 ${styles.join('\n')}
 <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
@@ -490,11 +537,11 @@ ${hiddenDirectory}<section id="editor" aria-labelledby="tool-title">
 <p class="intro">${escapeHtml(tool.description)}</p>
 <noscript>Enable JavaScript in your browser to use this local tool.</noscript>
 <div id="workspace" class="${escapeHtml(tool.template)}-workspace"></div>
-<p id="notice" role="status"></p>${usage}${siblingLinks}
+<p id="notice" role="status"></p>${usage.html}${siblingLinks}${adSlot}
 </section>
 </main>
-${renderFooter(sponsorUrl)}
-${renderDialog(sponsorUrl)}${neededTemplate ? '\n' + neededTemplate : ''}
+${renderFooter(sponsorUrl, '../..')}
+${renderDialog(sponsorUrl, '../..', monetization)}${neededTemplate ? '\n' + neededTemplate : ''}
 </body>
 </html>
 `;

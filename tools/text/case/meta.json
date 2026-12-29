@@ -3,7 +3,7 @@
   "name": "Case converter",
   "category": "Text",
   "icon": "case",
-  "description": "Change text to upper, lower or title case.",
+  "description": "Convert text to uppercase, lowercase, or Unicode-aware title case instantly.",
   "tags": "uppercase lowercase capitalize",
   "rank": 9,
   "tier": 0,

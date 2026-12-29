@@ -3,7 +3,7 @@
   "name": "Fluid oz to milliliters",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert us fluid oz to milliliters (ml) and related units using exact international factors.",
+  "description": "Convert US fluid ounces (fl oz) to milliliters (mL), liters (L), and US cups for beverages and cooking.",
   "tags": "fl oz ml fluid ounces drinks converter",
   "rank": 309,
   "tier": 2,

@@ -3,7 +3,7 @@
   "name": "Insert blank PDF pages",
   "category": "PDF",
   "icon": "external",
-  "description": "Add blank sheets before or after a page.",
+  "description": "Insert one or more blank PDF pages before or after any chosen page number in your browser.",
   "tags": "pdf insert insert blank pdf pages",
   "rank": 1016,
   "tier": 3,

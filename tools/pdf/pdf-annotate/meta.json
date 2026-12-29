@@ -3,7 +3,7 @@
   "name": "Annotate PDF",
   "category": "PDF",
   "icon": "copy",
-  "description": "Add a sticky note comment to a PDF page at a chosen location.",
+  "description": "Place a sticky-note text comment at exact page coordinates on any PDF page locally.",
   "tags": "pdf annotation note comment",
   "rank": 1071,
   "tier": 3,

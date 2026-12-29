@@ -3,7 +3,7 @@
   "name": "Ångströms to nanometers",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert ångströms (å) to nanometers (nm) and related units using exact international factors.",
+  "description": "Convert ångströms (Å) to nanometers (nm), micrometers (µm), and meters (m) using exact SI decimal factors.",
   "tags": "angstroms nanometers atomic physics converter",
   "rank": 273,
   "tier": 2,

@@ -3,7 +3,7 @@
   "name": "MB/s to Mbps",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert megabytes/sec (mb/s) to megabits/sec (mbps) and related units accurately.",
+  "description": "Convert megabytes per second (MB/s) to megabits per second (1 MB/s = 8 Mbps), KB/s, and Gbps for bandwidth sizing.",
   "tags": "mb/s mbps download speed bandwidth converter",
   "rank": 617,
   "tier": 3,

@@ -3,7 +3,7 @@
   "name": "Astronomical units to km",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert astronomical units to kilometers (km) and related units using exact international factors.",
+  "description": "Convert astronomical units (AU) to kilometers (km), miles (mi), and light-years (ly) using IAU constants.",
   "tags": "au astronomical units km solar system converter",
   "rank": 275,
   "tier": 2,

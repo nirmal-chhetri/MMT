@@ -3,7 +3,7 @@
   "name": "Cubic meters to cubic feet",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert cubic meters (m³) to cubic feet (ft³) and related units accurately.",
+  "description": "Convert cubic meters (m³) to cubic feet (1 m³ ≈ 35.3147 ft³), liters (L), and cubic yards (yd³) for freight and gas.",
   "tags": "cum cuft m3 ft3 shipping volume converter",
   "rank": 675,
   "tier": 3,

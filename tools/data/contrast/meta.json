@@ -3,7 +3,7 @@
   "name": "Contrast checker",
   "category": "Data & Web",
   "icon": "eye",
-  "description": "Check WCAG 2.2 color contrast ratios for normal and large text.",
+  "description": "Check WCAG 2.2 AA and AAA color contrast ratios for normal, large text, and UI.",
   "tags": "wcag contrast accessibility a11y color ratio aa aaa",
   "rank": 20,
   "tier": 0,

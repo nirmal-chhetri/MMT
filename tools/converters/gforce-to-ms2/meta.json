@@ -3,7 +3,7 @@
   "name": "g-force to m/s²",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert standard g-force (g) to meters/sec² (m/s²) and related units accurately.",
+  "description": "Convert standard g-force (1 g = 9.80665 m/s²) to acceleration in meters per second squared (m/s²) and back.",
   "tags": "g-force g m/s2 acceleration gravity converter",
   "rank": 635,
   "tier": 3,

@@ -3,7 +3,7 @@
   "name": "mph to ft/s",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert miles/hr (mph) to feet/sec (ft/s) and related units accurately.",
+  "description": "Convert miles per hour (mph) to feet per second (1 mph ≈ 1.4667 ft/s), meters per second (m/s), and km/h.",
   "tags": "mph ft/s fps speed converter",
   "rank": 626,
   "tier": 3,

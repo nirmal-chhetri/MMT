@@ -3,7 +3,7 @@
   "name": "Scoreboard",
   "category": "Data & Web",
   "icon": "list",
-  "description": "Track two teams and start or pause an elapsed game clock.",
+  "description": "Track Home and Away team scores with editable names and a start/pause elapsed game clock.",
   "tags": "basketball soccer scores game clock timer teams",
   "rank": 1106,
   "tier": 3,

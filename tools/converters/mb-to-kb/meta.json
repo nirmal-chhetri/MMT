@@ -3,7 +3,7 @@
   "name": "Megabytes to kilobytes",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert megabytes (mb) to kilobytes (kb) and related units accurately.",
+  "description": "Convert megabytes (MB) to kilobytes (1,000 KB per MB), bytes (B), and binary kibibytes (KiB) for file budgets.",
   "tags": "mb kb megabytes kilobytes storage converter",
   "rank": 607,
   "tier": 3,

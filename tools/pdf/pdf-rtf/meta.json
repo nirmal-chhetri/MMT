@@ -3,7 +3,7 @@
   "name": "PDF to RTF",
   "category": "PDF",
   "icon": "copy",
-  "description": "Convert selectable text and page breaks to a rich text document.",
+  "description": "Convert selectable text and page breaks from chosen PDF pages into an editable RTF document.",
   "tags": "pdf rich text rtf word",
   "rank": 1051,
   "tier": 3,

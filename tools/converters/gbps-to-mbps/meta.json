@@ -3,7 +3,7 @@
   "name": "Gbps to Mbps",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert gigabits/sec (gbps) to megabits/sec (mbps) and related units accurately.",
+  "description": "Convert gigabits per second (Gbps) to megabits per second (1,000 Mbps per Gbps), MB/s, and kbps for link speeds.",
   "tags": "gbps mbps fiber ethernet speed converter",
   "rank": 615,
   "tier": 3,

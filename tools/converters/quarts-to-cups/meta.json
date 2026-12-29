@@ -3,7 +3,7 @@
   "name": "US quarts to cups",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert us quarts (qt) to us cups and related units using exact international factors.",
+  "description": "Convert US quarts (qt) to US cups (1 qt = 4 cups), US pints (pt), US fluid ounces (fl oz), and liters (L).",
   "tags": "quarts cups cooking baking converter",
   "rank": 318,
   "tier": 2,

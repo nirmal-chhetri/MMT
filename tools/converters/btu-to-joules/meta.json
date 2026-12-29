@@ -3,7 +3,7 @@
   "name": "BTU to Joules",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert btu (it) to joules (j) and related units accurately.",
+  "description": "Convert thermal energy from BTU (IT) to joules (1 BTU ≈ 1,055.06 J), kilojoules (kJ), and kilowatt-hours (kWh).",
   "tags": "btu joules thermal energy converter",
   "rank": 647,
   "tier": 3,

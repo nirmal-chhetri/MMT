@@ -3,7 +3,7 @@
   "name": "Kilopascals to PSI",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert kilopascals (kpa) to psi and related units using exact international factors.",
+  "description": "Convert kilopascals (kPa) to PSI, bar, pascals (Pa), and standard atmospheres (atm) using exact factors.",
   "tags": "kpa kilopascals psi tire pressure converter",
   "rank": 336,
   "tier": 2,

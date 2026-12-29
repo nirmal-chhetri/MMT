@@ -3,7 +3,7 @@
   "name": "Newtons to pounds-force",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert newtons (n) to pounds-force (lbf) and related units using exact international factors.",
+  "description": "Convert force in newtons (N) to pounds-force (lbf), kilonewtons (kN), and kilogram-force (kgf) accurately.",
   "tags": "newtons lbf pounds force physics converter",
   "rank": 337,
   "tier": 2,

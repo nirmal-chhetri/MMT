@@ -3,7 +3,7 @@
   "name": "Mebibytes to gibibytes",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert mebibytes (mib) to gibibytes (gib) and related units accurately.",
+  "description": "Convert binary mebibytes (MiB) to gibibytes (1 GiB = 1,024 MiB), kibibytes (KiB), and decimal gigabytes (GB).",
   "tags": "mib gib iec binary storage converter",
   "rank": 609,
   "tier": 3,

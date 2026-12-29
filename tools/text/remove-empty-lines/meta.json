@@ -3,7 +3,7 @@
   "name": "Remove empty lines",
   "category": "Text",
   "icon": "lines",
-  "description": "Delete blank or whitespace-only lines cleanly from text or code.",
+  "description": "Remove blank or whitespace-only lines from text or code, or strip strictly empty lines only.",
   "tags": "remove empty blank lines strip whitespace clean",
   "rank": 804,
   "tier": 3,

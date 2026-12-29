@@ -3,7 +3,7 @@
   "name": "Horsepower to Watts",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert horsepower (hp) to watts (w) and related units accurately.",
+  "description": "Convert mechanical horsepower (hp) to watts (1 hp ≈ 745.7 W) and kilowatts (kW) for motors and engines.",
   "tags": "hp horsepower watts motor power converter",
   "rank": 650,
   "tier": 3,

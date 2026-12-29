@@ -3,7 +3,7 @@
   "name": "Cubic feet to liters",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert cubic feet (ft³) to liters (l) and related units accurately.",
+  "description": "Convert cubic feet (ft³) to liters (1 ft³ ≈ 28.3168 L), cubic meters (m³), and US gallons for storage and tanks.",
   "tags": "cuft liters storage freezer volume converter",
   "rank": 672,
   "tier": 3,

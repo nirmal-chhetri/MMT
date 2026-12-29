@@ -3,7 +3,7 @@
   "name": "PDF pages per sheet",
   "category": "PDF",
   "icon": "grid",
-  "description": "Print two, four or nine pages on a single sheet.",
+  "description": "Arrange two, four, or nine PDF pages onto a single printable A4, Letter, Legal, or A5 sheet.",
   "tags": "pdf nup pdf pages per sheet imposition print",
   "rank": 1021,
   "tier": 3,

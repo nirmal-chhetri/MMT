@@ -3,7 +3,7 @@
   "name": "US gallons to UK imperial gal",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert us gallons to uk imperial gal and related units accurately.",
+  "description": "Convert US liquid gallons (3.78541 L) to UK imperial gallons (4.54609 L) and liters (L) in both directions.",
   "tags": "us gallons uk imperial gallons volume converter",
   "rank": 680,
   "tier": 3,

@@ -3,7 +3,7 @@
   "name": "Compare PDF text",
   "category": "PDF",
   "icon": "diff",
-  "description": "Identify pages with different selectable text in two documents.",
+  "description": "Compare selectable text across two PDF documents locally and list every page that differs.",
   "tags": "pdf compare compare pdf text",
   "rank": 1039,
   "tier": 3,

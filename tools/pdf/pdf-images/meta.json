@@ -3,7 +3,7 @@
   "name": "Images to PDF",
   "category": "PDF",
   "icon": "image",
-  "description": "Combine PNG and JPEG images into printable pages.",
+  "description": "Combine up to 50 JPEG, PNG, or WebP images into printable A4, Letter, Legal, or A5 PDF pages.",
   "tags": "pdf images images to pdf jpg jpeg png convert",
   "rank": 1007,
   "tier": 3,

@@ -3,7 +3,7 @@
   "name": "Resize PDF",
   "category": "PDF",
   "icon": "resize",
-  "description": "Fit pages onto standard paper without stretching the content.",
+  "description": "Scale PDF pages to A4, Letter, Legal, or A5 in portrait or landscape without stretching content.",
   "tags": "pdf resize resize pdf",
   "rank": 1019,
   "tier": 3,

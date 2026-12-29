@@ -3,7 +3,7 @@
   "name": "Square yards to sq feet",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert square yards (yd²) to square feet (ft²) and related units accurately.",
+  "description": "Convert square yards (yd²) to square feet (1 yd² = 9 ft²), square meters (m²), and square inches (in²) for carpeting.",
   "tags": "sqyd sqft carpet flooring area converter",
   "rank": 664,
   "tier": 3,

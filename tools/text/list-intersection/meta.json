@@ -3,7 +3,7 @@
   "name": "List intersection (A ∩ B)",
   "category": "Text",
   "icon": "search",
-  "description": "Return only items appearing in both List A and List B.",
+  "description": "Find common items appearing in both List A and List B with case-insensitive, exact, or sorted output.",
   "tags": "list intersection common shared items overlap set",
   "rank": 469,
   "tier": 2,

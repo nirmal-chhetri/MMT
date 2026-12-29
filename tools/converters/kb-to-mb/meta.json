@@ -3,7 +3,7 @@
   "name": "Kilobytes to megabytes",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert kilobytes (kb) to megabytes (mb) and related units accurately.",
+  "description": "Convert kilobytes (KB) to decimal megabytes (1 MB = 1,000 KB), raw bytes (B), and binary mebibytes (MiB).",
   "tags": "kb mb kilobytes megabytes storage converter",
   "rank": 602,
   "tier": 3,

@@ -3,7 +3,7 @@
   "name": "Degrees to gradians",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert degrees (°) to gradians (gon) and related units accurately.",
+  "description": "Convert degrees (°) to gradians (90° = 100 gon), radians (rad), and full turns (rev) for surveying and navigation.",
   "tags": "degrees gradians gon surveying angle converter",
   "rank": 683,
   "tier": 3,

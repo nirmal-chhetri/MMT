@@ -3,7 +3,7 @@
   "name": "km/h to knots",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert kilometers/hr (km/h) to knots (kn) and related units accurately.",
+  "description": "Convert kilometers per hour (km/h) to international knots (1.852 km/h per kn), mph, and meters per second (m/s).",
   "tags": "km/h knots marine aviation speed converter",
   "rank": 628,
   "tier": 3,

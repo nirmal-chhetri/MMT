@@ -3,7 +3,7 @@
   "name": "in·lb to N·m",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert inch-pounds (in·lb) to newton-meters (n·m) and related units accurately.",
+  "description": "Convert inch-pounds (in·lb) to newton-meters (1 in·lb ≈ 0.1130 N·m) and foot-pounds (ft·lb) for light-duty torque.",
   "tags": "in-lb nm torque fasteners converter",
   "rank": 656,
   "tier": 3,

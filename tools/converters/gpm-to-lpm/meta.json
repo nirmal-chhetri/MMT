@@ -3,7 +3,7 @@
   "name": "US GPM to L/min",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert us gal/min (gpm) to liters/min (l/min) and related units accurately.",
+  "description": "Convert US gallons per minute (GPM) to liters per minute (L/min), m³/h, and cubic feet per minute (CFM) for plumbing.",
   "tags": "gpm lpm flow rate pump hydraulic converter",
   "rank": 638,
   "tier": 3,

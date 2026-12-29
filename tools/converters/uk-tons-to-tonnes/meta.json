@@ -3,7 +3,7 @@
   "name": "UK long tons to tonnes",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert uk long tons to metric tonnes (t) and related units using exact international factors.",
+  "description": "Convert UK long tons (2,240 lb) to metric tonnes (t), kilograms (kg), pounds (lb), and US short tons.",
   "tags": "uk long imperial tons metric tonnes converter",
   "rank": 300,
   "tier": 2,

@@ -3,7 +3,7 @@
   "name": "Extract PDF pages",
   "category": "PDF",
   "icon": "list",
-  "description": "Keep selected pages in a new document.",
+  "description": "Extract specific pages or page ranges from a PDF and save them as a new document locally.",
   "tags": "pdf extract extract pdf pages",
   "rank": 1003,
   "tier": 3,

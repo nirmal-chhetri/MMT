@@ -3,7 +3,7 @@
   "name": "JSON formatter",
   "category": "Developer",
   "icon": "braces",
-  "description": "Format, validate or minify JSON.",
+  "description": "Format with 2 or 4 spaces, validate syntax, or minify JSON locally in your browser.",
   "tags": "pretty print beautify compact",
   "rank": 3,
   "tier": 0,

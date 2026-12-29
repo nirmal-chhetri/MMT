@@ -3,7 +3,7 @@
   "name": "Reverse word order",
   "category": "Text",
   "icon": "type",
-  "description": "Reverse the order of words in each line or across the full text.",
+  "description": "Reverse the order of words on each line individually or flip all words across the entire text.",
   "tags": "reverse words order sentence flip backwards text",
   "rank": 821,
   "tier": 3,

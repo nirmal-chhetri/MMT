@@ -3,7 +3,7 @@
   "name": "CSV to JSON converter",
   "category": "Data & Web",
   "icon": "table",
-  "description": "Convert RFC 4180 CSV to JSON and JSON arrays back to CSV.",
+  "description": "Convert RFC 4180 CSV tables to JSON and convert JSON arrays back to CSV locally.",
   "tags": "csv json table spreadsheet tsv parse export",
   "rank": 18,
   "tier": 0,

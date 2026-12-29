@@ -3,7 +3,7 @@
   "name": "Gradians to degrees",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert gradians (gon) to degrees (°) and related units accurately.",
+  "description": "Convert gradians (gon) to degrees (1 gon = 0.9°), radians (rad), and turns (rev) for geodesy and civil engineering.",
   "tags": "gradians gon degrees surveying angle converter",
   "rank": 684,
   "tier": 3,

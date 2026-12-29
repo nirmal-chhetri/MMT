@@ -3,7 +3,7 @@
   "name": "PSI to kPa",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert psi to kilopascals (kpa) and related units accurately.",
+  "description": "Convert pounds per square inch (PSI) to kilopascals (1 PSI ≈ 6.8948 kPa), bar, and pascals (Pa) for tire pressure.",
   "tags": "psi kpa tire pressure converter",
   "rank": 657,
   "tier": 3,

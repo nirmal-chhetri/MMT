@@ -3,7 +3,7 @@
   "name": "Word counter",
   "category": "Text",
   "icon": "type",
-  "description": "Count words, characters and reading time.",
+  "description": "Count words, Unicode characters, lines, and estimated reading time in your browser.",
   "tags": "length lines statistics",
   "rank": 1,
   "tier": 0,

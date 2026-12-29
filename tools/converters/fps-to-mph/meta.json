@@ -3,7 +3,7 @@
   "name": "ft/s to mph",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert feet/sec (ft/s) to miles/hr (mph) and related units accurately.",
+  "description": "Convert feet per second (ft/s) to miles per hour (mph), meters per second (m/s), and km/h for ballistics and sports.",
   "tags": "ft/s fps mph ballistics speed converter",
   "rank": 625,
   "tier": 3,

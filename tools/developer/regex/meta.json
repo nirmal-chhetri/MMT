@@ -3,7 +3,7 @@
   "name": "Regex tester",
   "category": "Developer",
   "icon": "code",
-  "description": "Test regular expressions with match groups and ReDoS protection.",
+  "description": "Test JavaScript regular expressions with match groups, flags, and ReDoS guards.",
   "tags": "regex regexp regular expression pattern match test flags",
   "rank": 16,
   "tier": 0,

@@ -3,7 +3,7 @@
   "name": "Bar to kPa",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert bar to kilopascals (kpa) and related units accurately.",
+  "description": "Convert pressure in bar to kilopascals (1 bar = 100 kPa), PSI, and pascals (Pa) for hydraulic and pneumatic gauges.",
   "tags": "bar kpa hydraulic pressure converter",
   "rank": 658,
   "tier": 3,

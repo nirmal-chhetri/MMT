@@ -3,7 +3,7 @@
   "name": "Milliliters to US cups",
   "category": "Converters",
   "icon": "swap",
-  "description": "Convert milliliters (ml) to us cups and related units using exact international factors.",
+  "description": "Convert milliliters (mL) to US cups, liters (L), US fluid ounces (fl oz), and US tablespoons (tbsp).",
   "tags": "ml cups cooking baking volume converter",
   "rank": 310,
   "tier": 2,

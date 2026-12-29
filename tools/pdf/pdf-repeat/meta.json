@@ -3,7 +3,7 @@
   "name": "Duplicate PDF pages",
   "category": "PDF",
   "icon": "copy",
-  "description": "Insert extra copies directly after selected pages.",
+  "description": "Insert one or more duplicate copies directly after selected pages in a PDF document locally.",
   "tags": "pdf repeat duplicate pdf pages",
   "rank": 1015,
   "tier": 3,

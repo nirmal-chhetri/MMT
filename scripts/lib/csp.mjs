@@ -27,6 +27,74 @@ export function hostedPolicy(policy, baseUrl) {
   return copy;
 }
 
+const CSP_EXTENSION_DIRECTIVES = {
+  scriptSrc: 'script-src',
+  frameSrc: 'frame-src',
+  imgSrc: 'img-src',
+  connectSrc: 'connect-src',
+  styleSrc: 'style-src'
+};
+
+function serializeCspDirectives(directives) {
+  return Object.entries(directives)
+    .map(([name, values]) => `${name} ${values.join(' ')}`)
+    .join('; ');
+}
+
+function isSafeCspOriginToken(token, forbidden) {
+  if (typeof token !== 'string' || !token) return false;
+  if (forbidden.includes(token)) return false;
+  if (token === "'self'") return true;
+  if (/[\s;,'"<>*\\]/.test(token)) return false;
+  let parsed;
+  try {
+    parsed = new URL(token);
+  } catch {
+    return false;
+  }
+  return parsed.protocol === 'https:' && !parsed.username && !parsed.password && !parsed.search && !parsed.hash;
+}
+
+// Opt-in monetization CSP extension: extends hostedPolicy ONLY when extensions
+// are explicitly supplied for a non-.invalid deployment. Default & file:// stay locked.
+export function monetizedHostedPolicy(policy, baseUrl, extensions) {
+  const base = hostedPolicy(policy, baseUrl);
+  if (!extensions) return base;
+  const site = new URL(baseUrl);
+  if (site.hostname.endsWith('.invalid')) return base;
+
+  const forbidden = base.invariants?.forbiddenTokens || [];
+  const copy = structuredClone(base);
+  const rules = [
+    copy.baselineMetaPolicy,
+    copy.httpHeaders.defaultDocument['Content-Security-Policy']
+  ];
+
+  for (const [extKey, directive] of Object.entries(CSP_EXTENSION_DIRECTIVES)) {
+    const tokens = extensions[extKey];
+    if (!Array.isArray(tokens) || tokens.length === 0) continue;
+    for (const token of tokens) {
+      if (!isSafeCspOriginToken(token, forbidden)) {
+        throw new Error(`Invalid monetized CSP source "${token}" for ${directive}`);
+      }
+    }
+    for (const rule of rules) {
+      const current = Array.isArray(rule.directives[directive])
+        ? rule.directives[directive].filter(v => v !== "'none'")
+        : [];
+      for (const token of tokens) {
+        if (!current.includes(token)) current.push(token);
+      }
+      rule.directives[directive] = current;
+    }
+  }
+
+  for (const rule of rules) {
+    rule.serialized = serializeCspDirectives(rule.directives);
+  }
+  return copy;
+}
+
 export function generateHeadersContent(policy) {
   const doc = policy.httpHeaders.defaultDocument;
   const lines = [
@@ -45,12 +113,16 @@ export function generateHeadersContent(policy) {
   // Disjointness prevents Cloudflare Pages additive header concatenation on Cache-Control.
   const shortCachedPaths = [
     '/styles.css',
+    '/home.css',
+    '/home.js',
     '/icons.js',
     '/app.js',
     '/workspace.js',
     '/images.js',
     '/mark.svg',
+    '/og-card.png',
     '/shards/*',
+    '/pdf/*',
     '/tools/*.js',
     '/tools/*.css'
   ];
@@ -278,12 +350,16 @@ export function validateHeadersContent(headersText, policy) {
 
   const requiredShortStatic = [
     '/styles.css',
+    '/home.css',
+    '/home.js',
     '/icons.js',
     '/app.js',
     '/workspace.js',
     '/images.js',
     '/mark.svg',
+    '/og-card.png',
     '/shards/*',
+    '/pdf/*',
     '/tools/*.js',
     '/tools/*.css'
   ];
@@ -298,12 +374,19 @@ export function validateHeadersContent(headersText, policy) {
   if (sections.every(s => s._compiled)) {
     const probeChecks = [
       { path: '/', expectCache: undefined },
+      { path: '/about/', expectCache: undefined },
+      { path: '/benchmarks/', expectCache: undefined },
       { path: '/categories/developer/', expectCache: undefined },
       { path: '/tools/json/', expectCache: undefined },
       { path: '/styles.css', expectCache: 'public, max-age=3600' },
+      { path: '/home.css', expectCache: 'public, max-age=3600' },
+      { path: '/home.js', expectCache: 'public, max-age=3600' },
       { path: '/app.js', expectCache: 'public, max-age=3600' },
       { path: '/mark.svg', expectCache: 'public, max-age=3600' },
+      { path: '/og-card.png', expectCache: 'public, max-age=3600' },
       { path: '/shards/tier-0.js', expectCache: 'public, max-age=3600' },
+      { path: '/pdf/panel.js', expectCache: 'public, max-age=3600' },
+      { path: '/pdf/edit.worker.js', expectCache: 'public, max-age=3600' },
       { path: '/tools/developer/regex/core.js', expectCache: 'public, max-age=3600' },
       { path: '/tools/developer/regex/regex.worker.js', expectCache: 'public, max-age=3600' },
       { path: '/tools/developer/regex/panel.css', expectCache: 'public, max-age=3600' },

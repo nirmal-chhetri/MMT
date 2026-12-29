@@ -3,7 +3,7 @@
   "name": "Create a printable card",
   "category": "PDF",
   "icon": "copy",
-  "description": "Design a greeting card with a heading, message and closing line.",
+  "description": "Create a printable PDF greeting card with a custom heading, message, signer, and paper size.",
   "tags": "pdf greeting card invitation print",
   "rank": 1075,
   "tier": 3,

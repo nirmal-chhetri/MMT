@@ -3,7 +3,7 @@
   "name": "Image compressor",
   "category": "Images",
   "icon": "image",
-  "description": "Reduce file size and compare quality.",
+  "description": "Compress JPEG, PNG, and WebP images with adjustable quality and side-by-side preview.",
   "tags": "shrink jpg jpeg png webp photo",
   "rank": 2,
   "tier": 0,
