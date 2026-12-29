@@ -57,6 +57,12 @@ Use pull requests, require passing GitHub checks before merging to main, and tes
 
 ## AdSense launch
 
+The exact production origin `https://mmt-tools.pages.dev` already publishes
+the owner's public verification ID in `ads.txt` and the homepage AdSense
+meta tag. Choose either method in AdSense. The fallback in `scripts/build.mjs`
+cannot activate ads. An explicit publisher ID overrides it. To remove all
+verification on this origin, remove the fallback and unset the publisher ID.
+
 Use Cloudflare Pages **production** variables only. Keep the existing HTTPS
 `MMT_PUBLIC_URL` unless the public domain changes. Leave preview variables unset.
 

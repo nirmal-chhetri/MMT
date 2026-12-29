@@ -214,6 +214,10 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
     ? normalizeIndexNowKey(String(options.indexNowKey))
     : null;
   const { publisher, monetization } = adConfiguration(baseUrl, options);
+  // Public site ownership only. Never use the review ID to enable display ads.
+  const reviewPublisher = publisher || (baseUrl === 'https://mmt-tools.pages.dev'
+    ? 'pub-4497731906922376'
+    : null);
 
   const basePolicy = loadCspPolicy(rootDir);
   const firstPartyPolicy = hostedPolicy(basePolicy, baseUrl);
@@ -273,7 +277,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   );
 
   // Opt-in monetization assets (never emitted on default or preview builds)
-  if (publisher) writeFileEnsuringDir(path.join(distDir, 'ads.txt'), adsTxtContent(publisher));
+  if (reviewPublisher) writeFileEnsuringDir(path.join(distDir, 'ads.txt'), adsTxtContent(reviewPublisher));
   if (monetization) {
     writeFileEnsuringDir(path.join(distDir, 'ads.js'), ADS_LOADER_JS);
   }
@@ -311,6 +315,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
       tools: hubTier0Tools,
       totalTools: tools.length,
       googleVerification: process.env.MMT_GOOGLE_SITE_VERIFICATION,
+      reviewPublisher,
       categories: CATEGORIES,
       baseUrl,
       sponsorUrl,

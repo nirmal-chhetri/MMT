@@ -314,7 +314,16 @@ test('isolated build emits SITE_PAGES, IndexNow key, and opt-in AdSense assets w
     const pubId = 'pub-1234567890123456';
     const cmpUrl = 'https://cmp.example/tcf.js';
     const review = { baseUrl: 'https://tools.example', adsensePubId: pubId };
+    const homepage = () => fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+    assert.doesNotMatch(homepage(), /google-adsense-account/);
+    assert.equal(runBuild(tmpRoot, { baseUrl: 'https://mmt-tools.pages.dev' }).monetized, false);
+    const seller = fs.readFileSync(path.join(dist, 'ads.txt'), 'utf8').split(', ')[1];
+    assert.match(seller, /^pub-\d{16}$/);
+    assert.ok(homepage().split('</head>')[0].includes(`name="google-adsense-account" content="ca-${seller}"`));
+    assert.doesNotMatch(homepage(), /adsbygoogle|ads\.js|googlesyndication/);
+    assert.ok(!fs.existsSync(path.join(dist, 'ads.js')));
     assert.equal(runBuild(tmpRoot, review).monetized, false);
+    assert.ok(homepage().includes(`name="google-adsense-account" content="ca-${pubId}"`));
     assert.ok(fs.existsSync(path.join(dist, 'ads.txt')));
     assert.ok(!fs.existsSync(path.join(dist, 'ads.js')));
     assert.throws(() => runBuild(tmpRoot, { ...review, adsenseSlot: '1234567890' }), /CMP script/);
@@ -373,6 +382,7 @@ test('isolated build emits SITE_PAGES, IndexNow key, and opt-in AdSense assets w
     assert.equal(previewSummary.monetized, false);
     assert.equal(previewSummary.indexNowKey, null);
     assert.equal(fs.existsSync(path.join(dist, 'ads.txt')), false);
+    assert.doesNotMatch(homepage(), /google-adsense-account/);
     assert.equal(fs.existsSync(path.join(dist, 'ads.js')), false);
     assert.equal(fs.existsSync(path.join(dist, 'mmt-test-indexnow-key-1234.txt')), false);
     assert.ok(!fs.readFileSync(path.join(dist, 'tools', 'json', 'index.html'), 'utf8').includes('ad-slot'));
