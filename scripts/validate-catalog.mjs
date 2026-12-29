@@ -794,11 +794,10 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
       if (!/^User-agent:\s*\*\s*$/m.test(robots) || !/^Allow:\s*\/\s*$/m.test(robots)) {
         errors.push('dist/robots.txt must declare User-agent: * and Allow: /');
       }
-      const smLine = /^Sitemap:\s*(\S+)\s*$/m.exec(robots);
-      if (!smLine) {
-        errors.push('dist/robots.txt missing Sitemap: directive');
-      } else if (sitemapBaseUrl && smLine[1] !== `${sitemapBaseUrl}/sitemap-index.xml`) {
-        errors.push(`dist/robots.txt must advertise ${sitemapBaseUrl}/sitemap-index.xml`);
+      const advertised = robots.split(/\r?\n/).filter(line => /^Sitemap:/i.test(line));
+      const expectedMaps = ['sitemap.xml', 'sitemap-index.xml'].map(name => `Sitemap: ${sitemapBaseUrl}/${name}`);
+      if (advertised.length !== expectedMaps.length || !expectedMaps.every(line => advertised.includes(line))) {
+        errors.push(`dist/robots.txt must advertise the complete sitemap and index at ${sitemapBaseUrl}`);
       }
       if (!fs.existsSync(path.join(distDir, 'sitemap-index.xml'))) errors.push('Missing sitemap index');
     }

@@ -200,7 +200,7 @@ function writeSitemaps(distDir, baseUrl, records, lastMod) {
     });
   }
   writeFileEnsuringDir(path.join(distDir, 'sitemap-index.xml'), sitemapXml(children, true));
-  // Preserve the flat feeds for existing submissions and other consumers.
+  // The flat XML lists every page without an index-to-child fetch.
   writeFileEnsuringDir(path.join(distDir, 'sitemap.xml'), sitemapXml(allEntries));
   writeFileEnsuringDir(path.join(distDir, 'sitemap.txt'), allEntries.map(e => e.loc).join('\n') + '\n');
 }
@@ -429,7 +429,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   }
   writeFileEnsuringDir(
     path.join(distDir, 'robots.txt'),
-    `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap-index.xml\n`
+    `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap.xml\nSitemap: ${baseUrl}/sitemap-index.xml\n`
   );
 
   return {

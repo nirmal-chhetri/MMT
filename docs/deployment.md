@@ -75,7 +75,7 @@ Use Cloudflare Pages **production** variables only. Keep the existing HTTPS
    returns Google's exact seller line and no ads.js is loaded. Verify and request review.
 3. For Search Console, use `MMT_GOOGLE_SITE_VERIFICATION` for the HTML tag's
    content value if needed. After deployment verify ownership and submit
-   /sitemap-index.xml. Track indexing separately from ad approval.
+   /sitemap.xml once. Keep existing index submissions. Track indexing separately from ad approval.
 4. Once the site is Ready, leave Auto ads off. Create a fixed 250 × 250 display
    unit. Configure a [Google-certified CMP](https://support.google.com/adsense/answer/13554116)
    with a standalone HTTPS script that installs the TCF API before ads.js runs.

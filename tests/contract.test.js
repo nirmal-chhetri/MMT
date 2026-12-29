@@ -932,7 +932,11 @@ test('scaffold-tool.mjs end-to-end flow builds, tests, and validates cleanly in 
     const validation = validateCatalog(tmpRoot, { strictRanks: true, requireDist: true });
     assert.equal(validation.ok, true, `validateCatalog failed after scaffold:\n${validation.errors.join('\n')}`);
     const dist = path.join(tmpRoot, 'dist');
-    assert.match(fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/staging\.mmt\.pages\.dev\/sitemap-index\.xml$/m);
+    const robots = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8');
+    assert.deepEqual(robots.match(/^Sitemap: .+$/gm), [
+      'Sitemap: https://staging.mmt.pages.dev/sitemap.xml',
+      'Sitemap: https://staging.mmt.pages.dev/sitemap-index.xml'
+    ]);
     const index = fs.readFileSync(path.join(dist, 'sitemap-index.xml'), 'utf8');
     const groups = [...index.matchAll(/<loc>https:\/\/staging\.mmt\.pages\.dev\/(sitemap-[a-z-]+\.xml)<\/loc>/g)];
     const pages = groups.flatMap(([, name]) => {

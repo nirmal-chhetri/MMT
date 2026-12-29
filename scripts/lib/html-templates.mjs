@@ -275,6 +275,15 @@ ${renderDialog(sponsorUrl, '.', monetization)}
 `;
 }
 
+// A native link path from any landing page, even without the interactive filters.
+function otherCategories(current, categories = CATEGORIES) {
+  const links = categories.filter(name => name !== current).map(name =>
+    `<a href="../../categories/${categoryToSlug(name)}/">${escapeHtml(name)}</a>`
+  );
+  if (!links.length) return '';
+  return `<nav class="crumb siblings" aria-label="Other categories"><span>More categories</span>${links.join(' · ')}</nav>`;
+}
+
 function renderDirectoryGuides(slug) {
   const guides = directoryGuides[slug];
   if (!guides) return '';
@@ -365,7 +374,7 @@ ${cards}
 </div>${loadMoreBtn}
 ${moreLinks ? `<details class="more-tools"><summary>More tools A–Z (${remaining})</summary><div>${moreLinks}</div></details>` : ''}
 <div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset"></button></div>
-${renderDirectoryGuides(slug)}${adSlot}
+${renderDirectoryGuides(slug)}${otherCategories(category, allCategories)}${adSlot}
 </section>${hiddenEditor}
 </main>
 ${renderFooter(sponsorUrl, '../..')}${omitDeadMpaSections ? '' : '\n' + TOOL_ROW_TEMPLATE}
@@ -555,6 +564,7 @@ ${hiddenDirectory}<section id="editor" aria-labelledby="tool-title">
 <noscript>Enable JavaScript in your browser to use this local tool.</noscript>
 <div id="workspace" class="${escapeHtml(tool.template)}-workspace"></div>
 <p id="notice" role="status"></p>${usage.html}${siblingLinks}
+${otherCategories(tool.category)}
 </section>
 </main>
 ${renderFooter(sponsorUrl, '../..')}
