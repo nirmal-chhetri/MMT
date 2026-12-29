@@ -20,12 +20,14 @@ export function collectExamples() {
     const { id, template } = record.meta;
     if (template !== 'text' || !record.hasCore || usageTip(id)) continue;
     const core = path.join(path.dirname(record.metaPath), 'core.js');
-    const { sample, modes, run } = require(core).panelConfig;
+    const { sample, modes, run, placeholder } = require(core).panelConfig;
     const mode = modes[0];
     if (!sample.trim() || !mode || sample.length > 600 || unsafe.test(sample)) {
       throw Error('Write an example for ' + id);
     }
     const example = { mode, sample };
+    const format = placeholder?.trim().replace(/…$/, '');
+    if (format && !unsafe.test(format) && format !== sample) example.format = format;
     if (record.catDir !== 'security' && !record.workerPath && !varies.test(fs.readFileSync(core,'utf8'))) {
       const result = run(sample, mode);
       if (typeof result === 'string' && result.trim() && result !== sample &&

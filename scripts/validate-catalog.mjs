@@ -13,7 +13,8 @@ import {
   isMainModule,
   validateToolMeta
 } from './lib/manifest.mjs';
-import { hostedPolicy, loadCspPolicy, validateHeadersContent } from './lib/csp.mjs';
+import { adConfiguration, monetizedCspExtensions } from './lib/monetization.mjs';
+import { hostedPolicy, monetizedHostedPolicy, loadCspPolicy, validateHeadersContent } from './lib/csp.mjs';
 import { CATEGORY_SSR_CAP } from './lib/html-templates.mjs';
 import { ISO_DATE_RE } from './lib/lastmod.mjs';
 import { SITE_PAGES } from './lib/site-pages.mjs';
@@ -771,9 +772,14 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
     }
 
     let distPolicy = policy;
+    let firstParty = policy;
     try {
-      distPolicy = hostedPolicy(policy, sitemapBaseUrl);
-    } catch { errors.push('Invalid sitemap base URL'); }
+      firstParty = hostedPolicy(policy, sitemapBaseUrl);
+      const { monetization } = adConfiguration(sitemapBaseUrl, options);
+      distPolicy = monetization
+        ? monetizedHostedPolicy(policy, sitemapBaseUrl, monetizedCspExtensions(monetization.pubId, monetization.cmpScriptUrl))
+        : firstParty;
+    } catch (error) { errors.push('Invalid site configuration: ' + error.message); }
     const headersPath = path.join(distDir, '_headers');
     if (!fs.existsSync(headersPath)) {
       errors.push('dist/_headers is missing');
@@ -845,7 +851,8 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
           : sitePageRoutes.has(rel)
             ? 'page'
             : 'tool';
-      errors.push(...checkHtmlMetaAndDom(htmlFile, distPolicy.baselineMetaPolicy.serialized, role));
+      const expected = role === 'hub' || role === 'category' ? distPolicy : firstParty;
+      errors.push(...checkHtmlMetaAndDom(htmlFile, expected.baselineMetaPolicy.serialized, role));
       const { jsBytes, totalBytes } = measureHtmlRoute(htmlFile, distDir);
       routeStats.push({ route: rel, jsBytes, totalBytes });
       if (jsBytes > MAX_JS_BYTES) {
@@ -870,7 +877,10 @@ if (isMainModule(import.meta.url)) {
   const args = new Set(process.argv.slice(2));
   const result = validateCatalog(ROOT_DIR, {
     strictRanks: args.has('--strict-ranks'),
-    requireDist: args.has('--require-dist')
+    requireDist: args.has('--require-dist'),
+    adsensePubId: process.env.MMT_ADSENSE_PUB_ID,
+    adsenseSlot: process.env.MMT_ADSENSE_SLOT,
+    cmpScriptUrl: process.env.MMT_CMP_SCRIPT_URL
   });
   for (const w of result.warnings) {
     console.warn(`WARN: ${w}`);

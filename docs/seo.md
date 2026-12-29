@@ -16,6 +16,25 @@ The layout draws on [RapidTables](https://www.rapidtables.com/) for task shortcu
 
 Each hosted category links to its entire catalog using [crawlable HTML links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable), even when the interactive list loads more cards on demand. Search engines can discover these pages without running search or clicking a button.
 
+### Review published guidance
+
+Each category has two walkthroughs in `scripts/lib/directory-guides.mjs`.
+Use the **Jump to practical guides** link on a hosted category to test the
+instructions. Each exercise should give a visitor a way to check the result
+and recover from an error. Keep labels and tool IDs in sync with the catalog.
+Tool-specific checks and cautions live in `scripts/lib/tool-notes.mjs`.
+When the input format changes, refresh the worked examples as described above.
+Run `node --test tests/editorial.test.js tests/seo.test.js` and try file,
+device and visual examples manually with synthetic inputs.
+
+Before requesting [AdSense review](https://support.google.com/adsense/answer/81904),
+check the published navigation, correction channel, privacy disclosures and
+examples across the site. Keep credentials out of examples. Review health and
+finance estimates for assumptions, and distinguish visible document edits from
+authentication or complete removal of private information. Automated checks
+cover sample behavior and links. Google decides eligibility after reviewing
+the site and account. Follow the [verification steps](deployment.md#adsense-launch).
+
 ## Build for a verified domain
 
 Set **MMT_PUBLIC_URL** to the final HTTPS origin in the production hosting environment. Use a domain you control. The example below uses a reserved domain that must be replaced before deployment.

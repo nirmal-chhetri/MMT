@@ -2,6 +2,7 @@ import { CATEGORIES, categoryToSlug } from './manifest.mjs';
 import { renderAdHeadSnippet, renderAdSlotHtml } from './monetization.mjs';
 import { SITE_PAGES } from './site-pages.mjs';
 import { taskTitles, toolGuide } from './tool-guides.mjs';
+import { directoryGuides } from './directory-guides.mjs';
 
 const GITHUB_URL = 'https://github.com/nirmal-chhetri/MMT';
 const SUGGEST_URL = 'https://github.com/nirmal-chhetri/MMT/issues/new';
@@ -165,7 +166,7 @@ export function renderHomeStart(catalog, offline = false) {
 <main class="wrap" id="main" tabindex="-1">
 <section id="directory" aria-labelledby="heading">
 <noscript>Enable JavaScript in your browser to use the local tools.</noscript>
-<div class="collections">
+${offline ? '' : '<p class="intro">Free browser tools for writers, developers and anyone working with documents, images or numbers. No uploads or sign-up.</p>'}<div class="collections">
 <h2 id="popular">Popular tools</h2>
 <div class="picks">${picks.join('\n')}</div>
 <h2 id="categories">Categories</h2>
@@ -239,7 +240,7 @@ export function renderHubHtml({
 <meta name="referrer" content="no-referrer">
 ${verification}${searchMeta('MMT | Free offline tools for PDFs, images, text and code', jsonLd.description, jsonLd.url, ogImageUrl)}
 <link rel="icon" href="./mark.svg">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./directory.css">
 <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
 <script type="application/ld+json">${safeJsonLd(orgJsonLd)}</script>
 <script defer src="./icons.js"></script>
@@ -255,7 +256,14 @@ ${renderHomeStart(catalog || tools)}
 <div id="groups">
 ${sections.join('\n')}
 </div>${loadMoreBtn}
-<div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset"></button></div>${adSlot}
+<div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset"></button></div>
+<section class="usage">
+<h2>Where should I start?</h2>
+<p>Choose a category for step-by-step guides, or search for the result you need. To send a scanned report, <a href="./tools/pdf-merge/">combine the pages</a>, then <a href="./tools/pdf-compress/">compress a copy</a>. Open the download and check that the smallest figures are still legible.</p>
+<h2>What happens to my files?</h2>
+<p>Tools process your input in this browser. Save your work before switching tools. Each opens with a fresh workspace. For offline navigation, open index.html in a local copy of MMT.</p>
+<p>See <a href="./editorial-policy/">how we test examples</a> or <a href="./contact/">report a calculation error</a> with a made-up sample.</p>
+</section>${adSlot}
 </section>${hiddenEditor}
 </main>
 ${renderFooter(sponsorUrl, '.')}${omitDeadMpaSections ? '' : '\n' + TOOL_ROW_TEMPLATE}
@@ -263,6 +271,17 @@ ${renderDialog(sponsorUrl, '.', monetization)}
 </body>
 </html>
 `;
+}
+
+function renderDirectoryGuides(slug) {
+  const guides = directoryGuides[slug];
+  if (!guides) return '';
+  const paragraph = text => '<p>' + escapeHtml(text).replace(
+    /\[([^\]]+)\]\(([a-z0-9-]+)\)/g, '<a href="../../tools/$2/">$1</a>'
+  ) + '</p>';
+  return '<section class="usage" id="guides" tabindex="-1" aria-label="Practical guides">' +
+    guides.map(([title, ...steps]) => '<h2>' + escapeHtml(title) + '</h2>' + steps.map(paragraph).join('')).join('') +
+    '</section>';
 }
 
 export function renderCategoryHtml({
@@ -320,7 +339,7 @@ export function renderCategoryHtml({
 <meta name="referrer" content="no-referrer">
 ${searchMeta(catTitle, jsonLd.description, jsonLd.url, ogImageUrl)}
 <link rel="icon" href="../../mark.svg">
-<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../directory.css">
 <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
 <script defer src="../../icons.js"></script>
 <script type="application/ld+json">${breadcrumbs(cleanBase, category, slug)}</script>
@@ -333,7 +352,7 @@ ${renderHeader('../..')}
 <section id="directory" aria-labelledby="heading">
 <div class="crumb"><a id="back" href="../../"><i data-icon="back"></i>All tools</a><span aria-hidden="true">/</span><span>${escapeHtml(category)}</span></div>
 <h1 id="heading">${escapeHtml(heading)}</h1>
-<p class="intro">${escapeHtml(intro)}</p>
+<p class="intro">${escapeHtml(intro)} <a class="link" href="#guides">Jump to practical guides</a></p>
 <noscript>Enable JavaScript in your browser to use the local tools.</noscript>
 <div class="nav"><nav aria-label="Tool collections"><button id="explore" aria-pressed="true">All tools <span class="total">${tools.length}</span></button><button id="favorites" aria-pressed="false"><i data-icon="star"></i>Favorites</button></nav><div class="options"><label class="filter"><i data-icon="filter"></i><span id="category-name">${escapeHtml(category)}</span><i data-icon="chevron"></i><select id="filters" aria-label="Filter by category">${renderFilterOptions(allCategories, category)}</select></label><div class="views" role="group" aria-label="Layout"><button id="grid" class="icon-button" aria-label="Grid view" aria-pressed="true"><i data-icon="grid"></i></button><button id="list" class="icon-button" aria-label="List view" aria-pressed="false"><i data-icon="list"></i></button></div></div></div>
 <p id="feedback" class="sr-only" role="status"></p>
@@ -343,7 +362,8 @@ ${cards}
 </section>
 </div>${loadMoreBtn}
 ${moreLinks ? `<details class="more-tools"><summary>More tools A–Z (${remaining})</summary><div>${moreLinks}</div></details>` : ''}
-<div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset"></button></div>${adSlot}
+<div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset"></button></div>
+${renderDirectoryGuides(slug)}${adSlot}
 </section>${hiddenEditor}
 </main>
 ${renderFooter(sponsorUrl, '../..')}${omitDeadMpaSections ? '' : '\n' + TOOL_ROW_TEMPLATE}
@@ -381,7 +401,9 @@ function usageSection(tool, example, guide, knownToolIds = null) {
       parts.push('<h2>How to use ' + escapeHtml(tool.name) + '</h2><p>' + escapeHtml(example.tip) + '</p>');
     } else {
       parts.push('<h2>Example input</h2><p>Choose <strong>' + escapeHtml(example.mode) +
-        '</strong> and try this sample.</p><pre>' + escapeHtml(example.sample) + '</pre>');
+        '</strong> and try this sample.</p>');
+      if (example.format) parts.push('<p><strong>Input format</strong> · ' + escapeHtml(example.format) + '</p>');
+      parts.push('<pre>' + escapeHtml(example.sample) + '</pre>');
       if (example.result) parts.push('<h2>Result</h2><pre>' + escapeHtml(example.result) + '</pre>');
       if (example.alternatives?.length) {
         parts.push('<p>Other modes include ' + example.alternatives.map(escapeHtml).join(', ') + '.</p>');

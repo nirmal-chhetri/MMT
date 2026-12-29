@@ -86,7 +86,7 @@ test('tool metadata, sample text and breadcrumb values cannot create markup', as
     id: 'example', category: 'Text', name: text, template: 'text', description: text, route: '/tools/example/'
   };
   const html = renderToolHtml({
-    record: { meta, flags: '', catDir: 'text' }, siblings: [], example: { sample: text, mode: text, result: text, alternatives: [text] },
+    record: { meta, flags: '', catDir: 'text' }, siblings: [], example: { sample: text, mode: text, format: text, result: text, alternatives: [text] },
     baseUrl: 'https://site.example', sponsorUrl: 'https://site.example/about', metaCsp: "default-src 'none'"
   });
   assert.ok(!html.includes(text));
@@ -331,6 +331,10 @@ test('isolated build emits SITE_PAGES, IndexNow key, and opt-in AdSense assets w
       `google.com, ${pubId}, DIRECT, f08c47fec0942fa0\n`
     );
     assert.equal(fs.existsSync(path.join(dist, 'ads.js')), true);
+    const directoryCss = fs.readFileSync(path.join(dist, 'directory.css'), 'utf8');
+    assert.ok(directoryCss.includes('.ad-slot'));
+    assert.ok(!directoryCss.includes('.numbers-workspace'));
+    assert.ok(fs.readFileSync(path.join(dist, 'styles.css'), 'utf8').includes('.numbers-workspace'));
 
     const headersText = fs.readFileSync(path.join(dist, '_headers'), 'utf8');
     const monPolicy = monetizedHostedPolicy(loadCspPolicy(tmpRoot), 'https://tools.example', monetizedCspExtensions(pubId, cmpUrl));
@@ -352,6 +356,7 @@ test('isolated build emits SITE_PAGES, IndexNow key, and opt-in AdSense assets w
       const pageHtml = fs.readFileSync(path.join(dist, page.slug, 'index.html'), 'utf8');
       assert.ok(!pageHtml.includes('class="ad-slot"'), `Ad slot leaked onto excluded route ${page.route}`);
       assert.ok(!pageHtml.includes('ads.js'), `ads.js leaked onto excluded route ${page.route}`);
+      assert.doesNotMatch(pageHtml, /cmp\.example|googlesyndication/);
     }
     const monPrivacy = fs.readFileSync(path.join(dist, 'privacy', 'index.html'), 'utf8');
     assert.ok(monPrivacy.includes(pubId));

@@ -16,6 +16,7 @@ import {
 import { collectLastMod } from './lib/lastmod.mjs';
 import {
   ADS_LOADER_JS,
+  adConfiguration,
   adsTxtContent,
   monetizedCspExtensions,
   normalizeAdsensePubId,
@@ -212,16 +213,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   const validIndexNowKey = options.indexNowKey && String(options.indexNowKey).trim()
     ? normalizeIndexNowKey(String(options.indexNowKey))
     : null;
-  const validPubId = normalizeAdsensePubId(options.adsensePubId ?? null);
-  const validCmpUrl = normalizeCmpScriptUrl(options.cmpScriptUrl ?? null);
-  const publisher = isPreview ? null : validPubId;
-  const slotId = String(options.adsenseSlot ?? '').trim();
-  if (!isPreview && slotId && (!publisher || !validCmpUrl || !/^\d{10}$/.test(slotId))) {
-    throw new Error('Display ads require a publisher ID, a 10-digit AdSense slot and an HTTPS CMP script');
-  }
-  const monetization = publisher && slotId
-    ? { pubId: publisher, slotId, cmpScriptUrl: validCmpUrl }
-    : null;
+  const { publisher, monetization } = adConfiguration(baseUrl, options);
 
   const basePolicy = loadCspPolicy(rootDir);
   const firstPartyPolicy = hostedPolicy(basePolicy, baseUrl);
@@ -267,6 +259,10 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
       copyFileEnsuringDir(src, path.join(distDir, staticFile));
     }
   }
+  // Directory pages never mount tool panels. Keep the full sheet for tools and offline use.
+  const css = fs.readFileSync(path.join(rootDir, 'styles.css'), 'utf8');
+  const directoryCss = css.replace(/\/\* Panels only \*\/[\s\S]*?\/\* End panels \*\//, '');
+  writeFileEnsuringDir(path.join(distDir, 'directory.css'), directoryCss);
   copyDirFiltered(path.join(rootDir, 'pdf'), path.join(distDir, 'pdf'), () => true);
   copyDirFiltered(path.join(rootDir, 'fonts'), path.join(distDir, 'fonts'), () => true);
   copyDirFiltered(path.join(rootDir, 'shards'), path.join(distDir, 'shards'), name => name.endsWith('.js'));
@@ -406,7 +402,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
         slug: page.slug,
         baseUrl,
         sponsorUrl,
-        metaCsp,
+        metaCsp: firstPartyPolicy.baselineMetaPolicy.serialized,
         ogImageUrl: `${baseUrl}/og-card.png`,
         monetization,
         stats: benchmarkStats

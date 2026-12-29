@@ -2,6 +2,8 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { CATEGORIES, categoryToSlug } from './manifest.mjs';
+import { toolExample } from './tool-examples.mjs';
+import { toolNotes } from './tool-notes.mjs';
 
 export const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -128,9 +130,17 @@ export function collectLastMod(rootDir) {
       if (route === '/') return homeDate;
       if (sitePageDates.has(route)) return sitePageDates.get(route);
       const toolMatch = /^\/tools\/([a-z0-9-]+)\/$/.exec(route);
-      if (toolMatch) return toolDates.get(toolMatch[1]) ?? null;
+      if (toolMatch) {
+        const id = toolMatch[1];
+        const example = toolExample({ meta: { id } });
+        return maxIsoDate([
+          toolDates.get(id),
+          example?.format && fileDates.get('scripts/lib/worked-examples.json'),
+          Object.hasOwn(toolNotes, id) && fileDates.get('scripts/lib/tool-notes.mjs')
+        ]);
+      }
       const catMatch = /^\/categories\/([a-z0-9-]+)\/$/.exec(route);
-      if (catMatch) return categoryDates.get(catMatch[1]) ?? null;
+      if (catMatch) return maxIsoDate([categoryDates.get(catMatch[1]), fileDates.get('scripts/lib/directory-guides.mjs')]);
       return null;
     },
     maxDate: maxIsoDate
