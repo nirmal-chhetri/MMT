@@ -206,7 +206,7 @@ class CdpClient {
   }
 }
 
-async function launchBrowser(binaryPath, userDataDir) {
+async function launchBrowserOnce(binaryPath, userDataDir, timeoutMs = 45000) {
   const args = [
     '--headless=new',
     '--no-sandbox',
@@ -220,40 +220,81 @@ async function launchBrowser(binaryPath, userDataDir) {
     '--disable-sync',
     '--disable-default-apps',
     '--metrics-recording-only',
+    '--password-store=basic',
+    '--use-mock-keychain',
+    '--disable-breakpad',
+    '--disable-features=Translate,MediaRouter,OptimizationHints',
     '--remote-debugging-port=0',
     `--user-data-dir=${userDataDir}`,
     'about:blank'
   ];
 
+  const activePortFile = path.join(userDataDir, 'DevToolsActivePort');
   const proc = spawn(binaryPath, args, { stdio: ['ignore', 'ignore', 'pipe'] });
-  const wsUrl = await new Promise((resolve, reject) => {
-    let stderr = '';
-    let settled = false;
-    const timer = setTimeout(() => {
-      if (settled) return;
-      settled = true;
-      reject(new Error(`Timed out waiting for DevTools WebSocket URL.\nStderr:\n${stderr}`));
-    }, 15000);
+  let stderr = '';
 
-    proc.stderr.on('data', chunk => {
-      if (settled) return;
-      stderr += chunk.toString('utf8');
-      const match = /DevTools listening on (ws:\/\/[^\s]+)/.exec(stderr);
-      if (match) {
-        settled = true;
-        clearTimeout(timer);
-        resolve(match[1]);
-      }
-    });
-    proc.on('exit', code => {
+  const wsUrl = await new Promise((resolve, reject) => {
+    let settled = false;
+    const finish = (err, value) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      reject(new Error(`Browser exited early with code ${code}.\nStderr:\n${stderr}`));
+      clearInterval(portPoller);
+      if (err) reject(err);
+      else resolve(value);
+    };
+
+    const timer = setTimeout(() => {
+      finish(new Error(`Timed out waiting for DevTools WebSocket URL after ${timeoutMs}ms.\nStderr:\n${stderr}`));
+    }, timeoutMs);
+
+    const portPoller = setInterval(() => {
+      try {
+        if (!fs.existsSync(activePortFile)) return;
+        const lines = fs.readFileSync(activePortFile, 'utf8').trim().split(/\r?\n/);
+        const port = lines[0]?.trim();
+        const wsPath = lines[1]?.trim();
+        if (port && /^\d+$/.test(port) && wsPath && wsPath.startsWith('/')) {
+          finish(null, `ws://127.0.0.1:${port}${wsPath}`);
+        }
+      } catch {}
+    }, 200);
+
+    proc.stderr.on('data', chunk => {
+      stderr += chunk.toString('utf8');
+      const match = /DevTools listening on (ws:\/\/[^\s]+)/.exec(stderr);
+      if (match) {
+        finish(null, match[1]);
+      }
     });
+    proc.on('error', err => {
+      finish(new Error(`Failed to spawn browser: ${err.message}`));
+    });
+    proc.on('exit', code => {
+      finish(new Error(`Browser exited early with code ${code}.\nStderr:\n${stderr}`));
+    });
+  }).catch(async err => {
+    await stopBrowserProcess(proc);
+    throw err;
   });
 
   return { proc, wsUrl };
+}
+
+async function launchBrowser(binaryPath, userDataDir) {
+  const maxAttempts = 2;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      if (attempt > 1) {
+        try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch {}
+        fs.mkdirSync(userDataDir, { recursive: true });
+      }
+      return await launchBrowserOnce(binaryPath, userDataDir, 45000);
+    } catch (err) {
+      if (attempt >= maxAttempts) throw err;
+      console.error(`Browser launch attempt ${attempt}/${maxAttempts} failed; retrying... (${err.message.split('\n')[0]})`);
+    }
+  }
 }
 
 async function stopBrowserProcess(proc) {
