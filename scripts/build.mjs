@@ -207,17 +207,42 @@ function relatedTools(tools) {
   };
 }
 
+function sitemapXml(locations, index = false) {
+  const root = index ? 'sitemapindex' : 'urlset';
+  const item = index ? 'sitemap' : 'url';
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    `<${root} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+    ...locations.map(loc => `  <${item}><loc>${escapeXml(loc)}</loc></${item}>`),
+    `</${root}>`,
+    ''
+  ].join('\n');
+}
+
 function writeSitemaps(distDir, baseUrl, records) {
-  const urls = [
+  const directory = [
     `${baseUrl}/`,
-    ...CATEGORIES.map(cat => `${baseUrl}/categories/${categoryToSlug(cat)}/`),
-    ...records.map(rec => `${baseUrl}/tools/${rec.meta.id}/`)
+    ...CATEGORIES.map(cat => `${baseUrl}/categories/${categoryToSlug(cat)}/`)
   ];
-  const entries = urls
-    .map(loc => `  <url><loc>${escapeXml(loc)}</loc></url>`)
-    .join('\n');
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
-  writeFileEnsuringDir(path.join(distDir, 'sitemap.xml'), xml);
+  // Keep all files at the origin root so they can list /tools/ and /categories/.
+  const groups = new Map([['directory', directory]]);
+  for (const cat of CATEGORIES) groups.set(categoryToSlug(cat), []);
+  const urls = [...directory];
+  for (const { meta } of records) {
+    const url = baseUrl + meta.route;
+    groups.get(categoryToSlug(meta.category)).push(url);
+    urls.push(url);
+  }
+  const children = [];
+  for (const [slug, pages] of groups) {
+    if (!pages.length) continue;
+    const name = 'sitemap-' + slug + '.xml';
+    writeFileEnsuringDir(path.join(distDir, name), sitemapXml(pages));
+    children.push(baseUrl + '/' + name);
+  }
+  writeFileEnsuringDir(path.join(distDir, 'sitemap-index.xml'), sitemapXml(children, true));
+  // Preserve the flat feeds for existing submissions and other consumers.
+  writeFileEnsuringDir(path.join(distDir, 'sitemap.xml'), sitemapXml(urls));
   writeFileEnsuringDir(path.join(distDir, 'sitemap.txt'), urls.join('\n') + '\n');
 }
 
@@ -348,7 +373,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   writeSitemaps(distDir, baseUrl, records);
   writeFileEnsuringDir(
     path.join(distDir, 'robots.txt'),
-    `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap.xml\n`
+    `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap-index.xml\n`
   );
 
   return {

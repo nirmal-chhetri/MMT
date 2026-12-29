@@ -770,9 +770,10 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
       const smLine = /^Sitemap:\s*(\S+)\s*$/m.exec(robots);
       if (!smLine) {
         errors.push('dist/robots.txt missing Sitemap: directive');
-      } else if (sitemapBaseUrl && smLine[1] !== `${sitemapBaseUrl}/sitemap.xml`) {
-        errors.push(`dist/robots.txt Sitemap (${smLine[1]}) does not match sitemap.xml base URL (${sitemapBaseUrl}/sitemap.xml)`);
+      } else if (sitemapBaseUrl && smLine[1] !== `${sitemapBaseUrl}/sitemap-index.xml`) {
+        errors.push(`dist/robots.txt must advertise ${sitemapBaseUrl}/sitemap-index.xml`);
       }
+      if (!fs.existsSync(path.join(distDir, 'sitemap-index.xml'))) errors.push('Missing sitemap index');
     }
 
     if (!fs.existsSync(path.join(distDir, 'index.html'))) {

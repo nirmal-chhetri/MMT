@@ -931,7 +931,17 @@ test('scaffold-tool.mjs end-to-end flow builds, tests, and validates cleanly in 
 
     const validation = validateCatalog(tmpRoot, { strictRanks: true, requireDist: true });
     assert.equal(validation.ok, true, `validateCatalog failed after scaffold:\n${validation.errors.join('\n')}`);
-    assert.match(fs.readFileSync(path.join(tmpRoot, 'dist', 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/staging\.mmt\.pages\.dev\/sitemap\.xml$/m);
+    const dist = path.join(tmpRoot, 'dist');
+    assert.match(fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/staging\.mmt\.pages\.dev\/sitemap-index\.xml$/m);
+    const index = fs.readFileSync(path.join(dist, 'sitemap-index.xml'), 'utf8');
+    const groups = [...index.matchAll(/<loc>https:\/\/staging\.mmt\.pages\.dev\/(sitemap-[a-z-]+\.xml)<\/loc>/g)];
+    const pages = groups.flatMap(([, name]) => {
+      const entries = fs.readFileSync(path.join(dist, name), 'utf8').match(/<loc>[^<]+<\/loc>/g);
+      assert.ok(entries?.length, name + ' must contain pages');
+      return entries;
+    });
+    const flat = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
+    assert.deepEqual(pages.sort(), flat.match(/<loc>[^<]+<\/loc>/g).sort());
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }

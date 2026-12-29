@@ -5,6 +5,21 @@ import { startDistServer } from './lib/static-server.mjs';
 import { categoryToSlug, isMainModule } from './lib/manifest.mjs';
 import { escapeHtml } from './lib/html-templates.mjs';
 
+async function checkSitemap(request, name, locations, index = false) {
+  const response = await request('/' + name);
+  assert.equal(response.status, 200, name);
+  assert.match(response.headers.get('content-type'), /^application\/xml/, name);
+  const root = index ? 'sitemapindex' : 'urlset';
+  const xml = await response.text();
+  assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<' + root +
+    ' xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'), name);
+  assert.ok(xml.trimEnd().endsWith('</' + root + '>'), name);
+  const entry = index ? /<sitemap><loc>([^<]+)<\/loc><\/sitemap>/g : /<url><loc>([^<]+)<\/loc><\/url>/g;
+  assert.ok(locations.length > 0 && locations.length <= 50000, name);
+  assert.equal(xml.match(/<loc>/g)?.length, locations.length, name);
+  assert.deepEqual([...xml.matchAll(entry)].map(m => m[1]), locations, name);
+}
+
 // Read the generated HTML without running scripts or clicking buttons.
 // Match the site's own templates and never fetch an externally supplied URL.
 export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
@@ -26,7 +41,7 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
       assert.ok(!preview, 'Preview builds are not indexable. Set MMT_PUBLIC_URL before building.');
       assert.equal(home.href, new URL(publicUrl.replace(/\/+$/, '') + '/').href, 'Unexpected public URL');
     }
-    assert.equal((await robots.text()).trim(), 'User-agent: *\nAllow: /\nSitemap: ' + home.href + 'sitemap.xml');
+    assert.equal((await robots.text()).trim(), 'User-agent: *\nAllow: /\nSitemap: ' + home.href + 'sitemap-index.xml');
     assert.equal((await request('/missing-mmt-tool/')).status, 404);
     assert.match(fs.readFileSync(path.join(distDir, '_redirects'), 'utf8'), /^\/favicon\.ico \/mark\.svg 301$/m);
     const icon = await request('/mark.svg');
@@ -45,6 +60,15 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
     assert.equal(textSitemap.status, 200);
     assert.match(textSitemap.headers.get('content-type'), /^text\/plain/);
     assert.equal(await textSitemap.text(), urls.join('\n') + '\n', 'Text sitemap must match the XML URLs');
+
+    const maps = new Map([['sitemap-directory.xml', urls.slice(0, 1 + manifest.categories.length)]]);
+    for (const category of manifest.categories) {
+      const members = manifest.tools.filter(tool => tool.category === category)
+        .map(tool => home.href + tool.route.slice(1));
+      if (members.length) maps.set('sitemap-' + categoryToSlug(category) + '.xml', members);
+    }
+    await checkSitemap(request, 'sitemap-index.xml', [...maps.keys()].map(name => home.href + name), true);
+    for (const [name, expected] of maps) await checkSitemap(request, name, expected);
 
     const titles = new Map(), descriptions = new Map(), links = new Map();
     const queue = [...routes];
