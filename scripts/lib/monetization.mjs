@@ -77,6 +77,22 @@ export function normalizeCmpScriptUrl(raw) {
   return parsed.href;
 }
 
+export function adConfiguration(baseUrl, options) {
+  const isPreview = new URL(baseUrl).hostname.endsWith('.invalid');
+  const validPubId = normalizeAdsensePubId(options.adsensePubId ?? null);
+  const validCmpUrl = normalizeCmpScriptUrl(options.cmpScriptUrl ?? null);
+  const publisher = isPreview ? null : validPubId;
+  const slotId = String(options.adsenseSlot ?? '').trim();
+  if (!isPreview && slotId && (!publisher || !validCmpUrl || !/^\d{10}$/.test(slotId))) {
+    throw new Error('Display ads require a publisher ID, a 10-digit AdSense slot and an HTTPS CMP script');
+  }
+  const monetization = publisher && slotId
+    ? { pubId: publisher, slotId, cmpScriptUrl: validCmpUrl }
+    : null;
+
+  return { publisher, monetization };
+}
+
 export function adsTxtContent(pubId) {
   const id = normalizeAdsensePubId(pubId);
   if (!id) {

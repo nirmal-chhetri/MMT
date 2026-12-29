@@ -151,14 +151,14 @@ function renderAboutBody(stats, sponsorUrl) {
     : '9 task categories';
 
   return `<h1 id="page-title" tabindex="-1">About MMT</h1>
-<p class="intro">MMT is an open-source hub of ${escapeHtml(toolPhrase)} designed to run directly in your web browser with zero server uploads, zero accounts, and full offline capability.</p>
+<p class="intro">MMT is a collection of ${escapeHtml(toolPhrase)} published by <a href="${GITHUB_URL}">nirmal-chhetri and project contributors</a>. You can shrink a scan or check a number without sending your files to a server.</p>
 
 <h2>What makes MMT different?</h2>
-<p>Most online utility websites upload your documents, photos, or text snippets to remote servers before returning a result. MMT takes the opposite approach: every converter, calculator, text processor, image editor, and PDF utility executes strictly inside your browser tab using standard web platform APIs and bundled local Web Workers.</p>
-<p>The frontend is built with plain HTML, CSS, and browser JavaScript with zero external runtime dependencies. Every font, icon, and worker module ships inside the repository so you can either open the hosted static site over HTTPS or open <code>index.html</code> directly from a local folder on disk without an internet connection.</p>
+<p>Choose a task and the browser downloads the code it needs. Your document or pasted text stays in the tool on your device. For example, you can combine scanned pages, save the packet, then open that copy in a second tool to reduce its size. You decide which file moves between steps.</p>
+<p>The tools use HTML, CSS and browser JavaScript. Every font, icon, and worker module ships inside the repository so you can either open the hosted static site over HTTPS or open <code>index.html</code> directly from a local folder on disk without an internet connection.</p>
 
 <h2>How is the catalog organized?</h2>
-<p>Tools are grouped into ${escapeHtml(catPhrase)} covering Text, Developer, Images, Converters, Calculators, Security &amp; Crypto, Time &amp; Date, Data &amp; Web, and PDF workflows. Each utility follows a strict one-task-per-URL design with its own clean bookmarkable address and dedicated unit test suite.</p>
+<p>Tools are grouped into ${escapeHtml(catPhrase)} covering Text, Developer, Images, Converters, Calculators, Security &amp; Crypto, Time &amp; Date, Data &amp; Web, and PDF workflows. Each utility follows a strict one-task-per-URL design with its own clean bookmarkable address and automated checks.</p>
 <p>To stay responsive on everyday phones and slower connections, the static multi-page build splits catalog metadata into ranked JavaScript shards and loads only the assets required by the page you open. Cold route budgets are enforced automatically at build time under 40 KiB of JavaScript and 100 KiB total uncompressed payload. Inspect the live measurements on our <a href="../benchmarks/">Architecture Benchmarks</a> page.</p>
 
 <h2>Open source and sustainability</h2>
@@ -189,12 +189,12 @@ function renderPrivacyBody(activePubId) {
 ${adsSection}
 
 <h2>Hosting logs and external links</h2>
-<p>Static edge hosting providers process standard HTTP metadata (such as requested path and IP address) solely to serve static files and mitigate abuse. Outbound links to GitHub, documentation, or voluntary support pages open external websites governed by their own privacy policies. For privacy questions or to report an unexpected network request, see our <a href="../contact/">Contact</a> page.</p>`;
+<p>On mmt-tools.pages.dev, Cloudflare Pages receives web requests including your IP address and the page path to deliver the site and protect it from abuse. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a> for details. Outbound links to GitHub, documentation, or voluntary support pages open external websites governed by their own privacy policies. For privacy questions or to report an unexpected network request, see our <a href="../contact/">Contact</a> page.</p>`;
 }
 
 function renderContactBody(sponsorUrl) {
   return `<h1 id="page-title" tabindex="-1">Contact MMT</h1>
-<p class="intro">MMT is maintained openly on GitHub. Use the public channels below to report bugs, propose new offline tools, or flag security and privacy issues.</p>
+<p class="intro">The project maintainer is <a href="${GITHUB_URL}">nirmal-chhetri on GitHub</a>. Use the public issue tracker for corrections, accessibility problems and feature requests. You can read existing reports without signing in.</p>
 
 <h2>Report a bug or calculation error</h2>
 <p>If a converter produces an unexpected value, a PDF or image tool fails on a valid file, or a page has a keyboard or mobile layout issue, please open a report in <a target="_blank" rel="noopener" href="${ISSUES_URL}">GitHub Issues</a>. Include the tool URL, your browser and operating system versions, a short synthetic input that reproduces the issue, the expected output, and what happened instead.</p>
@@ -204,23 +204,23 @@ function renderContactBody(sponsorUrl) {
 <p>New tool proposals are welcome through our <a target="_blank" rel="noopener" href="${SUGGEST_URL}">issue tracker</a>. A strong proposal describes one clear user task, provides one concrete synthetic input and expected output, notes sensible input limits for mobile devices, and confirms the task can run locally using standard browser capabilities without external web APIs or server processing.</p>
 
 <h2>Security, privacy, and policy questions</h2>
-<p>Zero-network processing and Content Security Policy enforcement are core invariants of MMT. If you spot an unexpected network request, a CSP regression, an output-escaping defect, or a licensing notice concern, report it directly on the <a target="_blank" rel="noopener" href="${GITHUB_URL}">MMT GitHub repository</a> with reproducible steps so maintainers can verify and patch it promptly.</p>
+<p>For a privacy or security concern, describe the affected page and browser in a public issue using made-up data only. If sharing details could put someone at risk, ask for a private reporting channel first. Never post a working exploit, personal information or private files.</p>
 <p>MMT is an open-source project maintained without commercial service-level guarantees, and reports are triaged as maintainer time allows. You can also review our <a href="../editorial-policy/">Editorial Policy</a>, <a href="../privacy/">Privacy Policy</a>, <a href="../terms/">Terms of Use</a>, or options to <a target="_blank" rel="noopener" href="${escapeHtml(sponsorUrl)}">support MMT</a>.</p>`;
 }
 
 function renderEditorialPolicyBody() {
   return `<h1 id="page-title" tabindex="-1">Editorial Policy</h1>
-<p class="intro">Every tool, formula, worked example, and reference guide published on MMT follows strict technical verification standards so visitors get accurate, practical results without filler.</p>
+<p class="intro">MMT contributors choose tasks that can run in a browser and explain how to check the result. The <a href="${GITHUB_URL}">project repository</a> records changes to the code and the guidance together.</p>
 
-<h2>One task per URL and anti-doorway standards</h2>
-<p>MMT publishes a dedicated page only when a utility performs a genuinely distinct task, conversion, or inspection workflow. We do not clone existing tools under swapped search keywords or auto-generate thin placeholder pages. Each tool lives in its own directory containing declarative metadata, a pure JavaScript operation module, and repeatable automated unit tests.</p>
+<h2>How we choose examples</h2>
+<p>A useful example explains a decision. For instance, compressing a scan may make a smaller attachment but can remove selectable text. Our category guides describe what to check before replacing a file. We use invented records and sample measurements so readers can repeat the steps without sharing personal data.</p>
 
 <h2>How formulas, examples, and guides are verified</h2>
-<p>Mathematical converters, calculators, formatters, and cryptographic tools are checked against deterministic unit tests (<code>core.test.js</code>) covering standard examples, boundary inputs, and invalid-input recovery. Worked examples displayed on tool pages use synthetic sample inputs and are verified automatically against live tool code during test runs so documentation cannot silently drift from actual output.</p>
-<p>Unit-conversion quick-reference tables are generated and cross-checked directly against each converter&rsquo;s underlying implementation rather than approximated manually. Across all pages, MMT strictly prohibits fabricated usage statistics, synthetic user ratings, invented benchmarks, or back-dated publication timestamps.</p>
+<p>Automated tests run sample inputs through supported text panels and compare saved results with the current implementation. That comparison catches changes in behavior. It cannot independently prove a formula is correct. To check a conversion, try a known pair such as 1 kilogram and 1,000 grams, then test a fractional input. File and device walkthroughs also need manual checks in the intended browser.</p>
+<p>Health and financial calculations illustrate assumptions with sample numbers. They do not provide a diagnosis or personalized financial advice. If a result seems wrong, report the units, mode, expected answer and a public reference for the calculation.</p>
 
 <h2>Automated privacy, security, and usability gates</h2>
-<p>Before any change ships to production, the build pipeline runs automated checks that verify:</p>
+<p>The project checks include the following tests.</p>
 <ul>
   <li>Static privacy and XSS linting across frontend modules, blocking <code>fetch()</code>, <code>XMLHttpRequest</code>, <code>innerHTML</code>, <code>eval()</code>, and <code>document.write</code>.</li>
   <li>Strict per-route cold-load weight budgets (&le; 40 KiB JavaScript including Web Workers and &le; 100 KiB total uncompressed assets).</li>
@@ -229,7 +229,7 @@ function renderEditorialPolicyBody() {
 </ul>
 
 <h2>Corrections and transparent history</h2>
-<p>All changes to tools, examples, and policy documents are tracked publicly in Git. Sitemap <code>&lt;lastmod&gt;</code> dates reflect genuine Git commit history rather than build timestamps. If you spot an error or ambiguity on any page, please notify us through our <a href="../contact/">Contact</a> page so we can verify and issue a documented fix.</p>`;
+<p>All changes to tools, examples, and policy documents are tracked publicly in Git. Sitemap <code>&lt;lastmod&gt;</code> dates reflect genuine Git commit history rather than build timestamps. For example, if a percentage seems wrong, tell us the starting value and which direction you compared. We can reproduce the example, correct the explanation or calculation, and add a regression test. Send a report through our <a href="../contact/">Contact</a> page so we can verify and issue a documented fix.</p>`;
 }
 
 function renderTermsBody() {
@@ -240,7 +240,7 @@ function renderTermsBody() {
 <p>MMT provides client-side browser utilities free of charge without account registration, usage quotas, or paid feature gates. All software, calculators, converters, document processors, and documentation are provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind, whether express or implied, including warranties of accuracy, merchantability, fitness for a particular purpose, or non-infringement.</p>
 
 <h2>Verify important results independently</h2>
-<p>Although every tool undergoes automated unit testing before release, browser implementations, floating-point arithmetic, character encodings, image codecs, and complex or malformed PDFs can produce edge-case differences. You are responsible for independently verifying any output before relying on it for financial, legal, medical, engineering, security, or regulatory decisions, and for retaining backups of your original files prior to converting, merging, or compressing them.</p>
+<p>Although every tool undergoes automated unit testing before release, browser implementations, floating-point arithmetic, character encodings, image codecs, and complex or malformed PDFs can produce edge-case differences. Health and financial calculators provide educational estimates only. You are responsible for independently verifying any output before relying on it for financial, legal, medical, engineering, security, or regulatory decisions, and for retaining backups of your original files prior to converting, merging, or compressing them.</p>
 
 <h2>Acceptable use and local responsibility</h2>
 <p>Because processing occurs locally on your own device, you retain full ownership and sole responsibility for the files, text, and media you process with MMT. You agree to process only material you are legally entitled to handle, and not to abuse static hosting infrastructure, attempt denial-of-service attacks against public mirrors, or redistribute modified builds while misrepresenting their privacy guarantees or origin.</p>
@@ -423,7 +423,7 @@ export function renderSitePageHtml({
     .join('');
 
   const dialogAdNote = activePubId
-    ? 'This hosted deployment shows optional display ads on eligible tool pages; tool processing itself still stays on this device with zero file uploads. See the <a class="link" href="../privacy/">Privacy Policy</a>.'
+    ? 'This hosted deployment shows optional display ads on the homepage and category pages. Tool processing stays on this device. See the <a class="link" href="../privacy/">Privacy Policy</a>.'
     : 'MMT processes files and text in this tab without uploads, ads, or trackers.';
 
   return `<!doctype html>

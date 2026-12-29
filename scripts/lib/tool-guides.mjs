@@ -1,3 +1,5 @@
+import { toolNotes, cautionFor } from './tool-notes.mjs';
+
 // Plain-data SEO titles and task-focused tool guides.
 // Callers must escape every string with escapeHtml() before rendering HTML.
 
@@ -2707,33 +2709,31 @@ function buildGeneralGuide(meta) {
     };
   }
 
-  const heading = meta.template === 'file'
-    ? `How does ${meta.name} handle my PDF locally?`
-    : meta.template === 'image'
-      ? `How does ${meta.name} process images offline?`
-      : `How does ${meta.name} work offline?`;
-
-  const inputDesc = meta.template === 'file'
-    ? `local files${limitPhrase}`
-    : meta.template === 'image'
-      ? `local image files${limitPhrase}`
-      : `inputs${limitPhrase}`;
-
+  const note = Object.hasOwn(toolNotes, meta.id) ? '' : ' ' + catNote;
   return {
-    sections: [
-      {
-        heading,
-        answer: `${meta.name} processes ${inputDesc} entirely inside your browser tab with zero server uploads, keeping your working data on your device. ${catNote}`
-      }
-    ]
+    sections: [{
+      heading: 'Input limits and privacy',
+      answer: `This tool runs locally in your browser.${limit ? ' The input limit is ' + limit + '.' : ''}${note}`
+    }]
   };
+}
+
+function baseGuide(meta) {
+  if (Object.hasOwn(FLAGSHIP_GUIDES, meta.id)) return FLAGSHIP_GUIDES[meta.id];
+  if (Object.hasOwn(CUSTOM_CONVERTERS, meta.id)) return CUSTOM_CONVERTERS[meta.id];
+  if (Object.hasOwn(LINEAR_CONVERTERS, meta.id)) return buildLinearConverterGuide(meta.id, meta);
+  return buildGeneralGuide(meta);
 }
 
 export function toolGuide(record) {
   const meta = record?.meta || record;
   if (!meta?.id) return null;
-  if (Object.hasOwn(FLAGSHIP_GUIDES, meta.id)) return FLAGSHIP_GUIDES[meta.id];
-  if (Object.hasOwn(CUSTOM_CONVERTERS, meta.id)) return CUSTOM_CONVERTERS[meta.id];
-  if (Object.hasOwn(LINEAR_CONVERTERS, meta.id)) return buildLinearConverterGuide(meta.id, meta);
-  return buildGeneralGuide(meta);
+  const guide = baseGuide(meta);
+  const sections = [];
+  if (Object.hasOwn(toolNotes, meta.id)) {
+    sections.push({ heading: 'Check the result', answer: toolNotes[meta.id] });
+  }
+  const caution = cautionFor(meta);
+  if (caution) sections.push({ heading: 'Before you rely on this result', answer: caution });
+  return { sections: [...sections, ...guide.sections] };
 }

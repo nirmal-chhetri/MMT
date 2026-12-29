@@ -147,6 +147,7 @@ h1{font-size:2rem;font-weight:640;letter-spacing:-.04em;line-height:1.14}
 .primary svg{width:16px;height:16px}
 label{font-size:.91rem;font-weight:520;min-width:0}
 select,#workspace input:not([type="range"],[type="checkbox"],[type="radio"]),#workspace textarea:not(.canvas textarea){width:100%;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:7px;font-weight:450;padding:10px}
+/* Panels only */
 #workspace input:not([type="checkbox"],[type="radio"]),#workspace select,#workspace textarea:not(.canvas textarea){margin-top:6px;display:block;font-size:1rem}
 #workspace input[type="checkbox"],#workspace input[type="radio"]{width:auto;accent-color:var(--accent);margin:0}
 #workspace textarea:not(.canvas textarea){resize:vertical;min-height:110px}
@@ -220,6 +221,7 @@ small,#original{color:var(--muted);font-weight:420;font-size:.84rem}
 #workspace #split{cursor:ew-resize;width:100%;height:100%;opacity:0;margin:0}
 #stage:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 
+/* End panels */
 @media (max-width:60rem){
 :root{--gap:38px;--gutter:4.5%}
 #privacy span,#privacy::after{display:none}
