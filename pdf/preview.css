@@ -93,6 +93,13 @@
 .sign-mark.crop-frame{box-shadow:none}
 .sign-mark span:before{border-radius:50%}
 .sign-mark canvas{display:block;width:100%;height:100%;pointer-events:none}
+.note-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scan-settings:has(.note-tools){grid-template-columns:minmax(0,1fr)}
+.scan-settings .note-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note-tools button:nth-child(-n+3):before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:#14389e}
+.note-tools button:nth-child(2):before{background:#ffce00}
+.note-tools button:nth-child(3):before{background:#c71a2e}
+#workspace .scan-settings textarea[name=label]{min-height:78px}
 #workspace .scan-settings textarea[name=regions]{min-height:68px;font-size:.91rem}
 @media(max-width:850px){
   .scan-editor{grid-template-columns:minmax(0,1fr);gap:14px}

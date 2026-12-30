@@ -57,6 +57,20 @@ sizes. **Reset margins** restores the full visible page. **Crop pages** keeps th
 document in its original order and updates the selected page boxes. Text stays
 selectable. Hidden content is recoverable, so use redaction for sensitive content.
 
+## Annotate PDF
+
+Choose **Text**, tap the page and type a note. Drag its box to reposition
+it. Choose **New text box** to start another note. **Highlight** covers a
+rectangle with translucent yellow. **Pen** draws a red freehand stroke.
+Adjust text size or pen width with the slider. Select a mark from the page
+list to edit or delete it. **Undo** returns to the page where the edit occurred.
+
+Choose **Preview** to hide selection outlines, zoom and pan. **Save annotations**
+writes PDF text, highlight and ink annotations while retaining the source
+pages. Text boxes include the note text and a rendered appearance. Open the
+copy in a viewer that displays annotations. The editor lists only marks added
+in this session. Highlighted content remains readable.
+
 ## Sign PDF
 
 Open the target page. Type your name or choose **Draw** and write in the pad.
@@ -116,12 +130,12 @@ Pages are numbered from 1. A blank optional range means all pages. Ranges can ru
 
 ## Maintaining the workers
 
-Each route has metadata and a panel registration in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, crop, redaction, signing and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
+Each route has metadata and a panel registration in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, annotation, crop, redaction, signing and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
 
 | Worker | Purpose | Approximate size on disk / gzip |
 | --- | --- | --- |
 | `edit.worker.js` | pdf-lib writes and rearranges PDF objects. fflate packages split output. | 440 KiB / 183 KiB |
-| `render.worker.js` | PDF.js reads content and renders on OffscreenCanvas. pdf-lib organizes pages, sets crop boxes and packages raster pages. fflate packages images. | 2.03 MiB / 693 KiB |
+| `render.worker.js` | PDF.js reads content and renders on OffscreenCanvas. pdf-lib organizes pages, adds annotations and signatures, sets crop boxes and packages raster pages. fflate packages images. | 2.03 MiB / 694 KiB |
 
 The directory loads neither worker. A tool starts one worker before accepting files. HTTP uses a same-origin worker. On disk, the browser loads a local function and creates a Blob worker from that packaged code. User inputs only travel as data. HTTP headers restrict workers to the same origin. Document connections remain disabled in both modes.
 

@@ -117,6 +117,109 @@ async function exercise(disk,touch) {
       await tab.mouse.up();
     }
   }
+  async function annotate() {
+    await open('annotate');
+    const source = await PDFDocument.create();
+    for (const angle of [0,90,270]) {
+      const page = source.addPage([600,800]);
+      if (angle) page.setCropBox(30,50,500,700);
+      page.setRotation(degrees(angle));
+      page.drawText('Project review',{x:55,y:705,size:30});
+      page.drawText('Confirm delivery dates before launch.',{x:55,y:590,size:20});
+      for (let y=510;y>120;y-=55) page.drawLine({start:{x:55,y},end:{x:520,y},color:rgb(.75,.75,.75)});
+    }
+    const sample = {...file,buffer:Buffer.from(await source.save())};
+    await setFile(sample);await ready(1);
+    const field = q('[name=label]'), list = label('Annotations on this page');
+    const save = ()=>press('Save annotations');
+    if (touch) for (const [w,h] of [[320,720],[768,1024],[844,390],[360,800]]) {
+      await tab.setViewportSize({width:w,height:h});await fits();
+    }
+    async function draw(a,b,x,y,cancel=false) {
+      await q('.scan-main').scrollIntoViewIfNeeded();
+      const r = await photo.boundingBox();
+      const point = (u,v)=>({x:r.x+u*r.width,y:r.y+v*r.height});
+      await dragFrom(point(a,b),point(x,y),cancel);
+    }
+    await save();
+    assert.equal(await link.count(),0);
+    await q('.scan-main').scrollIntoViewIfNeeded();
+    const paper = await photo.boundingBox();
+    const x = paper.x+paper.width*.5, y = paper.y+paper.height*.5;
+    if(touch) await tab.touchscreen.tap(x,y);
+    else await tab.mouse.click(x,y);
+    assert.ok(await field.evaluate(el=>document.activeElement===el),'focus text after choosing location');
+    await field.fill('Temporary note');
+    await press('New text box');
+    await field.fill('Second note');
+    assert.equal(await list.locator('option').count(),3);
+    await list.selectOption('0');
+    assert.equal(await field.inputValue(),'Temporary note');
+    await press('Clear');await setFile(sample);await ready(1);
+    for (const n of [1,2,3]) {
+      if (n>1) { await press('Next page'); await ready(n); await press('Text'); }
+      await field.fill('Check milestones');
+      await draw(.16,.22,.39,.46);
+      await draw(.39,.46,.6,.6,true);
+      await press('Highlight');
+      await draw(.7,.27,.08,.235);
+      await press('Pen');
+      await draw(.18,.65,.33,.51);
+      await press('Delete');await press('Undo');
+      assert.equal(await list.locator('option').count(),4);
+      await press('Preview');
+      if (n===1 && process.env.PDF_SHOTS&&!disk) {
+        await q('.scan-editor').screenshot({path:path.join(process.env.PDF_SHOTS,'annotate-'+width+'.png'),scale:'css'});
+      }
+    }
+    await press('Previous page');await ready(2);
+    await press('Undo page 3');await ready(3);
+    assert.equal(await list.locator('option').count(),3);
+    await press('Pen');await draw(.18,.65,.33,.51);
+    await save();await link.waitFor();
+    const [download] = await Promise.all([tab.waitForEvent('download'),link.click()]);
+    const buffer = fs.readFileSync(await download.path());
+    const {getDocument} = await import('./pdf/node_modules/pdfjs-dist/legacy/build/pdf.mjs');
+    const pdf = await getDocument({data:new Uint8Array(buffer),useWasm:false,useSystemFonts:true,verbosity:0}).promise;
+    try {
+      for (const n of [1,2,3]) {
+        const p = await pdf.getPage(n);
+        const annotations = await p.getAnnotations();
+        assert.deepEqual(annotations.map(a=>a.subtype),['FreeText','Highlight','Ink']);
+        assert.equal(annotations[0].contentsObj.str,'Check milestones');
+        assert.ok((await p.getTextContent()).items.some(item=>item.str.includes('Project review')));
+      }
+    } finally { await pdf.loadingTask.destroy(); }
+    await press('Delete');
+    assert.equal(await link.count(),0);
+    await press('Clear');await setFile(sample);await ready(1);
+    assert.equal(await list.locator('option').count(),1);
+    check();
+    await open('view');
+    await setFile({...file,buffer});
+    for (const n of [1,2,3]) {
+      if(n>1)await press('Next page');
+      await ready(n);await link.waitFor();
+      const counts = await photo.evaluate(img=>{
+        const c=document.createElement('canvas');
+        c.width=c.height=800;
+        const g=c.getContext('2d');
+        g.drawImage(img,0,0,800,800);
+        const data=g.getImageData(0,0,800,800).data;
+        let blue=0,yellow=0,red=0;
+        for(let i=0;i<data.length;i+=4) {
+          const x=i/4%800/800,y=Math.floor(i/3200)/800;
+          const r=data[i],b=data[i+2],v=data[i+1];
+          if (b-r>65 && x>.31 && y>.42 && y<.54) blue++;
+          if (v-b>55 && x>.1 && x<.68 && y>.23 && y<.28) yellow++;
+          if (r-v>95 && x>.17 && x<.34 && y>.5 && y<.66) red++;
+        }
+        return {blue,yellow,red};
+      });
+      assert.ok(counts.blue>50 && counts.yellow>500 && counts.red>70,'page '+n+' '+JSON.stringify(counts));
+    }
+    check();
+  }
   async function sign() {
     await open('sign');
     const source = await PDFDocument.create();
@@ -138,10 +241,14 @@ async function exercise(disk,touch) {
       await tab.setViewportSize({width:w,height:h});
       await fits();
     }
-    const box = async()=>{
-      const p = await photo.boundingBox(), m = await mark.boundingBox();
+    // Let ResizeObserver settle after landscape emulation. Read both rects
+    // in one frame so they cannot come from different viewport sizes.
+    const box = ()=>mark.evaluate(async el=>{
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      const p = el.parentElement.querySelector('img').getBoundingClientRect();
+      const m = el.getBoundingClientRect();
       return [(m.x-p.x)/p.width,(m.y-p.y)/p.height,m.width/p.width,m.height/p.height];
-    };
+    });
     async function drag(el,dx,dy,cancel=false) {
       await el.scrollIntoViewIfNeeded();
       const b = await el.boundingBox();
@@ -528,6 +635,11 @@ async function exercise(disk,touch) {
     });
   }
   try {
+    if (!process.env.PDF_ONLY_ORDER && !process.env.PDF_ONLY_REDACT && !process.env.PDF_ONLY_SIGN) await annotate();
+    if (process.env.PDF_ONLY_ANNOTATE) {
+      console.log('Annotation',disk?'disk':'HTTP',touch?'touch':'mouse','passed');
+      return;
+    }
     if (!process.env.PDF_ONLY_ORDER && !process.env.PDF_ONLY_REDACT) await sign();
     if (process.env.PDF_ONLY_SIGN) {
       console.log('Signing',disk?'disk':'HTTP',touch?'touch':'mouse','passed');

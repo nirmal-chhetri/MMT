@@ -1,6 +1,6 @@
 import { getDocument } from 'pdfjs-dist/build/pdf.mjs';
 import { WorkerMessageHandler } from 'pdfjs-dist/build/pdf.worker.mjs';
-import { PDFDocument, PDFPage, degrees } from 'pdf-lib';
+import { PDFDocument, PDFPage, PDFHexString, PDFString, degrees } from 'pdf-lib';
 import { summarize } from './summary.mjs';
 import { exportText, slides } from './output.mjs';
 import { embedded, exportBitmap } from './bitmap.mjs';
@@ -244,6 +244,53 @@ async function sign(file, doc, {ink,marks}) {
   return result('signed.pdf',await output.save());
 }
 
+// Each annotation has its own printable appearance in unrotated PDF space.
+// Only the text appearance uses a bitmap, keeping browser font shapes intact.
+async function annotate(file, doc, notes) {
+  const out = await PDFDocument.load(await file.arrayBuffer(), {updateMetadata:false});
+  check(out.getPageCount()===doc.numPages && notes.length, 'Check your annotations.');
+  const ctx = out.context;
+  const num = v => {
+    check(Number.isFinite(v),'Invalid annotation position.');
+    return v.toFixed(6);
+  };
+  for (const n of notes) {
+    const view = (await doc.getPage(n.page)).getViewport({scale:1});
+    const point = (x,y)=>view.convertToPdfPoint(x,y);
+    const [a,b] = point(n.x,n.y), [c,d] = point(n.x+n.w,n.y+n.h);
+    const rect = [Math.min(a,c),Math.min(b,d),Math.max(a,c),Math.max(b,d)];
+    const [x,y,r,t] = rect;
+    const props = {Type:'Annot',Rect:rect,F:4,Border:[0,0,0]};
+    const resources = {};
+    let ops;
+    if (n.kind==='Text') {
+      const image = await out.embedPng(n.png);
+      resources.XObject = {Note:image.ref};
+      const [u,v] = point(n.x,n.y+n.h);
+      const matrix = [c-u,d-v,a-u,b-v,u,v].map(num).join(' ');
+      ops = matrix+' cm /Note Do';
+      Object.assign(props,{Subtype:'FreeText',Contents:PDFHexString.fromText(n.text),
+        DA:PDFString.of('/Helv '+num(n.size/view.userUnit)+' Tf 0.08 0.22 0.62 rg')});
+    } else if (n.kind==='Highlight') {
+      props.Subtype = 'Highlight';
+      props.QuadPoints = [x,t,r,t,x,y,r,y];
+      props.C = [1,.82,0];
+      resources.ExtGState = {Shade:{Type:'ExtGState',ca:.45,BM:'Multiply'}};
+      ops = '/Shade gs 1 .82 0 rg '+[x,y,r-x,t-y].map(num).join(' ')+' re f';
+    } else {
+      const path = n.points.map(([px,py])=>point(px,py));
+      const width = n.size/view.userUnit;
+      Object.assign(props,{Subtype:'Ink',InkList:[path.flat()],C:[.78,.1,.18],BS:{W:width,S:'S'}});
+      ops = '.78 .1 .18 RG 1 J 1 j '+num(width)+' w '+
+        path.map((p,i)=>p.map(num).join(' ')+(i?' l':' m')).join(' ')+' S';
+    }
+    const stream = ctx.flateStream('q '+ops+' Q',{Type:'XObject',Subtype:'Form',BBox:rect,Resources:resources});
+    props.AP = {N:ctx.register(stream)};
+    out.getPage(n.page-1).node.addAnnot(ctx.register(ctx.obj(props)));
+  }
+  return result('annotated.pdf',await out.save());
+}
+
 serve(async (id, files, o) => {
   if (id === 'organize') {
     const src = await PDFDocument.load(await files[0].arrayBuffer(), {updateMetadata:false});
@@ -265,6 +312,7 @@ serve(async (id, files, o) => {
   const doc = await open(files[0]);
   try {
     if (id === 'sign') return await sign(files[0],doc,o);
+    if (id === 'annotate') return await annotate(files[0],doc,o.notes);
     const indices = pages(o.page || o.pages, doc.numPages);
     if (id === 'thumbnails') {
       self.postMessage({count:doc.numPages});

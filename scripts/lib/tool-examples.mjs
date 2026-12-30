@@ -51,7 +51,7 @@ const examples = {
   'pdf-viewer': 'Select OneColumn and UseThumbs for a continuous layout with thumbnails. Some readers override the saved opening preferences.',
   'pdf-bookmark': 'Enter 1 Introduction and 4 Results on separate lines. Open the saved bookmarks panel and confirm each entry points to the correct page.',
   'pdf-poster': 'Set two sheets across and two down for one page. Print the four tiles at actual size to avoid shrinking the assembled poster.',
-  'pdf-annotate': 'Choose a page, enter a short note and set its position from the top left. Open the saved PDF in a viewer that displays annotations.',
+  'pdf-annotate': 'Drag a highlight across a sentence. Choose Text, tap the margin and type a note. Use Pen to draw an arrow, then check the page in Preview.',
   'pdf-fillable': 'Choose Text for a name field or Checkbox for an agreement. Adjust the width and height to fit the empty space on the page.',
   'pdf-form': 'Enter Full name on the first line and [] I agree on the second. The result has one text field and one checkbox.',
   'pdf-invoice': 'Enter Notebook, 2, 12.50 on one line. The line total is 25.00 in the selected currency. Check the seller and buyer before sharing.',
