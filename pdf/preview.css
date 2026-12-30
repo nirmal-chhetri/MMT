@@ -56,6 +56,29 @@
 .scan-export label{flex:1 1 130px}
 .scan-export select{max-width:100%}
 .scan-main,.scan-side{overflow-wrap:anywhere}
+.scan-settings.crop-fields>label{grid-column:auto}
+.crop-pages{display:flex;gap:10px}
+.crop-pages button{flex:1}
+.scan-paper.cropping{overflow:visible}
+.crop-mask{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.crop-shade{position:absolute;box-shadow:0 0 0 100vmax #0a183f80}
+.crop-frame{position:absolute;outline:2px solid #2557db;box-shadow:inset 0 0 0 1px #fffc}
+.crop-frame:not(.pan){cursor:move;touch-action:none}
+.crop-frame:focus-visible{box-shadow:0 0 0 4px white,0 0 0 6px #162e69}
+.crop-frame:active{
+  background:linear-gradient(90deg,#2557db55 1px,transparent 1px),linear-gradient(#2557db55 1px,transparent 1px);
+  background-size:33.3333% 33.3333%;
+}
+.crop-frame span{
+  position:absolute;width:40px;height:40px;transform:translate(-50%,-50%);
+  display:grid;place-items:center;touch-action:none;
+}
+.crop-frame span:before{
+  content:"";width:13px;height:13px;border:2px solid white;border-radius:5px;
+  background:#2557db;box-shadow:0 1px 4px #10265366;
+}
+.crop-frame span:hover:before{background:#133993}
+.scan-stage:has(.cropping){padding:21px}
 @media(max-width:850px){
   .scan-editor{grid-template-columns:minmax(0,1fr);gap:14px}
   .scan-stage{height:clamp(230px,40svh,480px)}

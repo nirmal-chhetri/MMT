@@ -216,7 +216,7 @@ const examples = {
   'pdf-compress': 'Start with a scan and compare file sizes. This creates image-only pages, so keep your original if you need selectable text or links.',
   'pdf-export': 'Select a single page for one image. Choose a range such as 2-5 to download four images together in a ZIP.',
   'pdf-text': 'Choose a page range or leave it blank for the whole document. A scan without a text layer needs optical character recognition first.',
-  'pdf-crop': 'Enter 36 points on each side to hide half an inch from every edge. Cropping does not erase hidden content.'
+  'pdf-crop': 'Drag the blue handles or enter 36 points on each side to hide half an inch from every edge. Check the preview before saving. Hidden content can be recovered.'
 };
 
 // Only the explicit example refresh command and tests execute tool code.

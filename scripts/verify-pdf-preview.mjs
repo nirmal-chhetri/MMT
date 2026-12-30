@@ -8,7 +8,7 @@ import {startDistServer} from './lib/static-server.mjs';
 
 const dep = createRequire(new URL('./pdf/package.json',import.meta.url));
 const {chromium} = dep('playwright-core');
-const {PDFDocument,rgb,degrees} = dep('pdf-lib');
+const {PDFDocument,PDFName,PDFNumber,rgb,degrees} = dep('pdf-lib');
 
 async function sample() {
   const doc = await PDFDocument.create();
@@ -92,6 +92,126 @@ async function exercise(disk,touch) {
     }
     await tab.getByRole('button',{name:'Draw a line'}).waitFor();
   }
+  async function dragCrop(dir,dx,dy,cancel=false) {
+    await q('.scan-main').scrollIntoViewIfNeeded();
+    const handle = dir ? q('[data-dir='+dir+']') : q('.crop-frame');
+    const box = await handle.boundingBox();
+    const a = {x:box.x+box.width/2,y:box.y+box.height/2};
+    const b = {x:a.x+dx,y:a.y+dy};
+    if (touch) {
+      const session = await context.newCDPSession(tab);
+      const send = (type,touchPoints)=>session.send('Input.dispatchTouchEvent',{type,touchPoints});
+      await send('touchStart',[a]);
+      await send('touchMove',[b]);
+      await tab.waitForTimeout(80);
+      await send(cancel?'touchCancel':'touchEnd',[]);
+      await session.detach();
+    } else {
+      await tab.mouse.move(a.x,a.y);
+      await tab.mouse.down();
+      await tab.mouse.move(b.x,b.y,{steps:4});
+      if (cancel) await tab.keyboard.press('Escape');
+      await tab.mouse.up();
+    }
+  }
+  async function crop() {
+    await open('crop');
+    await setFile(file);await ready(1);await fits();
+    const frame = q('.crop-frame'), range = label('Pages to crop');
+    const edge = name => q('[name='+name+']');
+    const margins = () => q('.crop-fields input').evaluateAll(els=>els.map(el=>+el.value));
+    assert.deepEqual(await margins(),[18,18,18,18]);
+    assert.equal(await frame.locator('span').count(),8);
+    if(touch)for(const [w,h] of [[320,720],[768,1024],[844,390],[360,800]]){
+      await tab.setViewportSize({width:w,height:h});
+      await fits();
+    }
+    for (const dir of ['n','s','w','ne','sw','se']) {
+      await press('Reset margins');
+      await dragCrop(dir,dir.includes('e')?-14:14,dir.includes('s')?-14:14);
+      assert.deepEqual((await margins()).map(v=>v>0),[...'wens'].map(side=>dir.includes(side)),dir);
+    }
+    await press('Reset margins');
+    await dragCrop('nw',16,22);
+    const [l,r,t,b] = await margins();
+    assert.ok(l>0 && t>0 && r===0 && b===0,'drag top left from page edge');
+    await dragCrop('e',-18,0);
+    assert.ok((await margins())[1]>0,'trim right');
+    await dragCrop('',-8,-12);
+    const moved = await margins();
+    assert.ok(moved[0]<l && moved[2]<t && moved[3]>0,'move frame');
+    await dragCrop('se',-15,-15,true);
+    assert.deepEqual(await margins(),moved,'cancel drag');
+    await frame.press('ArrowRight');
+    assert.equal((await margins())[0],moved[0]+1);
+    await frame.blur();
+    if(process.env.PDF_SHOTS&&!disk){
+      await q('.scan-editor').screenshot({path:path.join(process.env.PDF_SHOTS,'crop-'+width+'.png'),scale:'css'});
+    }
+    await press('Zoom in');await press('Fit');
+    await press('This page');
+    await press('Next page');await ready(2);
+    assert.ok(await frame.isHidden());
+    assert.equal(await range.inputValue(),'1');
+    await press('All pages');
+    assert.ok(await frame.isVisible());
+    await edge('left').fill('600');
+    await press('Crop pages');
+    assert.equal(await link.count(),0);
+    assert.match(await q('.scan-hint').textContent(),/Reduce margins/);
+    await range.fill('4');
+    assert.match(await q('.scan-hint').textContent(),/Enter pages/);
+
+    // Include a rotated, previously cropped page and a small page. Compare
+    // saved boxes in PDF coordinates with margins entered in display points.
+    const fixture = await PDFDocument.load(file.buffer);
+    const second = fixture.getPage(1);
+    second.setCropBox(10,20,500,700);
+    second.setRotation(degrees(90));
+    second.node.set(PDFName.of('UserUnit'),PDFNumber.of(2));
+    fixture.getPage(2).setCropBox(0,0,50,80);
+    await setFile({...file,buffer:Buffer.from(await fixture.save())});await ready(1);
+    assert.deepEqual(await margins(),[18,18,18,18]);
+    for(const [name,v] of Object.entries({left:40,right:20,top:60,bottom:80})){
+      await edge(name).fill(String(v));
+    }
+    await press('Preview crop');
+    assert.ok(await frame.isHidden());
+    const paper = await q('.scan-paper').boundingBox();
+    assert.ok(Math.abs(paper.width/paper.height-540/660)<.002);
+    const image = await photo.boundingBox();
+    assert.ok(Math.abs((paper.x-image.x)*600/image.width-40)<.2);
+    assert.ok(Math.abs((paper.y-image.y)*800/image.height-60)<.2);
+    await press('Crop pages');
+    await q('.pdf-status').filter({hasText:'page 3'}).waitFor();
+    assert.equal(await link.count(),0);
+    await range.fill('2–1,2');
+    await press('Next page');await ready(2);
+    assert.match(await q('.scan-hint').textContent(),/1340 × 860/);
+    await press('Edit crop');
+    await press('Crop pages');
+    await link.waitFor();
+    const [download] = await Promise.all([tab.waitForEvent('download'),link.click()]);
+    const bytes = fs.readFileSync(await download.path());
+    const doc = await PDFDocument.load(bytes);
+    assert.deepEqual(doc.getPages().map(p=>p.getCropBox()),[
+      {x:40,y:80,width:540,height:660},
+      {x:40,y:40,width:430,height:670},
+      {x:0,y:0,width:50,height:80}
+    ]);
+    assert.equal(doc.getPage(1).getRotation().angle,90);
+    const {getDocument} = await import('./pdf/node_modules/pdfjs-dist/legacy/build/pdf.mjs');
+    const reopened = await getDocument({data:new Uint8Array(bytes),useWasm:false,useSystemFonts:true,verbosity:0}).promise;
+    try {
+      const text = await (await reopened.getPage(1)).getTextContent();
+      assert.match(text.items.map(item=>item.str).join(''),/Field notes/);
+    } finally { await reopened.loadingTask.destroy(); }
+    await edge('left').fill('30');
+    assert.equal(await link.count(),0);
+    await press('Clear');
+    assert.ok(await photo.isHidden());
+    check();
+  }
   // Compare the same printed rule at 25% and 75% of the reopened page.
   async function slope() {
     return photo.evaluate(img=>{
@@ -110,6 +230,7 @@ async function exercise(disk,touch) {
     });
   }
   try {
+    await crop();
     await open('straighten');
     await setFile(file);await ready(1);await fits();
     if(touch){

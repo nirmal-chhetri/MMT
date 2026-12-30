@@ -202,10 +202,31 @@ async function render(id, doc, indices, o) {
   return pdf ? result(id + '.pdf', await pdf.save()) : zip.finish('images');
 }
 
+// Use the same visible page as the preview, including any existing crop,
+// page rotation, offset media box and UserUnit. Preserve the content streams.
+async function crop(file, doc, indices, o) {
+  const {left,top,right,bottom} = o;
+  check([left,top,right,bottom].every(v => Number.isFinite(v) && v >= 0), 'Enter nonnegative margins.');
+  const output = await PDFDocument.load(await file.arrayBuffer(), {updateMetadata:false});
+  check(output.getPageCount() === doc.numPages, 'Unable to match the preview pages.');
+  for (const i of new Set(indices)) {
+    const page = await doc.getPage(i+1);
+    const view = page.getViewport({scale:1});
+    const x = view.width-right, y = view.height-bottom;
+    check(x-left >= 1 && y-top >= 1, 'Reduce margins to leave at least 1 pt on page '+(i+1)+'.');
+    const [x1,y1] = view.convertToPdfPoint(left,top);
+    const [x2,y2] = view.convertToPdfPoint(x,y);
+    output.getPage(i).setCropBox(Math.min(x1,x2), Math.min(y1,y2), Math.abs(x2-x1), Math.abs(y2-y1));
+    page.cleanup();
+  }
+  return result('crop.pdf', await output.save());
+}
+
 serve(async (id, files, o) => {
   const doc = await open(files[0]);
   try {
     const indices = pages(o.page || o.pages, doc.numPages);
+    if (id === 'crop') return await crop(files[0], doc, indices, o);
     if (id === 'preview' || id === 'view') {
       check(indices.length === 1, 'Choose a single page.');
       const page = await doc.getPage(indices[0] + 1);
@@ -218,7 +239,7 @@ serve(async (id, files, o) => {
       try {
         const blob = await canvas.convertToBlob({type:'image/png'});
         check(blob.size <= 60000000, 'Output too large. Reduce resolution.');
-        return {blob, name:'page-' + (indices[0]+1) + '.png', count:doc.numPages};
+        return {blob, width, height, name:'page-' + (indices[0]+1) + '.png', count:doc.numPages};
       } finally { canvas.width=1; }
     }
     if (id === 'embedded') return await embedded(doc,indices);

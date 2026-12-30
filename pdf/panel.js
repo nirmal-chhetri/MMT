@@ -206,7 +206,6 @@
       overlay: 'Base document first, then a single-page overlay.',
       alternate: 'Place the fronts first and the backs second.',
       metadata: 'Blank fields clear the corresponding document properties. Other metadata may remain.',
-      crop: 'Margins are hidden, not erased. Never use cropping for redaction.',
       spread: 'Each half retains the hidden content of the other half.',
       booklet: 'Print landscape, double sided, flipping on the short edge.',
       split: 'Downloads a ZIP with one PDF per group.',

@@ -30,6 +30,21 @@ resolution and JPEG quality. It contains only images, so text selection, forms
 and links are lost. Leave **Pages to export** blank for all pages, or enter a
 sequence such as `2,1,2` to save only those pages in that order.
 
+## Crop PDF
+
+Drag a corner or an edge to trim the visible page. Drag inside the frame to move
+it, or focus the frame and press the arrow keys for 1 pt steps.
+Zoom in to refine an edge, then use **Fit** to move the frame again.
+You can also enter margins in points (72 pt = 1 inch). **Preview crop** shows
+the result without the handles. Choose **Edit crop** to return to the frame.
+
+The initial trim is 18 pt from every edge on all pages. Choose **This page**
+to pin the current page number or enter a range like `1, 3–5`. Browse to check
+each page. The same margins apply to the selected pages, even on different paper
+sizes. **Reset margins** restores the full visible page. **Crop pages** keeps the
+document in its original order and updates the selected page boxes. Text stays
+selectable. Hidden content is recoverable, so use redaction for sensitive content.
+
 ## What's included
 
 | Task | Available tools |
@@ -62,12 +77,12 @@ Pages are numbered from 1. A blank optional range means all pages. Ranges can ru
 
 ## Maintaining the workers
 
-Each route has metadata and a panel registration in `tools/pdf/`. The viewer and straightening tool use `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. Both panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
+Each route has metadata and a panel registration in `tools/pdf/`. The viewer, crop and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. Both panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
 
 | Worker | Purpose | Approximate size on disk / gzip |
 | --- | --- | --- |
 | `edit.worker.js` | pdf-lib writes and rearranges PDF objects. fflate packages split output. | 440 KiB / 183 KiB |
-| `render.worker.js` | PDF.js reads content and renders on OffscreenCanvas. pdf-lib packages raster pages. fflate packages images. | 2.01 MiB / 687 KiB |
+| `render.worker.js` | PDF.js reads content and renders on OffscreenCanvas. pdf-lib sets crop boxes and packages raster pages. fflate packages images. | 2.02 MiB / 693 KiB |
 
 The directory loads neither worker. A tool starts one worker before accepting files. HTTP uses a same-origin worker. On disk, the browser loads a local function and creates a Blob worker from that packaged code. User inputs only travel as data. HTTP headers restrict workers to the same origin. Document connections remain disabled in both modes.
 
