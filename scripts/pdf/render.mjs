@@ -132,8 +132,12 @@ function transform(canvas,id,o,regions,page) {
   ctx.fillStyle = 'white';
   ctx.fillRect(0,0,w,h);
   ctx.translate(w/2,h/2);
-  if (id === 'straighten') ctx.rotate(o.tilt * Math.PI / 1800);
-  else {
+  if (id === 'straighten') {
+    // Overrides use source page numbers, even in reversed or repeated ranges.
+    const tilt = Number(o.angles?.[page - 1] ?? o.tilt);
+    check(Number.isInteger(tilt) && Math.abs(tilt) <= 150, 'Choose an angle from −15° to 15°.');
+    ctx.rotate(tilt * Math.PI / 1800);
+  } else {
     check('filter' in ctx, 'Color filters are unavailable in this browser.');
     ctx.filter = id === 'invert' ? 'invert(100%)' :
       'brightness(' + o.brightness + '%) contrast(' + o.contrast + '%) saturate(' + o.saturation + '%)';
@@ -202,9 +206,24 @@ serve(async (id, files, o) => {
   const doc = await open(files[0]);
   try {
     const indices = pages(o.page || o.pages, doc.numPages);
+    if (id === 'preview' || id === 'view') {
+      check(indices.length === 1, 'Choose a single page.');
+      const page = await doc.getPage(indices[0] + 1);
+      const {width, height} = page.getViewport({scale:1});
+      // Only the viewer needs an export-resolution PNG. Scan controls reuse a
+      // bounded page image while the original stays available for final export.
+      const scale = id === 'view' ? +o.dpi / 72 :
+        Math.min(1800 / Math.max(width,height), Math.sqrt(1600000 / (width*height)));
+      const canvas = await draw(page, scale, false);
+      try {
+        const blob = await canvas.convertToBlob({type:'image/png'});
+        check(blob.size <= 60000000, 'Output too large. Reduce resolution.');
+        return {blob, name:'page-' + (indices[0]+1) + '.png', count:doc.numPages};
+      } finally { canvas.width=1; }
+    }
     if (id === 'embedded') return await embedded(doc,indices);
     if (id === 'tiles') return await render(id,doc,indices,o);
-    return await (['export','view','contact','compress','grayscale','redact','rasterize','straighten','adjust','invert','powerpoint','odp'].includes(id)
+    return await (['export','contact','compress','grayscale','redact','rasterize','straighten','adjust','invert','powerpoint','odp'].includes(id)
       ? render(id, doc, indices, o) : read(id, doc, files, indices, o));
   } finally { await doc.loadingTask.destroy(); }
 });

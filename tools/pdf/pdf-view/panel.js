@@ -1,1 +1,1 @@
-window.MMT.pdfPanel('pdf-view', 'Show page', 'render', 'page dpi');
+window.MMT.pdfPreview('pdf-view');

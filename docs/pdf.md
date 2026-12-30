@@ -9,6 +9,27 @@ Open [index.html](../index.html) from a complete checkout, choose **PDF** under 
 3. Open **Reorder PDF pages**. Enter `3,1,3,2` to move the last page to the front and include it twice.
 4. Open **PDF contact sheet** to check the four numbers in order.
 
+## Preview a PDF or straighten a scan
+
+**PDF viewer** shows the first page automatically. Use the arrows or enter a page
+number to browse, zoom to inspect details and drag or scroll to pan. Fit restores
+the whole page. The download saves the displayed page as a PNG at the chosen
+resolution. Zoom changes only the view.
+
+In **Straighten PDF scans**, choose **Draw a line** and drag along tilted text
+or tap its two ends. The page turns so the line becomes horizontal. Use the grid,
+the slider or the angle field to refine the result in 0.1° steps up to 15° in
+either direction. Positive angles turn clockwise. Toggle **Original** to compare.
+
+One angle applies to all pages by default. Enable **Adjust pages separately**
+to start each page at the current angle and fine-tune it independently. Turning
+this option off switches back to the shared angle. Check the corners of each page.
+Rotation keeps the page size and can clip edges. The preview shows alignment
+at a reduced resolution. The final PDF uses the original file and your chosen
+resolution and JPEG quality. It contains only images, so text selection, forms
+and links are lost. Leave **Pages to export** blank for all pages, or enter a
+sequence such as `2,1,2` to save only those pages in that order.
+
 ## What's included
 
 | Task | Available tools |
@@ -41,7 +62,7 @@ Pages are numbered from 1. A blank optional range means all pages. Ranges can ru
 
 ## Maintaining the workers
 
-Each route has metadata and a panel registration in `tools/pdf/`. Shared controls live in `pdf/panel.js` and `pdf/panel.css`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
+Each route has metadata and a panel registration in `tools/pdf/`. The viewer and straightening tool use `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. Both panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
 
 | Worker | Purpose | Approximate size on disk / gzip |
 | --- | --- | --- |
@@ -59,6 +80,7 @@ node scripts/build.mjs
 node scripts/validate-catalog.mjs --require-dist --strict-ranks
 node --test
 node scripts/verify-pdf.mjs
+node scripts/verify-pdf-preview.mjs
 node scripts/verify-browser.mjs
 ```
 

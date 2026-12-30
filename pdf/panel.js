@@ -2,9 +2,6 @@
   'use strict';
   const mmt = window.MMT ||= {};
   mmt.panels ||= {};
-  mmt.pdfWorkers ||= {};
-  const base = new URL('.', document.currentScript.src);
-  const loaders = {};
 
   const fields = {
     turn: ['Rotation', ['0°','90°','180°','270°']],
@@ -24,7 +21,7 @@
     items: ['Items · description, quantity, price', 'textarea', 'Notebook, 2, 12.50', true],
     message: ['Message', 'text', 'Happy birthday!', true],
     brightness: ['Brightness (%)', 100, 0, 200], contrast: ['Contrast (%)', 100, 0, 200],
-    saturation: ['Saturation (%)', 100, 0, 200], tilt: ['Clockwise angle (tenths of a degree)', 0, -150, 150],
+    saturation: ['Saturation (%)', 100, 0, 200],
     regions: ['One region per line · page, left %, top %, width %, height %', 'textarea', '1, 10, 15, 50, 8', true],
     pages: ['Pages', 'text', 'All pages'],
     required: ['Page sequence', 'text', 'Example: 3, 1-2, 5', true],
@@ -93,21 +90,6 @@
   }
   const size = bytes => bytes < 1024 ? bytes + ' B' : bytes < 1048576
     ? Math.ceil(bytes / 1024) + ' KB' : (bytes / 1048576).toFixed(2) + ' MB';
-
-  async function engineURL(engine, fileMode) {
-    const src = new URL(engine + '.worker.js', base);
-    if (!fileMode) return src.href;
-    loaders[engine] ||= new Promise((resolve, reject) => {
-      const script = node('script');
-      script.src = src.href;
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.append(script);
-    });
-    await loaders[engine];
-    const code = '(' + mmt.pdfWorkers[engine].toString() + ')()';
-    return URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
-  }
 
   function mount(root, ctx, action, mode, keys) {
     const id = ctx.id.slice(4);
@@ -297,11 +279,8 @@
       lock(true);
       status.textContent = 'Preparing local PDF tools…';
       try {
-        const src = await engineURL(engine, ctx.isFileMode);
-        try {
-          if (ctx.signal.aborted) return;
-          worker = new Worker(src);
-        } finally { if (ctx.isFileMode) URL.revokeObjectURL(src); }
+        worker = await mmt.startPdfWorker(engine, ctx);
+        if (!worker) return;
         worker.onmessage = receive;
         worker.onerror = () => stop('PDF worker unavailable. Try a current desktop browser.');
         timer = setTimeout(() => stop('Could not start the PDF worker.'), 20000);

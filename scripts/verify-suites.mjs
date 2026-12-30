@@ -20,7 +20,7 @@ const open=async (id,disk=false)=>{
   if(disk)await tab.goto('about:blank');
   await context.setOffline(disk);
   await tab.goto(disk?pathToFileURL(path.resolve('index.html')).href+'#/'+id:baseUrl+'/tools/'+id+'/');
-  await tab.waitForSelector('#workspace.utility > *');
+  await tab.waitForSelector('#workspace.utility > *, #workspace.photo .drop');
   await context.setOffline(true);
   requests.length=0;
 };
@@ -57,6 +57,14 @@ try{
     await tab.waitForFunction(()=>document.querySelector('#notice').textContent.includes('16 megapixels'));
     assert.ok(await tab.locator('canvas.large').isHidden());
     await verify('image');
+    for(const id of ['photo-collage','raster-converter','color-from-image']){
+      await open(id,disk);
+      await tab.locator('#workspace input[type=file]').setInputFiles(png);
+      const canvas=tab.locator('canvas.large');
+      await canvas.waitFor();
+      assert.equal(await canvas.getAttribute('width'),id==='photo-collage'?'600':'1');
+      await verify(id);
+    }
     await open('svg-editor',disk);
     await tab.waitForSelector('#workspace img');
     await tab.locator('#workspace textarea').fill('<svg><image href="https://example.invalid/a"></image></svg>');

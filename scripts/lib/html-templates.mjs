@@ -501,13 +501,17 @@ export function renderToolHtml({
     '<script defer src="../../icons.js"></script>'
   ];
   if (record.catDir === 'pdf') {
-    styles.push('<link rel="stylesheet" href="../../pdf/panel.css">');
-    scripts.push('<script defer src="../../pdf/panel.js"></script>');
+    const panel = record.flags.includes('v') ? 'preview' : 'panel';
+    styles.push(`<link rel="stylesheet" href="../../pdf/${panel}.css">`);
+    scripts.push('<script defer src="../../pdf/engine.js"></script>');
+    scripts.push(`<script defer src="../../pdf/${panel}.js"></script>`);
   }
   const flags = record.flags.split(':')[0];
-  if (flags.includes('i') || record.suite === 'pictures') {
+  const pictures = record.suite === 'pictures' || tool.id === 'photo-editor';
+  if (flags.includes('i') || pictures) {
     scripts.push('<script defer src="../../tools/image-size.js"></script>');
   }
+  if (pictures) scripts.push('<script defer src="../../tools/picture-io.js"></script>');
   if (flags.includes('i')) {
     scripts.push('<script defer src="../../images.js"></script>');
   }

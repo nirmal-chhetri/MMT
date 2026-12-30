@@ -1,43 +1,10 @@
 (() => {
   const {register,button,field,element,choice,download,requireValue:check}=window.MMT.utilities;
-  const accept='.png,.jpeg,.jpg,.webp,.bmp,.gif,.heic,.heif';
-  const limit=12*1024**2;
-  async function dimensions(file) {
-    const b=new Uint8Array(await file.slice(0,262144).arrayBuffer());
-    const v=new DataView(b.buffer),sig=(offset,n=4)=>String.fromCharCode(...b.subarray(offset,offset+n));
-    if(b.length<26)return null;
-    if(sig(0)==='GIF8')return {width:v.getUint16(6,true),height:v.getUint16(8,true)};
-    if(sig(0,2)==='BM' && v.getUint32(14,true)>=40)return {width:v.getInt32(18,true),height:Math.abs(v.getInt32(22,true))};
-    if(sig(4)==='ftyp' && /^(heic|heix|mif1|hevc|msf1)$/.test(sig(8))){
-      let size;
-      for(let i=8;i+16<=b.length;i++){
-        if(b[i]!==105 || sig(i)!=='ispe' || v.getUint32(i-4)!==20)continue;
-        const width=v.getUint32(i+8),height=v.getUint32(i+12);
-        if(!size || width*height>size.width*size.height)size={width,height};
-      }
-      return size;
-    }
-    const type=v.getUint16(0)===0xffd8?'jpeg':v.getUint32(0)===0x89504e47?'png':
-      sig(0)==='RIFF' && sig(8)==='WEBP'?'webp':'';
-    return parseImageDimensions('image/'+type,b);
-  }
+  const {accept,limit,dimensions,bmp}=window.MMT.pictureIO;
   const where=(canvas,e)=>{
     const b=canvas.getBoundingClientRect();
     return [Math.floor((e.clientX-b.left)*canvas.width/b.width),Math.floor((e.clientY-b.top)*canvas.height/b.height)];
   };
-  function bmp(canvas){
-    const w=canvas.width,h=canvas.height,row=(w*3+3)&~3;
-    const data=new Uint8Array(54+row*h),header=new DataView(data.buffer);
-    data.set([66,77]);
-    for(const [k,v] of [[2,data.length],[10,54],[14,40],[18,w],[22,h],[34,row*h]])header.setUint32(k,v,true);
-    header.setUint16(26,1,true);header.setUint16(28,24,true);
-    const pixels=canvas.getContext('2d').getImageData(0,0,w,h).data;
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-      const pos=54+(h-y-1)*row+x*3,i=(y*w+x)*4;
-      data[pos]=pixels[i+2];data[pos+1]=pixels[i+1];data[pos+2]=pixels[i];
-    }
-    return new Blob([data],{type:'image/bmp'});
-  }
   register('image-base64',(root,ctx)=>{
     const input=field(root,'Image up to 3 MiB',{type:'file',accept:'.png,.jpeg,.jpg,.webp,.bmp,.gif'});
     const text=field(root,'Base64 or image data URL',{rows:6,maxLength:4300000,spellcheck:false},'textarea');
@@ -84,20 +51,12 @@
     root.append(controls,canvas,button('Download PNG',()=>canvas.toBlob(blob=>download(blob,'drawing.png')),true),
       button('Clear',()=>{if(confirm('Clear this drawing?'))clear();}));
   });
-  register('photo-editor photo-collage color-from-image raster-converter',(root,ctx)=>{
-    const collage=ctx.id==='photo-collage',picker=ctx.id==='color-from-image',edit=ctx.id==='photo-editor';
+  register('photo-collage color-from-image raster-converter',(root,ctx)=>{
+    const collage=ctx.id==='photo-collage',picker=ctx.id==='color-from-image';
     const input=field(root,collage?'Choose up to 9 images · 12 MiB total':'Choose image · 12 MiB maximum',{type:'file',accept,multiple:collage});
     const controls=element('div','','fields');
     const format=choice(controls,'Output',['PNG','JPEG','WebP','BMP']);
     const columns=collage && choice(controls,'Columns',[2,3,1]);
-    let rotate,effect,light,contrast,crops;
-    if(edit){
-      rotate=choice(controls,'Rotate clockwise',['0','90','180','270']);
-      effect=choice(controls,'Effect',['None','Grayscale','Black and white','Invert','Sepia']);
-      light=field(controls,'Brightness (%)',{type:'range',min:0,max:200,value:100});
-      contrast=field(controls,'Contrast (%)',{type:'range',min:0,max:200,value:100});
-      crops=['Left','Top','Right','Bottom'].map(s=>field(controls,'Crop '+s+' (%)',{type:'number',min:0,max:99,value:0}));
-    }
     const canvas=element('canvas','','large'),pen=canvas.getContext('2d',{willReadFrequently:true});
     const sample=element('pre','','answer');
     let revision=0,images=[];
@@ -122,33 +81,15 @@
       if(collage){
         const cols=Math.min(images.length,+columns.value);
         canvas.width=600*cols;canvas.height=600*Math.ceil(images.length/cols);
-      }else{
-        if(edit && crops.some(c=>!c.value || !c.validity.valid))return ctx.setNotice('Use whole percentages from 0 to 99.');
-        const [l,t,r,d]=edit?crops.map(c=>+c.value):[0,0,0,0];
-        const w=Math.round(b.width*(100-l-r)/100),h=Math.round(b.height*(100-t-d)/100);
-        if(w<1 || h<1)return ctx.setNotice('Leave a visible area after cropping.');
-        const angle=edit?+rotate.value:0;
-        canvas.width=angle%180?h:w;canvas.height=angle%180?w:h;
-        if(['JPEG','BMP'].includes(format.value)){pen.fillStyle='white';pen.fillRect(0,0,canvas.width,canvas.height);}
-        pen.translate(canvas.width/2,canvas.height/2);pen.rotate(angle*Math.PI/180);
-        if(edit){
-          if(!('filter' in pen))return ctx.setNotice('Image filters require canvas filter support.');
-          const filter=['','grayscale(1)','grayscale(1)','invert(1)','sepia(1)'][effect.selectedIndex];
-          pen.filter='brightness('+light.value+'%) contrast('+contrast.value+'%) '+filter;
-        }
-        pen.drawImage(b,b.width*l/100,b.height*t/100,w,h,-w/2,-h/2,w,h);
-        if(edit && effect.selectedIndex===2){
-          const frame=pen.getImageData(0,0,canvas.width,canvas.height);
-          for(let i=0;i<frame.data.length;i+=4)frame.data[i]=frame.data[i+1]=frame.data[i+2]=frame.data[i]>127?255:0;
-          pen.putImageData(frame,0,0);
-        }
-      }
-      if(collage){
         pen.fillStyle='white';pen.fillRect(0,0,canvas.width,canvas.height);
         images.forEach((img,i)=>{
           const size=Math.min(img.width,img.height);
           pen.drawImage(img,(img.width-size)/2,(img.height-size)/2,size,size,i*600%canvas.width+5,Math.floor(i*600/canvas.width)*600+5,590,590);
         });
+      }else{
+        canvas.width=b.width;canvas.height=b.height;
+        if(['JPEG','BMP'].includes(format.value)){pen.fillStyle='white';pen.fillRect(0,0,canvas.width,canvas.height);}
+        pen.drawImage(b,0,0);
       }
       save.disabled=canvas.hidden=false;
       ctx.setNotice(picker?'Tap a pixel to sample it.':canvas.width+' × '+canvas.height+' px');
