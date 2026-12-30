@@ -1,0 +1,284 @@
+(() => {
+  'use strict';
+  const mmt = window.MMT ||= {};
+  mmt.panels ||= {};
+
+  function add(parent, tag, text = '', cls = '') {
+    const el = document.createElement(tag);
+    el.className = cls;
+    el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  const group = (parent, cls) => add(parent, 'div', '', cls);
+  function button(parent, text, action, label) {
+    const el = add(parent, 'button', text);
+    if (label) el.setAttribute('aria-label', label);
+    el.onclick = action;
+    return el;
+  }
+  function input(parent, label, props) {
+    const el = Object.assign(add(parent, 'input'), props);
+    el.setAttribute('aria-label', label);
+    return el;
+  }
+
+  mmt.mountOrder = (root,ctx) => {
+    const tool = group(root,'pdf-tool pdf-live order');
+    const drop = add(tool,'label','','drop');
+    drop.append(ctx.icon('image'));
+    const title = add(drop,'strong','Choose a PDF or drop it here');
+    add(drop,'small','Up to 25 MiB · 250 pages · Stays on this device');
+    const picker = input(drop,'Choose PDF',{type:'file',accept:'.pdf',disabled:true});
+    const panel = group(tool,'order-panel');
+    const bar = group(panel,'order-bar');
+    const count = add(bar,'strong');
+    const undo = button(bar,'Undo',()=>{items = history.pop(); refresh();});
+    button(bar,'Reset',()=>commit(original()));
+    add(panel,'small','Drag pages or use the arrows to move them. Swipe the button rows to scroll. Numbers show the original pages.');
+    const grid = group(panel,'order-grid');
+    const label = add(panel,'label','Page sequence');
+    const seq = input(label,'Page sequence',{name:'pages',maxLength:1500});
+    add(label,'small','Repeat a number to duplicate a page. Try 3,1,3,2 or 3–1.');
+    const actions = group(tool,'pdf-actions');
+    const clear = button(actions,'Clear',reset);
+    clear.className = 'link';
+    const save = button(actions,'Save PDF',()=>send('organize',{
+      pages:items.map(p=>p.n).join(','),turns:items.map(p=>p.turn)
+    }));
+    save.className = 'primary';
+    const status = add(tool,'p','','pdf-status');
+    status.setAttribute('role','status');
+    const output = group(tool,'pdf-output');
+    let worker,file,result,timer,drag,frame,busy,total,items,history,urls;
+    const original = ()=>Array.from({length:total},(_,i)=>({n:i+1,turn:0}));
+    function discard() {
+      if (result) URL.revokeObjectURL(result);
+      result = null;
+      output.replaceChildren();
+      status.textContent = '';
+    }
+    function reset() {
+      cancel();
+      discard();
+      for (const url of urls||[]) if (url) URL.revokeObjectURL(url);
+      urls = [];
+      history = [];
+      items = [];
+      grid.replaceChildren();
+      picker.value = seq.value = '';
+      file = null;
+      title.textContent = 'Choose a PDF or drop it here';
+      tool.classList.remove('has-file');
+      panel.hidden = actions.hidden = true;
+    }
+    function commit(next,focus,typing=false) {
+      history.push(items);
+      if (history.length>50) history.shift();
+      items = next;
+      refresh(typing);
+      if (focus!=null) {
+        const card = grid.children[Math.min(focus,items.length-1)];
+        card.querySelector('button:enabled').focus({preventScroll:true});
+        card.scrollIntoView({block:'nearest'});
+      }
+    }
+    function move(i,j) {
+      if (i===j) return;
+      const next = items.slice();
+      next.splice(j,0,...next.splice(i,1));
+      commit(next,j);
+    }
+    function refresh(typing=false) {
+      cancel();
+      discard();
+      seq.setCustomValidity('');
+      if (!typing) seq.value = items.map(p=>p.n).join(',');
+      undo.disabled = !history.length;
+      count.textContent = items.length+(items.length===1?' page':' pages');
+      grid.replaceChildren();
+      grid.inert = false;
+      save.disabled = !!busy;
+      items.forEach(({n,turn},i)=>{
+        const card = group(grid,'order-card');
+        const sheet = group(card,'order-sheet');
+        const img = add(sheet,'img');
+        img.alt = 'Original page '+n;
+        img.draggable = false;
+        if (urls[n-1]) img.src = urls[n-1];
+        img.style.transform = 'rotate('+turn+'deg)';
+        add(sheet,'span',String(n));
+        sheet.onpointerdown = e=>startDrag(e,i,card);
+        const row = group(card,'order-row');
+        const action = (text,name,fn)=>{
+          const el = button(row,text,fn,name+' at position '+(i+1));
+          el.title = name;
+          return el;
+        };
+        action('‹','Move earlier',()=>move(i,i-1)).disabled = i===0;
+        action('›','Move later',()=>move(i,i+1)).disabled = i===items.length-1;
+        action('↻','Rotate clockwise',()=>{
+          const next = items.slice();
+          next[i] = {n,turn:(turn+90)%360};
+          commit(next);
+          grid.children[i].querySelectorAll('button')[2].focus();
+        });
+        action('×','Delete',()=>commit(items.filter((_,j)=>j!==i),i)).disabled = items.length===1;
+      });
+    }
+    seq.oninput = ()=>{
+      discard();
+      const next = [];
+      const pool = items.slice();
+      for (const part of seq.value.split(',')) {
+        const m = /^\s*(\d+)(?:\s*[-–]\s*(\d+))?\s*$/.exec(part);
+        const a = +m?.[1], b = +(m?.[2]||a);
+        if (!a || !b || Math.max(a,b)>total || next.length+Math.abs(a-b)>=250) {
+          status.textContent = 'Use pages 1–'+total+' and up to 250 output pages.';
+          seq.setCustomValidity(status.textContent);
+          grid.inert = save.disabled = true;
+          return;
+        }
+        for (let n=a;;n+=a<b?1:-1) {
+          const i = pool.findIndex(p=>p.n===n);
+          next.push(i<0?{n,turn:0}:pool.splice(i,1)[0]);
+          if (n===b) break;
+        }
+      }
+      commit(next,null,true);
+    };
+    function cancel() {
+      if (!drag) return;
+      cancelAnimationFrame(frame);
+      drag.card.classList.remove('moving');
+      drag.card.style.transform = '';
+      grid.children[drag.j]?.classList.remove('target');
+      drag = null;
+    }
+    function track() {
+      const {card,x,y,dx,dy} = drag;
+      const bounds = grid.getBoundingClientRect();
+      if (y<bounds.top+32) grid.scrollTop -= 9;
+      if (y>bounds.bottom-32) grid.scrollTop += 9;
+      card.style.transform = '';
+      const b = card.getBoundingClientRect();
+      card.style.transform = 'translate('+(x-b.left-dx)+'px,'+(y-b.top-dy)+'px)';
+      const hit = document.elementFromPoint(x,y)?.closest('.order-card');
+      if (hit || (x>=b.left && x<=b.right && y>=b.top && y<=b.bottom)) {
+        grid.children[drag.j].classList.remove('target');
+        drag.j = hit ? Array.from(grid.children).indexOf(hit) : drag.i;
+        if (drag.i!==drag.j) grid.children[drag.j].classList.add('target');
+      }
+      frame = requestAnimationFrame(track);
+    }
+    function startDrag(e,i,card) {
+      if (!e.isPrimary || e.button || drag) return;
+      const b = card.getBoundingClientRect();
+      const x=e.clientX,y=e.clientY;
+      drag = {i,j:i,card,x,y,dx:x-b.left,dy:y-b.top};
+      grid.setPointerCapture(e.pointerId);
+      card.classList.add('moving');
+      track();
+    }
+    grid.onpointermove = e=>{
+      if (drag && e.isPrimary) { drag.x=e.clientX; drag.y=e.clientY; }
+    };
+    grid.onpointerup = e=>{
+      if (!drag || !e.isPrimary) return;
+      const bounds = grid.getBoundingClientRect();
+      if (e.clientX<bounds.left || e.clientX>bounds.right || e.clientY<bounds.top || e.clientY>bounds.bottom) {
+        cancel();
+        return;
+      }
+      cancelAnimationFrame(frame);
+      grid.onpointermove(e);
+      track();
+      const {i,j} = drag;
+      cancel();
+      move(i,j);
+    };
+    grid.onlostpointercapture = grid.onpointercancel = cancel;
+    const escape = e=>{ if (e.key==='Escape') cancel(); };
+    document.addEventListener('keydown',escape);
+    function send(id,options) {
+      discard();
+      busy = id;
+      panel.inert = picker.disabled = save.disabled = true;
+      status.textContent = 'Processing on this device…';
+      worker.postMessage({id,files:[file],options});
+      timer = setTimeout(()=>fail('Time limit reached. Try a smaller PDF.'),60000);
+    }
+    function fail(message) {
+      clearTimeout(timer);
+      busy = null;
+      worker?.terminate();
+      reset();
+      picker.disabled = true;
+      status.textContent = message;
+      retry.hidden = false;
+    }
+    function receive({data}) {
+      if (data.ready) {
+        clearTimeout(timer);
+        picker.disabled = false;
+        status.textContent = 'Ready offline';
+        return;
+      }
+      if (data.count) {
+        total = data.count;
+        items = original();
+        panel.hidden = false;
+        refresh();
+        return;
+      }
+      if (data.thumb) {
+        const url = URL.createObjectURL(data.thumb);
+        urls[data.index] = url;
+        grid.children[data.index].querySelector('img').src = url;
+        status.textContent = 'Loading page '+(data.index+1)+' of '+total+'…';
+        return;
+      }
+      clearTimeout(timer);
+      busy = null;
+      panel.inert = picker.disabled = save.disabled = false;
+      status.textContent = '';
+      if (data.error) {
+        if (!urls.length || urls.length!==total) reset();
+        status.textContent = data.error;
+      } else if (data.blob) {
+        result = URL.createObjectURL(data.blob);
+        const link = add(output,'a','Download organized PDF','primary');
+        link.href = result;
+        link.download = data.name;
+        status.textContent = 'Ready · '+Math.ceil(data.blob.size/1024)+' KiB';
+      }
+    }
+    async function start() {
+      retry.hidden = true;
+      try {
+        worker = await mmt.startPdfWorker('render',ctx);
+        if (!worker) return;
+        timer = setTimeout(()=>fail('Unable to start the PDF worker.'),20000);
+        worker.onmessage = receive;
+        worker.onerror = ()=>fail('Unable to process this PDF.');
+      } catch { fail('Unable to start the PDF worker.'); }
+    }
+    const retry = button(tool,'Restart',start);
+    function choose(f) {
+      if (!f || picker.disabled) return;
+      reset();
+      file = f;
+      title.textContent = 'Replace PDF';
+      tool.classList.add('has-file');
+      actions.hidden = false;
+      send('thumbnails',{});
+    }
+    picker.onchange = ()=>choose(picker.files[0]);
+    drop.ondragover = e=>e.preventDefault();
+    drop.ondrop = e=>{ e.preventDefault(); choose(e.dataTransfer.files[0]); };
+    clear.onclick = ()=>busy ? fail('Canceled.') : reset();
+    reset();
+    start();
+    return ()=>{clearTimeout(timer); worker?.terminate(); reset(); document.removeEventListener('keydown',escape);};
+  };
+})();

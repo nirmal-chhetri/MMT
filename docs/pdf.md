@@ -9,6 +9,18 @@ Open [index.html](../index.html) from a complete checkout, choose **PDF** under 
 3. Open **Reorder PDF pages**. Enter `3,1,3,2` to move the last page to the front and include it twice.
 4. Open **PDF contact sheet** to check the four numbers in order.
 
+## Reorder PDF pages
+
+Drag a thumbnail onto the position it should occupy or use its left and right
+arrows. On touch screens swipe the button rows to scroll. The number on each
+sheet is its original page number. Use ↻ to rotate a page 90° clockwise or ×
+to delete it. At least one page must remain. Undo reverses the last change,
+and Reset restores the original order and rotation.
+
+The sequence field also accepts ranges and repeated numbers. Each copy can
+rotate independently. Choose **Save PDF** and download the organized copy.
+The thumbnails are previews. The saved file uses the source PDF pages.
+
 ## Preview a PDF or straighten a scan
 
 **PDF viewer** shows the first page automatically. Use the arrows or enter a page
@@ -77,12 +89,12 @@ Pages are numbered from 1. A blank optional range means all pages. Ranges can ru
 
 ## Maintaining the workers
 
-Each route has metadata and a panel registration in `tools/pdf/`. The viewer, crop and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. Both panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
+Each route has metadata and a panel registration in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, crop and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
 
 | Worker | Purpose | Approximate size on disk / gzip |
 | --- | --- | --- |
 | `edit.worker.js` | pdf-lib writes and rearranges PDF objects. fflate packages split output. | 440 KiB / 183 KiB |
-| `render.worker.js` | PDF.js reads content and renders on OffscreenCanvas. pdf-lib sets crop boxes and packages raster pages. fflate packages images. | 2.02 MiB / 693 KiB |
+| `render.worker.js` | PDF.js reads content and renders on OffscreenCanvas. pdf-lib organizes pages, sets crop boxes and packages raster pages. fflate packages images. | 2.03 MiB / 693 KiB |
 
 The directory loads neither worker. A tool starts one worker before accepting files. HTTP uses a same-origin worker. On disk, the browser loads a local function and creates a Blob worker from that packaged code. User inputs only travel as data. HTTP headers restrict workers to the same origin. Document connections remain disabled in both modes.
 

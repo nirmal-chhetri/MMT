@@ -153,7 +153,7 @@ const dropCss=()=>{for(const e of D.querySelectorAll('link[data-mmt-tool-css]'))
 async function loadAssets(id,sig){
 const a=AM[id];if(!a)return null;
 const[cd,tp,flags='',wr=null]=a,dir=B+'/tools/'+cd+'/'+id,[fl,suite]=flags.split(':');
-const has=c=>fl.includes(c),pdf=cd==='pdf'&&B+'/pdf/'+(has('v')?'preview':'panel');
+const has=c=>fl.includes(c),pdf=cd==='pdf'&&B+'/pdf/'+(has('o')?'order':has('v')?'preview':'panel');
 if(pdf||/[su]/.test(fl)){const l=mk('link');l.rel='stylesheet';l.href=(pdf||(has('u')?B+'/tools/utilities':dir+'/panel'))+'.css';l.dataset.mmtToolCss=id;D.head.append(l);}
 const d=[];
 if(has('u')&&!MM.utilities)d.push(loadJs(B+'/tools/utilities.js'));

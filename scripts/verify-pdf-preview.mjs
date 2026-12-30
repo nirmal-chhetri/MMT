@@ -114,6 +114,86 @@ async function exercise(disk,touch) {
       await tab.mouse.up();
     }
   }
+  async function organize() {
+    await open('organize');
+    await setFile(file);
+    const sequence = q('[name=pages]');
+    const sheets = q('.order-sheet');
+    await q('.pdf-actions .primary:enabled').waitFor();
+    if (touch) for(const [w,h] of [[320,720],[768,1024],[844,390],[360,800]]) {
+      await tab.setViewportSize({width:w,height:h});
+      await fits();
+    }
+    await fits();
+    assert.equal(await sequence.inputValue(),'1,2,3');
+    await q('.order-grid').scrollIntoViewIfNeeded();
+    const center = async i=>{
+      const b = await sheets.nth(i).boundingBox();
+      return {x:b.x+b.width/2,y:b.y+b.height/2};
+    };
+    const a = await center(2), b = await center(0);
+    if (touch) {
+      const session = await context.newCDPSession(tab);
+      const send = (type,touchPoints)=>session.send('Input.dispatchTouchEvent',{type,touchPoints});
+      await send('touchStart',[a]);
+      await send('touchMove',[b]);
+      await tab.waitForTimeout(120);
+      await send('touchEnd',[]);
+      await session.detach();
+    } else {
+      await tab.mouse.move(a.x,a.y);
+      await tab.mouse.down();
+      await tab.mouse.move(b.x,b.y,{steps:8});
+      await tab.mouse.up();
+    }
+    assert.equal(await sequence.inputValue(),'3,1,2');
+    await press('Rotate clockwise at position 1');
+    await press('Delete at position 2');
+    assert.equal(await sequence.inputValue(),'3,2');
+    await press('Undo');
+    await press('Move later at position 2');
+    assert.equal(await sequence.inputValue(),'3,2,1');
+    await sequence.fill('3,2,3,1');
+    await press('Delete at position 4');
+    if (process.env.PDF_SHOTS&&!disk) {
+      await q('.order-panel').screenshot({path:path.join(process.env.PDF_SHOTS,'order-'+width+'.png'),scale:'css'});
+    }
+    await press('Save PDF');
+    await link.waitFor();
+    const [download] = await Promise.all([tab.waitForEvent('download'),link.click()]);
+    const bytes = fs.readFileSync(await download.path());
+    const doc = await PDFDocument.load(bytes);
+    assert.deepEqual(doc.getPages().map(p=>p.getRotation().angle),[90,0,0]);
+    const {getDocument} = await import('./pdf/node_modules/pdfjs-dist/legacy/build/pdf.mjs');
+    const pdf = await getDocument({data:new Uint8Array(bytes),useWasm:false,useSystemFonts:true,verbosity:0}).promise;
+    try {
+      for (const [i,n] of [3,2,3].entries()) {
+        const data = await (await pdf.getPage(i+1)).getTextContent();
+        assert.ok(data.items.some(item=>item.str.includes('Sample '+n)));
+      }
+    } finally { await pdf.loadingTask.destroy(); }
+    await sequence.fill('4');
+    assert.equal(await link.count(),0);
+    assert.ok(await q('.pdf-actions .primary').isDisabled());
+    await press('Reset');
+    await sequence.fill('2');
+    assert.ok(await label('Delete at position 1').isDisabled());
+    await sequence.fill('3-1,1-3,3-1,1-3,3-1,1-3');
+    assert.equal(await sheets.count(),18);
+    await press('Move earlier at position 18');
+    assert.ok((await sequence.inputValue()).endsWith('1,3,2'));
+    await fits();
+    await press('Clear');
+    assert.equal(await sheets.count(),0);
+    await setFile({...file,buffer:Buffer.from('broken')});
+    await q('.pdf-status').filter({hasText:/invalid|PDF/i}).waitFor();
+    assert.equal(await sheets.count(),0);
+    await setFile(file);
+    await q('.pdf-actions .primary:enabled').waitFor();
+    assert.equal(await sequence.inputValue(),'1,2,3');
+    await press('Clear');
+    check();
+  }
   async function crop() {
     await open('crop');
     await setFile(file);await ready(1);await fits();
@@ -230,6 +310,11 @@ async function exercise(disk,touch) {
     });
   }
   try {
+    await organize();
+    if (process.env.PDF_ONLY_ORDER) {
+      console.log('Organizer',disk?'disk':'HTTP',touch?'touch':'mouse','passed');
+      return;
+    }
     await crop();
     await open('straighten');
     await setFile(file);await ready(1);await fits();

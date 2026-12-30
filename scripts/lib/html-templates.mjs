@@ -501,7 +501,7 @@ export function renderToolHtml({
     '<script defer src="../../icons.js"></script>'
   ];
   if (record.catDir === 'pdf') {
-    const panel = record.flags.includes('v') ? 'preview' : 'panel';
+    const panel = record.flags.includes('o') ? 'order' : record.flags.includes('v') ? 'preview' : 'panel';
     styles.push(`<link rel="stylesheet" href="../../pdf/${panel}.css">`);
     scripts.push('<script defer src="../../pdf/engine.js"></script>');
     scripts.push(`<script defer src="../../pdf/${panel}.js"></script>`);

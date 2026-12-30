@@ -3,7 +3,7 @@
   "name": "Reorder PDF pages",
   "category": "PDF",
   "icon": "swap",
-  "description": "Reorder, omit, or duplicate PDF pages by entering a custom page sequence locally.",
+  "description": "Drag thumbnails to reorder PDF pages, rotate or delete pages, and repeat pages with a custom sequence.",
   "tags": "pdf organize reorder pdf pages sort rearrange",
   "rank": 1005,
   "tier": 3,

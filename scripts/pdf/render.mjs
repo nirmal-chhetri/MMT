@@ -1,6 +1,6 @@
 import { getDocument } from 'pdfjs-dist/build/pdf.mjs';
 import { WorkerMessageHandler } from 'pdfjs-dist/build/pdf.worker.mjs';
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, PDFPage, degrees } from 'pdf-lib';
 import { summarize } from './summary.mjs';
 import { exportText, slides } from './output.mjs';
 import { embedded, exportBitmap } from './bitmap.mjs';
@@ -223,9 +223,38 @@ async function crop(file, doc, indices, o) {
 }
 
 serve(async (id, files, o) => {
+  if (id === 'organize') {
+    const src = await PDFDocument.load(await files[0].arrayBuffer(), {updateMetadata:false});
+    const order = pages(o.pages,src.getPageCount());
+    const out = await PDFDocument.create();
+    const unique = [...new Set(order)];
+    const copies = await out.copyPages(src,unique);
+    for (const [i,index] of order.entries()) {
+      // Each occurrence needs independent rotation, even for repeated pages.
+      const node = copies[unique.indexOf(index)].node.clone();
+      const page = PDFPage.of(node,out.context.register(node),out);
+      const turn = o.turns[i];
+      check([0,90,180,270].includes(turn), 'Check the page rotation.');
+      page.setRotation(degrees((page.getRotation().angle+turn)%360));
+      out.addPage(page);
+    }
+    return result('organized.pdf',await out.save());
+  }
   const doc = await open(files[0]);
   try {
     const indices = pages(o.page || o.pages, doc.numPages);
+    if (id === 'thumbnails') {
+      self.postMessage({count:doc.numPages});
+      for (const i of indices) {
+        const page = await doc.getPage(i+1);
+        const {width,height} = page.getViewport({scale:1});
+        const canvas = await draw(page,256/Math.max(width,height),false);
+        const thumb = await canvas.convertToBlob({type:'image/jpeg',quality:.84});
+        canvas.width = 1;
+        self.postMessage({thumb,index:i});
+      }
+      return {complete:true};
+    }
     if (id === 'crop') return await crop(files[0], doc, indices, o);
     if (id === 'preview' || id === 'view') {
       check(indices.length === 1, 'Choose a single page.');

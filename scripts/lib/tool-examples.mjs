@@ -211,7 +211,7 @@ const examples = {
   timestamp: 'For the same instant, try 1704067200 in seconds or 1704067200000 in milliseconds. Both represent January 1, 2024 at midnight UTC.',
   'pdf-merge': 'Choose at least two PDFs. Use the arrows to move a cover sheet above the main document, then download the combined copy.',
   'pdf-split': 'For a ten-page document, set pages per file to 3. The ZIP will contain four PDFs with 3, 3, 3 and 1 pages.',
-  'pdf-organize': 'Enter 3,1,3,2 to put the third page first, repeat it after page one and finish with page two.',
+  'pdf-organize': 'Drag page 3 before page 1, then rotate it clockwise. To repeat a page, enter a sequence like 3,1,3,2.',
   'pdf-extract': 'Enter 1,4-6 to keep the cover and pages four through six in a new four-page document.',
   'pdf-compress': 'Start with a scan and compare file sizes. This creates image-only pages, so keep your original if you need selectable text or links.',
   'pdf-export': 'Select a single page for one image. Choose a range such as 2-5 to download four images together in a ZIP.',
