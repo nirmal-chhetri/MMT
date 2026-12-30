@@ -1,7 +1,8 @@
 import { getDocument } from 'pdfjs-dist/build/pdf.mjs';
 import { WorkerMessageHandler } from 'pdfjs-dist/build/pdf.worker.mjs';
-import { PDFDocument, PDFPage, PDFHexString, PDFString, degrees } from 'pdf-lib';
+import { PDFDocument, PDFPage, PDFHexString, PDFString, PDFName, degrees } from 'pdf-lib';
 import { summarize } from './summary.mjs';
+import { formData, widgets } from './forms.mjs';
 import { exportText, slides } from './output.mjs';
 import { embedded, exportBitmap } from './bitmap.mjs';
 import { archive, pages, report, result, check, serve } from './common.mjs';
@@ -291,7 +292,18 @@ async function annotate(file, doc, notes) {
   return result('annotated.pdf',await out.save());
 }
 
+async function formDocument(file) {
+  const pdf = await PDFDocument.load(await file.arrayBuffer(),{updateMetadata:false});
+  check(!pdf.catalog.getAcroForm()?.dict.has(PDFName.of('XFA')), 'XFA forms are unsupported. Choose a standard PDF form.');
+  return pdf;
+}
+
 serve(async (id, files, o) => {
+  if (id === 'fill') {
+    const pdf = await formDocument(files[0]);
+    formData(pdf,o);
+    return result('filled.pdf',await pdf.save());
+  }
   if (id === 'organize') {
     const src = await PDFDocument.load(await files[0].arrayBuffer(), {updateMetadata:false});
     const order = pages(o.pages,src.getPageCount());
@@ -330,7 +342,9 @@ serve(async (id, files, o) => {
     if (id === 'preview' || id === 'view') {
       check(indices.length === 1, 'Choose a single page.');
       const page = await doc.getPage(indices[0] + 1);
-      const {width, height} = page.getViewport({scale:1});
+      const view = page.getViewport({scale:1});
+      const {width, height} = view;
+      const fields = o.form ? widgets(await formDocument(files[0]),indices[0],view) : undefined;
       // Only the viewer needs an export-resolution PNG. Scan controls reuse a
       // bounded page image while the original stays available for final export.
       const scale = id === 'view' ? +o.dpi / 72 :
@@ -339,7 +353,7 @@ serve(async (id, files, o) => {
       try {
         const blob = await canvas.convertToBlob({type:'image/png'});
         check(blob.size <= 60000000, 'Output too large. Reduce resolution.');
-        return {blob, width, height, name:'page-' + (indices[0]+1) + '.png', count:doc.numPages};
+        return {blob, width, height, fields, name:'page-' + (indices[0]+1) + '.png', count:doc.numPages};
       } finally { canvas.width=1; }
     }
     if (id === 'embedded') return await embedded(doc,indices);

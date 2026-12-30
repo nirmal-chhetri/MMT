@@ -47,7 +47,6 @@
     title: ['Title', 'text'], author: ['Author', 'text'],
     keywords: ['Keywords', 'text'], subject: ['Subject', 'text'],
     body: ['Text', 'textarea', 'Type or paste text in a Western European language', true],
-    json: ['Field values', 'textarea', '{"Name":"Sam","Confirmed":true}', true],
     query: ['Find', 'text', 'Word or phrase', true],
     format: ['Format', ['PNG','JPEG','WebP']],
     quality: ['JPEG quality (%)', 70, 10, 100],
@@ -209,7 +208,6 @@
       text: 'For selectable text. Scanned pages need OCR.',
       compare: 'Checks selectable text by page. Images and layout are ignored.',
       contact: 'Choose up to 36 pages.',
-      fill: 'Use Export PDF form data to find field names.',
       flatten: 'Makes standard form fields permanent in the downloaded copy.'
     }[id];
     if (hint) inputs.append(node('p', hint, 'pdf-hint'));

@@ -221,7 +221,7 @@ export function discoverTools(rootDir) {
       if (hasCore) flags += 'c';
       if (hasPanel) flags += 'p';
       if (hasPanelCss) flags += 's';
-      if (['pdf-view','pdf-straighten','pdf-crop','pdf-redact','pdf-sign','pdf-annotate'].includes(meta.id)) flags += 'v';
+      if (['pdf-view','pdf-straighten','pdf-crop','pdf-redact','pdf-sign','pdf-annotate','pdf-fill'].includes(meta.id)) flags += 'v';
       if (meta.id === 'pdf-organize') flags += 'o';
       if (meta.template === 'text' || meta.template === 'numbers' || meta.template === 'color') flags += 'w';
       if (meta.template === 'image') flags += 'i';

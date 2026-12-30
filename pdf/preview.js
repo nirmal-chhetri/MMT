@@ -174,7 +174,7 @@
       number.value = n;
       edit?.cancel();
       hint.textContent = 'Rendering page '+n+'…';
-      pending = {id:edit?'preview':'view', revision:++revision, options:{page:String(page),dpi:dpi?.value}};
+      pending = {id:edit?'preview':'view', revision:++revision, options:{page:String(page),dpi:dpi?.value,form:edit?.id==='fill'}};
       pump();
     }
     function exportPdf() {

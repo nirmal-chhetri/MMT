@@ -1,5 +1,5 @@
-import { PDFDocument, PDFPage, degrees, rgb, StandardFonts, PDFTextField, PDFCheckBox,
-  PDFDropdown, PDFOptionList, PDFRadioGroup, PDFName } from 'pdf-lib';
+import { PDFDocument, PDFPage, degrees, rgb, StandardFonts, PDFName } from 'pdf-lib';
+import { formData } from './forms.mjs';
 import { archive, pages, report, result, check, serve } from './common.mjs';
 import { compose, customize } from './layouts.mjs';
 import { extractSource } from './import.mjs';
@@ -164,46 +164,6 @@ async function impose(id, doc, o) {
     fit(sheet, item, pos % cols * w, (rows - 1 - Math.floor(pos / cols)) * h, w, h);
   }
   return out;
-}
-
-function formData(doc, o) {
-  const fields = doc.getForm().getFields();
-  check(fields.length, 'No standard form fields found.');
-  const values = Object.create(null);
-  let input;
-  if (o.json) {
-    try { input = JSON.parse(o.json); } catch { throw new Error('Enter valid JSON, for example {"Name":"Sam"}.'); }
-    check(input && typeof input === 'object' && !Array.isArray(input) && Object.keys(input).length, 'Enter a JSON object with field values.');
-  }
-  for (const field of fields) {
-    const name = field.getName();
-    const set = input && Object.hasOwn(input, name);
-    const value = input?.[name];
-    if (set) check(!field.isReadOnly(), 'Cannot change a read-only field.');
-    if (field instanceof PDFCheckBox) {
-      if (set) {
-        check(typeof value === 'boolean', 'Checkboxes need true or false.');
-        if (value) field.check(); else field.uncheck();
-      }
-      values[name] = field.isChecked();
-    } else if (field instanceof PDFTextField) {
-      if (set) {
-        check(typeof value === 'string', 'Text fields need string values.');
-        field.setText(value);
-      }
-      values[name] = field.getText() || '';
-    } else if (field instanceof PDFDropdown || field instanceof PDFOptionList || field instanceof PDFRadioGroup) {
-      if (set) {
-        check(typeof value === 'string' || (Array.isArray(value) && value.every(item => typeof item === 'string')),
-          'Use a string or a list of choices.');
-        if (!value.length) field.clear();
-        else field.select(value);
-      }
-      values[name] = field.getSelected() ?? '';
-    }
-  }
-  if (input) check(Object.keys(input).every(k => Object.hasOwn(values, k)), 'Unknown field. Export form data to check names.');
-  return JSON.stringify(values, null, 2);
 }
 
 async function edit(id, files, o) {

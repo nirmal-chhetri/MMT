@@ -25,7 +25,7 @@ const examples = {
   'pdf-metadata': 'Enter a document title and author, then check the downloaded file in PDF information. Blank property fields clear their existing values.',
   'pdf-flatten': 'Fill a test field, flatten the form and reopen the saved file. Check that the value is visible and the field is no longer editable.',
   'pdf-fields': 'Export the form data and inspect the JSON keys. Use the exact spelling and capitalization of each field name when preparing values.',
-  'pdf-fill': 'For a text field named Name, enter {"Name":"Sam"}. Check the saved copy before flattening the fields.',
+  'pdf-fill': 'Click a highlighted field or use the field list to fill it. For bulk edits, enter a JSON object such as {"Name":"Sam"}. Review the saved copy.',
   'pdf-create': 'Choose Graph, A4 and three pages to make three sheets of printable graph paper. Use Dotted for a journal layout.',
   'pdf-write': 'Paste a short letter with blank lines between paragraphs. Choose a paper size and check wrapping in the downloaded document.',
   'pdf-find': 'Search for a distinctive phrase such as invoice number. If visible words do not match, check whether you can select the text in a PDF reader.',

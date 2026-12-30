@@ -96,6 +96,7 @@ async function run(id, fileMode) {
       assert.equal(await tab.locator('.pdf-output a').count(), 0);
     }
   }
+  if (id === 'fill') await tab.locator('.pdf-live summary').click();
   if (values[id]) await tab.locator('[name=' + values[id][0] + ']').fill(values[id][1]);
   const options = {
     redact:{regions:'1,0,0,100,100'}, sign:{signer:'Alex'}, headers:{header:'Heading'},

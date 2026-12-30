@@ -8,7 +8,7 @@ import {startDistServer} from './lib/static-server.mjs';
 
 const dep = createRequire(new URL('./pdf/package.json',import.meta.url));
 const {chromium} = dep('playwright-core');
-const {PDFDocument,PDFName,PDFNumber,rgb,degrees} = dep('pdf-lib');
+const {PDFDocument,PDFName,PDFNumber,PDFString,rgb,degrees} = dep('pdf-lib');
 
 async function sample() {
   const doc = await PDFDocument.create();
@@ -116,6 +116,120 @@ async function exercise(disk,touch) {
       if (cancel) await tab.keyboard.press('Escape');
       await tab.mouse.up();
     }
+  }
+  async function fill() {
+    await open('fill');
+    const source = await PDFDocument.create();
+    const form = source.getForm();
+    const p = source.addPage([600,800]), second = source.addPage([600,800]);
+    second.setCropBox(30,50,500,700);
+    second.setRotation(degrees(90));
+    source.addPage([600,800]);
+    const blue = rgb(.12,.23,.5);
+    p.drawText('Workshop registration',{x:50,y:715,size:32,color:blue});
+    p.drawLine({start:{x:50,y:685},end:{x:540,y:685},color:blue,thickness:2});
+    const caption = (s,y,x=50)=>p.drawText(s,{x,y,size:18});
+    const box = y=>({x:50,y,width:480,height:42});
+    caption('Full name',635);
+    const name = form.createTextField('Full name');
+    name.enableRequired();name.setMaxLength(40);
+    name.addToPage(p,box(580));
+    name.addToPage(second,{x:90,y:525,width:280,height:36});
+    caption('Session',530);
+    const session = form.createDropdown('Session');
+    session.acroField.setOptions([['AM','Morning'],['PM','Afternoon']].map(([key,label])=>
+      ({value:PDFString.of(key),display:PDFString.of(label)})));
+    session.select('Morning');session.addToPage(p,box(475));
+    session.acroField.dict.set(PDFName.of('V'),PDFString.of('AM'));
+    caption('Attendance',420);
+    const attendance = form.createRadioGroup('Attendance');
+    attendance.addOptionToPage('Online',p,{x:50,y:365,width:30,height:30});
+    attendance.addOptionToPage('In person',p,{x:260,y:365,width:30,height:30});
+    caption('Online',372,95);caption('In person',372,305);
+    form.createCheckBox('Send reminders').addToPage(p,{x:50,y:285,width:30,height:30});
+    caption('Send reminders',292,95);
+    caption('Notes',230);
+    const notes = form.createTextField('Notes');
+    notes.enableMultiline();notes.addToPage(p,{...box(110),height:105});
+    const locked = form.createTextField('Reference');
+    locked.setText('Demo');locked.enableReadOnly();locked.addToPage(second,{x:90,y:440,width:280,height:36});
+    const choices = form.createOptionList('Materials');
+    choices.addOptions(['Book','Slides','Video']);choices.enableMultiselect();
+    choices.addToPage(second,{x:90,y:170,width:280,height:150});
+    const sample = {...file,buffer:Buffer.from(await source.save())};
+    await setFile(sample);await ready(1);
+    const onPage = name=>q('.form-fields').getByLabel(name,{exact:true});
+    const side = name=>label('Field list · '+name);
+    const click = async el=>touch?el.tap():el.click();
+    const save = ()=>press('Fill fields');
+    if (touch) for(const [w,h] of [[320,720],[768,1024],[844,390],[360,800]]) {
+      await tab.setViewportSize({width:w,height:h});await fits();
+    }
+    await click(onPage('Full name'));
+    await tab.keyboard.type('Alex Morgan');
+    assert.equal(await side('Full name').inputValue(),'Alex Morgan');
+    await press('Next field');
+    assert.ok(await side('Session').evaluate(el=>el===document.activeElement));
+    await press('Previous field');
+    assert.ok(await side('Full name').evaluate(el=>el===document.activeElement));
+    assert.equal(await onPage('Session').inputValue(),'AM');
+    await side('Session').selectOption({label:'Afternoon'});
+    assert.equal(await onPage('Session').inputValue(),'PM');
+    await click(onPage('Attendance · Online'));
+    await click(side('Attendance · In person'));
+    assert.ok(!await onPage('Attendance · Online').isChecked());
+    assert.ok(await onPage('Attendance · In person').isChecked());
+    await click(onPage('Send reminders'));
+    assert.ok(await side('Send reminders').isChecked());
+    await side('Notes').fill('Bring a notebook.\nArrive early.');
+    await side('Notes').blur();
+    await fits();
+    if (process.env.PDF_SHOTS&&!disk) {
+      await q('.scan-editor').screenshot({path:path.join(process.env.PDF_SHOTS,'fill-'+width+'.png'),scale:'css'});
+    }
+    await press('Zoom in');
+    await click(onPage('Full name'));await onPage('Full name').fill('Alex Taylor');
+    await press('Fit');
+    await press('Next page');await ready(2);
+    assert.equal(await onPage('Full name').inputValue(),'Alex Taylor');
+    assert.ok(await onPage('Reference').isDisabled());
+    assert.ok(await side('Reference').isDisabled());
+    const r = await onPage('Full name').boundingBox(), b = await photo.boundingBox();
+    assert.ok(Math.abs((r.x-b.x)/b.width-475/700)<.01 && Math.abs((r.y-b.y)/b.height-60/500)<.01);
+    await side('Materials').selectOption(['Book','Video']);
+    await press('Next page');await ready(3);
+    assert.match(await q('.scan-hint').textContent(),/No supported fields/);
+    await save();await link.waitFor();
+    const [download] = await Promise.all([tab.waitForEvent('download'),link.click()]);
+    const filled = fs.readFileSync(await download.path());
+    const pdf = await PDFDocument.load(filled);
+    const saved = pdf.getForm();
+    assert.equal(saved.getTextField('Full name').getText(),'Alex Taylor');
+    assert.equal(saved.getTextField('Reference').getText(),'Demo');
+    assert.equal(saved.getTextField('Notes').getText(),'Bring a notebook.\nArrive early.');
+    assert.ok(saved.getCheckBox('Send reminders').isChecked());
+    assert.equal(saved.getRadioGroup('Attendance').getSelected(),'In person');
+    assert.deepEqual(saved.getDropdown('Session').getSelected(),['PM']);
+    assert.deepEqual(saved.getOptionList('Materials').getSelected(),['Book','Video']);
+    const json = q('[name=json]');
+    await click(q('summary'));
+    await json.fill('{');
+    assert.equal(await link.count(),0);
+    await json.fill('{"Reference":"overwritten"}');
+    await save();
+    await q('.pdf-status').filter({hasText:'read-only'}).waitFor();
+    await press('Reset changes');
+    await press('Previous page');await ready(2);
+    assert.equal(await onPage('Full name').inputValue(),'');
+    await setFile({...file,buffer:filled});await ready(1);
+    assert.equal(await onPage('Full name').inputValue(),'Alex Taylor');
+    assert.equal(await onPage('Session').evaluate(el=>el.selectedOptions[0].text),'Afternoon');
+    await click(onPage('Send reminders'));
+    assert.ok(!await side('Send reminders').isChecked());
+    await press('Clear');await setFile(file);await ready(1);
+    assert.equal(await json.inputValue(),'');
+    assert.ok(await q('.scan-hint').filter({hasText:'No supported fields'}).isVisible());
+    check();
   }
   async function annotate() {
     await open('annotate');
@@ -635,6 +749,11 @@ async function exercise(disk,touch) {
     });
   }
   try {
+    if (!process.env.PDF_ONLY_ORDER && !process.env.PDF_ONLY_REDACT && !process.env.PDF_ONLY_SIGN && !process.env.PDF_ONLY_ANNOTATE) await fill();
+    if (process.env.PDF_ONLY_FILL) {
+      console.log('Form filling',disk?'disk':'HTTP',touch?'touch':'mouse','passed');
+      return;
+    }
     if (!process.env.PDF_ONLY_ORDER && !process.env.PDF_ONLY_REDACT && !process.env.PDF_ONLY_SIGN) await annotate();
     if (process.env.PDF_ONLY_ANNOTATE) {
       console.log('Annotation',disk?'disk':'HTTP',touch?'touch':'mouse','passed');

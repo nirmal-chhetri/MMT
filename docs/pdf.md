@@ -57,6 +57,25 @@ sizes. **Reset margins** restores the full visible page. **Crop pages** keeps th
 document in its original order and updates the selected page boxes. Text stays
 selectable. Hidden content is recoverable, so use redaction for sensitive content.
 
+## Fill PDF form
+
+Open a standard PDF form and tap a blue field, or edit it in the larger
+field list alongside or below the page. **Previous field** and **Next field**
+cycle through editable controls on the current page. An asterisk marks a
+required field. Gray fields are read-only. Fields sharing a name update
+together across pages. **Reset changes** restores the original values.
+
+Text, multiline fields, checkboxes, radio buttons, dropdowns and choice
+lists are supported. For bulk edits, expand **Edit changes as JSON** and
+enter an object such as `{"Name":"Sam","Confirmed":true}`. The object
+represents changes across the entire document. Choose **Fill fields** and
+download the editable copy. Reopen it to check values and text fit.
+
+The preview uses browser controls, so fonts and line breaks can differ in
+the saved PDF. Scripts and automatic calculations do not run. XFA forms
+are unsupported. For scans and pages without fields, use **Annotate PDF**
+to place text.
+
 ## Annotate PDF
 
 Choose **Text**, tap the page and type a note. Drag its box to reposition
@@ -130,12 +149,12 @@ Pages are numbered from 1. A blank optional range means all pages. Ranges can ru
 
 ## Maintaining the workers
 
-Each route has metadata and a panel registration in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, annotation, crop, redaction, signing and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
+Each route has metadata and a panel registration in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, annotation, crop, form filling, redaction, signing and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
 
 | Worker | Purpose | Approximate size on disk / gzip |
 | --- | --- | --- |
-| `edit.worker.js` | pdf-lib writes and rearranges PDF objects. fflate packages split output. | 440 KiB / 183 KiB |
-| `render.worker.js` | PDF.js reads content and renders on OffscreenCanvas. pdf-lib organizes pages, adds annotations and signatures, sets crop boxes and packages raster pages. fflate packages images. | 2.03 MiB / 694 KiB |
+| `edit.worker.js` | pdf-lib writes and rearranges PDF objects. fflate packages split output. | 455 KiB / 190 KiB |
+| `render.worker.js` | PDF.js reads content and renders on OffscreenCanvas. pdf-lib fills forms, organizes pages, adds annotations and signatures, sets crop boxes and packages raster pages. fflate packages images. | 2.03 MiB / 695 KiB |
 
 The directory loads neither worker. A tool starts one worker before accepting files. HTTP uses a same-origin worker. On disk, the browser loads a local function and creates a Blob worker from that packaged code. User inputs only travel as data. HTTP headers restrict workers to the same origin. Document connections remain disabled in both modes.
 

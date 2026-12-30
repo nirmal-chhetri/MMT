@@ -3,7 +3,7 @@
   "name": "Fill PDF form",
   "category": "PDF",
   "icon": "table",
-  "description": "Populate standard PDF form fields from a JSON object mapping field names to values locally.",
+  "description": "Click PDF form fields to enter text, check boxes and choose options. Preview changes and save an editable copy locally.",
   "tags": "pdf fill fill pdf form",
   "rank": 1032,
   "tier": 3,
