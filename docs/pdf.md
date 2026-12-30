@@ -57,6 +57,20 @@ sizes. **Reset margins** restores the full visible page. **Crop pages** keeps th
 document in its original order and updates the selected page boxes. Text stays
 selectable. Hidden content is recoverable, so use redaction for sensitive content.
 
+## Redact PDF regions
+
+In **Draw & edit**, drag over the content to cover it. Leave a small margin
+around text. Drag a box to move it or drag a blue corner to resize it. Use
+the box list to select overlapping boxes, then **Delete box** to remove one.
+**Undo** returns to the page where you made the edit. To enter exact values,
+use one line per box. For example, `1, 0, 0, 100, 20` covers the top fifth
+of page 1. Coordinates are percentages of the visible page from the top left.
+
+Choose **Preview** to hide the handles and pan while zoomed in. Check every
+page, then choose **Create redacted copy**. All pages are rendered as images
+and the boxes are painted black before encoding. The copy loses selectable
+text, links and forms. Reopen it and inspect the edges before sharing.
+
 ## What's included
 
 | Task | Available tools |
@@ -89,7 +103,7 @@ Pages are numbered from 1. A blank optional range means all pages. Ranges can ru
 
 ## Maintaining the workers
 
-Each route has metadata and a panel registration in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, crop and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
+Each route has metadata and a panel registration in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, crop, redaction and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
 
 | Worker | Purpose | Approximate size on disk / gzip |
 | --- | --- | --- |

@@ -112,7 +112,7 @@ function rectangles(raw, pages) {
     const [page,x,y,w,h] = parts.map(Number);
     check(parts.length === 5 && parts.every(p => p.trim() && Number.isFinite(+p)) &&
       Number.isInteger(page) && page >= 1 && page <= pages && x >= 0 && y >= 0 && w > 0 && h > 0 &&
-      x+w <= 100 && y+h <= 100, 'Check page and bounds on line ' + (i+1));
+      x+w <= 100.00000001 && y+h <= 100.00000001, 'Check page and bounds on line ' + (i+1));
     return {page,x,y,w,h};
   });
 }
@@ -123,7 +123,9 @@ function transform(canvas,id,o,regions,page) {
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#000';
     for (const r of regions.filter(r => r.page === page)) {
-      ctx.fillRect(Math.floor(r.x*w/100), Math.floor(r.y*h/100), Math.ceil(r.w*w/100)+1, Math.ceil(r.h*h/100)+1);
+      // Cover partial edge pixels even when preview and output round differently.
+      const x = Math.floor(r.x*w/100)-1, y = Math.floor(r.y*h/100)-1;
+      ctx.fillRect(x,y,Math.ceil((r.x+r.w)*w/100)+1-x,Math.ceil((r.y+r.h)*h/100)+1-y);
     }
     return canvas;
   }

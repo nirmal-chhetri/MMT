@@ -98,6 +98,9 @@ async function exercise(disk,touch) {
     const box = await handle.boundingBox();
     const a = {x:box.x+box.width/2,y:box.y+box.height/2};
     const b = {x:a.x+dx,y:a.y+dy};
+    await dragFrom(a,b,cancel);
+  }
+  async function dragFrom(a,b,cancel=false) {
     if (touch) {
       const session = await context.newCDPSession(tab);
       const send = (type,touchPoints)=>session.send('Input.dispatchTouchEvent',{type,touchPoints});
@@ -113,6 +116,105 @@ async function exercise(disk,touch) {
       if (cancel) await tab.keyboard.press('Escape');
       await tab.mouse.up();
     }
+  }
+  async function redact() {
+    await open('redact');
+    const fixture = await PDFDocument.load(file.buffer);
+    fixture.setAuthor('Synthetic author');
+    fixture.getPage(1).setRotation(degrees(90));
+    await setFile({...file,buffer:Buffer.from(await fixture.save())});
+    await ready(1);
+    const regions = q('[name=regions]'), marks = q('.redact-box');
+    const save = ()=>press('Create redacted copy');
+    if (touch) for(const [w,h] of [[320,720],[768,1024],[844,390],[360,800]]) {
+      await tab.setViewportSize({width:w,height:h});
+      await fits();
+    }
+    await save();
+    assert.equal(await link.count(),0);
+    async function draw(x,y,x2,y2,cancel=false) {
+      await q('.scan-main').scrollIntoViewIfNeeded();
+      const r = await photo.boundingBox();
+      const point = (x,y)=>({x:r.x+x*r.width,y:r.y+y*r.height});
+      await dragFrom(point(x,y),point(x2,y2),cancel);
+    }
+    await draw(.05,.03,.58,.18);
+    assert.equal(await marks.count(),1);
+    const initial = await regions.inputValue();
+    await draw(.3,.10,.4,.17,true);
+    assert.equal(await regions.inputValue(),initial,'cancel move');
+    await draw(.3,.10,.34,.13);
+    const moved = (await regions.inputValue()).split(',').map(Number);
+    assert.ok(Math.abs(moved[1]-9)<1 && Math.abs(moved[2]-6)<1,'move box');
+    await draw(.62,.21,.72,.26);
+    const resized = (await regions.inputValue()).split(',').map(Number);
+    assert.ok(resized[3]>60 && resized[4]>18,'resize bottom right');
+    await draw(.38,.71,.64,.90);
+    assert.equal(await marks.count(),2);
+    const before = await regions.inputValue();
+    await press('Delete box');
+    assert.equal(await marks.count(),1);
+    await press('Undo');
+    assert.equal(await regions.inputValue(),before);
+    await q('.redact-list').selectOption('1');
+    if(process.env.PDF_SHOTS&&!disk) {
+      await q('.scan-editor').screenshot({path:path.join(process.env.PDF_SHOTS,'redact-'+width+'.png'),scale:'css'});
+    }
+    await press('Preview');
+    assert.equal(await marks.locator('span').count(),0);
+    await press('Zoom in');await press('Fit');
+    await press('Next page');await ready(2);
+    assert.equal(await marks.count(),0);
+    await press('Draw & edit');
+    await draw(.32,.65,.09,.35);
+    await press('Previous page');await ready(1);
+    assert.equal(await marks.count(),2);
+    await press('Undo on page 2');await ready(2);
+    assert.equal(await marks.count(),0);
+    await draw(.32,.65,.09,.35);
+    await save();
+    await link.waitFor();
+    const [download] = await Promise.all([tab.waitForEvent('download'),link.click()]);
+    const bytes = fs.readFileSync(await download.path());
+    const doc = await PDFDocument.load(bytes);
+    assert.equal(doc.getPageCount(),3);
+    assert.equal(doc.getAuthor(),undefined);
+    const {getDocument} = await import('./pdf/node_modules/pdfjs-dist/legacy/build/pdf.mjs');
+    const pdf = await getDocument({data:new Uint8Array(bytes),useWasm:false,useSystemFonts:true,verbosity:0}).promise;
+    try {
+      for (const n of [1,2,3]) {
+        const p = await pdf.getPage(n);
+        assert.equal((await p.getTextContent()).items.length,0);
+        assert.equal((await p.getAnnotations()).length,0);
+      }
+    } finally { await pdf.loadingTask.destroy(); }
+    await regions.fill('1,99,10,20,20');
+    await save();
+    assert.equal(await link.count(),0);
+    await press('Clear');
+    await setFile(file);await ready(1);
+    assert.equal(await regions.inputValue(),'');
+    assert.equal(await marks.count(),0);
+    check();
+    await open('view');
+    await setFile({...file,buffer:bytes});
+    for (const n of [1,2,3]) {
+      if (n>1) await press('Next page');
+      await ready(n);
+      const pixels = await photo.evaluate(img=>{
+        const c=document.createElement('canvas');
+        c.width=600;c.height=800;
+        const g=c.getContext('2d');
+        g.drawImage(img,0,0,600,800);
+        return [[300,650],[112,400],[130,95],[580,60]].map(([x,y])=>
+          Math.max(...g.getImageData(x,y,1,1).data.slice(0,3)));
+      });
+      assert.ok(pixels[3]>230,'outside remains white');
+      if (n===1) assert.ok(pixels[0]<15 && pixels[2]<15,'both black boxes baked into page');
+      if (n===2) assert.ok(pixels[1]<15,'rotated marker covered');
+      if (n===3) assert.ok(pixels[0]>100,'unmarked page retained');
+    }
+    check();
   }
   async function organize() {
     await open('organize');
@@ -310,6 +412,11 @@ async function exercise(disk,touch) {
     });
   }
   try {
+    if (!process.env.PDF_ONLY_ORDER) await redact();
+    if (process.env.PDF_ONLY_REDACT) {
+      console.log('Redaction',disk?'disk':'HTTP',touch?'touch':'mouse','passed');
+      return;
+    }
     await organize();
     if (process.env.PDF_ONLY_ORDER) {
       console.log('Organizer',disk?'disk':'HTTP',touch?'touch':'mouse','passed');

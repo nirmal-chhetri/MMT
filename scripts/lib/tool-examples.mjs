@@ -127,7 +127,7 @@ const examples = {
   'pdf-excel': 'Use a text-based statement. Check columns, signs and decimal separators in the workbook before doing calculations.',
   'pdf-powerpoint': 'Use the page range 1,3,5 to turn those three PDF pages into slides. Each slide contains a picture of the page.',
   'pdf-sign': 'Enter a name and choose a position for the visible mark. This does not certify the identity of the signer.',
-  'pdf-redact': 'Practice on a sample first. Enter 1, 0, 0, 100, 20 to cover the top fifth of page one. Inspect the downloaded pixels before sharing.',
+  'pdf-redact': 'Drag over a sample name, leaving a small margin. Resize with the corner handles and choose Preview to check the edges. Inspect every page of the downloaded copy before sharing.',
   'pdf-embedded': 'Try a PDF containing a photo. For a vector illustration or a screenshot of the whole page, use PDF to images instead.',
   'pdf-from-eml': 'Export an email as an EML file from your mail app. Check the sender, subject and visible text in the converted document before filing it.',
   'pdf-from-rtf': 'Choose a small RTF letter, then check paragraph breaks and accented characters in the PDF. Embedded pictures are skipped.',

@@ -69,7 +69,7 @@
     } else options.hidden = true;
     const state = {get page(){return page}, get count(){return count}, get zoom(){return zoom}};
     const edit = setup?.({
-      ctx, add, group, button, input, adjust, options, side, paper, photo, hint, dpi, discard, state, layout
+      ctx, add, group, button, input, adjust, options, side, paper, photo, hint, dpi, discard, state, layout, navigate
     });
     const save = button(actions, edit?.label, exportPdf);
     save.className = 'primary';

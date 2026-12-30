@@ -79,6 +79,15 @@
 }
 .crop-frame span:hover:before{background:#133993}
 .scan-stage:has(.cropping){padding:21px}
+.scan-paper.marking{cursor:crosshair;touch-action:none}
+.redact-box{position:absolute;background:#000}
+.marking .redact-box{cursor:move}
+.marking .redact-box.crop-frame{z-index:1;box-shadow:none}
+.redact-box.crop-frame:active{background:black}
+.redact-box.crop-frame span{width:34px;height:34px}
+.redact-box.crop-frame span:before{border-radius:50%}
+.scan-settings .redact-list{margin:0;min-width:0}
+#workspace .scan-settings textarea[name=regions]{min-height:68px;font-size:.91rem}
 @media(max-width:850px){
   .scan-editor{grid-template-columns:minmax(0,1fr);gap:14px}
   .scan-stage{height:clamp(230px,40svh,480px)}
