@@ -87,6 +87,12 @@
 .redact-box.crop-frame span{width:34px;height:34px}
 .redact-box.crop-frame span:before{border-radius:50%}
 .scan-settings .redact-list{margin:0;min-width:0}
+.sign-pad{width:100%;background:white;border:1px solid var(--edge);border-radius:8px;touch-action:none;cursor:crosshair}
+.sign-mark{position:absolute}
+.sign-mark.crop-frame:active{background:none}
+.sign-mark.crop-frame{box-shadow:none}
+.sign-mark span:before{border-radius:50%}
+.sign-mark canvas{display:block;width:100%;height:100%;pointer-events:none}
 #workspace .scan-settings textarea[name=regions]{min-height:68px;font-size:.91rem}
 @media(max-width:850px){
   .scan-editor{grid-template-columns:minmax(0,1fr);gap:14px}

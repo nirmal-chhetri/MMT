@@ -346,7 +346,7 @@ const FLAGSHIP_GUIDES = {
       },
       {
         heading: 'How can I make sure the signature placement looks clean?',
-        answer: 'Choose the target page, set the horizontal and vertical position, then open the downloaded PDF in a viewer to verify the mark sits cleanly above the signature line without overlapping surrounding text. If your document also has editable text boxes, flatten form fields afterward to lock entries visually.',
+        answer: 'Drag the signature onto the line. Use a corner to resize it or the arrow keys to move it in small steps. Choose Preview to hide the handles. Check every marked page in the downloaded copy.',
         links: [
           { id: 'pdf-fill', label: 'Fill PDF form' },
           { id: 'pdf-flatten', label: 'Flatten PDF forms' }

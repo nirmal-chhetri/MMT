@@ -57,6 +57,19 @@ sizes. **Reset margins** restores the full visible page. **Crop pages** keeps th
 document in its original order and updates the selected page boxes. Text stays
 selectable. Hidden content is recoverable, so use redaction for sensitive content.
 
+## Sign PDF
+
+Open the target page. Type your name or choose **Draw** and write in the pad.
+The first mark appears on that page. Drag it into position, use the arrow keys
+to fine-tune it and resize it with a corner or the width slider. **Preview**
+hides the handles so you can zoom and pan to check the result.
+
+Use **Place on this page** to sign additional pages. Each page has its own
+position and size. Changing the name or drawing updates every marked page.
+Choose **Add signature** and download the copy. The mark is a transparent
+image. It provides no identity verification or digital certificate. Keep the
+original because editing can invalidate existing digital signatures.
+
 ## Redact PDF regions
 
 In **Draw & edit**, drag over the content to cover it. Leave a small margin
@@ -103,7 +116,7 @@ Pages are numbered from 1. A blank optional range means all pages. Ranges can ru
 
 ## Maintaining the workers
 
-Each route has metadata and a panel registration in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, crop, redaction and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
+Each route has metadata and a panel registration in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, crop, redaction, signing and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
 
 | Worker | Purpose | Approximate size on disk / gzip |
 | --- | --- | --- |

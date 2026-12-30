@@ -117,6 +117,122 @@ async function exercise(disk,touch) {
       await tab.mouse.up();
     }
   }
+  async function sign() {
+    await open('sign');
+    const source = await PDFDocument.create();
+    for (const angle of [0,90,270]) {
+      const page = source.addPage([600,800]);
+      page.setRotation(degrees(angle));
+      if (angle) page.setCropBox(30,50,500,700);
+      page.drawText('Sample agreement',{x:75,y:660,size:26,color:rgb(.5,.08,0)});
+      page.drawLine({start:{x:55,y:120},end:{x:540,y:120},thickness:1});
+    }
+    await setFile({...file,buffer:Buffer.from(await source.save())});
+    await ready(1);
+    const mark = q('.sign-mark'), name = q('[name=signer]');
+    await press('Add signature');
+    assert.equal(await link.count(),0);
+    await name.fill('Alex Morgan');
+    await mark.waitFor();
+    if (touch) for(const [w,h] of [[320,720],[768,1024],[844,390],[360,800]]) {
+      await tab.setViewportSize({width:w,height:h});
+      await fits();
+    }
+    const box = async()=>{
+      const p = await photo.boundingBox(), m = await mark.boundingBox();
+      return [(m.x-p.x)/p.width,(m.y-p.y)/p.height,m.width/p.width,m.height/p.height];
+    };
+    async function drag(el,dx,dy,cancel=false) {
+      await el.scrollIntoViewIfNeeded();
+      const b = await el.boundingBox();
+      const x = b.x+b.width/2, y = b.y+b.height/2;
+      await dragFrom({x,y},{x:x+dx,y:y+dy},cancel);
+    }
+    const start = await box();
+    await drag(mark,25,-22,true);
+    assert.deepEqual(await box(),start);
+    await drag(mark,25,-22);
+    const moved = await box();
+    assert.ok(moved[0]>start[0] && moved[1]<start[1],'move signature');
+    await drag(q('[data-dir=se]'),30,10);
+    const sized = await box();
+    assert.ok(sized[2]>moved[2] && sized[3]>moved[3],'enlarge signature');
+    await mark.press('ArrowRight');
+    assert.ok((await box())[0]>sized[0]);
+    await mark.blur();
+    await fits();
+    if (process.env.PDF_SHOTS&&!disk) {
+      await q('.scan-editor').screenshot({path:path.join(process.env.PDF_SHOTS,'sign-'+width+'.png'),scale:'css'});
+    }
+    await press('Preview');
+    assert.ok(await q('[data-dir=se]').isHidden());
+    await press('Zoom in');await press('Fit');
+    await press('Edit position');
+    const wanted = [await box()];
+    for (const n of [2,3]) {
+      await press('Next page');await ready(n);
+      assert.ok(await mark.isHidden());
+      await press('Place on this page');
+      await drag(mark,28,-26);
+      wanted.push(await box());
+    }
+    async function save() {
+      await press('Add signature');await link.waitFor();
+      const [download] = await Promise.all([tab.waitForEvent('download'),link.click()]);
+      return fs.readFileSync(await download.path());
+    }
+    const typed = await save();
+    await press('Draw');
+    assert.equal(await link.count(),0);
+    const pad = q('.sign-pad');
+    await pad.scrollIntoViewIfNeeded();
+    const b = await pad.boundingBox();
+    const point = (x,y)=>({x:b.x+b.width*x,y:b.y+b.height*y});
+    await dragFrom(point(.1,.75),point(.82,.25));
+    assert.ok(await mark.isVisible());
+    await press('Remove from this page');
+    const drawn = await save();
+    await press('Clear drawing');
+    assert.equal(await link.count(),0);
+    await press('Clear');
+    await setFile(file);await ready(1);
+    assert.equal(await name.inputValue(),'');
+    assert.ok(await mark.isHidden());
+    check();
+    await open('view');
+    for (const buffer of [typed,drawn]) {
+      await setFile({...file,buffer});
+      for (const n of [1,2,3]) {
+        if (n>1) await press('Next page');
+        await ready(n);await link.waitFor();
+        const [x,y,w,h] = wanted[n-1];
+        const count = await photo.evaluate((img,[x,y,w,h])=>{
+          const c=document.createElement('canvas');
+          c.width=800;c.height=800;
+          const g=c.getContext('2d');
+          g.drawImage(img,0,0,800,800);
+          const data=g.getImageData(0,0,800,800).data;
+          let inside=0,outside=0;
+          // Sample the solid navy ink, excluding subpixel text smoothing.
+          for(let i=0;i<data.length;i+=4) if(Math.abs(data[i]-21)<12 && Math.abs(data[i+1]-46)<12 && Math.abs(data[i+2]-104)<12) {
+            const a=i/4%800/800,b=Math.floor(i/3200)/800;
+            if(a>=x-.005 && a<x+w+.005 && b>=y-.005 && b<y+h+.005) inside++;
+            else outside++;
+          }
+          return {inside,outside};
+        },[x,y,w,h]);
+        if (buffer===typed) assert.ok(count.inside>40 && count.outside===0,'signature in preview bounds on page '+n+JSON.stringify({count,x,y,w,h}));
+        else assert.equal(count.inside+count.outside>0,n!==3);
+      }
+      const {getDocument} = await import('./pdf/node_modules/pdfjs-dist/legacy/build/pdf.mjs');
+      const pdf = await getDocument({data:new Uint8Array(buffer),useWasm:false,useSystemFonts:true,verbosity:0}).promise;
+      try {
+        const text = await (await pdf.getPage(1)).getTextContent();
+        assert.ok(text.items.some(item=>item.str==='Sample agreement'));
+      } finally { await pdf.loadingTask.destroy(); }
+    }
+    check();
+  }
   async function redact() {
     await open('redact');
     const fixture = await PDFDocument.load(file.buffer);
@@ -412,6 +528,11 @@ async function exercise(disk,touch) {
     });
   }
   try {
+    if (!process.env.PDF_ONLY_ORDER && !process.env.PDF_ONLY_REDACT) await sign();
+    if (process.env.PDF_ONLY_SIGN) {
+      console.log('Signing',disk?'disk':'HTTP',touch?'touch':'mouse','passed');
+      return;
+    }
     if (!process.env.PDF_ONLY_ORDER) await redact();
     if (process.env.PDF_ONLY_REDACT) {
       console.log('Redaction',disk?'disk':'HTTP',touch?'touch':'mouse','passed');

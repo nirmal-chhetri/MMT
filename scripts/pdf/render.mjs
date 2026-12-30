@@ -224,6 +224,26 @@ async function crop(file, doc, indices, o) {
   return result('crop.pdf', await output.save());
 }
 
+async function sign(file, doc, {ink,marks}) {
+  const output = await PDFDocument.load(await file.arrayBuffer(), {updateMetadata:false});
+  check(output.getPageCount() === doc.numPages && marks.length, 'Check the selected pages.');
+  const image = await output.embedPng(ink);
+  for (const {page,x,y,w,h} of marks) {
+    check(Number.isInteger(page) && page>=1 && page<=doc.numPages &&
+      [x,y,w,h].every(Number.isFinite) && x>=0 && y>=0 && w>0 && h>0 &&
+      x+w<=1.000001 && y+h<=1.000001, 'Keep signatures inside the page.');
+    const view = (await doc.getPage(page)).getViewport({scale:1});
+    // PDF images start at the bottom left. Map the displayed axes back to
+    // page space so rotated and already cropped pages match the preview.
+    const [left,bottom] = view.convertToPdfPoint(x*view.width,(y+h)*view.height);
+    const [right,base] = view.convertToPdfPoint((x+w)*view.width,(y+h)*view.height);
+    const width = Math.hypot(right-left,base-bottom);
+    output.getPage(page-1).drawImage(image,{x:left,y:bottom,width,
+      height:width*image.height/image.width,rotate:degrees(view.rotation)});
+  }
+  return result('signed.pdf',await output.save());
+}
+
 serve(async (id, files, o) => {
   if (id === 'organize') {
     const src = await PDFDocument.load(await files[0].arrayBuffer(), {updateMetadata:false});
@@ -244,6 +264,7 @@ serve(async (id, files, o) => {
   }
   const doc = await open(files[0]);
   try {
+    if (id === 'sign') return await sign(files[0],doc,o);
     const indices = pages(o.page || o.pages, doc.numPages);
     if (id === 'thumbnails') {
       self.postMessage({count:doc.numPages});

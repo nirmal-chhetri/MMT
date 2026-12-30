@@ -61,7 +61,7 @@
     let page = 1, count = 0, zoom = 1, revision = 0, loaded = false;
     let grab, dpi;
     const options = group(side, 'scan-export');
-    if (ctx.id !== 'pdf-crop') {
+    if (ctx.id !== 'pdf-crop' && ctx.id !== 'pdf-sign') {
       dpi = add(add(options, 'label', 'Resolution (dpi)'), 'select');
       dpi.name = 'dpi';
       for (const v of [120,72,96,150,200,300]) dpi.add(new Option(v,v));
