@@ -97,6 +97,7 @@ async function run(id, fileMode) {
     }
   }
   if (id === 'fill') await tab.locator('.pdf-live summary').click();
+  if (id === 'fillable') await tab.getByRole('button',{name:'Add text',exact:true}).click();
   if (values[id]) await tab.locator('[name=' + values[id][0] + ']').fill(values[id][1]);
   const options = {
     redact:{regions:'1,0,0,100,100'}, sign:{signer:'Alex'}, headers:{header:'Heading'},

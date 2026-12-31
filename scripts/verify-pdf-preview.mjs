@@ -63,7 +63,11 @@ async function exercise(disk,touch) {
   const check = ()=>{assert.deepEqual(errors,[]);assert.deepEqual(requests,[])};
   async function open(id) {
     await context.setOffline(disk);
-    await tab.goto(disk?pathToFileURL(path.resolve('index.html')).href+'#/pdf-'+id:baseUrl+'/tools/pdf-'+id+'/');
+    const url = disk?pathToFileURL(path.resolve('index.html')).href+'#/pdf-'+id:baseUrl+'/tools/pdf-'+id+'/';
+    // Creation finishes in Fill PDF form. A second navigation to the same
+    // file hash leaves that document open instead of starting a fresh test.
+    if (tab.url()===url) await tab.reload();
+    else await tab.goto(url);
     await tab.getByText('Ready offline',{exact:true}).waitFor();
     requests.length=0;
     await context.setOffline(true);
@@ -116,6 +120,119 @@ async function exercise(disk,touch) {
       if (cancel) await tab.keyboard.press('Escape');
       await tab.mouse.up();
     }
+  }
+  async function createForm() {
+    await open('fillable');
+    const source = await PDFDocument.create();
+    const p = source.addPage([600,800]);
+    const blue = rgb(.12,.23,.5);
+    p.drawText('Workshop registration',{x:50,y:725,size:30,color:blue});
+    p.drawLine({start:{x:50,y:695},end:{x:540,y:695},color:blue,thickness:2});
+    const caption = (s,y,x=50)=>p.drawText(s,{x,y,size:18});
+    caption('Full name',625);
+    caption('Preferred session',490);
+    caption('Send reminders',340,100);
+    caption('Notes',245);
+    const second = source.addPage([600,800]);
+    second.setCropBox(30,50,500,700);
+    second.setRotation(degrees(90));
+    const original = source.getForm().createTextField('Reference');
+    original.setText('Sample');
+    original.addToPage(source.addPage([600,800]),{x:50,y:500,width:200,height:30});
+    const sample = {...file,buffer:Buffer.from(await source.save())};
+    await setFile(sample);await ready(1);
+    const save = ()=>press('Create form');
+    const name = label('Field name');
+    const active = q('.form-design [data-index]:has(span)');
+    const number = async key=>Number(await label(key).inputValue());
+    async function drag(el,dx,dy,cancel=false) {
+      await q('.scan-main').scrollIntoViewIfNeeded();
+      const b = await el.boundingBox();
+      const x=b.x+b.width/2,y=b.y+b.height/2;
+      await dragFrom({x,y},{x:x+dx,y:y+dy},cancel);
+    }
+    async function position(x,y,w,h) {
+      for(const [key,v] of Object.entries({Left:x,Top:y,Width:w,Height:h})) {
+        await label(key).fill(String(v));await label(key).blur();
+      }
+    }
+    await save();assert.equal(await link.count(),0);
+    await press('Add text');await name.fill('Full name');
+    await label('Required').check();
+    if (touch) for(const [w,h] of [[320,720],[768,1024],[844,390],[360,800]]) {
+      await tab.setViewportSize({width:w,height:h});await fits();
+    }
+    await drag(active,22,20,true);
+    assert.equal(await number('Left'),72);
+    await drag(active,22,20);
+    assert.ok(await number('Left')>72 && await number('Top')>120);
+    await drag(q('[data-dir=se]'),20,16);
+    assert.ok(await number('Width')>270 && await number('Height')>30);
+    await position(50,195,450,48);
+    await press('Add dropdown');await name.fill('Session');
+    await label('Choices, one per line').fill('Morning\nAfternoon');
+    await position(50,330,310,42);
+    await press('Add checkbox');await name.fill('Reminders');
+    await position(50,440,30,30);
+    await drag(active,18,12);
+    assert.ok(await number('Left')>50 && await number('Top')>440,
+      'move checkbox '+await number('Left')+', '+await number('Top')+' width '+await number('Width'));
+    await position(50,440,30,30);
+    await press('Add multiline');await name.fill('Notes');
+    await position(50,580,460,120);
+    await fits();
+    if (process.env.PDF_SHOTS&&!disk) {
+      await q('.scan-editor').screenshot({path:path.join(process.env.PDF_SHOTS,'create-'+width+'.png'),scale:'css'});
+    }
+    await press('Test form');
+    await label('Full name').fill('Preview only');
+    await label('Session').selectOption('Afternoon');
+    await label('Reminders').check();
+    await label('Notes').fill('First line\nSecond line');
+    await press('Next page');await ready(2);
+    await press('Previous page');await ready(1);
+    assert.equal(await label('Full name').inputValue(),'Preview only');
+    assert.ok(await label('Reminders').isChecked());
+    await press('Edit fields');await press('Next page');await ready(2);
+    await press('Add text');await name.fill('Full name');
+    await save();assert.equal(await link.count(),0);
+    await name.fill('Reference');
+    await save();
+    await q('.pdf-status').filter({hasText:'unique'}).waitFor();
+    await name.fill('City');
+    await position(125,175,260,40);
+    await press('Zoom in');await press('Fit');
+    await save();await link.waitFor();
+    const [download] = await Promise.all([tab.waitForEvent('download'),link.click()]);
+    const buffer = fs.readFileSync(await download.path());
+    const doc = await PDFDocument.load(buffer), form = doc.getForm();
+    assert.equal(form.getFields().length,6);
+    assert.equal(form.getTextField('Reference').getText(),'Sample');
+    assert.ok(form.getTextField('Full name').isRequired());
+    assert.ok(!form.getTextField('Full name').getText());
+    assert.ok(form.getTextField('Notes').isMultiline());
+    assert.ok(!form.getTextField('Notes').getText());
+    assert.deepEqual(form.getDropdown('Session').getOptions(),['Morning','Afternoon']);
+    assert.deepEqual(form.getDropdown('Session').getSelected(),[]);
+    assert.ok(!form.getCheckBox('Reminders').isChecked());
+    await press('Delete field');assert.equal(await link.count(),0);
+    await press('Clear');await setFile(sample);await ready(1);
+    assert.equal(await active.count(),0);
+    check();
+    await open('fill');
+    await setFile({...file,buffer});await ready(1);
+    await label('Full name').fill('Alex');
+    await label('Session').selectOption('Morning');
+    await label('Reminders').check();
+    await label('Notes').fill('Sample');
+    await press('Next page');await ready(2);
+    const paper = await photo.boundingBox(), city = await label('City').boundingBox();
+    assert.ok(Math.abs((city.x-paper.x)/paper.width-125/700)<.002);
+    assert.ok(Math.abs((city.y-paper.y)/paper.height-175/500)<.002);
+    assert.ok(Math.abs(city.width/paper.width-260/700)<.002);
+    await label('City').fill('Demo');
+    await press('Fill fields');await link.waitFor();
+    check();
   }
   async function fill() {
     await open('fill');
@@ -749,31 +866,13 @@ async function exercise(disk,touch) {
     });
   }
   try {
-    if (!process.env.PDF_ONLY_ORDER && !process.env.PDF_ONLY_REDACT && !process.env.PDF_ONLY_SIGN && !process.env.PDF_ONLY_ANNOTATE) await fill();
-    if (process.env.PDF_ONLY_FILL) {
-      console.log('Form filling',disk?'disk':'HTTP',touch?'touch':'mouse','passed');
-      return;
+    const editors = {CREATE:createForm,FILL:fill,ANNOTATE:annotate,SIGN:sign,REDACT:redact,ORDER:organize};
+    const only = Object.keys(editors).filter(key=>process.env['PDF_ONLY_'+key]);
+    for (const key of only.length?only:Object.keys(editors)) {
+      await editors[key]();
+      console.log(key,disk?'disk':'HTTP',touch?'touch':'mouse','passed');
     }
-    if (!process.env.PDF_ONLY_ORDER && !process.env.PDF_ONLY_REDACT && !process.env.PDF_ONLY_SIGN) await annotate();
-    if (process.env.PDF_ONLY_ANNOTATE) {
-      console.log('Annotation',disk?'disk':'HTTP',touch?'touch':'mouse','passed');
-      return;
-    }
-    if (!process.env.PDF_ONLY_ORDER && !process.env.PDF_ONLY_REDACT) await sign();
-    if (process.env.PDF_ONLY_SIGN) {
-      console.log('Signing',disk?'disk':'HTTP',touch?'touch':'mouse','passed');
-      return;
-    }
-    if (!process.env.PDF_ONLY_ORDER) await redact();
-    if (process.env.PDF_ONLY_REDACT) {
-      console.log('Redaction',disk?'disk':'HTTP',touch?'touch':'mouse','passed');
-      return;
-    }
-    await organize();
-    if (process.env.PDF_ONLY_ORDER) {
-      console.log('Organizer',disk?'disk':'HTTP',touch?'touch':'mouse','passed');
-      return;
-    }
+    if (only.length) return;
     await crop();
     await open('straighten');
     await setFile(file);await ready(1);await fits();

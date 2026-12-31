@@ -1,5 +1,35 @@
-import { PDFTextField, PDFCheckBox, PDFDropdown, PDFOptionList, PDFRadioGroup, PDFName, PDFHexString } from 'pdf-lib';
+import { PDFTextField, PDFCheckBox, PDFDropdown, PDFOptionList, PDFRadioGroup, PDFName, PDFHexString, degrees, rgb } from 'pdf-lib';
 import { check } from './common.mjs';
+
+export async function createFields(pdf, doc, fields) {
+  const form = pdf.getForm();
+  check(fields.length && pdf.getPageCount()===doc.numPages,'Check your form pages.');
+  for (const {page,kind,name,x,y,w,h,required,options} of fields) {
+    const view = (await doc.getPage(page)).getViewport({scale:1});
+    check(name && !form.getFieldMaybe(name),'Use a unique field name on page '+page+'.');
+    check([x,y,w,h].every(Number.isFinite) && x>=0 && y>=0 && w>=8 && h>=8 &&
+      x+w<=view.width+.001 && y+h<=view.height+.001,'Keep fields inside page '+page+'.');
+    let field;
+    if (kind==='Checkbox') field = form.createCheckBox(name);
+    else if (kind==='Dropdown') {
+      check(options.length && new Set(options).size===options.length,'Enter distinct choices for '+name+'.');
+      field = form.createDropdown(name);
+      field.addOptions(options);
+    } else {
+      field = form.createTextField(name);
+      if (kind==='Multiline') field.enableMultiline();
+    }
+    if (required) field.enableRequired();
+    // pdf-lib expands a widget by half the border on each side. Inset the
+    // visible bottom-left anchor before mapping back through the page rotation.
+    const [left,bottom] = view.convertToPdfPoint(x+.5,y+h-.5);
+    const unit = view.userUnit;
+    field.addToPage(pdf.getPage(page-1),{
+      x:left,y:bottom,width:(w-1)/unit,height:(h-1)/unit,rotate:degrees(view.rotation),
+      borderWidth:1/unit,borderColor:rgb(.31,.42,.6),backgroundColor:rgb(.95,.97,1)
+    });
+  }
+}
 
 export function formData(doc, o) {
   const fields = doc.getForm().getFields();

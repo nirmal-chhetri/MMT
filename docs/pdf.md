@@ -57,6 +57,24 @@ sizes. **Reset margins** restores the full visible page. **Crop pages** keeps th
 document in its original order and updates the selected page boxes. Text stays
 selectable. Hidden content is recoverable, so use redaction for sensitive content.
 
+## Make PDF fillable
+
+Open a PDF and choose **Add text**, **Add multiline**, **Add checkbox** or
+**Add dropdown**. Give each field a unique name. Drag it into place and
+resize it from any corner. For precise placement, enter dimensions in points
+from the top left of the visible page. Select **Required** if appropriate.
+Enter dropdown choices on separate lines.
+
+Use the page arrows to add more fields. Select a field on the page or in
+the list to change or delete it. The editor manages fields added in this
+session. Existing fields stay in the PDF. Use **Test form** to try the new
+fields across pages. **Edit fields** clears the test answers.
+
+Choose **Create form** and download the PDF. New fields are blank. Their
+names identify them in the editor and in form data. For visible labels,
+start with a labeled document or add text with **Annotate PDF** first.
+Reopen the copy in **Fill PDF form** to enter real answers.
+
 ## Fill PDF form
 
 Open a standard PDF form and tap a blue field, or edit it in the larger
@@ -149,7 +167,7 @@ Pages are numbered from 1. A blank optional range means all pages. Ranges can ru
 
 ## Maintaining the workers
 
-Each route has metadata and a panel registration in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, annotation, crop, form filling, redaction, signing and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
+Each route has metadata and a panel registration in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, annotation, crop, form creation and filling, redaction, signing and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
 
 | Worker | Purpose | Approximate size on disk / gzip |
 | --- | --- | --- |

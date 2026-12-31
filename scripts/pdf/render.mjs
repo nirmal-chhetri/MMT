@@ -2,7 +2,7 @@ import { getDocument } from 'pdfjs-dist/build/pdf.mjs';
 import { WorkerMessageHandler } from 'pdfjs-dist/build/pdf.worker.mjs';
 import { PDFDocument, PDFPage, PDFHexString, PDFString, PDFName, degrees } from 'pdf-lib';
 import { summarize } from './summary.mjs';
-import { formData, widgets } from './forms.mjs';
+import { createFields, formData, widgets } from './forms.mjs';
 import { exportText, slides } from './output.mjs';
 import { embedded, exportBitmap } from './bitmap.mjs';
 import { archive, pages, report, result, check, serve } from './common.mjs';
@@ -323,6 +323,11 @@ serve(async (id, files, o) => {
   }
   const doc = await open(files[0]);
   try {
+    if (id === 'fillable') {
+      const pdf = await formDocument(files[0]);
+      await createFields(pdf,doc,o.fields);
+      return result('fillable.pdf',await pdf.save());
+    }
     if (id === 'sign') return await sign(files[0],doc,o);
     if (id === 'annotate') return await annotate(files[0],doc,o.notes);
     const indices = pages(o.page || o.pages, doc.numPages);
