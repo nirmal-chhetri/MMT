@@ -222,7 +222,8 @@ export function discoverTools(rootDir) {
       if (hasPanel) flags += 'p';
       if (hasPanelCss) flags += 's';
       if (['pdf-view','pdf-straighten','pdf-crop','pdf-redact','pdf-sign','pdf-annotate','pdf-fill','pdf-fillable'].includes(meta.id)) flags += 'v';
-      if (meta.id === 'pdf-organize') flags += 'o';
+      if (meta.id === 'pdf-organize' || meta.id === 'pdf-contact') flags += 'o';
+      if (meta.id === 'pdf-scan') flags += 'vx'; // Preview styling, standalone photo controls
       if (meta.template === 'text' || meta.template === 'numbers' || meta.template === 'color') flags += 'w';
       if (meta.template === 'image') flags += 'i';
       if (['qr-code', 'countdown-timer', 'stopwatch', 'random-number', 'name-picker', 'notepad'].includes(meta.id)) flags += 'u';

@@ -3,7 +3,7 @@
   "name": "PDF contact sheet",
   "category": "PDF",
   "icon": "grid",
-  "description": "Render up to 36 selected PDF pages into one thumbnail contact-sheet grid for quick review.",
+  "description": "Arrange and rotate up to 36 PDF page thumbnails, choose columns and labels, then preview and download a PNG contact sheet.",
   "tags": "pdf contact pdf contact sheet",
   "rank": 1040,
   "tier": 3,

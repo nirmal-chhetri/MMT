@@ -58,7 +58,7 @@ async function exercise(disk,touch) {
   };
   const photo = q('.scan-paper img'), link = q('.pdf-output a');
   const fits = async()=>assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'viewport overflow');
-  const setFile = f=>q('input[type=file]').setInputFiles(f);
+  const setFile = f=>q('input[type=file]:not([hidden])').setInputFiles(f);
   const ready = n=>tab.getByAltText('Page '+n+' of 3',{exact:true}).waitFor();
   const check = ()=>{assert.deepEqual(errors,[]);assert.deepEqual(requests,[])};
   async function open(id) {
@@ -120,6 +120,232 @@ async function exercise(disk,touch) {
       if (cancel) await tab.keyboard.press('Escape');
       await tab.mouse.up();
     }
+  }
+  async function contact() {
+    await open('contact');
+    await setFile(file);
+    const sequence=q('[name=pages]');
+    const grid=q('.order-grid'), sheet=q('.pdf-output img');
+    await q('.pdf-actions .primary:enabled').waitFor();
+    await fits();
+    await grid.scrollIntoViewIfNeeded();
+    const center=async i=>{
+      const b=await q('.order-sheet').nth(i).boundingBox();
+      return {x:b.x+b.width/2,y:b.y+b.height/2};
+    };
+    await dragFrom(await center(1),await center(0));
+    assert.equal(await sequence.inputValue(),'2,1,3');
+    await press('Rotate clockwise at position 1');
+    await press('Delete at position 3');
+    await press('Undo');
+    await sequence.fill('1-3,'.repeat(12)+'1');
+    assert.ok(await q('.pdf-actions .primary').isDisabled());
+    await sequence.fill('2,1,3,1');
+    await q('[name=columns]').selectOption('2');
+    await press('Make contact sheet');
+    await link.waitFor();await fits();
+    assert.equal(await link.getAttribute('href'),await sheet.getAttribute('src'));
+    const info=()=>sheet.evaluate(async img=>{
+      await img.decode();
+      const c=document.createElement('canvas'),g=c.getContext('2d');
+      c.width=img.naturalWidth;c.height=img.naturalHeight;
+      g.drawImage(img,0,0);
+      const rgb=(x,y)=>[...g.getImageData(x,y,1,1).data].slice(0,3);
+      return {width:c.width,height:c.height,background:rgb(0,0),
+        first:rgb(66,200),second:rgb(480,319)};
+    });
+    const layout=await info();
+    assert.deepEqual([layout.width,layout.height],[640,840]);
+    assert.ok(layout.first[2]>200 && layout.first[0]<40,'rotated blue marker '+layout.first);
+    assert.ok(layout.second[0]>200 && layout.second[2]<40,'red marker '+layout.second);
+    await press('100%');await fits();await press('Fit');
+    if(process.env.PDF_SHOTS&&!disk) await q('.order-panel').screenshot({
+      path:path.join(process.env.PDF_SHOTS,'contact-'+width+'.png'),scale:'css'});
+    await q('[name=columns]').selectOption('4');await link.waitFor();
+    await q('[name=labels]').selectOption('None');await link.waitFor();
+    await q('[name=background]').selectOption('White');await link.waitFor();
+    assert.deepEqual((await info()).background,[255,255,255]);
+    const [dl]=await Promise.all([tab.waitForEvent('download'),link.click()]);
+    const bytes=fs.readFileSync(await dl.path());
+    assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[1280,420]);
+    await press('Edit pages');
+    assert.equal(await link.count(),0);
+    assert.equal(await sequence.inputValue(),'2,1,3,1');
+    await press('Clear');
+    const many=await PDFDocument.create();
+    for(let i=0;i<37;i++) many.addPage([300,400]);
+    await setFile({...file,buffer:Buffer.from(await many.save())});
+    await q('.pdf-actions .primary:enabled').waitFor();
+    assert.equal(await q('.order-card').count(),36);
+    await sequence.fill('37,1,37');
+    await q('.pdf-actions .primary:enabled').waitFor();
+    const thumbs=await q('.order-sheet img').evaluateAll(imgs=>imgs.map(img=>img.src));
+    assert.ok(thumbs[0] && thumbs[0]===thumbs[2] && thumbs[0]!==thumbs[1]);
+    await press('Clear');
+    check();
+  }
+  async function scan() {
+    await open('scan');
+    const source=await tab.evaluate(()=>{
+      const c=document.createElement('canvas'),g=c.getContext('2d');
+      c.width=800;c.height=1000;
+      g.fillStyle='#6a7583';g.fillRect(0,0,800,1000);
+      g.beginPath();g.moveTo(160,100);g.lineTo(640,100);g.lineTo(760,900);g.lineTo(40,900);
+      g.fillStyle='white';g.fill();
+      g.fillStyle='#183c49';g.font='bold 38px Georgia';g.fillText('Field observations',206,206);
+      g.font='22px Arial';g.fillText('Sample record    /    Station 07',206,252);
+      g.fillStyle='#8494ab';
+      for (const y of [310,360,495,575,660,755]) {
+        const x=196-(y-100)*.15;
+        g.fillRect(x,y,800-2*x,3);
+      }
+      g.fillStyle='black';g.fillRect(155,411,490,18);
+      g.fillStyle='red';g.fillRect(110,792,65,66);
+      return c.toDataURL().split(',')[1];
+    });
+    const photoFile={name:'synthetic.png',mimeType:'image/png',buffer:Buffer.from(source,'base64')};
+    const proof=q('img[alt="Corrected scan"]');
+    const wait=()=>q('.scan-editor:not([inert]) .scan-side button:enabled').filter({hasText:/View corrected|Edit corners/}).waitFor();
+    await setFile([photoFile,photoFile]);
+    await photo.waitFor();await wait();
+    if(touch) {
+      assert.ok(await tab.getByRole('button',{name:'Take photo'}).isVisible());
+      assert.equal(await q('input[capture]').getAttribute('capture'),'environment');
+      for (const [w,h] of [[320,720],[768,1024],[844,390],[360,800]]) {
+        await tab.setViewportSize({width:w,height:h});await fits();
+      }
+    }
+    const x=label('X (%)'), y=label('Y (%)');
+    const corner=label('Top left corner');
+    async function drag(cancel) {
+      await q('.scan-main').scrollIntoViewIfNeeded();
+      const box=await corner.boundingBox(), b=await photo.boundingBox();
+      await dragFrom({x:box.x+box.width/2,y:box.y+box.height/2},
+        {x:b.x+b.width*.2,y:b.y+b.height*.1},cancel);
+    }
+    await drag(true);
+    assert.equal(await x.inputValue(),'0');
+    const bounds=await photo.boundingBox();
+    const tap={position:{x:bounds.width*.15,y:bounds.height*.2}};
+    if(touch) await q('.crop-frame').tap(tap);
+    else await q('.crop-frame').click(tap);
+    assert.ok(Math.abs(+await x.inputValue()-15)<1);
+    await press('Reset corners');
+    await drag(false);
+    assert.ok(Math.abs(+await x.inputValue()-20)<1);
+    assert.ok(Math.abs(+await y.inputValue()-10)<1);
+    await corner.press('Shift+ArrowRight');
+    assert.ok(Math.abs(+await x.inputValue()-21)<1);
+    async function position(n,a,b) {
+      await tab.getByRole('combobox',{name:'Adjust corner'}).selectOption(String(n));
+      for (const [field,value] of [[x,a],[y,b]]) {
+        await field.fill(String(value));await field.blur();
+      }
+    }
+    await position(0,20,10);
+    await position(1,80,10);
+    await position(2,95,90);
+    await position(3,5,90);
+    await wait();await fits();
+    if(process.env.PDF_SHOTS&&!disk) await q('.scan-editor').screenshot({
+      path:path.join(process.env.PDF_SHOTS,'scan-'+width+'.png'),scale:'css'});
+    await position(0,96,10);
+    assert.equal(+await x.inputValue(),20,'crossed edge accepted');
+    // In this trapezoid the stripe at 40% of source height should land at 50%.
+    const inspect=async(img,data)=>{
+      const p=data?await createImageBitmap(new Blob([Uint8Array.from(atob(data),s=>s.charCodeAt(0))],{type:'image/jpeg'})):img;
+      if (!data) await p.decode();
+      const c=document.createElement('canvas'),g=c.getContext('2d');
+      c.width=c.height=100;g.drawImage(p,0,0,100,100);
+      const pixel=(x,y)=>g.getImageData(x,y,1,1).data[0];
+      return [pixel(50,50),pixel(50,40),pixel(5,5)];
+    };
+    const checkWarp=values=>assert.ok(values[0]<50 && values[1]>225 && values[2]>225,'incorrect perspective '+values);
+    checkWarp(await proof.evaluate(inspect));
+    await press('View corrected');
+    await q('img[alt="Corrected photo"]').waitFor();
+    if(process.env.PDF_SHOTS&&!disk) {
+      await photo.evaluate(img=>img.decode());
+      await q('.scan-editor').screenshot({path:path.join(process.env.PDF_SHOTS,'corrected-'+width+'.png'),scale:'css'});
+    }
+    await press('Zoom in');await press('Fit');
+    await press('Edit corners');
+    // Cancel before the worker can reply, even on fast machines.
+    const cancelJob=button=>button.evaluate(el=>{
+      el.click();
+      [...el.closest('.pdf-live').querySelectorAll('button')].find(b=>b.textContent==='Cancel').click();
+    });
+    await cancelJob(label('Next photo'));
+    await q('.scan-editor:not([hidden])').waitFor({timeout:5000});
+    await wait();
+    assert.equal(await x.inputValue(),'20','Cancel lost the edited photo');
+    assert.ok(await label('Previous photo').isDisabled());
+    await press('Next photo');await wait();
+    assert.equal(await x.inputValue(),'0');
+    await press('Rotate result');await wait();
+    await press('Earlier');await wait();
+    await press('Next photo');await wait();
+    assert.equal(await x.inputValue(),'20');
+    await q('[name=paper]').selectOption('Letter');
+    await cancelJob(q('.pdf-actions .primary'));
+    assert.equal(await x.inputValue(),'20');
+    assert.equal(await q('[name=paper]').inputValue(),'Letter');
+    await press('Build PDF');await link.waitFor();
+    const [dl]=await Promise.all([tab.waitForEvent('download'),link.click()]);
+    const pdf=await PDFDocument.load(fs.readFileSync(await dl.path()));
+    assert.deepEqual(pdf.getPages().map(p=>[p.getWidth(),p.getHeight()]),[[792,612],[612,792]]);
+    const images=pdf.getPage(1).node.Resources().lookup(PDFName.of('XObject'));
+    const jpg=images.lookup(images.keys()[0]);
+    assert.equal(jpg.dict.get(PDFName.of('Width')).asNumber(),720);
+    checkWarp(await proof.evaluate(inspect,Buffer.from(jpg.getContents()).toString('base64')));
+    await press('Reset corners');
+    assert.equal(await link.count(),0);
+    await press('Remove');await wait();
+    assert.ok(await label('Next photo').isDisabled());
+    await press('Clear');
+    assert.ok(await photo.isHidden());
+    await setFile({...photoFile,buffer:Buffer.from('not an image')});
+    await q('.pdf-status').filter({hasText:'Choose a JPEG'}).waitFor();
+    assert.ok(await q('.pdf-actions .primary').isDisabled());
+    await press('Remove');
+    await setFile(photoFile);await wait();
+    assert.equal(await x.inputValue(),'0');
+    await press('Clear');
+    const largeHeader=Buffer.from(photoFile.buffer);
+    largeHeader.writeUInt32BE(20000,16);
+    await setFile({...photoFile,buffer:largeHeader});
+    await q('.pdf-status').filter({hasText:'16 megapixels'}).waitFor();
+    await press('Remove');
+    if (!disk) {
+      const [jpeg,webp]=await tab.evaluate(()=>{
+        const c=document.createElement('canvas');
+        c.width=4032;c.height=3024;
+        c.getContext('2d').fillRect(200,200,2800,400);
+        const first=c.toDataURL('image/jpeg').split(',')[1];
+        c.width=300;c.height=400;
+        return [first,c.toDataURL('image/webp').split(',')[1]];
+      });
+      const shot={name:'photo.jpg',mimeType:'image/jpeg',buffer:Buffer.from(jpeg,'base64')};
+      if (touch) {
+        const [chooser]=await Promise.all([tab.waitForEvent('filechooser'),press('Take photo')]);
+        await chooser.setFiles(shot);
+      } else await setFile(shot);
+      await wait();
+      assert.ok(await photo.evaluate(img=>img.naturalWidth<=1500));
+      await position(0,10,10);
+      await setFile({name:'second.webp',mimeType:'image/webp',buffer:Buffer.from(webp,'base64')});
+      await wait();
+      await press('Build PDF');await link.waitFor({timeout:20000});
+      const [output]=await Promise.all([tab.waitForEvent('download'),link.click()]);
+      const saved=await PDFDocument.load(fs.readFileSync(await output.path()));
+      const widths=saved.getPages().map(page=>{
+        const entries=page.node.Resources().lookup(PDFName.of('XObject'));
+        return entries.lookup(entries.keys()[0]).dict.get(PDFName.of('Width')).asNumber();
+      });
+      assert.deepEqual(widths,[4032,300],'sample preview replaced source resolution');
+      await press('Clear');
+    }
+    check();
   }
   async function sheets() {
     const src=await PDFDocument.create();
@@ -1102,7 +1328,7 @@ async function exercise(disk,touch) {
     });
   }
   try {
-    const editors = {SHEETS:sheets,MARKS:marks,CREATE:createForm,FILL:fill,ANNOTATE:annotate,SIGN:sign,REDACT:redact,ORDER:organize};
+    const editors = {SCAN:scan,CONTACT:contact,SHEETS:sheets,MARKS:marks,CREATE:createForm,FILL:fill,ANNOTATE:annotate,SIGN:sign,REDACT:redact,ORDER:organize};
     const only = Object.keys(editors).filter(key=>process.env['PDF_ONLY_'+key]);
     for (const key of only.length?only:Object.keys(editors)) {
       await editors[key]();

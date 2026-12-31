@@ -9,6 +9,39 @@ Open [index.html](../index.html) from a complete checkout, choose **PDF** under 
 3. Open **Reorder PDF pages**. Enter `3,1,3,2` to move the last page to the front and include it twice.
 4. Open **PDF contact sheet** to check the four numbers in order.
 
+## Scan to PDF
+
+Choose saved photos, drop them onto the tool or use **Take photo** on a
+touch device. Camera availability depends on the browser. Use JPEG, PNG or
+WebP images up to 16 megapixels each, with at most 50 photos and 25 MiB total.
+
+Drag each handle to the corresponding corner of the document. You can also
+choose a corner and tap its position, enter X and Y percentages from the top
+left, or focus a handle and use the arrow keys. Shift takes larger steps.
+The four edges must form a convex shape. **Reset corners** restores the full
+photo. **Rotate result** turns the corrected page clockwise in 90° steps.
+
+Choose **View corrected** to inspect a sample and **Edit corners** to adjust
+it. Use the arrows to switch photos. **Earlier**, **Later** and **Remove**
+change the page sequence. Each photo keeps its own corner positions and
+rotation. **Build PDF** applies the correction to the original photos and
+fits one JPEG per page on the selected paper. The result is image-only.
+Perspective correction assumes a flat document and estimates its proportions
+from the photographed edges.
+
+## PDF contact sheet
+
+Choose up to 36 pages from a PDF. Larger documents start with the first
+36 pages. Enter a range such as `37-42,1` to select later pages or repeat a
+number to include another copy. Drag thumbnails or use their arrows to
+reorder them. Rotate and delete individual copies, or use **Undo**.
+
+Choose two to six columns, a background and labels showing original page
+numbers, sheet positions or no numbers. **Make contact sheet** previews the
+actual PNG. Change the settings to regenerate it or select **Edit pages**
+to revise the sequence. Use **100%** to inspect detail and **Fit** to see
+the full sheet. Each slot in the download measures 320 × 420 pixels.
+
 ## Reorder PDF pages
 
 Drag a thumbnail onto the position it should occupy or use its left and right
@@ -204,7 +237,7 @@ Pages are numbered from 1. A blank optional range means all pages. Ranges can ru
 
 ## Maintaining the workers
 
-Each route has metadata in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, annotation, crop, form creation and filling, redaction, signing, page marks, print layouts and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The three page mark tools register their controls in `tools/suites/marks.js`. Print layouts use `tools/suites/sheets.js` with the shared preview and export writer in `scripts/pdf/sheets.mjs`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
+Each route has metadata in `tools/pdf/`. The organizer and contact sheet use `pdf/order.js` and `pdf/order.css`. The viewer, annotation, crop, form creation and filling, redaction, signing, page marks, print layouts and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The three page mark tools register their controls in `tools/suites/marks.js`. Print layouts use `tools/suites/sheets.js` with the shared preview and export writer in `scripts/pdf/sheets.mjs`. Scan to PDF uses the preview stylesheet with its own photo controls and the perspective correction in `scripts/pdf/scan.mjs`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
 
 | Worker | Purpose | Approximate size on disk / gzip |
 | --- | --- | --- |

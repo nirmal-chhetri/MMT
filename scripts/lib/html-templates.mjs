@@ -504,7 +504,7 @@ export function renderToolHtml({
     const panel = record.flags.includes('o') ? 'order' : record.flags.includes('v') ? 'preview' : 'panel';
     styles.push(`<link rel="stylesheet" href="../../pdf/${panel}.css">`);
     scripts.push('<script defer src="../../pdf/engine.js"></script>');
-    scripts.push(`<script defer src="../../pdf/${panel}.js"></script>`);
+    if (!record.flags.split(':')[0].includes('x')) scripts.push(`<script defer src="../../pdf/${panel}.js"></script>`);
   }
   const flags = record.flags.split(':')[0];
   const pictures = record.suite === 'pictures' || tool.id === 'photo-editor';

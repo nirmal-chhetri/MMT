@@ -4,6 +4,7 @@ import { archive, pages, report, result, check, serve } from './common.mjs';
 import { compose, customize } from './layouts.mjs';
 import { extractSource } from './import.mjs';
 import { paper } from './sheets.mjs';
+import { scanPhoto } from './scan.mjs';
 
 function fit(page, item, x, y, w, h, opacity = 1) {
   const scale = Math.min(w / item.width, h / item.height);
@@ -135,9 +136,28 @@ async function arrange(id, docs, o, all, selected) {
   return out;
 }
 
+let scanCanceled=false;
+
 async function edit(id, files, o) {
   if (['office','markup','from-eml','from-rtf'].includes(id)) return create('write',[],{...o,body:await extractSource(files[0],id)});
-  if (id === 'scan') return create('images',files,o);
+  if (id==='scan-source' || id==='scan-proof') return scanPhoto(files[0],o,id);
+  if (id==='scan') {
+    scanCanceled=false;
+    const pdf = await PDFDocument.create();
+    let bytes=0;
+    for (const [i,file] of files.entries()) {
+      const {blob} = await scanPhoto(file,o.photos[i],id).catch(error=>{
+        throw Error('Photo '+(i+1)+' · '+error.message);
+      });
+      check(!scanCanceled,'Canceled.');
+      bytes+=blob.size;
+      check(bytes<=60000000,'Output too large. Use fewer photos.');
+      const image = await pdf.embedJpg(await blob.arrayBuffer());
+      const size = paper(o,image.width>image.height);
+      fit(pdf.addPage(size),image,0,0,...size);
+    }
+    return pdf;
+  }
   if (['invoice','form','card'].includes(id)) return compose(id, o, paper(o));
   if (['write', 'images', 'create'].includes(id)) return create(id, files, o);
   const docs = [];
@@ -241,4 +261,4 @@ async function edit(id, files, o) {
 serve(async (id, files, o) => {
   const out = await edit(id, files, o);
   return out instanceof PDFDocument ? result(id + '.pdf', await out.save()) : out;
-});
+},()=>{scanCanceled=true});

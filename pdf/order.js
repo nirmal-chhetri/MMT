@@ -23,7 +23,8 @@
     return el;
   }
 
-  mmt.mountOrder = (root,ctx) => {
+  mmt.mountOrder = (root,ctx,contact) => {
+    const limit=contact?36:250;
     const tool = group(root,'pdf-tool pdf-live order');
     const drop = add(tool,'label','','drop');
     drop.append(ctx.icon('image'));
@@ -35,7 +36,7 @@
     const count = add(bar,'strong');
     const undo = button(bar,'Undo',()=>{items = history.pop(); refresh();});
     button(bar,'Reset',()=>commit(original()));
-    add(panel,'small','Drag pages or use the arrows to move them. Swipe the button rows to scroll. Numbers show the original pages.');
+    const help=add(panel,'small','Drag pages or use the arrows to move them. Swipe the button rows to scroll. Numbers show the original pages.');
     const grid = group(panel,'order-grid');
     const label = add(panel,'label','Page sequence');
     const seq = input(label,'Page sequence',{name:'pages',maxLength:1500});
@@ -43,15 +44,19 @@
     const actions = group(tool,'pdf-actions');
     const clear = button(actions,'Clear',reset);
     clear.className = 'link';
-    const save = button(actions,'Save PDF',()=>send('organize',{
-      pages:items.map(p=>p.n).join(','),turns:items.map(p=>p.turn)
-    }));
+    function build() {
+      send(contact?'contact':'organize',{
+        pages:items.map(p=>p.n).join(','),turns:items.map(p=>p.turn),...sheet?.options()
+      });
+    }
+    const save = button(actions,contact?'Make contact sheet':'Save PDF',build);
     save.className = 'primary';
     const status = add(tool,'p','','pdf-status');
     status.setAttribute('role','status');
     const output = group(tool,'pdf-output');
+    const sheet=contact?.({panel,bar,grid,help,label,save,build,discard,add,group,button});
     let worker,file,result,timer,drag,frame,busy,total,items,history,urls;
-    const original = ()=>Array.from({length:total},(_,i)=>({n:i+1,turn:0}));
+    const original = ()=>Array.from({length:Math.min(limit,total)},(_,i)=>({n:i+1,turn:0}));
     function discard() {
       if (result) URL.revokeObjectURL(result);
       result = null;
@@ -60,6 +65,7 @@
     }
     function reset() {
       cancel();
+      sheet?.reset();
       discard();
       for (const url of urls||[]) if (url) URL.revokeObjectURL(url);
       urls = [];
@@ -125,6 +131,14 @@
         });
         action('×','Delete',()=>commit(items.filter((_,j)=>j!==i),i)).disabled = items.length===1;
       });
+      requestMissing();
+    }
+    // Contact sheets start with at most 36 thumbnails. Only render later
+    // pages if they appear in the current selection, including after undo.
+    function requestMissing() {
+      if (!sheet || busy || !seq.validity.valid) return;
+      const pages=[...new Set(items.map(p=>p.n).filter(n=>!urls[n-1]))];
+      if (pages.length) send('thumbnails',{pages:pages.join(',')});
     }
     seq.oninput = ()=>{
       discard();
@@ -133,8 +147,8 @@
       for (const part of seq.value.split(',')) {
         const m = /^\s*(\d+)(?:\s*[-–]\s*(\d+))?\s*$/.exec(part);
         const a = +m?.[1], b = +(m?.[2]||a);
-        if (!a || !b || Math.max(a,b)>total || next.length+Math.abs(a-b)>=250) {
-          status.textContent = 'Use pages 1–'+total+' and up to 250 output pages.';
+        if (!a || !b || Math.max(a,b)>total || next.length+Math.abs(a-b)>=limit) {
+          status.textContent = 'Use pages 1–'+total+' and up to '+limit+' output pages.';
           seq.setCustomValidity(status.textContent);
           grid.inert = save.disabled = true;
           return;
@@ -203,7 +217,8 @@
     function send(id,options) {
       discard();
       busy = id;
-      panel.inert = picker.disabled = save.disabled = true;
+      panel.inert = !(id==='thumbnails' && options.pages);
+      picker.disabled = save.disabled = true;
       status.textContent = 'Processing on this device…';
       worker.postMessage({id,files:[file],options});
       timer = setTimeout(()=>fail('Time limit reached. Try a smaller PDF.'),60000);
@@ -226,28 +241,38 @@
       }
       if (data.count) {
         total = data.count;
+        sheet?.start(total);
         items = original();
         panel.hidden = false;
         refresh();
         return;
       }
       if (data.thumb) {
-        const url = URL.createObjectURL(data.thumb);
-        urls[data.index] = url;
-        grid.children[data.index].querySelector('img').src = url;
-        status.textContent = 'Loading page '+(data.index+1)+' of '+total+'…';
+        const url=URL.createObjectURL(data.thumb);
+        urls[data.index]=url;
+        if (sheet) {
+          items.forEach(({n},i)=>{
+            if (n===data.index+1) grid.children[i].querySelector('img').src=url;
+          });
+        } else grid.children[data.index].querySelector('img').src=url;
+        if (seq.validity.valid) status.textContent = 'Loading page '+(data.index+1)+' of '+total+'…';
         return;
       }
       clearTimeout(timer);
       busy = null;
-      panel.inert = picker.disabled = save.disabled = false;
-      status.textContent = '';
+      panel.inert = picker.disabled = false;
+      save.disabled = !seq.validity.valid;
+      status.textContent = seq.validationMessage;
       if (data.error) {
-        if (!urls.length || urls.length!==total) reset();
+        sheet?.edit();
+        if (panel.hidden || !items.every(p=>urls[p.n-1])) reset();
         status.textContent = data.error;
+      } else if (data.complete) {
+        requestMissing();
       } else if (data.blob) {
         result = URL.createObjectURL(data.blob);
-        const link = add(output,'a','Download organized PDF','primary');
+        sheet?.show(result,data);
+        const link = add(output,'a',contact?'Download contact sheet':'Download organized PDF','primary');
         link.href = result;
         link.download = data.name;
         status.textContent = 'Ready · '+Math.ceil(data.blob.size/1024)+' KiB';
@@ -271,7 +296,7 @@
       title.textContent = 'Replace PDF';
       tool.classList.add('has-file');
       actions.hidden = false;
-      send('thumbnails',{});
+      send('thumbnails',{limit});
     }
     picker.onchange = ()=>choose(picker.files[0]);
     drop.ondragover = e=>e.preventDefault();

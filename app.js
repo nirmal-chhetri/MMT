@@ -157,14 +157,14 @@ const has=c=>fl.includes(c),pdf=cd==='pdf'&&B+'/pdf/'+(has('o')?'order':has('v')
 if(pdf||/[su]/.test(fl)){const l=mk('link');l.rel='stylesheet';l.href=(pdf||(has('u')?B+'/tools/utilities':dir+'/panel'))+'.css';l.dataset.mmtToolCss=id;D.head.append(l);}
 const d=[];
 if(has('u')&&!MM.utilities)d.push(loadJs(B+'/tools/utilities.js'));
-if(pdf)d.push(loadJs(B+'/pdf/engine.js'),loadJs(pdf+'.js'));
+if(pdf)d.push(loadJs(B+'/pdf/engine.js'),has('x')||loadJs(pdf+'.js'));
 const pic=suite==='pictures'||id==='photo-editor';
 if((has('i')||pic)&&!W.parseImageDimensions)await loadJs(B+'/tools/image-size.js');
 if(pic&&!MM.pictureIO)d.push(loadJs(B+'/tools/picture-io.js'));
 if(has('i')&&!MM.imageLib)d.push(loadJs(B+'/images.js'));
 if(has('c')&&!MM.cores?.[id])d.push(loadJs(dir+'/core.js'));
 if(has('w')&&!MM.workspace)d.push(loadJs(B+'/workspace.js'));
-if(d.length)await Promise.all(d);if(sig.aborted)return null;
+await Promise.all(d);if(sig.aborted)return null;
 if(suite)await loadJs(B+'/tools/suites/'+suite+'.js');
 if(has('p')&&!MM.panels?.[id])await loadJs(dir+'/panel.js');
 return sig.aborted?null:{template:tp,workerRel:wr};

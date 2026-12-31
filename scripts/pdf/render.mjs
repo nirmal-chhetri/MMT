@@ -156,25 +156,34 @@ async function render(id, doc, indices, o) {
   const deck = ['powerpoint','odp'].includes(id) ? [] : null;
   const pdf = ['compress','grayscale','redact','rasterize','straighten','adjust','invert'].includes(id) ? await PDFDocument.create() : null;
   const zip = archive();
-  let sheet, size = 0;
+  let sheet, columns, size = 0;
   if (id === 'contact') {
     check(indices.length <= 36, 'Choose up to 36 pages for a contact sheet.');
-    sheet = new OffscreenCanvas(Math.min(3, indices.length) * 320, Math.ceil(indices.length / 3) * 420);
+    check([2,3,4,5,6].includes(+o.columns),'Choose 2–6 columns.');
+    columns = Math.min(+o.columns,indices.length);
+    sheet = new OffscreenCanvas(columns*320, Math.ceil(indices.length/columns)*420);
     const ctx = sheet.getContext('2d');
-    ctx.fillStyle = '#e9edf3';
+    ctx.fillStyle = o.background==='White'?'white':'#e9edf3';
     ctx.fillRect(0, 0, sheet.width, sheet.height);
   }
   for (const [index, i] of indices.entries()) {
     const page = await doc.getPage(i + 1);
     const { width, height } = page.getViewport({ scale: 1 });
-    const scale = sheet ? Math.min(300 / width, 380 / height) : +o.dpi / 72;
+    const turn = sheet ? o.turns[index] : 0;
+    const scale = sheet ? turn%180 ? Math.min(380/width,300/height) : Math.min(300/width,380/height) : +o.dpi / 72;
     const canvas = transform(await draw(page, scale, id === 'grayscale' || o.color === 'Grayscale'),id,o,regions,i+1);
     if (sheet) {
       const ctx = sheet.getContext('2d');
-      const x = (index % 3) * 320, y = Math.floor(index / 3) * 420;
-      ctx.drawImage(canvas, x + (320 - canvas.width) / 2, y + 10);
-      ctx.fillStyle = '#263450'; ctx.font = '14px sans-serif';
-      ctx.fillText(String(i + 1), x + 12, y + 409);
+      const x = (index%columns)*320, y = Math.floor(index/columns)*420;
+      ctx.save();
+      ctx.translate(x+160,y+(o.labels==='None'?210:200));
+      ctx.rotate(turn*Math.PI/180);
+      ctx.drawImage(canvas,-canvas.width/2,-canvas.height/2);
+      ctx.restore();
+      if (o.labels!=='None') {
+        ctx.fillStyle = '#263450'; ctx.font = '16px sans-serif';
+        ctx.fillText(String(o.labels==='Position'?index+1:i+1),x+12,y+409);
+      }
     } else {
       const type = 'image/' + (pdf || deck ? 'jpeg' : (o.format || 'PNG').toLowerCase());
       const blob = o.raster ? await exportBitmap(canvas,o.raster) : await canvas.convertToBlob({ type, quality: o.quality ? o.quality / 100 : 0.92 });
@@ -202,7 +211,7 @@ async function render(id, doc, indices, o) {
     canvas.width = 1;
   }
   if (deck) return slides(id,deck);
-  if (sheet) return { name: 'contact-sheet.png', blob: await sheet.convertToBlob() };
+  if (sheet) return {name:'contact-sheet.png',blob:await sheet.convertToBlob(),width:sheet.width,height:sheet.height};
   return pdf ? result(id + '.pdf', await pdf.save()) : zip.finish('images');
 }
 
@@ -372,8 +381,8 @@ serve(async (id, files, o) => {
     const indices = sheet ? [0] : pages(o.page || o.pages, doc.numPages);
     if (['number','headers','watermark'].includes(id)) return await pageMarks(files[0],doc,id,indices,o);
     if (id === 'thumbnails') {
-      self.postMessage({count:doc.numPages});
-      for (const i of indices) {
+      if (!o.pages) self.postMessage({count:doc.numPages});
+      for (const i of indices.slice(0,o.limit || 250)) {
         const page = await doc.getPage(i+1);
         const {width,height} = page.getViewport({scale:1});
         const canvas = await draw(page,256/Math.max(width,height),false);

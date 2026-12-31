@@ -163,7 +163,6 @@
       const limit = mode === 'document' ? docs : mode === 'documents' ? '1–50 PDFs' : pair ? '2 PDFs' : mode === 'images' ? 'Up to 50 JPEG, WebP or PNG files' : many ? '2–50 PDFs' : '1 PDF';
       label.append(node('small', limit + '  ·  25 MB total  ·  Stays on this device'));
       Object.assign(picker, { type: 'file', multiple: many, accept: mode === 'document' ? docs : mode === 'images' ? '.jpg,.jpeg,.png,.webp' : '.pdf' });
-      if (id === 'scan') { picker.capture = 'environment'; picker.multiple = false; }
       picker.onchange = () => { add(picker.files); picker.value = ''; };
       label.ondragover = event => { event.preventDefault(); label.classList.add('over'); };
       label.ondragleave = () => label.classList.remove('over');
@@ -182,7 +181,6 @@
       'from-rtf': '4 MB maximum. Western European text only. Formatting and objects are omitted.',
       'from-eml': '4 MB maximum. Exports the first readable message body and selected headers. Check the result before sharing.',
       summary: 'Ranks sentences by recurring words and quotes up to eight in page order. Check the full source for context.',
-      scan: 'Add one photo at a time. Mobile browsers may open the camera.',
       office: 'Text only. Uses Western European fonts. Sheets use cached values. Formatting, graphics and formulas are omitted.',
       markup: 'Text only. Basic markup is stripped. EPUB sections follow filename order.',
       workflow: 'Text is placed on the original page before rotation. Omit it to only reorder and rotate.',
