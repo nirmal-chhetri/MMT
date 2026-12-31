@@ -190,6 +190,107 @@ async function exercise(disk,touch){
     assert.equal(stale,0);
     assert.ok(await q('.drop').isVisible());
     assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
+    // Small type and fine rules make detail loss easier to see at 100%.
+    const proof=await tab.evaluate(()=>{
+      const c=document.createElement('canvas'),g=c.getContext('2d');
+      c.width=1000;c.height=600;
+      g.fillStyle='#f9f6ed';g.fillRect(0,0,1000,600);
+      g.fillStyle='#183c49';g.font='bold 52px Georgia';g.fillText('Tide observations',85,108);
+      g.font='20px Arial';g.fillText('Field notes    /    Sample transect',86,147);
+      for(let n=0;n<6;n++){
+        const y=206+54*n;
+        g.fillStyle='#b5c8c4';g.fillRect(86,y,828,1);
+        g.fillStyle='#183c49';g.font='18px Arial';
+        g.fillText('Station 0'+(n+1),86,y+33);
+        g.font=(12+2*n)+'px Arial';g.fillText('Sample depth    '+(12+n*3)+' cm',292,y+33);
+        g.fillStyle='#087f83';g.fillRect(582,y+16,100+36*n,20);
+      }
+      return c.toDataURL().split(',')[1];
+    });
+    const fixture={...file,buffer:Buffer.from(proof,'base64')};
+    for (const id of ['compress','resize','image-convert']) {
+      await tab.goto('about:blank');
+      await context.setOffline(disk);
+      await tab.setViewportSize({width,height});
+      await tab.goto(disk?pathToFileURL(path.resolve('index.html')).href+'#/'+id:baseUrl+'/tools/'+id+'/');
+      await q('#file').waitFor({state:'attached'});
+      requests.length=0;
+      await context.setOffline(true);
+      await q('#file').setInputFiles(fixture);
+      await q('#preview').waitFor();
+      if (id==='image-convert') assert.equal(await q('#format').inputValue(),'image/webp');
+      if (id==='resize') await q('#width').fill('800');
+      await q('#format').selectOption('image/jpeg');
+      await press(id==='resize'?'Resize image':id==='compress'?'Compress image':'Convert image');
+      await q('#download').waitFor();
+      await press('100%');
+      const pixelWidth=id==='resize'?800:1000;
+      const original=await q('#preview').boundingBox();
+      assert.equal(original.width,pixelWidth);
+      assert.deepEqual(await q('#after').boundingBox(),original);
+      await drag('#stage',-65,0);
+      assert.ok(+await q('#split').inputValue()<48);
+      await press('Result');
+      assert.ok(await q('.divider').isHidden());
+      await press('200%');
+      const old=await q('#after').boundingBox();
+      await drag('#stage',60,30);
+      const moved=await q('#after').boundingBox();
+      assert.ok(moved.x>old.x+40 && moved.y>old.y+15);
+      assert.deepEqual(await q('#preview').boundingBox(),moved);
+      const point={position:{x:30,y:60}};
+      if(touch) await q('#stage').tap(point);
+      else await q('#stage').click(point);
+      assert.ok((await q('#after').boundingBox()).x>moved.x+40);
+      await press('Original');
+      const prior=await q('#preview').boundingBox();
+      await q('#stage').press('ArrowRight');
+      assert.ok((await q('#preview').boundingBox()).x<prior.x);
+      await press('Compare');
+      await q('#split').press('ArrowRight');
+      assert.equal(await q('#split').inputValue(),'51');
+      const oldUrl=await q('#download').getAttribute('href');
+      const sliderY=()=>q('#quality').evaluate(el=>el.getBoundingClientRect().top+scrollY);
+      const beforeEdit=await sliderY();
+      const imageFrame=()=>q('#preview').evaluate(img=>[img.offsetWidth,img.offsetHeight,img.offsetLeft,img.offsetTop]);
+      const beforeFrame=await imageFrame();
+      await q('#quality').press('ArrowLeft');
+      await q('#quality').press('ArrowLeft');
+      assert.ok(await q('#download').isHidden());
+      assert.deepEqual(await imageFrame(),beforeFrame,'comparison shifted during encoding');
+      assert.equal(await sliderY(),beforeEdit);
+      await q('#download').waitFor();
+      assert.deepEqual(await imageFrame(),beforeFrame,'comparison shifted after encoding');
+      assert.notEqual(await q('#download').getAttribute('href'),oldUrl);
+      assert.equal((await q('#after').boundingBox()).width,2*pixelWidth);
+      const [save]=await Promise.all([tab.waitForEvent('download'),q('#download').click()]);
+      const bytes=fs.statSync(await save.path()).size;
+      if (id==='image-convert') assert.equal(save.suggestedFilename(),'mmt-converted.jpg');
+      const summary=await q('#download + small').textContent();
+      assert.ok(summary.includes(bytes.toLocaleString()+' bytes'));
+      assert.match(summary,bytes>fixture.buffer.length?/larger/:/smaller/);
+      await press('Fit');
+      await fits();
+      await q('#stage').focus();
+      if(process.env.PHOTO_SHOTS && !disk) await tab.locator('#workspace').screenshot({
+        path:path.join(process.env.PHOTO_SHOTS,id+'-'+width+'.png'),scale:'css'});
+      if(touch) for (const w of [320,768,844]) {
+        await tab.setViewportSize({width:w,height:w===844?390:760});
+        await fits();
+      }
+      if (id==='image-convert') {
+        await q('#format').selectOption('image/png');
+        await q('#download').waitFor();
+        assert.ok(await q('#quality').isHidden());
+        assert.equal(await q('#download').getAttribute('download'),'mmt-converted.png');
+      }
+      await q('#format').selectOption('image/webp');
+      await press('Clear');
+      await tab.waitForTimeout(360);
+      assert.ok(await q('#stage').isHidden());
+      assert.equal(await q('#download').getAttribute('href'),null);
+      assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
+    }
     console.log(disk?'Disk':'HTTP',touch?'touch':'mouse','passed');
   }finally{await context.close()}
 }

@@ -8,7 +8,7 @@
   "rank": 1021,
   "tier": 3,
   "template": "file",
-  "module": "./tools/pdf/pdf-nup/panel.js",
+  "module": "./tools/suites/sheets.js",
   "route": "/tools/pdf-nup/",
   "maxInputBytes": 26214400,
   "offline": true

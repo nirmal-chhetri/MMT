@@ -119,14 +119,14 @@
     }
     function zoomTo(value) {
       zoom = value;
-      edit?.zoom();
+      edit?.zoom?.();
       layout();
       stage.scrollLeft = (stage.scrollWidth-stage.clientWidth)/2;
       stage.scrollTop = (stage.scrollHeight-stage.clientHeight)/2;
     }
     paper.onpointerdown = e => {
       if (!loaded || !e.isPrimary || e.button) return;
-      if (!edit?.down(e)) {
+      if (!edit?.down?.(e)) {
         if (zoom===1 || e.pointerType!=='mouse') return;
         grab = {x:e.clientX+stage.scrollLeft, y:e.clientY+stage.scrollTop};
       }
@@ -135,15 +135,15 @@
     paper.onpointermove = e => {
       if (!paper.hasPointerCapture(e.pointerId)) return;
       if (grab) stage.scrollTo(grab.x-e.clientX,grab.y-e.clientY);
-      else edit?.move(e);
+      else edit?.move?.(e);
     };
     paper.onpointerup = e => {
       if (!paper.hasPointerCapture(e.pointerId)) return;
-      if (!grab) edit?.up(e);
+      if (!grab) edit?.up?.(e);
       grab = null;
     };
-    paper.onpointercancel = () => { grab = null; edit?.cancel(); };
-    tool.onkeydown = e => { if (e.key === 'Escape') edit?.cancel(); };
+    paper.onpointercancel = () => { grab = null; edit?.cancel?.(); };
+    tool.onkeydown = e => { if (e.key === 'Escape') edit?.cancel?.(); };
 
     function choose(f) {
       if (!f || picker.disabled) return;
@@ -172,9 +172,9 @@
       release();
       page = n;
       number.value = n;
-      edit?.cancel();
+      edit?.cancel?.();
       hint.textContent = 'Rendering page '+n+'…';
-      pending = {id:edit?'preview':'view', revision:++revision, options:{page:String(page),dpi:dpi?.value,form:edit?.id==='fill'}};
+      pending = {id:edit?'preview':'view', revision:++revision, options:{page:String(page),dpi:dpi?.value,form:edit?.id==='fill',...edit?.preview?.()}};
       pump();
     }
     function exportPdf() {
@@ -204,7 +204,7 @@
       main.inert = exporting;
       clear.disabled = exporting;
     }
-    // One worker request at a time. Replace queued page changes with the newest.
+    // Only queue the latest page.
     function pump() {
       if (!active && pending) {
         active = pending;

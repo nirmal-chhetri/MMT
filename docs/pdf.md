@@ -57,6 +57,25 @@ sizes. **Reset margins** restores the full visible page. **Crop pages** keeps th
 document in its original order and updates the selected page boxes. Text stays
 selectable. Hidden content is recoverable, so use redaction for sensitive content.
 
+## Preview a print layout
+
+Open **PDF pages per sheet**, **PDF booklet** or **Resize PDF**. Choose the
+paper size and a margin for each source page. A margin of 18 points leaves
+a quarter inch on all four sides of each slot. Check that your printer can
+print within those boundaries. **Hide guides** removes the slot lines,
+margin outlines and page labels from the preview. They never print.
+
+The arrows navigate output pages. In a booklet, **Show back** and **Show
+front** switch sides of the same sheet. For eight pages, the first sheet
+shows 8 and 1 on the front, then 2 and 7 on the back. Booklets include
+blank slots to reach a multiple of four. Print double-sided in landscape
+at actual size, flip on the short edge and fold down the center.
+
+The preview renders one side using the same PDF layout as the download.
+The output preserves page content, including selectable text and rotation.
+It omits annotations and interactive fields. Flatten forms first if their
+values need to appear in print.
+
 ## Watermarks, page numbers, headers and footers
 
 Open **Watermark PDF**, **Number PDF pages** or **PDF header and footer**.
@@ -181,11 +200,11 @@ Pages are numbered from 1. A blank optional range means all pages. Ranges can ru
 - The redaction tool paints over specified rectangles on rendered pages and creates a new image-only PDF. Check the region and page number, including rotated pages. Review the entire result before sharing. A typed signature is a visible mark. It provides no proof of identity.
 - Text import drops formatting. Spreadsheets use cached values, email import uses selected headers and one readable body, and summaries rank existing sentences by recurring words. RTF and EML inputs are limited to 4 MB. Check page order and special characters in all exported files.
 - Compression and grayscale create image-only PDFs. Check quality and size before using a copy. Compression can increase the size of a text document. Image-based scans require OCR for text extraction. Search and comparison only inspect selectable text.
-- Print layouts and spread splitting require unrotated input pages. Stamps and margins use the underlying page coordinates. Built-in text fonts cover Western European characters. Standard PDF forms are supported, with no XFA or certificate signing workflow. Rendering uses local system fonts where needed. Check unusual fonts and image formats in the preview.
+- Spread splitting requires unrotated input pages. Stamps and margins use the underlying page coordinates. Built-in text fonts cover Western European characters. Standard PDF forms are supported, with no XFA or certificate signing workflow. Rendering uses local system fonts where needed. Check unusual fonts and image formats in the preview.
 
 ## Maintaining the workers
 
-Each route has metadata in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, annotation, crop, form creation and filling, redaction, signing, page marks and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The three page mark tools register their controls in `tools/suites/marks.js`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
+Each route has metadata in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, annotation, crop, form creation and filling, redaction, signing, page marks, print layouts and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The three page mark tools register their controls in `tools/suites/marks.js`. Print layouts use `tools/suites/sheets.js` with the shared preview and export writer in `scripts/pdf/sheets.mjs`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
 
 | Worker | Purpose | Approximate size on disk / gzip |
 | --- | --- | --- |

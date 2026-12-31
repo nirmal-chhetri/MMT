@@ -121,6 +121,99 @@ async function exercise(disk,touch) {
       await tab.mouse.up();
     }
   }
+  async function sheets() {
+    const src=await PDFDocument.create();
+    for (let n=1;n<=7;n++) {
+      const p=src.addPage([600,800]);
+      p.drawText('Proof '+n,{x:220,y:395,size:42,color:rgb(.14,.32,.65)});
+      p.drawRectangle({x:54,y:54,width:492,height:692,borderWidth:3,borderColor:rgb(.14,.32,.65)});
+      if (n===3) {
+        p.setCropBox(20,30,560,740);
+        p.setRotation(degrees(90));
+      }
+    }
+    const sample={...file,buffer:Buffer.from(await src.save())};
+    const field=name=>q('[name='+name+']');
+    async function side(n,count,order) {
+      await tab.getByAltText('Page '+n+' of '+count,{exact:true}).waitFor();
+      assert.deepEqual(await q('.note-layer span').allTextContents(),order.map(String));
+      await fits();
+    }
+    async function start(id) {
+      await open(id);
+      await setFile(sample);
+      await photo.waitFor();
+    }
+    async function verify(size,orders,cols,rows) {
+      await q('.pdf-actions .primary').click();
+      await link.waitFor();
+      const [dl]=await Promise.all([tab.waitForEvent('download'),link.click()]);
+      const {getDocument}=await import('./pdf/node_modules/pdfjs-dist/legacy/build/pdf.mjs');
+      const doc=await getDocument({data:new Uint8Array(fs.readFileSync(await dl.path())),
+        useWasm:false,useSystemFonts:true,verbosity:0}).promise;
+      try {
+        assert.equal(doc.numPages,orders.length);
+        for(const [i,order] of orders.entries()) {
+          const page=await doc.getPage(i+1);
+          const view=page.getViewport({scale:1});
+          assert.deepEqual([view.width,view.height].map(Math.round),size);
+          const slots=Array(cols*rows).fill('Blank');
+          const {items}=await page.getTextContent();
+          for(const item of items.filter(item=>item.str.trim())) {
+            assert.match(item.str,/^Proof [1-7]$/);
+            const [x,y]=view.convertToViewportPoint(item.transform[4],item.transform[5]);
+            const index=Math.floor(y*rows/view.height)*cols+Math.floor(x*cols/view.width);
+            assert.equal(slots[index],'Blank');
+            slots[index]=+item.str.slice(-1);
+            if (cols===2 && slots[index]===1) {
+              const scale=(view.width/2-2*18)/600;
+              assert.ok(Math.abs(item.transform[0]-42*scale)<.01,'incorrect booklet margin');
+            }
+            if (slots[index]===3) assert.ok(Math.abs(item.transform[1])>1,'source rotation lost');
+          }
+          assert.deepEqual(slots,order);
+        }
+      } finally { await doc.loadingTask.destroy(); }
+      check();
+    }
+    await start('booklet');
+    await side(1,4,['Blank',1]);
+    await press('Show back');await side(2,4,[2,7]);
+    await field('margin').selectOption('18');
+    await side(2,4,[2,7]);
+    assert.equal(await q('.note-layer > div > div').count(),2);
+    if(process.env.PDF_SHOTS && !disk) await q('.scan-editor').screenshot({
+      path:path.join(process.env.PDF_SHOTS,'sheets-'+width+'.png'),scale:'css'});
+    await press('Hide guides');
+    assert.ok(await q('.note-layer').isHidden());
+    await press('Show front');await side(1,4,['Blank',1]);
+    await press('Zoom in');await press('Fit');
+    await verify([842,595],[['Blank',1],[2,7],[6,3],[4,5]],2,1);
+    await field('paper').selectOption('Letter');
+    await side(1,4,['Blank',1]);
+    assert.equal(await link.count(),0);
+    await start('nup');
+    await field('layout').selectOption('4');
+    await side(1,2,[1,2,3,4]);
+    await press('Next page');await side(2,2,[5,6,7,'Blank']);
+    await field('layout').selectOption('9');
+    const nine=[1,2,3,4,5,6,7,'Blank','Blank'];
+    await side(1,1,nine);
+    if(touch) for (const [width,height] of [[320,720],[768,1024],[844,390],[360,800]]) {
+      await tab.setViewportSize({width,height});
+      await fits();
+    }
+    await verify([595,842],[nine],3,3);
+    await start('resize');
+    await field('paper').selectOption('Letter');
+    await side(1,7,[1]);
+    await field('orientation').selectOption('Landscape');
+    await side(1,7,[1]);
+    await verify([792,612],[[1],[2],[3],[4],[5],[6],[7]],1,1);
+    await press('Clear');
+    assert.ok(await photo.isHidden());
+    check();
+  }
   async function marks() {
     const source = await PDFDocument.load(file.buffer);
     source.getPage(1).setCropBox(30,50,500,700);
@@ -1009,7 +1102,7 @@ async function exercise(disk,touch) {
     });
   }
   try {
-    const editors = {MARKS:marks,CREATE:createForm,FILL:fill,ANNOTATE:annotate,SIGN:sign,REDACT:redact,ORDER:organize};
+    const editors = {SHEETS:sheets,MARKS:marks,CREATE:createForm,FILL:fill,ANNOTATE:annotate,SIGN:sign,REDACT:redact,ORDER:organize};
     const only = Object.keys(editors).filter(key=>process.env['PDF_ONLY_'+key]);
     for (const key of only.length?only:Object.keys(editors)) {
       await editors[key]();

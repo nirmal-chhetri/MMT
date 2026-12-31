@@ -31,7 +31,6 @@
     direction: ['Reading order', ['Left first', 'Right first']],
     paper: ['Paper size', ['A4','Letter','Legal','A5']],
     orientation: ['Orientation', ['Portrait','Landscape']],
-    layout: ['Pages per sheet', ['2','4','9']],
     pattern: ['Pattern', ['Blank','Ruled','Graph','Dotted']],
     count: ['Page count', 1, 1, 25],
     place: ['Placement', ['Bottom','Top','Center']],

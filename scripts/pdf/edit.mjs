@@ -3,11 +3,7 @@ import { formData } from './forms.mjs';
 import { archive, pages, report, result, check, serve } from './common.mjs';
 import { compose, customize } from './layouts.mjs';
 import { extractSource } from './import.mjs';
-
-function paper(o, landscape = o.orientation === 'Landscape') {
-  const size = { A4: [595.28, 841.89], Letter: [612, 792], Legal: [612, 1008], A5: [419.53, 595.28] }[o.paper];
-  return landscape ? size.reverse() : size;
-}
+import { paper } from './sheets.mjs';
 
 function fit(page, item, x, y, w, h, opacity = 1) {
   const scale = Math.min(w / item.width, h / item.height);
@@ -139,33 +135,6 @@ async function arrange(id, docs, o, all, selected) {
   return out;
 }
 
-async function impose(id, doc, o) {
-  const out = await PDFDocument.create();
-  const order = doc.getPageIndices();
-  const per = id === 'resize' ? 1 : id === 'booklet' ? 2 : +o.layout;
-  const cols = Math.ceil(Math.sqrt(per)), rows = per / cols;
-  const size = paper(o, per === 2 || o.orientation === 'Landscape');
-  const w = size[0] / cols, h = size[1] / rows;
-  if (id === 'booklet') {
-    while (order.length % 4) order.push(null);
-    const stack = order.splice(0);
-    while (stack.length) order.push(stack.pop(), stack.shift(), stack.shift(), stack.pop());
-  }
-  let sheet;
-  for (const [index, i] of order.entries()) {
-    const pos = index % per;
-    if (!pos) sheet = out.addPage(size);
-    if (i === null) continue;
-    const page = doc.getPage(i);
-    check(!page.getRotation().angle, 'Use unrotated pages for print layouts.');
-    if (!page.node.Contents()) continue;
-    const { x, y, width, height } = page.getCropBox();
-    const item = await out.embedPage(page, { left: x, bottom: y, right: x + width, top: y + height });
-    fit(sheet, item, pos % cols * w, (rows - 1 - Math.floor(pos / cols)) * h, w, h);
-  }
-  return out;
-}
-
 async function edit(id, files, o) {
   if (['office','markup','from-eml','from-rtf'].includes(id)) return create('write',[],{...o,body:await extractSource(files[0],id)});
   if (id === 'scan') return create('images',files,o);
@@ -213,7 +182,6 @@ async function edit(id, files, o) {
   if (['merge','alternate','extract','delete','organize','reverse','parity','repeat','spread'].includes(id)) {
     return arrange(id, docs, o, all, selected);
   }
-  if (['resize','booklet','nup'].includes(id)) return impose(id, doc, o);
   if (id === 'info') {
     const info = ['Pages: ' + all.length, 'Title: ' + (doc.getTitle() || '—'), 'Author: ' + (doc.getAuthor() || '—'),
       'Subject: ' + (doc.getSubject() || '—'), 'Keywords: ' + (doc.getKeywords() || '—'),

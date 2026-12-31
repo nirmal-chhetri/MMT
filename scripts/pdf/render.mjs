@@ -5,6 +5,7 @@ import { summarize } from './summary.mjs';
 import { createFields, formData, widgets } from './forms.mjs';
 import { exportText, slides } from './output.mjs';
 import { embedded, exportBitmap } from './bitmap.mjs';
+import { sheets } from './sheets.mjs';
 import { archive, pages, report, result, check, serve } from './common.mjs';
 
 // Keep the parser in this worker. Never resolve a document or its resources via URL.
@@ -357,7 +358,9 @@ serve(async (id, files, o) => {
     }
     return result('organized.pdf',await out.save());
   }
-  const doc = await open(files[0]);
+  if (['nup','booklet','resize'].includes(id)) return sheets(files[0],id,o);
+  const sheet = id==='preview' && o.print ? await sheets(files[0],o.print,o,+o.page) : null;
+  const doc = await open(sheet?.blob || files[0]);
   try {
     if (id === 'fillable') {
       const pdf = await formDocument(files[0]);
@@ -366,7 +369,7 @@ serve(async (id, files, o) => {
     }
     if (id === 'sign') return await sign(files[0],doc,o);
     if (id === 'annotate') return await annotate(files[0],doc,o.notes);
-    const indices = pages(o.page || o.pages, doc.numPages);
+    const indices = sheet ? [0] : pages(o.page || o.pages, doc.numPages);
     if (['number','headers','watermark'].includes(id)) return await pageMarks(files[0],doc,id,indices,o);
     if (id === 'thumbnails') {
       self.postMessage({count:doc.numPages});
@@ -395,7 +398,8 @@ serve(async (id, files, o) => {
       try {
         const blob = await canvas.convertToBlob({type:'image/png'});
         check(blob.size <= 60000000, 'Output too large. Reduce resolution.');
-        return {blob, width, height, fields, name:'page-' + (indices[0]+1) + '.png', count:doc.numPages};
+        return {blob, width, height, fields, name:'page-' + (indices[0]+1) + '.png',
+          count:sheet?.count ?? doc.numPages,slots:sheet?.slots,cols:sheet?.cols,rows:sheet?.rows};
       } finally { canvas.width=1; }
     }
     if (id === 'embedded') return await embedded(doc,indices);
