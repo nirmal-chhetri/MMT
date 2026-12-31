@@ -261,4 +261,17 @@ node scripts/verify-browser.mjs
 
 The PDF browser check uses installed Edge by default. Set `PDF_BROWSER=chrome` to use Chrome. It tests synthetic fixtures at 360 pixels wide on localhost and from disk, disconnects before submitting, checks for requests and reopens downloads. To run a subset, pass the package directory followed by short tool names, for example `node scripts/verify-pdf.mjs scripts/pdf merge split view`.
 
+### Editor release checks
+
+Run `node scripts/verify-photo-editor.mjs` and `node scripts/verify-pdf-preview.mjs` after building. Both accept `PDF_BROWSER` set to `msedge`, `chrome`, `firefox` or `webkit`. Install additional test engines with `node scripts/pdf/node_modules/playwright-core/cli.js install firefox webkit`. Only the Chromium runs emulate touch drags.
+
+If the engine lacks worker OffscreenCanvas, set `PDF_EXPECT_NO_CANVAS=1` to check the warning and disabled file pickers in the PDF suite. If a browser reports no download for WebP, set `PHOTO_CHECK_BLOBS=1` to verify WebP and BMP encoding separately. Neither diagnostic counts as an end-to-end export pass. Unset both flags for release testing.
+
+Before merging, record the candidate commit, device, OS and browser version for each run on a physical Android phone with Chrome, an iPhone with Safari and a Mac with Safari. Use synthetic files. Load each tool, disconnect, then check the following.
+
+1. Crop a 4032 × 3024 image to 1:1 and reopen the 3024 × 3024 download. Repeat with WebP, then replace the input with an invalid image. Check that the previous download is gone.
+2. Open a three-page PDF, zoom, pan, change pages and clear during rendering. Confirm that the old page stays cleared. In Organize, move page 3 first and reopen the result in order 3, 1, 2.
+3. Adjust all four scan corners, rotate and export. Repeat in portrait and landscape. Check for clipping, lost focus, tab reloads and requests during edits.
+4. With a keyboard, focus the preview, pan with arrows and switch pages with Page Up and Page Down. Check the thumbnail skip button, Clear, visible focus at 200% zoom and status announcements with a screen reader.
+
 When adding an operation, update the registration, worker, usage limits and browser assertions together. Rebuild and review the generated files, catalog and shards. Check vendor advisories and the lockfile on every dependency update.

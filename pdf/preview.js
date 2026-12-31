@@ -41,6 +41,7 @@
     const fit = button(bar, 'Fit', () => zoomTo(1));
     const plus = button(bar, '+', () => zoomTo(zoom*2), 'Zoom in');
     const stage = group(main, 'scan-stage');
+    mmt.previewNavigation(bar,stage,prev,next,'Page');
     const paper = group(stage, 'scan-paper');
     const photo = add(paper, 'img');
     photo.draggable = false;
@@ -52,7 +53,7 @@
     const output = group(side, 'pdf-output');
     const status = add(tool, 'p', '', 'pdf-status');
     status.setAttribute('role', 'status');
-    const clear = button(actions, 'Clear', reset);
+    const clear = button(actions, 'Clear', () => { reset(); picker.focus(); });
     clear.className = 'link';
     const cancel = button(tool, 'Cancel', () => stop('Canceled. Restart to try again.'));
     const restart = button(tool, 'Restart', start);
@@ -115,6 +116,7 @@
       paper.style.height = h*scale+'px';
       minus.disabled = zoom === 1;
       plus.disabled = zoom === 8;
+      fit.setAttribute('aria-pressed',zoom===1);
       stage.classList.toggle('zoomed', zoom>1);
     }
     function zoomTo(value) {
@@ -174,7 +176,10 @@
       number.value = n;
       edit?.cancel?.();
       hint.textContent = 'Rendering page '+n+'…';
-      pending = {id:edit?'preview':'view', revision:++revision, options:{page:String(page),dpi:dpi?.value,form:edit?.id==='fill',...edit?.preview?.()}};
+      pending = {id:edit?'preview':'view', revision:++revision, options:{
+        page:String(page),dpi:dpi?.value,form:edit?.id==='fill',
+        compact:stage.clientWidth<=480,...edit?.preview?.()
+      }};
       pump();
     }
     function exportPdf() {
@@ -223,6 +228,12 @@
     async function receive({data}) {
       clearTimeout(timer);
       if (data.ready) {
+        if (data.canvas===false) {
+          worker.terminate();
+          worker=null;
+          status.textContent=mmt.canvasNotice;
+          return;
+        }
         status.textContent = 'Ready offline';
         controls();
         return;

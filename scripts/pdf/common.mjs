@@ -63,5 +63,5 @@ export function serve(process, cancel) {
       self.postMessage({ error: advice || 'Unable to read this file. Try another copy.' });
     }
   };
-  self.postMessage({ ready: true });
+  self.postMessage({ ready: true, canvas: typeof OffscreenCanvas === 'function' });
 }

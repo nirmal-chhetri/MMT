@@ -1,5 +1,5 @@
 (() => {
-  const {accept,limit,dimensions,bmp}=window.MMT.pictureIO;
+  const {accept,limit,dimensions,readStrips,bmp}=window.MMT.pictureIO;
   function el(parent,tag='div',cls='',text=''){
     const node=document.createElement(tag);
     node.className=cls;
@@ -29,24 +29,26 @@
 
   function adjustPixels(g,light,contrast,effect){
     // Use the same adjustment math even on browsers without canvas filters.
-    const frame=g.getImageData(0,0,g.canvas.width,g.canvas.height),p=frame.data;
     const gain=light*contrast/10000,bias=127.5*(1-contrast/100);
-    for(let i=0;i<p.length;i+=4){
-      const r=p[i]*gain+bias,g=p[i+1]*gain+bias,b=p[i+2]*gain+bias;
-      if(effect===1||effect===2){
-        const y=.213*r+.715*g+.072*b;
-        p[i]=p[i+1]=p[i+2]=effect===1?y:y>=128?255:0;
-      }else if(effect===4){
-        p[i]=.393*r+.769*g+.189*b;
-        p[i+1]=.349*r+.686*g+.168*b;
-        p[i+2]=.272*r+.534*g+.131*b;
-      }else{
-        p[i]=effect===3?255-r:r;
-        p[i+1]=effect===3?255-g:g;
-        p[i+2]=effect===3?255-b:b;
+    readStrips(g,(frame,top)=>{
+      const p=frame.data;
+      for(let i=0;i<p.length;i+=4){
+        const r=p[i]*gain+bias,g=p[i+1]*gain+bias,b=p[i+2]*gain+bias;
+        if(effect===1||effect===2){
+          const y=.213*r+.715*g+.072*b;
+          p[i]=p[i+1]=p[i+2]=effect===1?y:y>=128?255:0;
+        }else if(effect===4){
+          p[i]=.393*r+.769*g+.189*b;
+          p[i+1]=.349*r+.686*g+.168*b;
+          p[i+2]=.272*r+.534*g+.131*b;
+        }else{
+          p[i]=effect===3?255-r:r;
+          p[i+1]=effect===3?255-g:g;
+          p[i+2]=effect===3?255-b:b;
+        }
       }
-    }
-    g.putImageData(frame,0,0);
+      g.putImageData(frame,0,top);
+    });
   }
 
   function mount(root,ctx){
@@ -85,6 +87,9 @@
     view.className='ph-view';
     view.prepend(ctx.icon('eye'));
     const stage=el(main,'div','ph-stage'),sheet=el(stage,'div','ph-sheet');
+    stage.tabIndex=0;
+    stage.setAttribute('role','group');
+    stage.setAttribute('aria-label','Image preview. Use arrow keys to pan when zoomed in.');
     const canvas=el(sheet,'canvas','large'),mask=el(sheet,'div','ph-mask');
     const shade=el(mask),box=el(sheet,'div','ph-box');
     box.tabIndex=0;
@@ -98,10 +103,12 @@
       handle.style.cursor=edge+'-resize';
     }
     const tools=el(main,'div','ph-bar'),size=el(tools,'strong');
+    tools.setAttribute('role','group');
+    tools.setAttribute('aria-label','Image size and zoom');
     size.setAttribute('role','status');
     const minus=button(tools,'−',()=>magnify(zoom/2));
     minus.setAttribute('aria-label','Zoom out');
-    button(tools,'Fit',()=>magnify(1));
+    const fitView=button(tools,'Fit',()=>magnify(1));
     const plus=button(tools,'+',()=>magnify(zoom*2));
     plus.setAttribute('aria-label','Zoom in');
     const pan=button(tools,'Pan',()=>{box.classList.toggle('pan');layout()});
@@ -208,6 +215,7 @@
       sheet.style.width=w*fit*zoom+'px';
       sheet.style.height=h*fit*zoom+'px';
       minus.disabled=zoom===1;plus.disabled=zoom===8;
+      fitView.setAttribute('aria-pressed',zoom===1);
       pan.hidden=preview||zoom===1;
       if(pan.hidden)box.classList.remove('pan');
       const panning=box.classList.contains('pan');
@@ -227,10 +235,17 @@
       box.classList.toggle('full',w===W&&h===H);
       if(sync)fields.forEach((f,i)=>{f.value=r[keys[i]];f.max=[W-1,H-1,W-x,H-y][i]});
     }
+    let painted;
     function paint(r){
       if(!image)return;
+      // Moving the crop overlay leaves the underlying bitmap unchanged.
+      const key=[r.turns,r.light,r.contrast,r.effect,opaque(),preview,
+        ...(preview?[r.x,r.y,r.w,r.h]:[])].join(',');
+      if(key===painted)return;
+      painted=null;
       const area=preview?r.w*r.h:r.W*r.H;
       render(canvas,image,r,preview,Math.min(1,Math.sqrt(1600000/area)),opaque());
+      painted=key;
     }
     function draw(){
       if(!image)return;
@@ -304,6 +319,7 @@
     function clear(){
       revision++;gesture=grab=null;
       cancelAnimationFrame(frame);
+      painted=null;
       image?.close();image=s=initial=null;
       past.length=future.length=0;
       file.value='';canvas.width=canvas.height=1;

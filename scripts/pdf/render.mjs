@@ -99,10 +99,13 @@ async function draw(page, scale, gray) {
   const ctx = canvas.getContext('2d', { alpha: false });
   await page.render({ canvas, canvasContext: ctx, viewport, intent: 'print', background: 'white' }).promise;
   if (gray) {
-    const image = ctx.getImageData(0, 0, w, h);
-    const d = image.data;
-    for (let i = 0; i < d.length; i += 4) d[i] = d[i+1] = d[i+2] = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
-    ctx.putImageData(image, 0, 0);
+    // Keep pixel readbacks below 8 MiB even at the maximum page width.
+    for (let y=0; y<h; y+=256) {
+      const image = ctx.getImageData(0, y, w, Math.min(256,h-y));
+      const d = image.data;
+      for (let i = 0; i < d.length; i += 4) d[i] = d[i+1] = d[i+2] = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+      ctx.putImageData(image, 0, y);
+    }
   }
   page.cleanup();
   return canvas;
@@ -402,7 +405,8 @@ serve(async (id, files, o) => {
       // Only the viewer needs an export-resolution PNG. Scan controls reuse a
       // bounded page image while the original stays available for final export.
       const scale = id === 'view' ? +o.dpi / 72 :
-        Math.min(1800 / Math.max(width,height), Math.sqrt(1600000 / (width*height)));
+        Math.min((o.compact?1280:1800) / Math.max(width,height),
+          Math.sqrt((o.compact?800000:1600000) / (width*height)));
       const canvas = await draw(page, scale, false);
       try {
         const blob = await canvas.convertToBlob({type:'image/png'});

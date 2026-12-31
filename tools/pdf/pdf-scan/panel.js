@@ -44,9 +44,10 @@
     const count=add(bar,'span');
     const next=button(bar,'›',()=>open(index+1),'Next photo');
     const minus=button(bar,'−',()=>zoomTo(zoom/2),'Zoom out');
-    button(bar,'Fit',()=>zoomTo(1));
+    const fit=button(bar,'Fit',()=>zoomTo(1));
     const plus=button(bar,'+',()=>zoomTo(zoom*2),'Zoom in');
     const stage=group(main,'scan-stage');
+    mmt.previewNavigation(bar,stage,prev,next,'Photo');
     const paper=group(stage,'scan-paper cropping');
     const image=add(paper,'img');
     image.draggable=false;
@@ -75,6 +76,7 @@
     const axes=['X','Y'].map((axis,i)=>{
       const field=Object.assign(add(add(pair,'label',axis+' (%)'),'input'),{type:'number',min:0,max:100,step:.1});
       field.onchange=()=>{
+        if (!current()) return;
         const p=current().points[select.selectedIndex].slice();
         p[i]=field.valueAsNumber/100;
         move(p);
@@ -101,7 +103,7 @@
     });
     add(side,'small','The preview is a sample. Each corrected photo fits one PDF page. Text stays in the image.');
     const actions=group(side,'pdf-actions');
-    button(actions,'Clear',reset).className='link';
+    button(actions,'Clear',()=>{reset();picker.focus()}).className='link';
     button(actions,'Build PDF',()=>{
       discard();
       request('scan',photos.map(p=>p.file),{paper:size.value,photos:photos.map(settings)});
@@ -190,6 +192,7 @@
       layout();
       minus.disabled=n===1;
       plus.disabled=n===4;
+      fit.setAttribute('aria-pressed',n===1);
       stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;
       stage.scrollTop=(stage.scrollHeight-stage.clientHeight)/2;
     }
@@ -247,6 +250,7 @@
       move([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]);
     };
     function paint() {
+      if (!current()) return;
       const {points}=current();
       mask.setAttribute('d','M0 0H1V1H0Z M'+points.join(' L')+'Z');
       points.forEach(([x,y],i)=>{
@@ -327,6 +331,11 @@
     function receive({data}) {
       clearTimeout(timer);
       if (data.ready) {
+        if (data.canvas===false) {
+          worker.terminate();
+          status.textContent=mmt.canvasNotice;
+          return;
+        }
         loading(false);
         status.textContent='Ready offline';
         return;

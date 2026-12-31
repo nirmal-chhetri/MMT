@@ -1,5 +1,6 @@
 .order-panel{display:grid;gap:12px;margin-bottom:18px;grid-template-columns:minmax(0,1fr)}
 .order-bar,.order-row{display:flex;align-items:center;gap:8px}
+.order-bar{flex-wrap:wrap}
 .order-bar strong{margin-right:auto}
 .order-grid{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(174px,1fr));gap:14px;

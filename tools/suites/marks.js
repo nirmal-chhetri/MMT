@@ -122,7 +122,9 @@
         clamp(m);
         m.ink.textContent = text;
         m.ink.style.color = 'rgba(0,0,0,'+(water?opacity.value/100:1)+')';
-        Object.assign(m.box.style,{left:100*m.x/width+'%',top:100*m.y/height+'%',fontSize:100*pt/width+'cqw',
+        // Leave space for accumulated glyph rounding on long, auto-shrunk labels.
+        const previewSize = pt < +size.value ? pt*.99 : pt;
+        Object.assign(m.box.style,{left:100*m.x/width+'%',top:100*m.y/height+'%',fontSize:100*previewSize/width+'cqw',
           transform:'translate(-50%,-50%) rotate('+(-degrees)+'deg)',outline:clean?'none':'1px dashed #2557db'});
       }
       const error = invalid?'Check '+invalid.getAttribute('aria-label')+'.':index===undefined?

@@ -1,13 +1,12 @@
 // Run after scripts/build.mjs with the packages described in docs/pdf.md.
 import assert from 'node:assert/strict';
-import {createRequire} from 'node:module';
+import {launchEditorBrowser,touchModes} from './lib/editor-browser.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {startDistServer} from './lib/static-server.mjs';
 
-const {chromium}=createRequire(new URL('./pdf/package.json',import.meta.url))('playwright-core');
-const browser=await chromium.launch({channel:process.env.PDF_BROWSER||'msedge',headless:true});
+const browser=await launchEditorBrowser();
 const {server,baseUrl}=await startDistServer({distDir:path.resolve('dist'),host:'127.0.0.1',port:0});
 
 async function exercise(disk,touch){
@@ -96,6 +95,10 @@ async function exercise(disk,touch){
     const origin=await scroll();
     await drag('.ph-stage',42,0);
     assert.ok(await scroll()<origin-15);
+    const start=await scroll();
+    await q('.ph-stage').press('ArrowRight');
+    await tab.waitForFunction(x=>document.querySelector('.ph-stage').scrollLeft>x,start);
+    assert.equal(await tab.getByLabel('Left',{exact:true}).inputValue(),'201');
     await press('Pan');
     await press('Fit');
     await press('Reset');
@@ -133,8 +136,31 @@ async function exercise(disk,touch){
     await press('Undo');assert.deepEqual(await pixel(),[255,0,0,255]);
     for(const format of ['JPEG','WebP','BMP']){
       await tab.getByRole('combobox',{name:'Output'}).selectOption({label:format});
+      const name='image.'+format.toLowerCase();
+      if(process.env.PHOTO_CHECK_BLOBS==='1' && format!=='JPEG'){
+        // Verify the encoded bytes when the browser emits no download event.
+        const result=await tab.evaluate(async()=>{
+          const proto=HTMLAnchorElement.prototype,click=proto.click,create=URL.createObjectURL;
+          let exported;
+          URL.createObjectURL=blob=>{exported=blob;return create.call(URL,blob)};
+          try{
+            const link=await new Promise((resolve,reject)=>{
+              setTimeout(()=>reject(Error('Missing export')),6000);
+              proto.click=function(){resolve(this)};
+              document.querySelector('.ph-side .primary').click();
+            });
+            const b=await createImageBitmap(exported);
+            const info=[link.download,exported.type,b.width,b.height];
+            b.close();
+            return info;
+          }finally{proto.click=click;URL.createObjectURL=create}
+        });
+        assert.deepEqual(result,[name,'image/'+format.toLowerCase(),800,480]);
+        console.log(format,'bytes checked, save untested');
+        continue;
+      }
       const [output]=await Promise.all([tab.waitForEvent('download'),press('Download image')]);
-      assert.equal(output.suggestedFilename(),'image.'+format.toLowerCase());
+      assert.equal(output.suggestedFilename(),name);
       const data=fs.readFileSync(await output.path()).toString('base64');
       const dims=await tab.evaluate(async data=>{
         const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
@@ -296,5 +322,5 @@ async function exercise(disk,touch){
 }
 
 try{
-  for(const disk of [false,true])for(const touch of [false,true])await exercise(disk,touch);
+  for(const disk of [false,true])for(const touch of touchModes)await exercise(disk,touch);
 }finally{await browser.close();server.close()}

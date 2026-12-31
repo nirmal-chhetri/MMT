@@ -20,18 +20,27 @@
       sig(0)==='RIFF' && sig(8)==='WEBP'?'webp':'';
     return parseImageDimensions('image/'+type,b);
   }
+  // Bound each RGBA readback to 8 MiB, even for a full 16 MP export.
+  function readStrips(g,visit){
+    const {width,height}=g.canvas;
+    const rows=Math.max(1,Math.floor(2097152/width));
+    for(let y=0;y<height;y+=rows){
+      visit(g.getImageData(0,y,width,Math.min(rows,height-y)),y);
+    }
+  }
   function bmp(canvas){
     const w=canvas.width,h=canvas.height,row=(w*3+3)&~3;
     const data=new Uint8Array(54+row*h),header=new DataView(data.buffer);
     data.set([66,77]);
     for(const [k,v] of [[2,data.length],[10,54],[14,40],[18,w],[22,h],[34,row*h]])header.setUint32(k,v,true);
     header.setUint16(26,1,true);header.setUint16(28,24,true);
-    const pixels=canvas.getContext('2d').getImageData(0,0,w,h).data;
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-      const pos=54+(h-y-1)*row+x*3,i=(y*w+x)*4;
-      data[pos]=pixels[i+2];data[pos+1]=pixels[i+1];data[pos+2]=pixels[i];
-    }
+    readStrips(canvas.getContext('2d'),({data:pixels,height},start)=>{
+      for(let y=0;y<height;y++)for(let x=0;x<w;x++){
+        const pos=54+(h-start-y-1)*row+x*3,i=(y*w+x)*4;
+        data[pos]=pixels[i+2];data[pos+1]=pixels[i+1];data[pos+2]=pixels[i];
+      }
+    });
     return new Blob([data],{type:'image/bmp'});
   }
-  (window.MMT ??= {}).pictureIO={accept,limit,dimensions,bmp};
+  (window.MMT ??= {}).pictureIO={accept,limit,dimensions,readStrips,bmp};
 })();

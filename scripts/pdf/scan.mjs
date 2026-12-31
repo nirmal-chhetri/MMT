@@ -40,7 +40,8 @@ function rectify(source, points, turn, limit) {
   const ctx=out.getContext('2d');
   const input=source.getContext('2d').getImageData(0,0,sw,sh).data;
   source.width=1;
-  const pixels=ctx.createImageData(out.width,out.height);
+  // Reuse a strip instead of allocating a second full-size output bitmap.
+  const pixels=ctx.createImageData(out.width,Math.min(128,out.height));
   const dx=b[0]-c[0], dy=b[1]-c[1], ex=d[0]-c[0], ey=d[1]-c[1];
   const rx=a[0]-b[0]+c[0]-d[0], ry=a[1]-b[1]+c[1]-d[1];
   const det=dx*ey-ex*dy;
@@ -65,8 +66,12 @@ function rectify(source, points, turn, limit) {
       }
       pixels.data[pos++]=255;
     }
+    if (pos===pixels.data.length || row===out.height-1) {
+      const rows=pos/(out.width*4);
+      ctx.putImageData(pixels,0,row+1-rows,0,0,out.width,rows);
+      pos=0;
+    }
   }
-  ctx.putImageData(pixels,0,0);
   return out;
 }
 

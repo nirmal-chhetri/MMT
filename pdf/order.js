@@ -37,7 +37,11 @@
     const undo = button(bar,'Undo',()=>{items = history.pop(); refresh();});
     button(bar,'Reset',()=>commit(original()));
     const help=add(panel,'small','Drag pages or use the arrows to move them. Swipe the button rows to scroll. Numbers show the original pages.');
+    const skip = button(bar,'Skip to page sequence',()=>seq.focus());
+    skip.className='skip';
     const grid = group(panel,'order-grid');
+    grid.setAttribute('role','group');
+    grid.setAttribute('aria-label','Page thumbnails');
     const label = add(panel,'label','Page sequence');
     const seq = input(label,'Page sequence',{name:'pages',maxLength:1500});
     add(label,'small','Repeat a number to duplicate a page. Try 3,1,3,2 or 3–1.');
@@ -110,6 +114,8 @@
         const sheet = group(card,'order-sheet');
         const img = add(sheet,'img');
         img.alt = 'Original page '+n;
+        img.loading = 'lazy';
+        img.decoding = 'async';
         img.draggable = false;
         if (urls[n-1]) img.src = urls[n-1];
         img.style.transform = 'rotate('+turn+'deg)';
@@ -235,6 +241,11 @@
     function receive({data}) {
       if (data.ready) {
         clearTimeout(timer);
+        if (data.canvas===false) {
+          worker.terminate();
+          status.textContent=mmt.canvasNotice;
+          return;
+        }
         picker.disabled = false;
         status.textContent = 'Ready offline';
         return;
@@ -301,7 +312,10 @@
     picker.onchange = ()=>choose(picker.files[0]);
     drop.ondragover = e=>e.preventDefault();
     drop.ondrop = e=>{ e.preventDefault(); choose(e.dataTransfer.files[0]); };
-    clear.onclick = ()=>busy ? fail('Canceled.') : reset();
+    clear.onclick = ()=>{
+      if (busy) { fail('Canceled.'); retry.focus(); }
+      else { reset(); picker.focus(); }
+    };
     reset();
     start();
     return ()=>{clearTimeout(timer); worker?.terminate(); reset(); document.removeEventListener('keydown',escape);};

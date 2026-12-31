@@ -5,9 +5,9 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
 import {startDistServer} from './lib/static-server.mjs';
+import {launchEditorBrowser,touchModes} from './lib/editor-browser.mjs';
 
 const dep = createRequire(new URL('./pdf/package.json',import.meta.url));
-const {chromium} = dep('playwright-core');
 const {PDFDocument,PDFName,PDFNumber,PDFString,rgb,degrees} = dep('pdf-lib');
 
 async function sample() {
@@ -37,7 +37,7 @@ const file = await sample();
 if (process.env.PDF_SHOTS) {
   fs.writeFileSync(path.join(process.env.PDF_SHOTS,'sample-scans.pdf'),file.buffer);
 }
-const browser = await chromium.launch({channel:process.env.PDF_BROWSER||'msedge',headless:true});
+const browser = await launchEditorBrowser();
 const {server,baseUrl} = await startDistServer({distDir:path.resolve('dist'),host:'127.0.0.1',port:0});
 
 async function exercise(disk,touch) {
@@ -68,7 +68,10 @@ async function exercise(disk,touch) {
     // file hash leaves that document open instead of starting a fresh test.
     if (tab.url()===url) await tab.reload();
     else await tab.goto(url);
-    await tab.getByText('Ready offline',{exact:true}).waitFor();
+    if (process.env.PDF_EXPECT_NO_CANVAS==='1') {
+      await q('.pdf-status').filter({hasText:'OffscreenCanvas'}).waitFor();
+      assert.ok(await q('input[type=file]:not([hidden])').first().evaluate(el=>el.disabled || !!el.closest('[inert]')));
+    } else await tab.getByText('Ready offline',{exact:true}).waitFor();
     requests.length=0;
     await context.setOffline(true);
     await fits();
@@ -207,7 +210,10 @@ async function exercise(disk,touch) {
     const proof=q('img[alt="Corrected scan"]');
     const wait=()=>q('.scan-editor:not([inert]) .scan-side button:enabled').filter({hasText:/View corrected|Edit corners/}).waitFor();
     await setFile([photoFile,photoFile]);
-    await photo.waitFor();await wait();
+    await photo.waitFor().catch(async err=>{
+      throw Error([await q('.pdf-status').textContent(),...errors].join(' '),{cause:err});
+    });
+    await wait();
     if(touch) {
       assert.ok(await tab.getByRole('button',{name:'Take photo'}).isVisible());
       assert.equal(await q('input[capture]').getAttribute('capture'),'environment');
@@ -578,7 +584,8 @@ async function exercise(disk,touch) {
     }
     await field('header').fill('W'.repeat(160));
     const box = await mark('header').boundingBox(), paper = await photo.boundingBox();
-    assert.ok(box.width<paper.width && box.x>=paper.x && box.x+box.width<=paper.x+paper.width);
+    assert.ok(box.width<paper.width && box.x>=paper.x && box.x+box.width<=paper.x+paper.width,
+      JSON.stringify({box,paper}));
     await press('Clear');
     assert.ok(await photo.isHidden());
     check();
@@ -1328,6 +1335,14 @@ async function exercise(disk,touch) {
     });
   }
   try {
+    if (process.env.PDF_EXPECT_NO_CANVAS==='1') {
+      for (const id of ['scan','organize','crop']) {
+        await open(id);
+        check();
+      }
+      console.log(disk?'Disk':'HTTP','missing canvas warning passed. Editing untested.');
+      return;
+    }
     const editors = {SCAN:scan,CONTACT:contact,SHEETS:sheets,MARKS:marks,CREATE:createForm,FILL:fill,ANNOTATE:annotate,SIGN:sign,REDACT:redact,ORDER:organize};
     const only = Object.keys(editors).filter(key=>process.env['PDF_ONLY_'+key]);
     for (const key of only.length?only:Object.keys(editors)) {
@@ -1345,6 +1360,7 @@ async function exercise(disk,touch) {
       }
     }
     const angle = label('Clockwise angle in degrees');
+    if (touch) assert.ok(await photo.evaluate(img=>img.naturalWidth*img.naturalHeight<805000));
     assert.ok(Math.abs(await slope()-.1)<.005);
     await press('Zoom in');
     assert.ok(await q('.scan-stage').evaluate(el=>el.scrollHeight>el.clientHeight));
@@ -1381,6 +1397,10 @@ async function exercise(disk,touch) {
     await ready(3);
     await q('[name=page]').fill('1');await q('[name=page]').press('Enter');
     await ready(1);
+    const stage=q('.scan-stage');
+    await stage.press('PageDown');await ready(2);
+    await stage.press('PageUp');await ready(1);
+    assert.ok(await stage.evaluate(el=>el===document.activeElement));
     await label('Pages to export').fill('2,1,2');
     await press('Straighten scans');
     await link.waitFor();
@@ -1453,5 +1473,5 @@ async function exercise(disk,touch) {
 }
 
 try {
-  for(const disk of [false,true])for(const touch of [false,true])await exercise(disk,touch);
+  for(const disk of [false,true])for(const touch of touchModes)await exercise(disk,touch);
 } finally { await browser.close();server.close(); }
