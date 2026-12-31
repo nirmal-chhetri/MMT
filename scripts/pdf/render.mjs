@@ -1,6 +1,6 @@
 import { getDocument } from 'pdfjs-dist/build/pdf.mjs';
 import { WorkerMessageHandler } from 'pdfjs-dist/build/pdf.worker.mjs';
-import { PDFDocument, PDFPage, PDFHexString, PDFString, PDFName, degrees } from 'pdf-lib';
+import { PDFDocument, PDFPage, PDFHexString, PDFString, PDFName, StandardFonts, degrees } from 'pdf-lib';
 import { summarize } from './summary.mjs';
 import { createFields, formData, widgets } from './forms.mjs';
 import { exportText, slides } from './output.mjs';
@@ -245,6 +245,42 @@ async function sign(file, doc, {ink,marks}) {
   return result('signed.pdf',await output.save());
 }
 
+// Positions are fractions of the visible, rotated page. Refit each mark
+// against that page's dimensions before converting its baseline to PDF space.
+async function pageMarks(file, doc, id, indices, o) {
+  const out = await PDFDocument.load(await file.arrayBuffer(), {updateMetadata:false});
+  check(out.getPageCount()===doc.numPages, 'Check the PDF page count.');
+  const font = await out.embedFont(StandardFonts.Helvetica);
+  const angle = +o.angle || 0;
+  const c = Math.cos(angle*Math.PI/180), s = Math.sin(angle*Math.PI/180);
+  const opacity = id==='watermark' ? +o.opacity/100 : 1;
+  const keys = id==='headers' ? ['header','footer'] : [id==='number'?'number':'label'];
+  for (const [index,i] of [...new Set(indices)].entries()) {
+    const view = (await doc.getPage(i+1)).getViewport({scale:1});
+    const {width,height} = view;
+    for (const key of keys) {
+      const text = key==='number' ? String(+o.start+index) : o[key];
+      if (!text) continue;
+      // Standard font drawText emits individual glyph advances without kerning.
+      const len = [...text].reduce((n,ch)=>n+font.widthOfTextAtSize(ch,1),0);
+      // Helvetica reaches .931 em above the baseline, which sits .32 em
+      // below center. Allow .625 em each way, including after rotation.
+      const w = c*len+Math.abs(s)*1.25, h = Math.abs(s)*len+c*1.25;
+      const pt = Math.min(+o.size,.9*width/w,.9*height/h);
+      const dx = w*pt/2, dy = h*pt/2;
+      const at = o.positions[key];
+      const edge = key==='header'?'Top':key==='footer'?'Bottom':o.place;
+      let cx = at ? at[0]*width : o.place==='Left'?20+dx:o.place==='Right'?width-20-dx:width/2;
+      let cy = at ? at[1]*height : edge==='Top'?20+dy:edge==='Bottom'?height-20-dy:height/2;
+      cx = Math.max(dx,Math.min(width-dx,cx));
+      cy = Math.max(dy,Math.min(height-dy,cy));
+      const [x,y] = view.convertToPdfPoint(cx+pt*(s*.32-c*len/2),cy+pt*(c*.32+s*len/2));
+      out.getPage(i).drawText(text,{x,y,font,size:pt/view.userUnit,rotate:degrees(view.rotation+angle),opacity});
+    }
+  }
+  return result(id+'.pdf',await out.save());
+}
+
 // Each annotation has its own printable appearance in unrotated PDF space.
 // Only the text appearance uses a bitmap, keeping browser font shapes intact.
 async function annotate(file, doc, notes) {
@@ -331,6 +367,7 @@ serve(async (id, files, o) => {
     if (id === 'sign') return await sign(files[0],doc,o);
     if (id === 'annotate') return await annotate(files[0],doc,o.notes);
     const indices = pages(o.page || o.pages, doc.numPages);
+    if (['number','headers','watermark'].includes(id)) return await pageMarks(files[0],doc,id,indices,o);
     if (id === 'thumbnails') {
       self.postMessage({count:doc.numPages});
       for (const i of indices) {

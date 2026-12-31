@@ -121,6 +121,149 @@ async function exercise(disk,touch) {
       await tab.mouse.up();
     }
   }
+  async function marks() {
+    const source = await PDFDocument.load(file.buffer);
+    source.getPage(1).setCropBox(30,50,500,700);
+    source.getPage(1).setRotation(degrees(90));
+    source.getPage(2).node.set(PDFName.of('UserUnit'),PDFNumber.of(2));
+    const sample = {...file,buffer:Buffer.from(await source.save())};
+    const mark = key=>q('[data-mark='+key+']');
+    const field = name=>q('[name='+name+']');
+    async function start(id) {
+      await open(id);
+      await setFile(sample);
+      await ready(1);
+      await fits();
+    }
+    async function drag(key,x,y,cancel=false) {
+      await q('.scan-main').scrollIntoViewIfNeeded();
+      const box = await mark(key).boundingBox();
+      const page = await photo.boundingBox();
+      await dragFrom({x:box.x+box.width/2,y:box.y+box.height/2},
+        {x:page.x+x*page.width,y:page.y+y*page.height},cancel);
+      const actual = await mark(key).boundingBox();
+      return [(actual.x+actual.width/2-page.x)/page.width,(actual.y+actual.height/2-page.y)/page.height];
+    }
+    function near(actual,expected,tol=.012) {
+      assert.ok(Math.abs(actual-expected)<tol,actual+' should be near '+expected);
+    }
+    async function readMarks() {
+      await q('.pdf-actions .primary').click();
+      await link.waitFor();
+      const [dl] = await Promise.all([tab.waitForEvent('download'),link.click()]);
+      const {getDocument} = await import('./pdf/node_modules/pdfjs-dist/legacy/build/pdf.mjs');
+      const pdf = await getDocument({data:new Uint8Array(fs.readFileSync(await dl.path())),
+        useSystemFonts:true,useWasm:false,verbosity:0}).promise;
+      const items = [];
+      try {
+        assert.equal(pdf.numPages,3);
+        for (let n=1;n<=3;n++) {
+          const page = await pdf.getPage(n);
+          const view = page.getViewport({scale:1});
+          const {items:rows} = await page.getTextContent();
+          assert.ok(rows.some(row=>row.str.includes('Sample')),'original text retained');
+          items.push(rows.filter(r=>r.str.trim()).map(r=>{
+            const [a,b,,,x,y] = r.transform;
+            const [u,v] = view.convertToViewportPoint(x,y);
+            const [p,q] = view.convertToViewportPoint(x+a,y+b);
+            const pt = Math.hypot(p-u,q-v);
+            const half = r.width*view.userUnit/(2*pt);
+            return {text:r.str,x:(u+(p-u)*half+(q-v)*.32)/view.width,
+              y:(v+(q-v)*half-(p-u)*.32)/view.height,pt,angle:Math.atan2(v-q,p-u)*180/Math.PI};
+          }));
+        }
+      } finally { await pdf.loadingTask.destroy(); }
+      await fits();
+      check();
+      return items;
+    }
+
+    await start('watermark');
+    await field('pages').fill('0');
+    await press('Add watermark');
+    assert.ok(await mark('label').isHidden());
+    assert.equal(await link.count(),0);
+    await field('pages').fill('1-3');
+    await field('angle').fill('20');
+    await field('label').fill('REVIEW');
+    await field('opacity').press('ArrowRight');
+    assert.equal(await q('output').textContent(),'31%');
+    if (touch) for (const [width,height] of [[320,720],[768,1024],[844,390],[360,800]]) {
+      await tab.setViewportSize({width,height});
+      await fits();
+    }
+    near((await drag('label',.45,.67,true))[1],.5);
+    const [x,y] = await drag('label',.45,.67);
+    near(x,.45); near(y,.67);
+    if (process.env.PDF_SHOTS && !disk) await q('.scan-editor').screenshot({
+      path:path.join(process.env.PDF_SHOTS,'marks-'+width+'.png'),scale:'css'});
+    await press('Hide guides');
+    await press('Next page');await ready(2);
+    await press('Zoom in');await press('Fit');
+    for (const rows of await readMarks()) {
+      const ink = rows.find(r=>r.text==='REVIEW');
+      near(ink.angle,20); near(ink.pt,64); near(ink.x,x); near(ink.y,y);
+    }
+    await press('Reset position');
+    assert.equal(await link.count(),0);
+    // A tall accent must fit even at the top edge of the cropped, rotated page.
+    await field('label').fill('ÉTÉ');
+    await field('angle').fill('0');
+    await field('pages').fill('2');
+    const [,top] = await drag('label',.5,.01);
+    near(top,.625*64/500);
+    const edge = (await readMarks())[1].find(r=>r.text==='ÉTÉ');
+    near(edge.y,top);
+    assert.ok(edge.y*500 + (.32-.931)*edge.pt >= 0,'accent extends beyond visible page');
+    await field('label').fill('');
+    assert.equal(await link.count(),0);
+    await setFile(sample);await ready(1);
+    assert.equal(await field('label').inputValue(),'DRAFT');
+    check();
+
+    await start('number');
+    await field('start').fill('8');
+    await field('pages').fill('3-2,2');
+    assert.ok(await mark('number').isHidden());
+    await press('Next page');await ready(2);
+    assert.equal(await mark('number').textContent(),'9');
+    await field('place').selectOption('Top');
+    near((await drag('number',.68,.7))[0],.68);
+    await mark('number').press('Shift+ArrowRight');
+    assert.equal(await field('place').inputValue(),'Custom');
+    await press('Next page');await ready(3);
+    assert.equal(await mark('number').textContent(),'8');
+    const numbers = await readMarks();
+    assert.ok(!numbers[0].some(r=>/^\d+$/.test(r.text)));
+    for (const n of [1,2]) {
+      const row = numbers[n].at(-1);
+      assert.equal(row.text,String(10-n));
+      near(row.x,.68+10/700); near(row.y,.7); near(row.pt,12);
+      near(row.angle,0);
+    }
+    await press('Reset position');
+    assert.equal(await field('place').inputValue(),'Top');
+    await drag('number',.5,.5);
+    await field('place').selectOption('Bottom');
+    assert.equal(await field('place').inputValue(),'Bottom');
+    await start('headers');
+    await field('header').fill('Workshop report');
+    await field('footer').fill('Revision B');
+    await field('place').selectOption('Right');
+    near((await drag('header',.35,.18))[0],.35);
+    for (const page of await readMarks()) {
+      const head = page.find(r=>r.text==='Workshop report');
+      const foot = page.find(r=>r.text==='Revision B');
+      near(head.x,.35); near(head.y,.18);
+      assert.ok(foot.x>.85 && foot.y>.9);
+    }
+    await field('header').fill('W'.repeat(160));
+    const box = await mark('header').boundingBox(), paper = await photo.boundingBox();
+    assert.ok(box.width<paper.width && box.x>=paper.x && box.x+box.width<=paper.x+paper.width);
+    await press('Clear');
+    assert.ok(await photo.isHidden());
+    check();
+  }
   async function createForm() {
     await open('fillable');
     const source = await PDFDocument.create();
@@ -866,7 +1009,7 @@ async function exercise(disk,touch) {
     });
   }
   try {
-    const editors = {CREATE:createForm,FILL:fill,ANNOTATE:annotate,SIGN:sign,REDACT:redact,ORDER:organize};
+    const editors = {MARKS:marks,CREATE:createForm,FILL:fill,ANNOTATE:annotate,SIGN:sign,REDACT:redact,ORDER:organize};
     const only = Object.keys(editors).filter(key=>process.env['PDF_ONLY_'+key]);
     for (const key of only.length?only:Object.keys(editors)) {
       await editors[key]();

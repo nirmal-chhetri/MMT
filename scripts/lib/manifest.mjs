@@ -181,7 +181,7 @@ export function validateToolMeta(meta, rootDir, contextLabel = meta?.id || 'unkn
 }
 
 function sharedPanel(meta) {
-  return meta.template === 'custom' && /^\.\/tools\/suites\/([a-z]+)\.js$/.exec(meta.module)?.[1];
+  return ['custom','file'].includes(meta.template) && /^\.\/tools\/suites\/([a-z]+)\.js$/.exec(meta.module)?.[1];
 }
 
 export function discoverTools(rootDir) {
@@ -226,7 +226,7 @@ export function discoverTools(rootDir) {
       if (meta.template === 'text' || meta.template === 'numbers' || meta.template === 'color') flags += 'w';
       if (meta.template === 'image') flags += 'i';
       if (['qr-code', 'countdown-timer', 'stopwatch', 'random-number', 'name-picker', 'notepad'].includes(meta.id)) flags += 'u';
-      if (suite) flags = 'u:' + suite;
+      if (suite) flags = (suite === 'marks' ? 'v:' : 'u:') + suite;
 
       discovered.push({
         meta,

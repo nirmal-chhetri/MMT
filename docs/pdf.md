@@ -57,6 +57,24 @@ sizes. **Reset margins** restores the full visible page. **Crop pages** keeps th
 document in its original order and updates the selected page boxes. Text stays
 selectable. Hidden content is recoverable, so use redaction for sensitive content.
 
+## Watermarks, page numbers, headers and footers
+
+Open **Watermark PDF**, **Number PDF pages** or **PDF header and footer**.
+Choose a PDF and adjust the text, size and placement on the preview. Drag
+each item or focus it and use the arrow keys. Shift moves ten points at a
+time. **Hide guides** shows the page without the dashed outlines.
+
+Leave **Pages** blank for the whole document. For example, enter `3-2,5`
+and start at 1 to print 1 on page 3, 2 on page 2 and 3 on page 5. Repeated
+pages are marked once. The original page order stays intact.
+
+Dragging sets the relative center on all selected pages. Presets use the
+visible page edges. **Reset position** restores the presets. Check pages
+with different orientations or dimensions before downloading. Text shrinks
+to fit each page. The PDF uses selectable Helvetica text with Western
+European characters. The browser preview uses a similar local font, so
+letter spacing can differ slightly.
+
 ## Make PDF fillable
 
 Open a PDF and choose **Add text**, **Add multiline**, **Add checkbox** or
@@ -167,7 +185,7 @@ Pages are numbered from 1. A blank optional range means all pages. Ranges can ru
 
 ## Maintaining the workers
 
-Each route has metadata and a panel registration in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, annotation, crop, form creation and filling, redaction, signing and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
+Each route has metadata in `tools/pdf/`. The organizer uses `pdf/order.js` and `pdf/order.css`. The viewer, annotation, crop, form creation and filling, redaction, signing, page marks and straightening tools share `pdf/preview.js` and `pdf/preview.css`. The three page mark tools register their controls in `tools/suites/marks.js`. The other tools use `pdf/panel.js` and `pdf/panel.css`. All panels start workers through `pdf/engine.js`. Edit worker sources in `scripts/pdf/`. The generated artifacts and [license notices](../pdf/LICENSES.txt) ship in `pdf/` for direct disk use.
 
 | Worker | Purpose | Approximate size on disk / gzip |
 | --- | --- | --- |

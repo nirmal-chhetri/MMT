@@ -191,7 +191,6 @@
       invoice: 'Enter up to 20 lines, one item per line. Use a decimal point and up to two decimal places. Prices include any tax.',
       repair: 'Keep your original. Check every page after recovery.',
       organize: 'Enter the full sequence. Repeat numbers for copies and omit pages you don’t want.',
-      number: 'Numbers follow the sequence you enter, starting at the chosen number.',
       write: 'The built-in font supports Western European text.',
       rotate: 'Turns each selected page relative to its current rotation.',
       compress: 'Creates image-only pages. Text and links become pixels. Small files can grow.',

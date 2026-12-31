@@ -15513,7 +15513,7 @@
       "rank": 1024,
       "tier": 3,
       "template": "file",
-      "module": "./tools/pdf/pdf-number/panel.js",
+      "module": "./tools/suites/marks.js",
       "route": "/tools/pdf-number/",
       "maxInputBytes": 26214400,
       "offline": true
@@ -15543,7 +15543,7 @@
       "rank": 1026,
       "tier": 3,
       "template": "file",
-      "module": "./tools/pdf/pdf-watermark/panel.js",
+      "module": "./tools/suites/marks.js",
       "route": "/tools/pdf-watermark/",
       "maxInputBytes": 26214400,
       "offline": true
@@ -16113,7 +16113,7 @@
       "rank": 1064,
       "tier": 3,
       "template": "file",
-      "module": "./tools/pdf/pdf-headers/panel.js",
+      "module": "./tools/suites/marks.js",
       "route": "/tools/pdf-headers/",
       "maxInputBytes": 26214400,
       "offline": true
