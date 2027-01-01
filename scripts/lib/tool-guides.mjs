@@ -22,10 +22,10 @@ export const taskTitles = {
   'pdf-organize': 'Reorder and Duplicate PDF Pages in Your Browser',
   'pdf-delete': 'Delete Pages from a PDF by Page Number or Range',
   // Images (8)
-  compress: 'Image Compressor for JPG, PNG and WebP',
-  'image-convert': 'Image Converter for JPG, PNG and WebP',
+  compress: 'Batch Image Compressor for JPG, PNG and WebP',
+  'image-convert': 'WebP to JPG and PNG | Batch Image Converter',
   camera: 'Webcam Test, Online Mirror and Camera Snapshot',
-  resize: 'Image Resizer by Pixels with Aspect Ratio Lock',
+  resize: 'Batch Image Resizer | Resize Photos to the Same Width',
   'svg-sanitize': 'SVG Sanitizer | Strip Scripts and Unsafe Attributes',
   'photo-editor': 'Online Photo Editor | Crop, Rotate and Filter',
   'image-base64': 'Image to Base64 Encoder and Data URI Decoder',
@@ -403,60 +403,60 @@ const FLAGSHIP_GUIDES = {
   compress: {
     sections: [
       {
-        heading: 'How do I shrink an image while keeping details sharp?',
-        answer: 'Reduce oversized pixel dimensions first if the photo is wider than where it will be displayed, then test WebP or JPEG around 80% quality. Compare fine lettering, thin lines and skin tones at 100% zoom using the split slider before downloading. For logos or transparent graphics, export as PNG or WebP to keep a clear background.'
+        heading: 'How do I compress multiple photos at once?',
+        answer: 'Select up to 20 images together, choose JPEG or WebP and start at 80% quality. Select Compress images. Each row shows the size of that copy and a download link. Save the copies you want before changing quality, which clears the previous links.'
       },
       {
-        heading: 'What are the input limits and format trade-offs?',
-        answer: 'This compressor handles JPEG, PNG and WebP files up to 12 MB and 16 megapixels locally via the browser canvas API. JPEG uses lossy compression and fills transparent pixels with white, PNG uses lossless compression for flat graphics, and WebP typically gives smaller files with transparency support; animated images export as a single frame.',
+        heading: 'What if my photo is still over 200 KB?',
+        answer: 'Try one photo at a time to see the exact byte count. For a 200 KB limit, aim below 200,000 bytes. Lower quality in small steps and check the preview at 100% zoom. If text gets blurry, resize the original to the width you need and try again. Compression keeps the original pixel dimensions and can make an already small file larger.',
         links: [
           { id: 'resize', label: 'Image resizer' },
           { id: 'image-convert', label: 'Image format converter' }
         ]
       },
       {
-        heading: 'Are my photos uploaded when I compress them?',
-        answer: 'No. Decoding, resizing and re-encoding happen strictly inside your browser tab with zero network activity, and camera EXIF metadata (such as GPS tags) is stripped automatically during canvas export.'
+        heading: 'Can I compress a transparent PNG?',
+        answer: 'Choose WebP if your browser offers it and you need transparency. JPEG fills clear areas with white. To keep a PNG file, use the image resizer and choose PNG. Files stay in your browser. Each input can be up to 12 MB and 16 megapixels, with a 96 MB total input limit per batch.'
       }
     ]
   },
   resize: {
     sections: [
       {
-        heading: 'How does aspect-ratio locking prevent stretched photos?',
-        answer: 'Enter either a target width or height in pixels and the opposite dimension scales proportionally so circles stay round and portraits stay natural. For example, scaling a 1600 × 900 widescreen photo down to 800 px wide yields an exact 800 × 450 export without manual division.'
+        heading: 'How do I batch resize images without stretching them?',
+        answer: 'Choose your photos together, enter 800 in Width (px), pick an output format and select Resize images. A 1600 × 900 landscape becomes 800 × 450. A 1200 × 1800 portrait becomes 800 × 1200. Each row shows the new dimensions and a separate download link. For a specific height, choose one photo at a time.'
       },
       {
-        heading: 'Should I upscale a small photo or change its export format?',
-        answer: 'Downscaling produces sharper results than upscaling, because enlarging a low-resolution bitmap invents interpolated pixels that look soft on high-DPI screens. Pair resizing with WebP or JPEG output when optimizing web banners and hero images, or PNG for UI screenshots that need crisp pixel edges.',
+        heading: 'Why is one photo blurry or too large?',
+        answer: 'The width applies to every photo, even a smaller original. A 400 px photo enlarged to 800 px gains no detail. Set the width to the narrowest original or resize smaller photos separately. If the limit is in KB or MB, check the saved file size as well as its dimensions.',
         links: [
           { id: 'compress', label: 'Image compressor' },
           { id: 'aspect-ratio', label: 'Aspect ratio calculator' }
         ]
       },
       {
-        heading: 'Does resizing run privately offline with zero uploads?',
-        answer: 'Yes. Images up to 12 MB and 16 megapixels are resampled on a local browser canvas with zero server contact, automatically stripping camera EXIF metadata and working offline once loaded.'
+        heading: 'What if only some files are ready?',
+        answer: 'Save successful downloads first. Check the message beside each remaining file. Use JPG, PNG or WebP up to 12 MB and 16 megapixels each. Split a set over 20 photos or 96 MB into smaller batches. Once the page loads, you can work offline.'
       }
     ]
   },
   'image-convert': {
     sections: [
       {
-        heading: 'When should I choose WebP, PNG or JPEG?',
-        answer: 'Choose WebP for modern websites when you want compact file sizes alongside optional alpha transparency. Pick PNG for lossless screenshots, icons and artwork with crisp edges or clear backgrounds, and choose JPEG when an older system requires .jpg files and you do not need transparency (transparent pixels render over a solid white background).'
+        heading: 'How do I convert multiple WebP files to JPG?',
+        answer: 'Select the files together. Under Output format, choose JPEG, the format used by .jpg files. Select Convert images and download each JPG from its row. One format applies to the whole batch. Save your copies before switching formats because that clears the download links.'
       },
       {
-        heading: 'What happens to animated images or embedded EXIF metadata?',
-        answer: 'Browser canvas conversion exports a single still frame from animated inputs and strips embedded camera EXIF metadata such as GPS location, camera model and timestamps. Files up to 12 MB and 16 megapixels convert cleanly in one step.',
+        heading: 'Should I convert WebP to PNG or JPG?',
+        answer: 'Choose PNG for a transparent logo or a screenshot with fine text. JPEG fills transparent areas with white and lets you adjust quality to reduce the file size. Both formats save one still frame from an animation.',
         links: [
           { id: 'compress', label: 'Image compressor' },
           { id: 'pdf-images', label: 'Images to PDF' }
         ]
       },
       {
-        heading: 'Are my pictures uploaded for format conversion?',
-        answer: 'No. All decoding and re-encoding happen locally inside your browser tab with zero external requests, working completely offline once the page loads.'
+        heading: 'Can I convert images offline?',
+        answer: 'Yes. Once the page loads, your browser handles conversion on your device. Choose up to 20 JPG, PNG or WebP files totaling at most 96 MB. Each image must fit within 12 MB and 16 megapixels. If a large batch runs out of space, save the finished copies and retry the rest in smaller groups.'
       }
     ]
   },

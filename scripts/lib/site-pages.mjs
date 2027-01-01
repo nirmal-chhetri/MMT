@@ -135,6 +135,8 @@ function normalizeStats(stats) {
     maxTotalBytes: Number.isFinite(src.maxTotalBytes) && src.maxTotalBytes > 0 ? src.maxTotalBytes : null,
     maxJsRoute: typeof src.maxJsRoute === 'string' && src.maxJsRoute ? src.maxJsRoute : null,
     maxTotalRoute: typeof src.maxTotalRoute === 'string' && src.maxTotalRoute ? src.maxTotalRoute : null,
+    pdfEditWorkerBytes: Number.isFinite(src.pdfEditWorkerBytes) && src.pdfEditWorkerBytes > 0 ? src.pdfEditWorkerBytes : null,
+    pdfRenderWorkerBytes: Number.isFinite(src.pdfRenderWorkerBytes) && src.pdfRenderWorkerBytes > 0 ? src.pdfRenderWorkerBytes : null,
     maxJsCeiling: Number.isInteger(budgets.maxJsBytes) ? budgets.maxJsBytes : 40960,
     maxTotalCeiling: Number.isInteger(budgets.maxTotalBytes) ? budgets.maxTotalBytes : 102400,
     maxStylesCeiling: Number.isInteger(budgets.maxStylesBytes) ? budgets.maxStylesBytes : 20480,
@@ -224,7 +226,7 @@ function renderEditorialPolicyBody() {
 <p>The project checks include the following tests.</p>
 <ul>
   <li>Static privacy and XSS linting across frontend modules, blocking <code>fetch()</code>, <code>XMLHttpRequest</code>, <code>innerHTML</code>, <code>eval()</code>, and <code>document.write</code>.</li>
-  <li>Strict per-route cold-load weight budgets (&le; 40 KiB JavaScript including Web Workers and &le; 100 KiB total uncompressed assets).</li>
+  <li>Strict per-route cold-load weight budgets (&le; 40 KiB initial/declared JavaScript and &le; 100 KiB total uncompressed assets; bundled PDF workers load lazily on PDF routes only).</li>
   <li>Complete static link-graph audits verifying unique titles, unique descriptions, valid Schema.org structured data, and crawl depth &le; 2 from the homepage.</li>
   <li>Automated headless Chromium verification across both hosted HTTP and local <code>file://</code> modes confirming zero unexpected network requests, zero CSP violations, layout stability (CLS &le; 0.1), and clean 360px mobile rendering.</li>
 </ul>
@@ -274,8 +276,10 @@ function renderBenchmarksBody(stats) {
     ['Static HTML routes in dist/', routeCountText, 'Max crawl depth &le; 2 from homepage'],
     ['Shared stylesheet (styles.css)', stylesText, `&le; ${formatBytes(stats.maxStylesCeiling)}`],
     ['Shared SVG icon map (icons.js)', iconsText, `&le; ${formatBytes(stats.maxIconsCeiling)}`],
-    ['Peak cold-load JS (incl. workers)', maxJsText, `&le; ${formatBytes(stats.maxJsCeiling)}`],
+    ['Peak cold-load route JS (initial + declared workers)', maxJsText, `&le; ${formatBytes(stats.maxJsCeiling)}`],
     ['Peak cold-load route total', maxTotalText, `&le; ${formatBytes(stats.maxTotalCeiling)}`],
+    ...(stats.pdfEditWorkerBytes ? [['Lazy PDF edit worker (pdf/edit.worker.js)', formatBytes(stats.pdfEditWorkerBytes), 'Loaded on demand on PDF routes only']] : []),
+    ...(stats.pdfRenderWorkerBytes ? [['Lazy PDF render worker (pdf/render.worker.js)', formatBytes(stats.pdfRenderWorkerBytes), 'Loaded on demand on visual/text PDF routes only']] : []),
     ['Default post-load network calls', '0 requests (enforced by CSP + CDP)', 'Zero uploads during tool processing']
   ];
   if (stats.tierCount) {

@@ -260,6 +260,7 @@ function setupImage(id, converter) {
 
   function clear() {
     live=false;
+    if(batch.length) options.before(area);
     batch=[];
     process.textContent=single;
     height.parentNode.hidden=false;
@@ -314,6 +315,8 @@ function setupImage(id, converter) {
       return;
     }
     batch=selected;
+    // Put the action before a long file list in both reading and keyboard order.
+    options.after(area);
     drop.hidden=true;
     options.hidden=false;
     width.value=1200;
@@ -352,6 +355,8 @@ function setupImage(id, converter) {
   async function runBatch(){
     invalidate();
     const id=version,type=format.value,total=batch.length;
+    const ext=type==='image/jpeg'?'jpg':type.slice(6);
+    const packed=[];
     let bytes=0,ready=0;
     process.disabled=true;
     progress.max=total;progress.value=0;
@@ -370,12 +375,16 @@ function setupImage(id, converter) {
         if(id!==version)return;
         if(bytes+blob.size>96000000)throw Error('96 MB result limit. Try a smaller batch.');
         bytes+=blob.size;
+        const raw=new Uint8Array(await blob.arrayBuffer());
+        if(id!==version)return;
+        const filename='mmt-image-'+(i+1)+'.'+ext;
         const a=document.createElement('a');
         a.className='link';
-        a.download='mmt-image-'+(i+1)+'.'+type.slice(6);
+        a.download=filename;
         a.href=URL.createObjectURL(blob);
         a.textContent='Download '+x+' × '+y+' · '+fileSize(blob.size);
         row.append(a);
+        packed.push({name:filename,blob,size:blob.size,crc:crc32(raw)});
         ready++;
       }catch(e){
         if(id!==version)return;
@@ -386,6 +395,13 @@ function setupImage(id, converter) {
       progress.value=i+1;
     }
     stats.textContent=ready+' of '+total+' ready · '+fileSize(bytes);
+    if(packed.length>=2){
+      const archive=buildStoreZip(packed);
+      download.href=URL.createObjectURL(archive);
+      download.download='mmt-images.zip';
+      download.textContent='Download all (.zip · '+fileSize(archive.size)+')';
+      download.hidden=false;
+    }
     cancel.hidden=true;
     process.disabled=false;
   }
@@ -412,7 +428,7 @@ function setupImage(id, converter) {
       flow(after.naturalWidth,after.naturalHeight);
       cancel.hidden=true;
       view.update(false);
-      download.download = converter ? converter.buildDownloadFilename(type) : 'mmt-image.' + type.split('/')[1];
+      download.download = converter ? converter.buildDownloadFilename(type) : 'mmt-image.' + (type === 'image/jpeg' ? 'jpg' : type.split('/')[1]);
       download.textContent = 'Download ' + fileSize(blob.size);
       process.hidden = true;
       download.hidden = false;
@@ -435,7 +451,62 @@ function setupImage(id, converter) {
   return ()=>{clear();view.close()};
 }
 
+let crcTable;
+function crc32(bytes) {
+  if (!crcTable) {
+    crcTable = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      crcTable[i] = c >>> 0;
+    }
+  }
+  let sum = -1;
+  for (let i = 0; i < bytes.length; i++) sum = crcTable[(sum ^ bytes[i]) & 255] ^ (sum >>> 8);
+  return (sum ^ -1) >>> 0;
+}
+
+function buildStoreZip(entries) {
+  const enc = new TextEncoder();
+  const parts = [];
+  const index = [];
+  let offset = 0;
+  let dirSize = 0;
+  for (const entry of entries) {
+    const name = enc.encode(entry.name);
+    const local = new Uint8Array(30);
+    const lv = new DataView(local.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 2048, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(12, 33, true);
+    lv.setUint32(14, entry.crc >>> 0, true);
+    lv.setUint32(18, entry.size >>> 0, true);
+    lv.setUint32(22, entry.size >>> 0, true);
+    lv.setUint16(26, name.length, true);
+    const central = new Uint8Array(46);
+    const cv = new DataView(central.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    central.set(local.subarray(4), 6);
+    cv.setUint32(42, offset >>> 0, true);
+    parts.push(local, name, entry.blob);
+    index.push(central, name);
+    offset += 30 + name.length + entry.size;
+    dirSize += 46 + name.length;
+  }
+  const end = new Uint8Array(22);
+  const ev = new DataView(end.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, dirSize >>> 0, true);
+  ev.setUint32(16, offset >>> 0, true);
+  return new Blob([...parts, ...index, end], { type: 'application/zip' });
+}
+
 window.MMT = window.MMT || {};
-window.MMT.imageLib = { readImage, parseImageDimensions,
+window.MMT.imageLib = { readImage, parseImageDimensions, buildStoreZip,
   get exportImage(){return exportImage}, get fileSize(){return fileSize}, get validDimensions(){return validDimensions}
 };

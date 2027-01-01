@@ -406,6 +406,12 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
     maxJsRoute,
     maxTotalBytes,
     maxTotalRoute,
+    pdfEditWorkerBytes: fs.existsSync(path.join(distDir, 'pdf', 'edit.worker.js'))
+      ? fs.statSync(path.join(distDir, 'pdf', 'edit.worker.js')).size
+      : null,
+    pdfRenderWorkerBytes: fs.existsSync(path.join(distDir, 'pdf', 'render.worker.js'))
+      ? fs.statSync(path.join(distDir, 'pdf', 'render.worker.js')).size
+      : null,
     categories: CATEGORIES.map(name => ({
       name,
       slug: categoryToSlug(name),

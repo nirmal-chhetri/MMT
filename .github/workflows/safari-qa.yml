@@ -2,6 +2,7 @@ name: Safari editor QA
 on:
   push:
     branches: [qa/safari-e31d10d]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

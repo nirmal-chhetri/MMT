@@ -18,9 +18,9 @@ export const directoryGuides = {
       'Change the second value back to 2 and repeat the comparison. The difference should disappear. For a long response, [format both versions](json) and inspect the parent object before changing a field. Use synthetic records so credentials and customer data stay out of bug reports.']
   ],
   images: [
-    ['Fit a photo into a size limit',
-      'Open a 1600 × 900 photo in [Resize](resize) and preserve its proportions. At 800 pixels wide it should be 450 pixels high. That leaves one quarter of the original pixels, but the saved file may be larger or smaller than one quarter of the original bytes.',
-      'Save the copy and open it in [Image compressor](compress). Compare the download size with the upload limit. Zoom in on lettering and edges before reducing quality again. If fine details blur, start from the original and use a larger width.'],
+    ['Prepare a batch of photos for a listing',
+      'If a listing requires 800 px wide photos, [resize multiple images to the same width](resize). A 1600 × 900 photo becomes 800 × 450. Choose JPEG if the listing requires JPG. If the dimensions are already right, [convert WebP to JPG](image-convert) without resizing.',
+      'Compare each download size with the listing limit. If one file is still too large, [compress the image](compress) and check lettering at 100% zoom. If edges blur, start again from the original with a higher quality setting.'],
     ['Check text against a sampled background',
       'Use [Color from image](color-from-image) to sample a flat part of the background and the inside of a thick letter. Copy both HEX values. A sample taken along a smoothed edge mixes the two colors and can understate the contrast.',
       'Enter the pair in [Contrast checker](contrast). Try #000000 against #FFFFFF as a reference. It gives 21 to 1. For a gradient, repeat at the lightest and darkest points behind the lettering and work from the weaker result.']

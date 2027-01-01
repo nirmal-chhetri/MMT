@@ -64,14 +64,16 @@
     check(pos>=0 && long(pos)===0x06054b50 && short(pos+10)<=500,'Use a standard ZIP with up to 500 entries.');
     let p=long(pos+16);
     for(let i=0;i<short(pos+10);i++){
-      check(long(p)===0x02014b50 && !(short(p+8)&1),'Invalid or encrypted ZIP entry.');
+      check(p+46<=data.length && long(p)===0x02014b50 && !(short(p+8)&1),'Invalid or encrypted ZIP entry.');
       const method=short(p+10),hash=long(p+16),packed=long(p+20),size=long(p+24),header=long(p+42);
-      const name=decoder.decode(data.slice(p+46,p+46+short(p+28)));
-      p+=46+short(p+28)+short(p+30)+short(p+32);
+      const nameLen=short(p+28),extraLen=short(p+30),commentLen=short(p+32);
+      check(p+46+nameLen+extraLen+commentLen<=data.length,'Truncated ZIP directory.');
+      const name=decoder.decode(data.slice(p+46,p+46+nameLen));
+      p+=46+nameLen+extraLen+commentLen;
       if(name.endsWith('/'))continue;
-      check(long(header)===0x04034b50 && (method===0 || method===8) && size<=50*1024**2,'Unsupported ZIP method or file above 50 MiB.');
+      check(header+30<=data.length && long(header)===0x04034b50 && (method===0 || method===8) && size<=50*1024**2,'Unsupported ZIP method or file above 50 MiB.');
       const start=header+30+short(header+26)+short(header+28);
-      check(start+packed<=data.length,'Truncated ZIP entry.');
+      check(start<=data.length && start+packed<=data.length,'Truncated ZIP entry.');
       entries.push({name:safe(name),size,read:async()=>{
         const slice=data.subarray(start,start+packed);
         const bytes=method===0?slice:await streamBytes(new Blob([slice]),new DecompressionStream('deflate-raw'),size);

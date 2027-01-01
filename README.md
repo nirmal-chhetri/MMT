@@ -25,7 +25,7 @@ on the home page to remove them. Closing a tool discards its inputs and results.
 
 - Crop a photo, then compress, resize or convert it without re-uploading.
   Select up to 20 files in the image compressor, resizer or converter for
-  individual downloads. Watch progress or cancel during batch and PDF jobs.
+  individual downloads or a single `.zip` download. Watch progress or cancel during batch and PDF jobs.
 - Use **Undo** and **Redo** in Paint, Photo editor, Photo collage and supported
   PDF editors. In a collage, choose a photo and adjust its zoom and position.
 - Calculators show formulas where available and keep up to 20 results while

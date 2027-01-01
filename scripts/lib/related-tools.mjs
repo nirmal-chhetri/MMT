@@ -76,10 +76,11 @@ export const nextSteps = {
   'image-filesize-est': ['gif-frame-budget'],
   'paint': ['color-palette', 'photo-editor'],
   'photo-editor': ['paint'],
-  'resize': ['aspect-ratio'],
+  'resize': ['aspect-ratio', 'image-dpi-scale'],
   'svg-polygon-gen': ['regular-polygon'],
   'video-bitrate-size': ['playback-speed-time'],
   // Converters
+  'cups-to-floz': ['ml-to-floz'],
   'acres-to-hectares': ['sqft-to-sqm'],
   'bandwidth-transfer': ['storage-raid-usable'],
   'bar-to-kpa': ['mmhg-to-kpa'],

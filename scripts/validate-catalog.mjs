@@ -672,6 +672,8 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
   }
 
   // 4. Static privacy / XSS lint (including tools.js)
+  const pdfDir = path.join(rootDir, 'pdf');
+  const pdfScriptsDir = path.join(rootDir, 'scripts', 'pdf');
   const jsToLint = [
     path.join(rootDir, 'icons.js'),
     path.join(rootDir, 'app.js'),
@@ -679,8 +681,12 @@ export function validateCatalog(rootDir = ROOT_DIR, options = {}) {
     path.join(rootDir, 'workspace.js'),
     path.join(rootDir, 'images.js'),
     path.join(rootDir, 'tools.js'),
-    ...['engine', 'panel', 'preview'].map(name => path.join(rootDir, 'pdf', name + '.js')),
-    ...['common', 'edit', 'render', 'output', 'layouts', 'import', 'bitmap', 'summary', 'plain'].map(name => path.join(rootDir, 'scripts', 'pdf', name + '.mjs')),
+    ...(fs.existsSync(pdfDir)
+      ? fs.readdirSync(pdfDir).filter(name => name.endsWith('.js') && !name.endsWith('.worker.js')).sort().map(name => path.join(pdfDir, name))
+      : []),
+    ...(fs.existsSync(pdfScriptsDir)
+      ? fs.readdirSync(pdfScriptsDir).filter(name => name.endsWith('.mjs')).sort().map(name => path.join(pdfScriptsDir, name))
+      : []),
     ...walkFiles(path.join(rootDir, 'tools'), name => name.endsWith('.js') && !name.endsWith('.test.js'))
   ].filter(p => fs.existsSync(p));
 

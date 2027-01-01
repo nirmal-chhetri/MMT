@@ -8,6 +8,7 @@ import {startDistServer} from './lib/static-server.mjs';
 import {launchEditorBrowser} from './lib/editor-browser.mjs';
 
 const {PDFDocument}=createRequire(new URL('./pdf/package.json',import.meta.url))('pdf-lib');
+const {unzip}=createRequire(import.meta.url)('../tools/suites/archive.js');
 const browser=await launchEditorBrowser();
 const {server,baseUrl}=await startDistServer({distDir:path.resolve('dist'),host:'127.0.0.1',port:0});
 async function run(disk){
@@ -104,6 +105,10 @@ async function run(disk){
     await press('Reset');assert.equal(await q('.workflow a[download]').count(),0);
     await check();
     await open('resize','#file');
+    await q('#file').setInputFiles(Array(20).fill(file));
+    const action=await q('#process').boundingBox();
+    assert.ok(action.y+action.height<=800,'Batch controls should fit above the file list on mobile');
+    await press('Clear');
     await q('#file').setInputFiles([file,{...file,buffer:Buffer.from('bad')},file]);
     await q('#width').fill('80');
     assert.equal(await q('#width').getAttribute('inputmode'),'numeric');
@@ -137,7 +142,46 @@ async function run(disk){
     assert.match(await tab.locator('.recent a').first().getAttribute('href'),/pdf-crop/);
     assert.ok(!await tab.evaluate(()=>JSON.stringify(sessionStorage).includes('Blueberry marker')));
     await press('Clear recent');assert.equal(await tab.locator('.recent a').count(),0);
-    assert.deepEqual(errors,[]);
+    for(const [query,id] of [['batch resize images','resize'],['bulk image compressor','compress'],
+      ['reduce image size','compress'],['jpg to pdf','pdf-images'],['webp to jpg','image-convert']]){
+      await tab.locator('#query').fill(query);
+      const href=disk?'#/'+id:'./tools/'+id+'/';
+      await tab.locator('#matches a:first-child[href="'+href+'"]').waitFor();
+    }
+    await tab.locator('#matches a').first().click();
+    await q('#file').waitFor({state:'attached'});
+    await tab.evaluate(()=>document.fonts.ready.then(()=>true));
+    await ctx.setOffline(true);
+    requests.length=0;
+    // Transparent 48 × 24 canvas, pre-encoded for browsers without WebP export.
+    const webp='UklGRlwAAABXRUJQVlA4WAoAAAAQAAAALwAAFwAAQUxQSA8AAAABBxAREQASwv/xckT/UwcAVlA4ICYAAADQAgCdASowABgAPjEYikOiIaEStAAgAwS0gAAUobb4AP7+fJQAAA==';
+    const photo={name:'example.webp',mimeType:'image/webp',buffer:Buffer.from(webp,'base64')};
+    await q('#file').setInputFiles([photo,photo]);
+    await q('#format').selectOption('image/jpeg');
+    await press('Convert images');
+    const results=q('.batch-results a');
+    await results.nth(1).waitFor();
+    const [jpg]=await Promise.all([tab.waitForEvent('download'),results.first().click()]);
+    assert.match(jpg.suggestedFilename(),/\.jpg$/);
+    assert.equal((await readFile(await jpg.path())).subarray(0,3).toString('hex'),'ffd8ff');
+    const zipBtn=q('#download');
+    await zipBtn.waitFor();
+    assert.equal(await zipBtn.getAttribute('download'),'mmt-images.zip');
+    const [zipDl]=await Promise.all([tab.waitForEvent('download'),zipBtn.click()]);
+    const zipBytes=new Uint8Array(await readFile(await zipDl.path()));
+    assert.equal(Buffer.from(zipBytes.subarray(0,4)).toString('hex'),'504b0304');
+    const zipEntries=unzip(zipBytes);
+    assert.deepEqual(zipEntries.map(e=>e.name),['mmt-image-1.jpg','mmt-image-2.jpg']);
+    for(const entry of zipEntries){
+      const content=new Uint8Array(await (await entry.read()).arrayBuffer());
+      assert.equal(Buffer.from(content.subarray(0,3)).toString('hex'),'ffd8ff');
+    }
+    await q('#format').selectOption('image/png');
+    assert.equal(await results.count(),0);
+    assert.ok(await zipBtn.isHidden());
+    assert.equal(await zipBtn.getAttribute('href'),null);
+    await press('Clear');
+    await check();
     console.log(disk?'Disk':'HTTP','workflows passed');
   }finally{await ctx.close()}
 }

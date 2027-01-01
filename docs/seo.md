@@ -84,6 +84,29 @@ If Search Console reports **Couldn't fetch**, check the affected file with **URL
 
 In **Settings → Crawl stats**, compare the report dates with the submission date. Check the host status and expand each response group to see the example URLs. A live inspection tests access at that moment. The examples are a sample and may predate the submission. Use **Sitemaps** to confirm processing and **Page indexing** to check indexed pages. [Google's troubleshooting guide](https://support.google.com/webmasters/answer/7451001?hl=en) explains fetch errors and retries.
 
+## First search experiment for image tools
+
+Start with people preparing photos for a listing. These are example searches
+to test, not measured traffic. Keep one address per tool. A visitor should
+land directly on the file picker and see the relevant settings after choosing
+photos.
+
+| Example search | Page to share | How to check success with synthetic files |
+| --- | --- | --- |
+| batch resize images to the same width | [Image resizer](https://mmt-tools.pages.dev/tools/resize/) | Set width to 800 px. A 1600 × 900 landscape and a 1200 × 1800 portrait should download at 800 × 450 and 800 × 1200. |
+| convert multiple WebP to JPG | [Image converter](https://mmt-tools.pages.dev/tools/image-convert/) | Choose two WebP images and JPEG output. Both JPGs should open. Transparent areas should be white. |
+| reduce image size without uploading | [Image compressor](https://mmt-tools.pages.dev/tools/compress/) | Try a detailed photo at 80% quality. Compare the exact byte count with the original and check lettering at 100% zoom. Adjust quality if needed. |
+
+1. **Before release**, open [Search Console](https://search.google.com/search-console/) for the production URL prefix. In the [Performance report](https://support.google.com/webmasters/answer/7576553), filter by one exact page at a time. Record the last 28 complete days of Web search clicks, impressions, CTR and average position. Note which queries and devices contribute. Mark unavailable data as unknown.
+2. **On release**, follow [the deployment guide](deployment.md#ongoing-releases). Check the live title, file picker and download for each page. Inspect each URL in Search Console, including the Google-selected canonical. Record the release and recrawl dates. Use the existing sitemap.
+3. **Reach people directly**, where sharing is welcome. For example, in a tutorial about preparing listing photos, show the landscape and portrait sizes above and link the words “resize photos to the same width” to the resizer. Disclose your connection to MMT. Direct visits from that link are separate from Google search clicks.
+4. **Test completion** with five people using phones. Give each person the two sample images and ask them to save both at 800 px wide without stretching them. Start from the tool link. Record only the number who finish unaided and the first confusing step. Keep files, names and recordings out of the notes. This small test helps find usability issues. It cannot measure the completion rate of all visitors.
+5. **After 28 complete days following recrawl**, compare the same pages, queries and devices with the baseline. If a page is missing from Google, investigate indexing first. If an indexed page rarely appears, check the queries and whether the tool meets those needs. If it appears often but gets few clicks at a similar position, compare the displayed title and snippet with the task. Google can choose [different snippets by query](https://developers.google.com/search/docs/appearance/snippet). If testers cannot finish, fix that step before expanding to more pages. With little data, extend the observation period.
+
+Run `node scripts/verify-workflows.mjs` after a build to reproduce the
+directory search, phone layout and offline download checks. These checks
+exercise MMT's own search. They cannot establish a Google ranking.
+
 ## Reproduce the Lighthouse SEO audit
 
 Use an installed Chromium browser. Set `CHROME_PATH` to the browser executable if needed. The optional Lighthouse installation goes outside the project.

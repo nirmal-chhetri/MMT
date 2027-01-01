@@ -1,6 +1,6 @@
 # Funding MMT while keeping every tool free
 
-MMT is pre-launch. Keep all 1,042 tools available without payment, account creation, paid features or recurring charges. Exclude product sales, consulting, affiliate commissions and selling ad placements directly. No revenue is assumed.
+MMT is pre-launch. Keep all 1,151 tools available without payment, account creation, paid features or recurring charges. Exclude product sales, consulting, affiliate commissions and selling ad placements directly. No revenue is assumed. For the current opt-in hosted ad policy and verification steps, see [ADR 001](adr/001-optional-hosted-ads.md) and the [AdSense launch guide](deployment.md#adsense-launch).
 
 ## Start with voluntary support
 

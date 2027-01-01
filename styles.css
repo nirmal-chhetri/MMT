@@ -201,6 +201,9 @@ dd{font-size:1.7rem;font-weight:580;overflow-wrap:anywhere;font-variant-numeric:
 
 /* Image comparison */
 .scan-editor,.ph-panel,.image-workspace:has(#image-options:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(286px,30%);gap:28px}
+@media(min-width:851px){
+.image-workspace:has(#image-options:first-child:not([hidden])){grid-template-columns:minmax(286px,30%) minmax(0,1fr)}
+}
 @media(max-width:850px){
 .scan-editor,.ph-panel,.image-workspace:has(#image-options:not([hidden])){grid-template-columns:minmax(0,1fr);gap:16px}
 }
