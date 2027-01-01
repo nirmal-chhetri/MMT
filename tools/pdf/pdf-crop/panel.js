@@ -50,7 +50,8 @@ window.MMT.pdfPreview('pdf-crop', api => {
     edges.forEach((el,i) => el.value = values[i]);
     change();
   }
-  function change() {
+  function change(e) {
+    if (width && !drag) api.record(e?.target);
     discard();
     if (width) paint();
   }
@@ -137,6 +138,11 @@ window.MMT.pdfPreview('pdf-crop', api => {
       range.value = '';
       set(18,18,18,18);
     },
+    snapshot:()=>[...edges,range].map(el=>el.value),
+    restore(value) {
+      [...edges,range].forEach((el,i)=>el.value=value[i]);
+      paint();
+    },
     show(data) {
       width = data.width;
       height = data.height;
@@ -154,7 +160,11 @@ window.MMT.pdfPreview('pdf-crop', api => {
       return true;
     },
     move,
-    up(e) { move(e); drag = null; },
+    up(e) {
+      move(e);
+      if (drag && drag.start.join()!==values().join()) api.record();
+      drag = null;
+    },
     cancel,
     exportOptions() {
       if (!paint()) return;

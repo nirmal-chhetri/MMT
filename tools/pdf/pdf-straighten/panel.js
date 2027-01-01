@@ -58,25 +58,27 @@ window.MMT.pdfPreview('pdf-straighten', api => {
     zero.disabled = !value;
     scopeHint.textContent = separate.checked ? 'Editing page '+state.page+'. Other pages keep their angles.' : 'One angle applies to all exported pages.';
   }
-  function setTilt(value, typing = false) {
+  function setTilt(value, typing = false,source) {
     discard();
     value = Math.min(150, Math.max(-150, value));
     if (separate.checked) angles[state.page-1] = value;
     else tilt = value;
     if (!typing) angle.value = (value/10).toFixed(1);
     showTilt(value);
+    api.record(source);
   }
-  slider.oninput = () => setTilt(+slider.value);
+  slider.oninput = () => setTilt(+slider.value,false,slider);
   angle.oninput = () => {
     discard();
-    if (angle.validity.valid) setTilt(Math.round(+angle.value*10), true);
+    if (angle.validity.valid) setTilt(Math.round(+angle.value*10), true, angle);
   };
   angle.onchange = () => { if (angle.validity.valid) angle.value = (selected()/10).toFixed(1); };
   separate.onchange = () => {
     if (separate.checked && !angles.length) angles = Array(state.count).fill(tilt);
     setTilt(selected());
   };
-  range.oninput = quality.oninput = discard;
+  quality.oninput = discard;
+  range.oninput = ()=>{discard();api.record(range)};
 
   function point(e) {
     const b = paper.getBoundingClientRect();
@@ -102,6 +104,14 @@ window.MMT.pdfPreview('pdf-straighten', api => {
       trace(false);
       paper.classList.add('grid');
       pressed(grid, true);
+    },
+    snapshot:()=>({tilt,angles:angles.slice(),separate:separate.checked,range:range.value}),
+    restore(value) {
+      tilt=value.tilt;
+      angles=value.angles.slice();
+      separate.checked=value.separate;
+      range.value=value.range;
+      this.show();
     },
     show() {
       angle.value = (selected()/10).toFixed(1);

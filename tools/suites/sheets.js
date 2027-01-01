@@ -3,7 +3,7 @@
   const actions = {booklet:'Create booklet',nup:'Arrange sheets',resize:'Fit to paper'};
   for (const id in actions) window.MMT.pdfPreview('pdf-'+id,api=>setup(id,api));
 
-  function setup(id,{add,group,button,paper,hint,adjust,state,navigate}) {
+  function setup(id,{add,group,button,paper,hint,adjust,state,navigate,record}) {
     const booklet = id==='booklet';
     const fields = [];
     function menu(name,title,values) {
@@ -11,7 +11,10 @@
       select.name = name;
       for (const v of values) select.add(new Option(v,v));
       fields.push(select);
-      select.onchange = ()=>navigate(name==='layout'?1:state.page);
+      select.onchange = ()=>{
+        record();
+        navigate(name==='layout'?1:state.page);
+      };
       return select;
     }
     menu('paper','Paper size',['A4','Letter','Legal','A5']);
@@ -60,6 +63,11 @@
       id,label:actions[id],show,
       preview:()=>({print:id,...options()}),
       exportOptions:options,
+      snapshot:options,
+      restore(value) {
+        fields.forEach(el=>el.value=value[el.name]);
+        navigate(1);
+      },
       reset() {
         for (const el of fields) el.selectedIndex=0;
         overlay.replaceChildren();

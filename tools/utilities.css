@@ -42,6 +42,7 @@
 .utility .preview { overflow:auto; overflow-wrap:anywhere; max-height:60vh }
 .utility .tile button,.utility li { overflow-wrap:anywhere; min-width:0 }
 .utility canvas.large { height:auto; max-height:none }
+.utility canvas.scrollable { touch-action:manipulation }
 .utility .tile input:checked + span { text-decoration:line-through }
 .utility table { width:100%; text-align:center; table-layout:fixed; border-collapse:collapse; font-variant-numeric:tabular-nums }
 .utility :is(td,th) { padding:6px 0; border:1px solid var(--line) }

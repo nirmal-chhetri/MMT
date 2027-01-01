@@ -2,7 +2,7 @@ window.MMT.panels['pdf-contact']={
   mount:(root,ctx)=>window.MMT.mountOrder(root,ctx,contactSheet)
 };
 
-function contactSheet({panel,bar,grid,help,label,save,build,discard,add,group,button}) {
+function contactSheet({panel,bar,grid,help,label,save,build,discard,add,group,button,record}) {
   const settings=group(panel,'order-bar');
   settings.style.flexWrap='wrap';
   panel.prepend(settings);
@@ -14,6 +14,7 @@ function contactSheet({panel,bar,grid,help,label,save,build,discard,add,group,bu
     select.name=name;
     for (const v of options) select.add(new Option(v,v));
     select.onchange=()=>{
+      record();
       if (preview.hidden) discard();
       else build();
     };
@@ -51,6 +52,10 @@ function contactSheet({panel,bar,grid,help,label,save,build,discard,add,group,bu
   }
   return {
     edit,
+    restore(values) {
+      edit();
+      for (const el of menus) el.value=values[el.name];
+    },
     options:()=>Object.fromEntries(menus.map(el=>[el.name,el.value])),
     start(total) {
       note.textContent=total>36?'This PDF has '+total+' pages. Enter up to 36 below. Reset selects the first 36.':

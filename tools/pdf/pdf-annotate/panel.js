@@ -4,7 +4,7 @@ window.MMT.pdfPreview('pdf-annotate', api => {
   const layer = add(paper,'canvas','','note-layer');
   const g = layer.getContext('2d');
   const stamp = document.createElement('canvas');
-  const pen = stamp.getContext('2d');
+  const pen = stamp.getContext('2d',{willReadFrequently:true});
   const tools = group(adjust,'note-tools');
   const modes = ['Text','Highlight','Pen','Preview'];
   const buttons = modes.map(k=>button(tools,k,()=>select(k)));
@@ -21,23 +21,16 @@ window.MMT.pdfPreview('pdf-annotate', api => {
   const list = add(adjust,'select','','redact-list');
   list.setAttribute('aria-label','Annotations on this page');
   const row = group(adjust,'crop-pages');
-  const remove = button(row,'Delete',()=>{save();notes=notes.filter(n=>n!==active);select(mode);});
-  const undo = button(row,'Undo',()=>{
-    const prev = history.pop();
-    notes = prev.notes;
+  const remove = button(row,'Delete',()=>{
+    notes=notes.filter(n=>n!==active);
     discard();
+    api.record();
     select(mode);
-    if (prev.page!==state.page) api.navigate(prev.page);
   });
   add(adjust,'small','Open the saved PDF in a viewer that shows annotations. Highlights leave the underlying text readable.');
-  let notes, history, mode, active, drag, W, H, anchor;
+  let notes, mode, active, drag, W, H, anchor;
   const clamp = (v,m)=>Math.max(0,Math.min(m,v));
   const pageNotes = ()=>notes.filter(n=>n.page===state.page);
-  function save() {
-    history.push({notes:notes.slice(),page:state.page});
-    if (history.length>40) history.shift();
-    discard();
-  }
   function select(kind,n) {
     mode = kind;
     active = n;
@@ -74,9 +67,6 @@ window.MMT.pdfPreview('pdf-annotate', api => {
     list.value = notes.indexOf(active);
     list.disabled = list.length===1;
     remove.disabled = !active;
-    undo.disabled = !history.length;
-    const last = history.at(-1);
-    undo.textContent = last && last.page!==state.page?'Undo page '+last.page:'Undo';
     paint();
   }
   function bitmap(n) {
@@ -121,11 +111,11 @@ window.MMT.pdfPreview('pdf-annotate', api => {
     else notes.push(n);
     active = n;
   }
-  function edit() {
+  function edit(e) {
     if (mode==='Text' && !text.value.trim()) {
       if (active) remove.click();
     } else if (mode==='Text' || active) {
-      save();
+      discard();
       const n = {...(active||anchor||{x:W*.1,y:H*.2}),kind:mode,page:state.page,size:+scale.value};
       if (mode==='Text') {
         n.text = text.value;
@@ -136,6 +126,7 @@ window.MMT.pdfPreview('pdf-annotate', api => {
         n.y = clamp(n.y,H-n.h);
       } else bounds(n);
       replace(n);
+      api.record(e.target);
     }
     refresh();
   }
@@ -175,15 +166,17 @@ window.MMT.pdfPreview('pdf-annotate', api => {
     paint();
   }
   function cancel() {
-    if (drag) { notes = history.pop().notes; drag = null; select(mode); }
+    if (drag) { notes = drag.notes; drag = null; select(mode); }
   }
   return {
     id:'annotate',label:'Save annotations',
     reset() {
-      notes = []; history = []; drag = null;
+      notes = []; drag = null;
       layer.width = stamp.width = 1;
       select('Text');
     },
+    snapshot:()=>notes.slice(),
+    restore(value) { notes=value.slice(); select(mode); },
     show({width,height}) {
       W = width; H = height;
       const s = 1800/Math.max(W,H);
@@ -202,8 +195,8 @@ window.MMT.pdfPreview('pdf-annotate', api => {
         select(mode,hit);
         if (!hit) { e.preventDefault();anchor={x:a,y:b};text.focus();return true; }
       } else active = null;
-      save();
-      drag = {a,b,start:active};
+      discard();
+      drag = {a,b,start:active,notes:notes.slice()};
       replace(active?{...active}:{page:state.page,kind:mode,points:[[a,b]],size:+scale.value});
       paper.tabIndex = -1;
       paper.focus({preventScroll:true});
@@ -215,6 +208,7 @@ window.MMT.pdfPreview('pdf-annotate', api => {
       move(e);
       if (mode==='Pen') bounds(active);
       if (!active.w || !active.h) return cancel();
+      if (!drag.start || active.x!==drag.start.x || active.y!==drag.start.y) api.record();
       drag = null;
       refresh();
     },

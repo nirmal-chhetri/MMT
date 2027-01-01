@@ -1,22 +1,23 @@
 window.MMT.pdfPreview('pdf-sign', api => {
   'use strict';
   const {add,group,button,input,adjust,paper,hint,discard,state} = api;
-  const type = button(adjust,'Type',()=>mode(false));
-  const draw = button(adjust,'Draw',()=>mode(true));
+  const type = button(adjust,'Type',()=>{mode(false);api.record()});
+  const draw = button(adjust,'Draw',()=>{mode(true);api.record()});
   const label = add(adjust,'label','Name');
   const name = input(label,'Name',{name:'signer',placeholder:'Type your name',maxLength:100,autocomplete:'off'});
   const pad = add(adjust,'canvas','','sign-pad');
   pad.width = 960;
   pad.height = 320;
   pad.setAttribute('aria-label','Draw your signature');
-  const pen = pad.getContext('2d');
-  const erase = button(adjust,'Clear drawing',clearPad);
+  const pen = pad.getContext('2d',{willReadFrequently:true});
+  const erase = button(adjust,'Clear drawing',()=>{clearPad();api.record()});
   const summary = add(adjust,'small');
   const place = button(adjust,'Place on this page',()=>{
     if (current()) marks.delete(state.page);
     else insert();
     discard();
     paint();
+    api.record();
   });
   const size = add(adjust,'label','Signature width');
   const slider = input(size,'Signature width',{type:'range',min:1,max:100,step:0.1});
@@ -29,7 +30,7 @@ window.MMT.pdfPreview('pdf-sign', api => {
   frame.setAttribute('role','group');
   frame.setAttribute('aria-label','Signature. Move with arrow keys.');
   const ink = add(frame,'canvas');
-  const brush = ink.getContext('2d');
+  const brush = ink.getContext('2d',{willReadFrequently:true});
   for (const d of ['nw','ne','sw','se']) {
     const dot = add(frame,'span');
     dot.dataset.dir = d;
@@ -39,7 +40,7 @@ window.MMT.pdfPreview('pdf-sign', api => {
   }
   const marks = new Map();
   const current = ()=>marks.get(state.page);
-  let drawing, bounds, ready, clean, ratio, drag, writing;
+  let strokes, drawing, bounds, ready, clean, ratio, drag, writing;
   const clamp = (x,max)=>Math.max(0,Math.min(max,x));
   function insert() {
     marks.set(state.page,{page:state.page,ratio,x:.1,y:.73,w:.32});
@@ -72,7 +73,7 @@ window.MMT.pdfPreview('pdf-sign', api => {
     slider.value = m.w*100;
     Object.assign(frame.style,{left:pct(m.x),top:pct(m.y),width:pct(m.w),height:pct(m.h)});
   }
-  function update() {
+  function update(restoring=false) {
     discard();
     clean = false;
     const text = name.value.trim();
@@ -95,17 +96,18 @@ window.MMT.pdfPreview('pdf-sign', api => {
       brush.fillStyle = '#152e68';
       brush.fillText(text,28,149);
     }
-    if (ready && !marks.size) insert();
+    if (!restoring && ready && !marks.size) insert();
     paint();
   }
-  function mode(value) {
+  function mode(value,restoring) {
     drawing = label.hidden = value;
     pad.hidden = erase.hidden = !value;
     type.setAttribute('aria-pressed',!value);
     draw.setAttribute('aria-pressed',value);
-    update();
+    update(restoring);
   }
   function clearPad() {
+    strokes = [];
     bounds = null;
     pen.clearRect(0,0,pad.width,pad.height);
     if (drawing) update();
@@ -116,7 +118,14 @@ window.MMT.pdfPreview('pdf-sign', api => {
     const y = Math.round(clamp((e.clientY-box.top)/box.height,1)*320);
     if (start) {
       writing = true;
+      strokes.push([]);
       discard();
+    }
+    strokes.at(-1).push([x,y]);
+    drawPoint(x,y,start);
+  }
+  function drawPoint(x,y,start) {
+    if (start) {
       pen.beginPath();
       pen.moveTo(x,y);
       pen.strokeStyle = '#152e68';
@@ -138,13 +147,15 @@ window.MMT.pdfPreview('pdf-sign', api => {
     if (e.isPrimary && writing) {
       writing = false;
       update();
+      api.record();
     }
   };
-  name.oninput = update;
+  name.oninput = ()=>{update();api.record(name)};
   slider.oninput = ()=>{
     current().w = +slider.value/100;
     discard();
     paint();
+    api.record(slider);
   };
   frame.onkeydown = e=>{
     const dir = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
@@ -154,6 +165,7 @@ window.MMT.pdfPreview('pdf-sign', api => {
     current().y += dir[1]/500;
     discard();
     paint();
+    api.record();
   };
   function move(e) {
     if (!drag) return;
@@ -192,6 +204,17 @@ window.MMT.pdfPreview('pdf-sign', api => {
       clearPad();
       mode(false);
     },
+    snapshot:()=>({text:name.value,drawing,strokes:strokes.slice(),marks:structuredClone(marks)}),
+    restore(value) {
+      writing=drawing=false;
+      clearPad();
+      strokes=value.strokes.slice();
+      for (const line of strokes) line.forEach(([x,y],i)=>drawPoint(x,y,!i));
+      marks.clear();
+      value.marks.forEach((m,k)=>marks.set(k,{...m}));
+      name.value=value.text;
+      mode(value.drawing,true);
+    },
     show(data) { ratio = data.width/data.height; paint(); },
     zoom:cancel,cancel,
     down(e) {
@@ -201,7 +224,11 @@ window.MMT.pdfPreview('pdf-sign', api => {
       return true;
     },
     move,
-    up(e) { move(e); drag = null; },
+    up(e) {
+      move(e);
+      if (drag && ['x','y','w'].some(k=>current()[k]!==drag.start[k])) api.record();
+      drag = null;
+    },
     exportOptions() {
       if (writing || drag || !ready || !marks.size) { hint.textContent = 'Place a signature before saving.'; return; }
       marks.forEach(fit);

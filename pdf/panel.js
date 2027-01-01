@@ -98,13 +98,18 @@
     const output = node('div', '', 'pdf-output');
     const submit = node('button', action, 'primary');
     const clear = button('Clear', reset);
-    const cancel = button('Cancel', () => stop('Canceled. Restart to try again.'));
+    const cancel = button('Cancel', () => {
+      canceled = true;
+      cancel.hidden = true;
+      status.textContent = 'Canceling…';
+      worker.postMessage({id:'cancel'});
+    });
     cancel.hidden = true;
     const actions = node('div', '', 'pdf-actions');
     actions.append(submit, clear, cancel);
     const picker = node('input');
     const files = [];
-    let url, worker, timer, busy = false;
+    let url, worker, timer, canceled, busy = false;
 
     function discard() {
       if (url) URL.revokeObjectURL(url);
@@ -220,7 +225,7 @@
     function stop(message) {
       clearTimeout(timer);
       worker?.terminate();
-      busy = false;
+      busy = canceled = false;
       lock(true);
       clear.disabled = false;
       status.textContent = message;
@@ -229,9 +234,18 @@
       restart.addEventListener('click', () => restart.remove(), { once: true });
     }
     function receive({ data }) {
+      if (data.progress) {
+        if (!canceled) mmt.pdfProgress(status,data);
+        return;
+      }
       clearTimeout(timer);
       busy = false;
       lock(false);
+      if (canceled) {
+        status.textContent = 'Canceled.';
+        canceled = false;
+        return;
+      }
       if (data.ready) {
         status.textContent = 'Ready offline';
         return;
@@ -288,7 +302,7 @@
         lock(true);
         status.textContent = 'Processing on this device…';
         timer = setTimeout(() => stop('Time limit reached. Try fewer or smaller pages.'), 60000);
-        worker.postMessage({ id, files, options });
+        worker.postMessage({ id, files, options, track:true });
       }
     };
     start();

@@ -72,9 +72,11 @@
       readings.setAttribute('aria-live', 'polite');
 
       workspaceEl.append(pair, presets, readings);
+      const history = window.MMT.history(workspaceEl, 'Tip = bill × tip rate ÷ 100. Per person = (bill + tip) ÷ people. Amounts round to cents.');
 
       function render() {
         setNotice('');
+        history.update(false);
         try {
           const res = core.calculateTip(billInput.value, tipInput.value, splitInput.value);
           if (showValues) {
@@ -84,6 +86,7 @@
               'Per person': res.perPerson.toFixed(2),
               'Tip per person': res.tipPerPerson.toFixed(2)
             }, true);
+            history.update(true);
           }
         } catch (error) {
           if (showValues) showValues({});

@@ -86,11 +86,13 @@
       readings.setAttribute('aria-live', 'polite');
 
       workspaceEl.append(basePair, presets, scalePair, readings);
+      const history = window.MMT.history(workspaceEl, 'W1 ÷ H1 = W2 ÷ H2 before rounding the scaled dimensions.');
 
       let scaleError = '';
 
       function renderReadings() {
         setNotice('');
+        history.update(false);
         try {
           const info = core.simplifyRatio(wInput.valueAsNumber, hInput.valueAsNumber);
           const values = {
@@ -103,6 +105,7 @@
             values['Scaled size'] = `${twInput.value} × ${thInput.value}`;
           }
           if (showValues) showValues(values, true);
+          history.update(!scaleError);
           if (scaleError) setNotice(scaleError);
         } catch (error) {
           if (showValues) showValues({});

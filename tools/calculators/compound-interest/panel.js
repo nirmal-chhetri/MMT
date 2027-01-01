@@ -81,9 +81,11 @@
       readings.setAttribute('aria-live', 'polite');
 
       workspaceEl.append(row1, row2, cLbl, readings);
+      const history = window.MMT.history(workspaceEl, 'For n months and monthly growth factor g = (1 + annual rate (%) ÷ 100 ÷ periods per year)^(periods per year ÷ 12), value = principal × g^n + monthly deposit × (g^n − 1) ÷ (g − 1). At 0%, add the deposits to principal.');
 
       function render() {
         setNotice('');
+        history.update(false);
         try {
           const res = core.calculateCompoundInterest({
             principal: pInput.value,
@@ -99,6 +101,7 @@
               'Interest earned': fmtMoney(res.interestEarned),
               'Effective APY': res.effectiveAnnualRate.toFixed(2) + '%'
             }, true);
+            history.update(true);
           }
         } catch (error) {
           if (showValues) showValues({});

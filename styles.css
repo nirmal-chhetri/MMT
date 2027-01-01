@@ -149,6 +149,7 @@ h1{font-size:2rem;font-weight:640;letter-spacing:-.04em;line-height:1.14}
 label{font-size:.91rem;font-weight:520;min-width:0}
 select,#workspace input:not([type="range"],[type="checkbox"],[type="radio"]),#workspace textarea:not(.canvas textarea){width:100%;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:7px;font-weight:450;padding:10px}
 /* Panels only */
+@media(pointer:coarse){#workspace input[type=number]{font-size:16px;min-height:44px}}
 #workspace input:not([type="checkbox"],[type="radio"]),#workspace select,#workspace textarea:not(.canvas textarea){margin-top:6px;display:block;font-size:1rem}
 #workspace input[type="checkbox"],#workspace input[type="radio"]{width:auto;accent-color:var(--accent);margin:0}
 #workspace textarea:not(.canvas textarea){resize:vertical;min-height:110px}

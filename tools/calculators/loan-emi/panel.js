@@ -63,9 +63,11 @@
       readings.setAttribute('aria-live', 'polite');
 
       workspaceEl.append(topPair, termPair, readings);
+      const history = window.MMT.history(workspaceEl, 'Payment = principal × r ÷ (1 − (1 + r)^(−n)), where r = annual rate (%) ÷ 1200 and n = months. At 0%, divide principal by n.');
 
       function render() {
         setNotice('');
+        history.update(false);
         try {
           const res = core.calculateLoanEmi({
             principal: pInput.value,
@@ -80,6 +82,7 @@
               'Total payment': fmtMoney(res.totalPayment),
               'Payments': res.months.toLocaleString() + (res.months === 1 ? ' month' : ' months')
             }, true);
+            history.update(true);
           }
         } catch (error) {
           if (showValues) showValues({});

@@ -8,7 +8,7 @@ window.MMT.pdfPreview('pdf-fill', api => {
   const heading = add(adjust,'strong');
   const fields = group(adjust,'scan-side');
   const summary = add(adjust,'small');
-  const reset = button(adjust,'Reset changes',()=>{ clear(); sync(); });
+  const reset = button(adjust,'Reset changes',()=>{ clear(); sync(); api.record(); });
   const advanced = add(adjust,'details');
   const toggle = add(advanced,'summary','Edit changes as JSON');
   Object.assign(toggle.style,{cursor:'pointer',color:'var(--accent)',paddingBlock:'8px'});
@@ -66,6 +66,7 @@ window.MMT.pdfPreview('pdf-fill', api => {
     else changes[f.name] = v;
     json.value = Object.keys(changes).length?JSON.stringify(changes,null,2):'';
     sync(el);
+    api.record(['text','textarea'].includes(el.type)?el:null);
   }
   json.oninput = ()=>{
     discard();
@@ -76,6 +77,7 @@ window.MMT.pdfPreview('pdf-fill', api => {
       error = '';
     } catch { error = 'Enter a valid JSON object or reset changes.'; }
     sync();
+    api.record(json);
   };
   function step(by) {
     const open = pairs.filter(p=>!p.f.locked);
@@ -155,6 +157,13 @@ window.MMT.pdfPreview('pdf-fill', api => {
       pairs = [];
       advanced.open = false;
       clear();
+    },
+    snapshot:()=>({changes:{...changes},text:json.value,error}),
+    restore(value) {
+      changes=Object.assign(Object.create(null),value.changes);
+      json.value=value.text;
+      error=value.error;
+      sync();
     },
     show,
     down:()=>false,move(){},up(){},cancel(){},zoom(){},

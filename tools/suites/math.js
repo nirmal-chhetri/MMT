@@ -91,6 +91,20 @@
       return [1,30,365].map(days=>days+' d · '+num(p*h*days/1000)+' kWh · cost '+num(p*h*r*days/1000)).join('\n');
     }]}
   };
-  calculator(Object.keys(ops).join(' '),ops);
+  calculator(Object.keys(ops).join(' '),ops,{
+    'final-grade':'Required score = (100 × target − current × (100 − weight)) ÷ weight.',
+    'test-score':'Score = 100 × correct ÷ total. Subtract incorrect answers from total to get correct.',
+    'Letter to GPA':'Look up grade points on the 4.0 scale, from A = 4 to F = 0.',
+    'GPA to nearest letter':'Choose the letter with the smallest absolute difference in grade points.',
+    'Weighted GPA':'Sum of (grade points × credits) ÷ total credits.',
+    'percent-error':'100 × |measured − accepted| ÷ |accepted|.',
+    'linear-equation':'ax + b = cx + d, so x = (d − b) ÷ (a − c) when a ≠ c.',
+    'growth-decay':'Initial × (1 + rate ÷ 100)^periods.',
+    convolution:'Output at n = sum of signal[k] × kernel[n − k] over overlapping samples.',
+    'fourier-transform':'Bin k = Σ x[j] × exp(−2πijk/N). The inverse reverses the sign and divides by N.',
+    'matrix-math':'Multiply rows by columns and sum products. Add or subtract matching entries. Transpose swaps rows and columns.',
+    'hex-math':'Apply the selected operation in base 16. Division returns an integer quotient and remainder.',
+    'electricity-bill':'Energy = watts × hours per day × days ÷ 1000. Cost = energy × price per kWh.'
+  });
   if (typeof module === 'object') module.exports=ops;
 })();

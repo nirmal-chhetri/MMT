@@ -183,7 +183,8 @@ function renderPrivacyBody(activePubId) {
 <p>Tool URLs contain only the tool identifier (for example, <code>/tools/json/</code>). MMT never appends your inputs, filenames, or conversion results to URL query strings, hash fragments, or server logs.</p>
 
 <h2>Browser storage and optional device permissions</h2>
-<p>MMT uses local browser storage (<code>localStorage</code>) strictly for three optional interface preferences saved on your device: starred tool identifiers (<code>mmt.favorites</code>), light or dark theme (<code>mmt.theme</code>), and directory layout (<code>mmt.layout</code>). You can clear these entries at any time through your browser settings.</p>
+<p>MMT saves favorites (<code>mmt.favorites</code>), theme (<code>mmt.theme</code>) and layout (<code>mmt.layout</code>) in <code>localStorage</code>. You can clear these preferences through your browser settings.</p>
+<p>This tab keeps the names and identifiers of your last six tools in <code>sessionStorage</code> (<code>mmt.recent</code>). Choose Clear recent on the home page to remove them. Neither storage area contains your inputs or results. Downloaded projects stay where you save them. Photo projects include the original file and its metadata.</p>
 <p>Tools that access your camera, microphone, screen capture, or GPS speedometer activate only after you explicitly trigger them and approve your browser&rsquo;s permission prompt. Media frames and readings stay in memory on your device, though your browser or operating system may contact platform location services when resolving GPS signals.</p>
 
 ${adsSection}
@@ -464,7 +465,7 @@ ${bodyHtml}
 </section>
 </main>
 <footer class="wrap"><span>Your files and text stay on this device.</span><span class="footer-links">${footerTrustLinks}<a target="_blank" rel="noopener" href="${escapeHtml(sponsorUrl)}">Support MMT <i data-icon="external"></i></a><a target="_blank" rel="noopener" href="${SUGGEST_URL}">Suggest a tool <i data-icon="external"></i></a></span></footer>
-<dialog aria-labelledby="privacy-title"><div class="row"><h2 id="privacy-title">Runs locally</h2><button id="close" class="icon-button" aria-label="Close"><i data-icon="close"></i></button></div><p>${dialogAdNote} Camera, microphone, screen and location tools start only on request. Device support varies. Your browser may use network location services.</p><p>Closing a tool clears its working data. Copies and downloads stay where you save them. Your browser can remember favorite tool names, theme and layout on this device.</p><p>GitHub links open an external site only when you follow them. <a class="link" target="_blank" rel="noopener" href="${escapeHtml(sponsorUrl)}">Support MMT</a></p></dialog>
+<dialog aria-labelledby="privacy-title"><div class="row"><h2 id="privacy-title">Runs locally</h2><button id="close" class="icon-button" aria-label="Close"><i data-icon="close"></i></button></div><p>${dialogAdNote} Camera, microphone, screen and location tools start only on request. Device support varies. Your browser may use network location services.</p><p>Closing a tool clears its working data. Copies and downloads stay where you save them. Your browser can remember favorites, theme and layout. This tab lists your last six tools.</p><p>GitHub links open an external site only when you follow them. <a class="link" target="_blank" rel="noopener" href="${escapeHtml(sponsorUrl)}">Support MMT</a></p></dialog>
 </body>
 </html>
 `;

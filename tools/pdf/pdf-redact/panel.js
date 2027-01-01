@@ -1,7 +1,7 @@
 window.MMT.pdfPreview('pdf-redact', api => {
   'use strict';
   const {add,group,button,input,adjust,options,side,paper,hint,dpi,discard,state} = api;
-  let boxes, history, selected, preview, drag, error;
+  let boxes, selected, preview, drag, error;
   const edit = button(adjust,'Draw & edit',()=>mode(false));
   const review = button(adjust,'Preview',()=>mode(true));
   const summary = add(adjust,'strong');
@@ -10,13 +10,6 @@ window.MMT.pdfPreview('pdf-redact', api => {
   list.onchange = ()=>{ selected = +list.value; mode(false); };
   const row = group(adjust,'crop-pages');
   const remove = button(row,'Delete box',()=>commit(boxes.filter((_,i)=>i!==selected),-1));
-  const undo = button(row,'Undo',()=>{
-    const previous = !error && history.pop();
-    if (previous) boxes = previous.boxes;
-    selected = -1;
-    sync();
-    if (previous && previous.page!==state.page) api.navigate(previous.page);
-  });
   const label = add(adjust,'label','Box coordinates');
   const regions = add(label,'textarea');
   regions.name = 'regions';
@@ -69,9 +62,6 @@ window.MMT.pdfPreview('pdf-redact', api => {
     list.value = selected;
     list.disabled = !n || !!error;
     remove.disabled = selected<0 || !drawing;
-    undo.disabled = !history.length && !error;
-    const last = history.at(-1);
-    undo.textContent = !error && last && last.page!==page ? 'Undo on page '+last.page : 'Undo';
     hint.textContent = error || (preview ? 'Check coverage. Zoom in and drag to pan.' :
       'Drag to cover text. Move a box or resize its corners.');
     api.layout();
@@ -82,15 +72,11 @@ window.MMT.pdfPreview('pdf-redact', api => {
     regions.value = boxes.map(b=>b.join(', ')).join('\n');
     paint();
   }
-  function remember() {
-    history.push({boxes,page:state.page});
-    if (history.length>40) history.shift();
-  }
   function commit(next,index) {
-    remember();
     boxes = next;
     selected = index;
     sync();
+    api.record();
   }
   regions.oninput = ()=>{
     discard();
@@ -103,11 +89,11 @@ window.MMT.pdfPreview('pdf-redact', api => {
     });
     error = bad<0 ? '' : 'Check line '+(bad+1)+'. Showing the last valid boxes.';
     if (!error) {
-      remember();
       boxes = next;
       selected = -1;
     }
     paint();
+    api.record(regions);
   };
   const clamp = (v,lo,hi)=>Math.max(lo,Math.min(hi,v));
   const round = v=>Math.round(v*1000)/1000;
@@ -145,12 +131,18 @@ window.MMT.pdfPreview('pdf-redact', api => {
     label:'Create redacted copy',id:'redact',
     reset() {
       boxes = [];
-      history = [];
       selected = -1;
       preview = false;
       drag = null;
       quality.value = '70';
       sync();
+    },
+    snapshot:()=>({boxes,error,text:regions.value}),
+    restore(value) {
+      ({boxes,error}=value);
+      regions.value=value.text;
+      selected=-1;
+      paint();
     },
     show() { selected = -1; paint(); },
     zoom:cancel, cancel,

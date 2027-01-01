@@ -36,5 +36,5 @@
 .pdf-live .pdf-output:empty,.pdf-live .pdf-status:empty{display:none}
 .pdf-live .pdf-status{margin-bottom:10px}
 .pdf-live .pdf-status:not(:empty)+button{margin-right:12px}
-.order .pdf-actions{display:flex;gap:10px}
+.order .pdf-actions{display:flex;gap:10px;flex-wrap:wrap}
 .order .pdf-status{overflow-wrap:anywhere;color:var(--secondary);margin:10px 0}

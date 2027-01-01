@@ -66,7 +66,7 @@
       else f.type=type;
       return f;
     }
-    let image,s,initial,gesture,frame,revision=0,zoom=1,preview=false;
+    let image,originalFile,s,initial,gesture,frame,revision=0,zoom=1,preview=false;
     const past=[],future=[];
     const file=el(root,'input');
     Object.assign(file,{type:'file',accept,hidden:true});
@@ -141,7 +141,7 @@
       }
       f.oninput=()=>{
         if(!image)return;
-        revision++;save.disabled=true;
+        invalidate();
         error.textContent=f.validity.valid?'':'Enter a whole number from '+f.min+' to '+f.max+'. ';
         if(f.validity.valid){
           const r=draft();
@@ -171,7 +171,7 @@
       f.before(value);
       f.max=200;
       f.oninput=()=>{
-        revision++;save.disabled=true;
+        invalidate();
         value.textContent=f.value+'%';
         cancelAnimationFrame(frame);
         frame=requestAnimationFrame(()=>paint({...s,[key]:+f.value}));
@@ -184,6 +184,13 @@
     format.onchange=draw;
     const save=button(side,'Download image',download);
     save.className='primary';
+    const flow=window.MMT.imageWorkflow(side,()=>{
+      const out=document.createElement('canvas');
+      render(out,image,s,true,1,opaque());
+      return out;
+    });
+    function invalidate(){revision++;save.disabled=true;flow()}
+    window.MMT.photoProject?.({root,side,ctx,load,read:()=>({file:originalFile,state:s,format:format.value,revision,valid:image&&!save.disabled})});
     const files=el(side,'div','ph-bar');
     button(files,'Replace image',pick);
     button(files,'Clear',()=>{clear();drop.focus()});
@@ -249,7 +256,7 @@
     }
     function draw(){
       if(!image)return;
-      revision++;
+      invalidate();
       gesture=null;
       cancelAnimationFrame(frame);
       ctx.setNotice('');
@@ -268,7 +275,7 @@
         b.setAttribute('aria-pressed',s.ratio===r);
       });
       layout();position(s);
-      try{paint(s);save.disabled=false}
+      try{paint(s);save.disabled=false;flow(s.w,s.h)}
       catch{save.disabled=true;ctx.setNotice('Cannot preview this image. Try a smaller file.')}
     }
     // Touch uses native scrolling in pan mode. A mouse can grab the page too.
@@ -287,7 +294,7 @@
       box.setPointerCapture(e.pointerId);
       gesture={id:e.pointerId,x:e.clientX,y:e.clientY,edge:e.target.dataset.edge,
         bounds:sheet.getBoundingClientRect(),next:s};
-      revision++;save.disabled=true;
+      invalidate();
     };
     box.onpointermove=e=>{
       const g=gesture;
@@ -311,13 +318,14 @@
     };
     panel.onkeydown=e=>{
       if(e.target.tagName==='INPUT'||!(e.ctrlKey||e.metaKey))return;
-      if(e.key.toLowerCase()==='z'){
+      const key=e.key.toLowerCase();
+      if(key==='z'||key==='y'){
         e.preventDefault();
-        (e.shiftKey?redo:undo).click();
+        (e.shiftKey||key==='y'?redo:undo).click();
       }
     };
     function clear(){
-      revision++;gesture=grab=null;
+      invalidate();gesture=grab=originalFile=null;
       cancelAnimationFrame(frame);
       painted=null;
       image?.close();image=s=initial=null;
@@ -327,10 +335,10 @@
       exact.open=adjust.open=false;format.selectedIndex=0;
       ctx.setNotice('');
     }
-    async function load(f){
+    async function load(f,project){
       if(!f)return;
-      clear();
-      const id=revision;
+      if(!project)clear();
+      let id=++revision,b;
       ctx.setNotice('Opening image…');
       function check(b){
         if(!b||!b.width||!b.height)throw Error('Choose a supported image such as PNG or JPEG.');
@@ -341,17 +349,30 @@
         if(f.size>limit)throw Error('Choose an image up to 12 MiB.');
         check(await dimensions(f));
         if(id!==revision)return;
-        const b=await createImageBitmap(f);
+        b=await createImageBitmap(f);
         if(id!==revision)return b.close();
-        image=b;check(b);
+        check(b);
         const {width:W,height:H}=b;
+        if(project){
+          const state=project.state,odd=state.turns%2;
+          if(state.W!==(odd?H:W)||state.H!==(odd?W:H))throw Error('Unsupported project dimensions.');
+          clear();id=revision;
+        }
+        image=b;
         s=initial={W,H,w:W,h:H,x:0,y:0,turns:0,light:100,contrast:100,effect:0,ratio:''};
+        if(project?.state){
+          s=project.state;
+          format.value=project.format;
+          if(!format.value&&project.format==='WebP')format.value='PNG';
+        }
+        originalFile=f;
         root.append(panel);drop.hidden=true;
         draw();
+        if(project?.format==='WebP'&&format.value==='PNG')ctx.setNotice('WebP unavailable. Output set to PNG.');
         view.focus({preventScroll:true});
       }catch(e){
         if(id!==revision)return;
-        clear();
+        if(b&&b===image)clear();else b?.close();
         ctx.setNotice(e.name==='Error'?e.message:'Cannot open this image. Try a PNG or JPEG.');
       }
     }

@@ -263,6 +263,9 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
       copyFileEnsuringDir(src, path.join(distDir, staticFile));
     }
   }
+  // Tool routes don't mount the directory or the offline hash router.
+  const app = fs.readFileSync(path.join(rootDir, 'app.js'), 'utf8');
+  writeFileEnsuringDir(path.join(distDir, 'tool.js'), app.replace(/\/\/ directory:start[\s\S]*?\/\/ directory:end\r?\n/g, ''));
   // Only file:// switches between directory and editor in the same document.
   const css = fs.readFileSync(path.join(rootDir, 'styles.css'), 'utf8');
   const toolCss = css.replace(/\/\* Directory only \*\/[\s\S]*?\/\* End directory \*\//, '');
@@ -277,6 +280,14 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
     path.join(distDir, 'tools'),
     name => (name.endsWith('.js') || name.endsWith('.css')) && !TEST_FILE_RE.test(name)
   );
+  // Compact indentation on the image routes. Leave files containing multiline
+  // string syntax intact, since leading spaces can be significant there.
+  for (const name of ['images.js','tools/images/photo-editor/panel.js','tools/images/workflow.js','tools/images/project.js']) {
+    const filename = path.join(distDir,name);
+    if (!fs.existsSync(filename)) continue;
+    const source = fs.readFileSync(filename,'utf8');
+    if (!/[`]|\\\r?\n/.test(source)) fs.writeFileSync(filename,source.replace(/^[ \t]+/gm,''));
+  }
 
   // Opt-in monetization assets (never emitted on default or preview builds)
   if (reviewPublisher) writeFileEnsuringDir(path.join(distDir, 'ads.txt'), adsTxtContent(reviewPublisher));

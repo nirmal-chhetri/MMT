@@ -21,6 +21,68 @@
     };
   };
 
+  // Store lightweight editor state only. The page belongs to the action,
+  // so undo and redo both return to the place where that edit was made.
+  mmt.pdfHistory = (tool,row,button,read,restore,page=()=>0,pageLabel=' page ') => {
+    const steps = [];
+    let index, field, time;
+    const undo = button(row,'Undo',()=>move(-1));
+    const redo = button(row,'Redo',()=>move(1));
+    function update() {
+      function label(btn,title,n) {
+        btn.disabled = !n;
+        btn.textContent = n && n.page && n.page!==page()
+          ? title+pageLabel+n.page : title;
+      }
+      label(undo,'Undo',index && steps[index]);
+      label(redo,'Redo',steps[index+1]);
+    }
+    function move(delta) {
+      const n = steps[index+(delta>0?1:0)].page;
+      field = null;
+      index += delta;
+      restore(steps[index].value,n);
+      update();
+    }
+    tool.addEventListener('focusout',()=>{field=null});
+    tool.addEventListener('keydown',e=>{
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || e.target.matches('input,textarea,select') ||
+          row.closest('[inert],[hidden]')) return;
+      const k = e.key.toLowerCase();
+      if (k!=='z' && k!=='y') return;
+      e.preventDefault();
+      (k==='y' || e.shiftKey ? redo : undo).click();
+    });
+    return {
+      update,
+      reset() {
+        steps.length = index = 0;
+        field = null;
+        steps.push({value:read()});
+        update();
+      },
+      record(source) {
+        const now = performance.now();
+        if (!source || source!==field || now-time>650 || steps[index].page!==page()) index++;
+        field = source;
+        time = now;
+        steps[index] = {value:read(),page:page()};
+        steps.length = index+1;
+        if (index>40) { steps.shift(); index--; }
+        update();
+      }
+    };
+  };
+
+  mmt.pdfProgress = (status,{unit,current,total}) => {
+    const bar = document.createElement('progress');
+    bar.max = total;
+    bar.value = current-1;
+    bar.style.maxWidth = '100%';
+    bar.setAttribute('aria-label','Completed · '+unit);
+    status.replaceChildren('Processing '+unit+' '+current+' of '+total+'… ',bar);
+  };
+
   async function engineURL(engine, fileMode) {
     const src = new URL(engine + '.worker.js', base);
     if (!fileMode) return src.href;

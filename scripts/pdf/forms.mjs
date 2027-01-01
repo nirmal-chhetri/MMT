@@ -1,10 +1,10 @@
 import { PDFTextField, PDFCheckBox, PDFDropdown, PDFOptionList, PDFRadioGroup, PDFName, PDFHexString, degrees, rgb } from 'pdf-lib';
-import { check } from './common.mjs';
+import { check, tracked } from './common.mjs';
 
 export async function createFields(pdf, doc, fields) {
   const form = pdf.getForm();
   check(fields.length && pdf.getPageCount()===doc.numPages,'Check your form pages.');
-  for (const {page,kind,name,x,y,w,h,required,options} of fields) {
+  for await (const {page,kind,name,x,y,w,h,required,options} of tracked(fields,'field')) {
     const view = (await doc.getPage(page)).getViewport({scale:1});
     check(name && !form.getFieldMaybe(name),'Use a unique field name on page '+page+'.');
     check([x,y,w,h].every(Number.isFinite) && x>=0 && y>=0 && w>=8 && h>=8 &&
