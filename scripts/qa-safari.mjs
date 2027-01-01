@@ -2,6 +2,20 @@ import {createRequire} from 'node:module';
 import {startDistServer} from './lib/static-server.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import {crc32,deflateSync} from 'node:zlib';
+
+// Generate the phone-sized PNG outside the browser so the input is
+// independent of the image encoder under test.
+function word(n){const b=Buffer.alloc(4);b.writeUInt32BE(n);return b}
+function chunk(name,data){
+  const block=Buffer.concat([Buffer.from(name),data]);
+  return Buffer.concat([word(data.length),block,word(crc32(block))]);
+}
+const raw=Buffer.alloc(3024*(4032*3+1),128);
+for(let i=0;i<raw.length;i+=4032*3+1)raw[i]=0;
+const picture=Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),
+  chunk('IHDR',Buffer.concat([word(4032),word(3024),Buffer.from([8,2,0,0,0])])),
+  chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]).toString('base64');
 
 const dep=createRequire(new URL('./pdf/package.json',import.meta.url));
 const {PDFDocument}=dep('pdf-lib');
@@ -10,7 +24,7 @@ for(const width of [400,500,600]) sample.addPage([width,800]).drawText('Sample '
 const fixture=Buffer.from(await sample.save()).toString('base64');
 
 // Run only synthetic input through the editor, inspect output before the native save dialog.
-async function exercise({id,fixture}){
+async function exercise({id,fixture,picture}){
   const details=[];
   const describe=async blob=>blob?[blob.type,blob.size,...new Uint8Array(await blob.slice(0,16).arrayBuffer())].join(','):'null';
   try{
@@ -42,12 +56,10 @@ async function exercise({id,fixture}){
   const fits=()=>check(document.documentElement.scrollWidth<=innerWidth,'overflow');
   const file=new File([Uint8Array.from(atob(fixture),c=>c.charCodeAt(0))],'sample.pdf',{type:'application/pdf'});
   if(id==='photo-editor'||id==='pdf-scan'){
-    const c=document.createElement('canvas');c.width=4032;c.height=3024;
-    const g=c.getContext('2d');g.fillStyle='#146865';g.fillRect(0,0,4032,3024);
-    const png=await new Promise(r=>c.toBlob(r));
-    details.push('png '+await describe(png));
-    const input=new File([await png.arrayBuffer()],'sample.png',{type:'image/png'});
-    details.push('file '+await describe(input));
+    const c=document.createElement('canvas');
+    c.getContext('2d').fillRect(0,0,50,50);
+    details.push('small '+c.toDataURL().slice(0,24)+' '+c.toDataURL('image/webp').slice(0,24));
+    const input=new File([Uint8Array.from(atob(picture),c=>c.charCodeAt(0))],'sample.png',{type:'image/png'});
     choose(input);
     if(id==='photo-editor')details.push('dimensions '+JSON.stringify(await window.MMT.pictureIO.dimensions(input)));
   }else choose(file);
@@ -79,7 +91,7 @@ async function exercise({id,fixture}){
     }
     click('Rotate result');await wait(ready,'proof');click('Build PDF');
   }else if(id==='pdf-organize'){
-    await wait(()=>q('.pdf-actions .primary:enabled'),'thumbnails');fits();
+    await wait(()=>q('.pdf-actions .primary:enabled')&&q('.order-card'),'thumbnails');fits();
     click('Skip to page sequence');
     details.push('focus '+document.activeElement.tagName+':'+document.activeElement.name+' inert '+q('.order-panel').inert);
     click('Move earlier at position 3');click('Move earlier at position 2');click('Save PDF');
@@ -131,8 +143,8 @@ try{
     try{
       const url=baseUrl+'/tools/'+id+'/';
       if(tab)await tab.goto(url);else await wd('/url',{url});
-      const result=tab?await tab.evaluate(exercise,{id,fixture}):await wd('/execute/async',{
-        script:'const done=arguments[1]; ('+exercise+')(arguments[0]).then(done,e=>done({error:String(e)}))',args:[{id,fixture}]});
+      const result=tab?await tab.evaluate(exercise,{id,fixture,picture}):await wd('/execute/async',{
+        script:'const done=arguments[1]; ('+exercise+')(arguments[0]).then(done,e=>done({error:String(e)}))',args:[{id,fixture,picture}]});
       if(result.error)throw Error(result.error);
       if(result.pdf){
         const doc=await PDFDocument.load(Buffer.from(result.pdf,'base64'));
