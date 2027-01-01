@@ -59,6 +59,9 @@ async function exercise({id,fixture,picture}){
     const c=document.createElement('canvas');
     c.getContext('2d').fillRect(0,0,50,50);
     details.push('small '+c.toDataURL().slice(0,24)+' '+c.toDataURL('image/webp').slice(0,24));
+    const d=document.createElement('canvas');
+    d.getContext('2d',{willReadFrequently:true}).fillRect(0,0,50,50);
+    details.push('CPU '+d.toDataURL().slice(0,24));
     const input=new File([Uint8Array.from(atob(picture),c=>c.charCodeAt(0))],'sample.png',{type:'image/png'});
     choose(input);
     if(id==='photo-editor')details.push('dimensions '+JSON.stringify(await window.MMT.pictureIO.dimensions(input)));
@@ -93,7 +96,7 @@ async function exercise({id,fixture,picture}){
   }else if(id==='pdf-organize'){
     await wait(()=>q('.pdf-actions .primary:enabled')&&q('.order-card'),'thumbnails');fits();
     click('Skip to page sequence');
-    details.push('focus '+document.activeElement.tagName+':'+document.activeElement.name+' inert '+q('.order-panel').inert);
+    check(document.activeElement===q('[name=pages]'),'skip');
     click('Move earlier at position 3');click('Move earlier at position 2');click('Save PDF');
   }else{
     await wait(()=>q('.scan-paper img')?.alt==='Page 1 of 3'&&!q('.scan-paper').hidden,'render');
