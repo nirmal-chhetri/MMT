@@ -1,0 +1,27 @@
+name: Safari editor QA
+on:
+  push:
+    branches: [qa/safari-e31d10d]
+permissions:
+  contents: read
+jobs:
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --prefix scripts/pdf --ignore-scripts --no-audit --no-fund
+      - run: node scripts/build.mjs
+      - run: |
+          sw_vers
+          sudo safaridriver --enable
+          safaridriver -p 4444 &
+          driver=$!
+          trap 'kill "$driver" || true' EXIT
+          curl -fsS --retry 8 --retry-connrefused http://127.0.0.1:4444/status
+          node scripts/qa-safari.mjs
