@@ -45,8 +45,11 @@ async function exercise({id,fixture,picture}){
   const image=!id.startsWith('pdf-');
   await wait(()=>image?q('.drop'):q('.pdf-status')?.textContent==='Ready offline','startup');
   await document.fonts.ready;
-  await new Promise(r=>setTimeout(r,300));
+  await Promise.all([...document.images].filter(img=>img.src&&!img.complete).map(img=>img.decode()));
+  // Safari can finish the initial site icon fetch after the editor mounts.
+  // Check every HTTP request initiated from the beginning of the interaction.
   performance.clearResourceTimings();
+  const started=performance.now();
   const urls=new Map(),create=URL.createObjectURL;
   URL.createObjectURL=blob=>{const url=create.call(URL,blob);urls.set(url,blob);return url};
   let pdf,info='';
@@ -119,7 +122,7 @@ async function exercise({id,fixture,picture}){
     const blob=urls.get(q('.pdf-output a').href);
     pdf=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.readAsDataURL(blob)});
   }
-  const requests=performance.getEntriesByType('resource').filter(e=>/^https?:/.test(e.name));
+  const requests=performance.getEntriesByType('resource').filter(e=>e.startTime>=started&&/^https?:/.test(e.name));
   check(!requests.length,'HTTP request during edits '+requests.map(e=>new URL(e.name).pathname));
   return {pdf,info};
 }
