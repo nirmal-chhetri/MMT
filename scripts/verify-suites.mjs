@@ -77,7 +77,7 @@ try{
     assert.equal(await tab.locator('.preview [onclick],.preview img').count(),0);
     await verify('html');
     await open('task-list',disk);
-    await tab.locator('#workspace input').fill('Exercise');await press('Add');
+    await tab.getByLabel('Task',{exact:true}).fill('Exercise');await press('Add');
     await tab.locator('#workspace input[type=checkbox]').check();
     assert.match(await tab.locator('#notice').innerText(),/1 of 1/);
     await verify('tasks');

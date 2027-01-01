@@ -19,8 +19,21 @@ only the tool ID. Returning to the directory clears the open tool’s data.
 
 Try **Unit Converter**. Choose **Weight**, enter **1.25** kilograms, and check
 that the result is **1250** grams. Clear the field to check the empty state.
-You can repeat the task offline. Only favorites, theme and layout preferences
-use browser storage. Closing a tool discards the input and result.
+You can repeat the task offline. Your browser remembers favorites, theme and
+layout. This tab lists the last six tools by name and ID. Choose **Clear recent**
+on the home page to remove them. Closing a tool discards its inputs and results.
+
+- Crop a photo, then compress, resize or convert it without re-uploading.
+  Select up to 20 files in the image compressor, resizer or converter for
+  individual downloads. Watch progress or cancel during batch and PDF jobs.
+- Use **Undo** and **Redo** in Paint, Photo editor, Photo collage and supported
+  PDF editors. In a collage, choose a photo and adjust its zoom and position.
+- Calculators show formulas where available and keep up to 20 results while
+  open. **Add to history** saves the current result on live calculators.
+  Numeric fields request a suitable mobile keypad.
+- Edit tasks and groceries or undo deletions. **Save project** and **Open
+  project** use local JSON files. Photo editor projects (`.mmtphoto`) include
+  the original photo and its metadata alongside your edits.
 
 Camera, microphone, screen and GPS tools start on request. Your browser controls
 permissions and can use system location services. MMT reads speed and time,
@@ -97,6 +110,7 @@ Run these commands from the repository root with Node.js 22 or newer (zero exter
 | `node scripts/notify-indexnow.mjs --key <key> --dry-run` | Validate and preview (or submit without `--dry-run`) IndexNow URL batches from `dist/sitemap.txt` on verified HTTPS origins. |
 | `node scripts/lighthouse-seo.mjs <lighthouse-dir>` | Run desktop and mobile Lighthouse SEO, Performance (LCP/CLS/TBT), and Accessibility checks against a local `dist/` build. |
 | `node scripts/verify-browser.mjs` | Run automated multi-tab Edge/Chrome/Chromium CDP runtime, zero-network, CSP, `CLS`, XSS, `mmt.favorites`, and `360x800` mobile overflow checks across all tools on `dist/` and `file://`. |
+| `node scripts/verify-workflows.mjs` | Check editor history, projects, batch processing, tool chaining, lists, calculators, keypads and recent tools over HTTP and on disk. Requires a build and the [PDF browser test packages](docs/pdf.md#maintaining-the-workers). |
 | `node scripts/verify-photo-editor.mjs` | Exercise the Photo editor, Image compressor, Image resizer and Image format converter with mouse, keyboard and emulated touch on disk and local HTTP. Checks cropping, history, filters, matched zoom, download sizes and offline use. Requires a build and the [PDF browser test packages](docs/pdf.md#maintaining-the-workers). |
 | `node scripts/scaffold-tool.mjs --id <id> --name "<Name>" --category "<Category>" --rank <N> --template <text\|numbers\|color\|image\|file\|custom>` | Deterministically scaffold template-specific `meta.json`, `core.js`, `core.test.js`, and optional `panel.js` / worker files under `tools/<cat-slug>/<id>/`. |
 | `node scripts/harness.mjs repomap` | Print a `<= 1,500`-token repository map for AI sessions (auto-summarizes Tiers 1–3 at scale). |

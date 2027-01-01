@@ -110,7 +110,7 @@ function renderDialog(sponsorUrl, base = null, monetization = null) {
   const adLead = monetization?.pubId
     ? `This hosted deployment shows optional display ads on the directory and category pages. Tool processing itself still stays on this device with zero file uploads.${base ? ` See the <a class="link" href="${base}/privacy/">Privacy Policy</a>.` : ''}`
     : 'MMT processes files and text in this tab without uploads or trackers.';
-  return `<dialog aria-labelledby="privacy-title"><div class="row"><h2 id="privacy-title">Runs locally</h2><button id="close" class="icon-button" aria-label="Close"><i data-icon="close"></i></button></div><p>${adLead} Camera, microphone, screen and location tools start only on request. Device support varies. Your browser may use network location services.</p><p>Closing a tool clears its working data. Copies and downloads stay where you save them. Your browser can remember favorite tool names, theme and layout on this device.</p><p>GitHub links open an external site only when you follow them. <a class="link" target="_blank" rel="noopener" href="${escapeHtml(sponsorUrl)}">Support MMT</a></p></dialog>`;
+  return `<dialog aria-labelledby="privacy-title"><div class="row"><h2 id="privacy-title">Runs locally</h2><button id="close" class="icon-button" aria-label="Close"><i data-icon="close"></i></button></div><p>${adLead} Camera, microphone, screen and location tools start only on request. Device support varies. Your browser may use network location services.</p><p>Closing a tool clears its working data. Copies and downloads stay where you save them. Your browser can remember favorites, theme and layout. This tab lists your last six tools.</p><p>GitHub links open an external site only when you follow them. <a class="link" target="_blank" rel="noopener" href="${escapeHtml(sponsorUrl)}">Support MMT</a></p></dialog>`;
 }
 
 const TOOL_ROW_TEMPLATE = `<template id="tool-row"><article><a class="open-tool"><span><strong></strong><span class="description"></span></span></a><button class="save icon-button"><i data-icon="star"></i></button></article></template>`;
@@ -512,6 +512,12 @@ export function renderToolHtml({
     scripts.push('<script defer src="../../tools/image-size.js"></script>');
   }
   if (pictures) scripts.push('<script defer src="../../tools/picture-io.js"></script>');
+  if (flags.includes('i') || tool.id==='photo-editor') {
+    styles.push('<link rel="stylesheet" href="../../tools/images/workflow.css">');
+    scripts.push('<script defer src="../../tools/images/workflow.js"></script>');
+  }
+  if (tool.id==='photo-editor') scripts.push('<script defer src="../../tools/images/project.js"></script>');
+  if (tool.category==='Calculators' || tool.id==='units') scripts.push('<script defer src="../../tools/suites/history.js"></script>');
   if (flags.includes('i')) {
     scripts.push('<script defer src="../../images.js"></script>');
   }
@@ -530,7 +536,7 @@ export function renderToolHtml({
   } else if (record.hasPanel) {
     scripts.push(`<script defer src="../../tools/${record.catDir}/${tool.id}/panel.js"></script>`);
   }
-  scripts.push('<script defer src="../../app.js"></script>');
+  scripts.push('<script defer src="../../tool.js"></script>');
 
 
   const neededTemplate = PANEL_TEMPLATES[tool.template] || '';

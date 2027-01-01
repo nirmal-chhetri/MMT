@@ -34,7 +34,12 @@
     const panel = group(tool,'order-panel');
     const bar = group(panel,'order-bar');
     const count = add(bar,'strong');
-    const undo = button(bar,'Undo',()=>{items = history.pop(); refresh();});
+    const history = mmt.pdfHistory(tool,bar,button,
+      ()=>({items,options:sheet?.options()}),saved=>{
+        items = saved.items;
+        sheet?.restore(saved.options);
+        refresh();
+      });
     button(bar,'Reset',()=>commit(original()));
     const help=add(panel,'small','Drag pages or use the arrows to move them. Swipe the button rows to scroll. Numbers show the original pages.');
     const skip = button(bar,'Skip to page sequence',()=>seq.focus());
@@ -55,11 +60,17 @@
     }
     const save = button(actions,contact?'Make contact sheet':'Save PDF',build);
     save.className = 'primary';
+    const stop = button(actions,'Cancel',()=>{
+      canceled = stop.hidden = true;
+      status.textContent = 'Canceling…';
+      worker.postMessage({id:'cancel'});
+    });
+    stop.hidden=true;
     const status = add(tool,'p','','pdf-status');
     status.setAttribute('role','status');
     const output = group(tool,'pdf-output');
-    const sheet=contact?.({panel,bar,grid,help,label,save,build,discard,add,group,button});
-    let worker,file,result,timer,drag,frame,busy,total,items,history,urls;
+    const sheet=contact?.({panel,bar,grid,help,label,save,build,discard,add,group,button,record:history.record});
+    let worker,file,result,timer,drag,frame,busy,canceled,total,items,urls;
     const original = ()=>Array.from({length:Math.min(limit,total)},(_,i)=>({n:i+1,turn:0}));
     function discard() {
       if (result) URL.revokeObjectURL(result);
@@ -73,8 +84,8 @@
       discard();
       for (const url of urls||[]) if (url) URL.revokeObjectURL(url);
       urls = [];
-      history = [];
       items = [];
+      history.reset();
       grid.replaceChildren();
       picker.value = seq.value = '';
       file = null;
@@ -83,9 +94,8 @@
       panel.hidden = actions.hidden = true;
     }
     function commit(next,focus,typing=false) {
-      history.push(items);
-      if (history.length>50) history.shift();
       items = next;
+      history.record(typing?seq:null);
       refresh(typing);
       if (focus!=null) {
         const card = grid.children[Math.min(focus,items.length-1)];
@@ -104,7 +114,6 @@
       discard();
       seq.setCustomValidity('');
       if (!typing) seq.value = items.map(p=>p.n).join(',');
-      undo.disabled = !history.length;
       count.textContent = items.length+(items.length===1?' page':' pages');
       grid.replaceChildren();
       grid.inert = false;
@@ -223,15 +232,17 @@
     function send(id,options) {
       discard();
       busy = id;
+      stop.hidden = canceled = false;
       panel.inert = !(id==='thumbnails' && options.pages);
       picker.disabled = save.disabled = true;
       status.textContent = 'Processing on this device…';
-      worker.postMessage({id,files:[file],options});
+      worker.postMessage({id,files:[file],options,track:true});
       timer = setTimeout(()=>fail('Time limit reached. Try a smaller PDF.'),60000);
     }
     function fail(message) {
       clearTimeout(timer);
       busy = null;
+      stop.hidden = true;
       worker?.terminate();
       reset();
       picker.disabled = true;
@@ -250,10 +261,15 @@
         status.textContent = 'Ready offline';
         return;
       }
+      if (data.progress) {
+        if (!canceled && seq.validity.valid) mmt.pdfProgress(status,data);
+        return;
+      }
       if (data.count) {
         total = data.count;
         sheet?.start(total);
         items = original();
+        history.reset();
         panel.hidden = false;
         refresh();
         return;
@@ -266,15 +282,20 @@
             if (n===data.index+1) grid.children[i].querySelector('img').src=url;
           });
         } else grid.children[data.index].querySelector('img').src=url;
-        if (seq.validity.valid) status.textContent = 'Loading page '+(data.index+1)+' of '+total+'…';
         return;
       }
       clearTimeout(timer);
+      const initial = busy==='thumbnails' && panel.inert;
+      stop.hidden = true;
       busy = null;
       panel.inert = picker.disabled = false;
       save.disabled = !seq.validity.valid;
       status.textContent = seq.validationMessage;
-      if (data.error) {
+      if (canceled) {
+        sheet?.edit();
+        if (initial) reset();
+        status.textContent='Canceled.';
+      } else if (data.error) {
         sheet?.edit();
         if (panel.hidden || !items.every(p=>urls[p.n-1])) reset();
         status.textContent = data.error;

@@ -48,13 +48,36 @@ export function archive() {
   };
 }
 
-export function serve(process, cancel) {
-  self.onmessage = async ({ data: { id, files, options } }) => {
-    // Cancellation belongs to the active job, which still sends its own reply.
-    if (id==='cancel' && cancel) return cancel();
+// Each panel serializes its jobs. Yield periodically so cancellation can
+// reach the worker even in a loop over already-decoded pages.
+let tracking, canceled;
+export async function* tracked(items, unit='page', indexed=false) {
+  if (typeof items==='number') items=Array.from({length:items},(_,i)=>i+1);
+  let last = performance.now();
+  for (let i=0; i<items.length; i++) {
+    if (tracking) {
+      if (performance.now()-last>40) {
+        await new Promise(resolve=>setTimeout(resolve,0));
+        last=performance.now();
+      }
+      check(!canceled,'Canceled.');
+      self.postMessage({progress:true,unit,current:i+1,total:items.length});
+    }
+    yield indexed ? [i,items[i]] : items[i];
+    check(!canceled,'Canceled.');
+  }
+}
+
+export function serve(process) {
+  self.onmessage = async ({ data: { id, files, options, track } }) => {
+    if (id==='cancel') { canceled=true; return; }
+    tracking=track;
+    canceled=false;
     try {
       check(files.length <= 50 && files.reduce((sum, f) => sum + f.size, 0) <= 26214400, 'Use up to 50 files totaling 25 MB.');
-      self.postMessage(await process(id, files, options));
+      const output=await process(id, files, options);
+      check(!canceled,'Canceled.');
+      self.postMessage(output);
     } catch (error) {
       const msg = String(error.message);
       const advice = /encrypt|password/i.test(msg) ? 'This PDF is protected. Choose an unencrypted copy.'

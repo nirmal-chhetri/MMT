@@ -86,7 +86,7 @@
   }
 
   // Each operation supplies field labels, initial values and a pure calculation.
-  function calculator(ids, definitions) {
+  function calculator(ids, definitions, formulas) {
     register(ids, (root, ctx) => {
       const operations = definitions[ctx.id];
       const keys = Object.keys(operations);
@@ -94,11 +94,12 @@
       const controls = element('div', '', 'fields');
       const result = element('pre', '', 'answer');
       result.setAttribute('role', 'status');
-      let fields = [], solve;
+      let fields = [], solve, formula;
       const copy = button('Copy result', () => ctx.copyResult(result));
       function update() {
         result.textContent = '';
         copy.disabled = true;
+        history?.update(false, formula);
         try {
           const values = fields.map(input => {
             if (ctx.id === 'line-count') return input.value;
@@ -107,11 +108,13 @@
           });
           result.textContent = solve(...values);
           copy.disabled = false;
+          history?.update(true, formula);
           ctx.setNotice('');
         } catch (error) { ctx.setNotice(error.message); }
       }
       function build() {
         const [spec, fn] = operations[mode?.value || keys[0]];
+        formula = formulas?.[ctx.id] || formulas?.[mode?.value];
         solve = fn;
         controls.replaceChildren();
         fields = Object.entries(spec).map(([key,v]) => {
@@ -124,6 +127,7 @@
       if (mode) mode.onchange = build;
       controls.oninput = update;
       root.append(controls,result,copy);
+      const history = formulas && window.MMT.history(root);
       build();
     });
   }

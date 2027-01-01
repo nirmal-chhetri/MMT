@@ -1,34 +1,120 @@
 (() => {
+  const maxBytes=100000;
+  const project=(id,items)=>JSON.stringify({version:1,id,items});
+  // Reserve enough room to uncheck every item ("false" is longer than "true").
+  const fits=(id,items)=>items.length<=500 && new Blob([project(id,items.map(i=>({...i,done:false})))]).size<=maxBytes;
+  function readList(id,text){
+    const data=JSON.parse(text);
+    const valid=(s,n)=>typeof s==='string' && s.length<=n && !/[\r\n]/.test(s);
+    if(data?.version!==1 || data.id!==id || !Array.isArray(data.items) || data.items.length>500) throw Error();
+    const items=data.items.map(({name,qty,done})=>{
+      if(!valid(name,240) || !name.trim() || !valid(qty,id==='task-list'?0:40) || typeof done!=='boolean') throw Error();
+      return {name,qty,done};
+    });
+    if(!fits(id,items)) throw Error();
+    return items;
+  }
+  if(typeof module==='object'){module.exports={readList,project,fits};return;}
+
   const {register,element,field,button,download,choice,integer,duration}=window.MMT.utilities;
   register('task-list grocery-list',(root,ctx)=>{
-    const shopping=ctx.id==='grocery-list';
+    const id=ctx.id,shopping=id==='grocery-list',deleted=[];
+    let items=[],editing=null,draft,request=0;
     const fields=element('div','','fields');
     const input=field(fields,shopping?'Item':'Task',{maxLength:240});
     const qty=shopping && field(fields,'Quantity',{maxLength:40,placeholder:'2 kg'});
     const list=element('div'),actions=element('div','','panel-actions');
+    const label=i=>i.name+(i.qty?' · '+i.qty:'');
     const save=button('Download .txt',()=>{
-      const text=[...list.children].map(row=>(row.querySelector('input').checked?'[x] ':'[ ] ')+row.querySelector('span').textContent).join('\n');
+      const text=items.map(i=>(i.done?'[x] ':'[ ] ')+label(i)).join('\n');
       download(new Blob([text],{type:'text/plain'}),'list.txt');
     });
+    const store=button('Save project',()=>download(new Blob([project(id,items)],{type:'application/json'}),id+'.json'));
+    const add=button('Add',submit,true),cancel=button('Cancel',finish);
+    const undo=button('Undo deletion',()=>{
+      const {item,index}=deleted.at(-1);
+      if(!fits(id,[...items,item])) return tooLarge();
+      deleted.pop();
+      items.splice(index,0,item);
+      list.insertBefore(row(item),list.children[index]||null);
+      count();
+      if(undo.disabled) input.focus();
+    });
+    const file=element('input');
+    file.type='file';file.accept='.json,application/json';file.hidden=true;
+    const open=button('Open project',()=>file.click());
+    file.onchange=async()=>{
+      const selected=file.files[0],ticket=++request;
+      file.value='';
+      if(!selected) return;
+      if(selected.size>maxBytes) return tooLarge();
+      const stale=()=>ctx.signal.aborted || ticket!==request;
+      try{
+        const text=await selected.text();
+        if(stale() || editing) return;
+        const next=readList(id,text);
+        if((items.length || deleted.length || input.value || qty.value) && !confirm('Replace this list, draft and undo history with the saved project?')) return;
+        items=next;deleted.length=0;
+        list.replaceChildren(...items.map(row));
+        finish();
+      }catch{
+        if(!stale()) ctx.setNotice('Choose a valid '+(shopping?'grocery':'task')+' list project (.json). Your list is unchanged.');
+      }
+    };
     function count(){
-      const total=list.children.length;
-      save.disabled=!total;
-      ctx.setNotice(list.querySelectorAll(':checked').length+' of '+total+' complete');
+      add.textContent=editing?'Save changes':'Add';
+      list.inert=open.disabled=!!editing;
+      cancel.hidden=!editing;
+      save.disabled=store.disabled=!!editing || !items.length;
+      undo.disabled=!!editing || !deleted.length;
+      ctx.setNotice(items.filter(i=>i.done).length+' of '+items.length+' complete');
     }
-    function add(){
-      if(!input.value.trim() || list.children.length>=500) return ctx.setNotice('Enter an item. The limit is 500 entries.');
-      const row=element('div','','tile'),label=element('label','','check-row');
-      const tick=element('input');tick.type='checkbox';tick.onchange=count;
-      const text=input.value.trim()+(qty && qty.value.trim()?' · '+qty.value.trim():'');
-      label.append(tick,element('span',text));
-      const remove=button('Remove',()=>{row.remove();count();});
-      remove.setAttribute('aria-label','Remove '+text);
-      row.append(label,remove);list.append(row);
-      input.value='';if(qty)qty.value='';input.focus();count();
+    function finish(){
+      input.value=draft?.name||'';
+      if(qty)qty.value=draft?.qty||'';
+      draft=editing=null;
+      input.focus();count();
     }
-    fields.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)add();};
-    actions.append(button('Add',add,true),save);
-    root.append(fields,actions,list,element('p','Download the list before leaving. Items stay in memory only.'));
+    function row(item){
+      const tile=element('div','','tile'),wrap=element('label','','check-row');
+      const tick=element('input');tick.type='checkbox';tick.checked=item.done;
+      tick.onchange=()=>{item.done=tick.checked;count();};
+      wrap.append(tick,element('span',label(item)));
+      const edit=button('Edit',()=>{
+        draft={name:input.value,qty:qty.value};
+        editing=item;input.value=item.name;
+        if(qty)qty.value=item.qty;
+        count();input.focus();input.select();
+      });
+      const remove=button('Remove',()=>{
+        const index=items.indexOf(item);
+        deleted.push({item,index});
+        if(deleted.length>20)deleted.shift();
+        items.splice(index,1);tile.remove();count();undo.focus();
+      });
+      for(const b of [edit,remove]) b.setAttribute('aria-label',b.textContent+' '+label(item));
+      tile.append(wrap,edit,remove);
+      return tile;
+    }
+    function tooLarge(){ctx.setNotice('Keep the list to 500 items and the project to 100,000 bytes.');}
+    function submit(){
+      const item={name:input.value.trim(),qty:qty?qty.value.trim():'',done:editing?.done||false};
+      if(!item.name) return ctx.setNotice(shopping?'Enter an item.':'Enter a task.');
+      const index=editing?items.indexOf(editing):items.length,next=items.slice();
+      next[index]=item;
+      if(!fits(id,next)) return tooLarge();
+      items=next;
+      if(editing)list.children[index].replaceWith(row(item));
+      else list.append(row(item));
+      finish();
+    }
+    fields.onkeydown=e=>{
+      if(e.isComposing)return;
+      if(e.key==='Enter')submit();
+      if(e.key==='Escape' && editing)finish();
+    };
+    actions.append(add,cancel,undo,store,open,save);
+    root.append(fields,actions,file,element('p','Save a JSON project to reopen this list later. Unsaved items and undo history clear when you leave.'),list);
     count();
   });
 

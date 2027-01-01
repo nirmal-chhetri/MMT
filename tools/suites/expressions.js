@@ -87,14 +87,14 @@
     const out = element('pre','','answer'), canvas = element('canvas','','large');
     canvas.width=1100; canvas.height=550;
     out.setAttribute('role','status');
-    const actions = element('div','','panel-actions'), history = element('ol');
+    const actions = element('div','','panel-actions');
     const save = button(graph ? 'Download PNG' : table ? 'Download CSV' : 'Copy', () => {
       if (graph) canvas.toBlob(blob=>download(blob,'plot.png'));
       else if (table) download(new Blob([out.textContent],{type:'text/csv'}),'table.csv');
       else ctx.copyResult(out);
     });
     function reset() { out.textContent=''; canvas.hidden=save.disabled=true; ctx.setNotice(''); }
-    function calculate() {
+    function calculate(record = true) {
       reset();
       try {
         const fn = compile(expr.value.replaceAll('−','-'),units.value === 'Degrees');
@@ -107,21 +107,19 @@
           const v=x+(end-x)*(i/10);
           return num(v)+','+num(fn(v));
         }).join('\n');
-        else {
-          out.textContent=num(fn(x));
-          history.prepend(element('li',expr.value+' = '+out.textContent));
-          if (history.children.length>20) history.lastChild.remove();
-        }
+        else out.textContent=num(fn(x));
         save.disabled=false;
+        if (record) { history.update(true); history.record(); }
       } catch (e) { ctx.setNotice(e.message); }
     }
     actions.append(button(graph?'Plot':'Calculate',calculate,true),save,button('Clear',()=>{
-      expr.value=''; reset(); history.replaceChildren(); expr.focus();
+      expr.value=''; reset(); history.clear(); expr.focus();
     }));
-    root.append(fields,actions,canvas,out,history);
+    root.append(fields,actions,canvas,out);
+    const history = window.MMT.history(root,'',true);
     root.oninput=reset;
     expr.onkeydown=e=>{if(e.key==='Enter')calculate();};
-    calculate();
+    calculate(false);
     return () => {root.oninput=null;};
   });
   if (typeof module === 'object') module.exports={compile};

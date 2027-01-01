@@ -6,7 +6,7 @@ import { createFields, formData, widgets } from './forms.mjs';
 import { exportText, slides } from './output.mjs';
 import { embedded, exportBitmap } from './bitmap.mjs';
 import { sheets } from './sheets.mjs';
-import { archive, pages, report, result, check, serve } from './common.mjs';
+import { archive, pages, report, result, check, serve, tracked } from './common.mjs';
 
 // Keep the parser in this worker. Never resolve a document or its resources via URL.
 globalThis.pdfjsWorker = { WorkerMessageHandler };
@@ -53,7 +53,7 @@ async function read(id, doc, files, indices, o) {
   } else if (id === 'compare') {
     const other = await open(files[1]);
     try {
-      for (let i = 1; i <= Math.max(doc.numPages, other.numPages); i++) {
+      for await (const i of tracked(Math.max(doc.numPages,other.numPages))) {
         if (i > Math.min(doc.numPages, other.numPages)) {
           append('Page ' + i + ' exists only in file ' + (i > doc.numPages ? 2 : 1));
           continue;
@@ -64,7 +64,7 @@ async function read(id, doc, files, indices, o) {
       }
       if (!lines.length) append('No differences in selectable text. Images and layout were not compared.');
     } finally { await other.loadingTask.destroy(); }
-  } else for (const i of indices) {
+  } else for await (const i of tracked(indices)) {
     const page = await doc.getPage(i + 1);
     if (id === 'links' || id === 'comments') {
       for (const note of await page.getAnnotations()) {
@@ -96,7 +96,8 @@ async function draw(page, scale, gray) {
   const w = Math.ceil(viewport.width), h = Math.ceil(viewport.height);
   check(w > 0 && h > 0 && w * h <= 12000000 && Math.max(w,h) <= 8192, 'This page is too large. Lower the resolution.');
   const canvas = new OffscreenCanvas(w, h);
-  const ctx = canvas.getContext('2d', { alpha: false });
+  // Keep pixels readable for Safari's PNG and JPEG encoders.
+  const ctx = canvas.getContext('2d', { alpha: false, willReadFrequently: true });
   await page.render({ canvas, canvasContext: ctx, viewport, intent: 'print', background: 'white' }).promise;
   if (gray) {
     // Keep pixel readbacks below 8 MiB even at the maximum page width.
@@ -135,7 +136,7 @@ function transform(canvas,id,o,regions,page) {
     return canvas;
   }
   if (!['straighten','invert','adjust'].includes(id)) return canvas;
-  const out = new OffscreenCanvas(w,h), ctx = out.getContext('2d');
+  const out = new OffscreenCanvas(w,h), ctx = out.getContext('2d',{willReadFrequently:true});
   ctx.fillStyle = 'white';
   ctx.fillRect(0,0,w,h);
   ctx.translate(w/2,h/2);
@@ -165,11 +166,11 @@ async function render(id, doc, indices, o) {
     check([2,3,4,5,6].includes(+o.columns),'Choose 2–6 columns.');
     columns = Math.min(+o.columns,indices.length);
     sheet = new OffscreenCanvas(columns*320, Math.ceil(indices.length/columns)*420);
-    const ctx = sheet.getContext('2d');
+    const ctx = sheet.getContext('2d',{willReadFrequently:true});
     ctx.fillStyle = o.background==='White'?'white':'#e9edf3';
     ctx.fillRect(0, 0, sheet.width, sheet.height);
   }
-  for (const [index, i] of indices.entries()) {
+  for await (const [index,i] of tracked(indices,'page',true)) {
     const page = await doc.getPage(i + 1);
     const { width, height } = page.getViewport({ scale: 1 });
     const turn = sheet ? o.turns[index] : 0;
@@ -225,7 +226,7 @@ async function crop(file, doc, indices, o) {
   check([left,top,right,bottom].every(v => Number.isFinite(v) && v >= 0), 'Enter nonnegative margins.');
   const output = await PDFDocument.load(await file.arrayBuffer(), {updateMetadata:false});
   check(output.getPageCount() === doc.numPages, 'Unable to match the preview pages.');
-  for (const i of new Set(indices)) {
+  for await (const i of tracked([...new Set(indices)])) {
     const page = await doc.getPage(i+1);
     const view = page.getViewport({scale:1});
     const x = view.width-right, y = view.height-bottom;
@@ -242,7 +243,7 @@ async function sign(file, doc, {ink,marks}) {
   const output = await PDFDocument.load(await file.arrayBuffer(), {updateMetadata:false});
   check(output.getPageCount() === doc.numPages && marks.length, 'Check the selected pages.');
   const image = await output.embedPng(ink);
-  for (const {page,x,y,w,h} of marks) {
+  for await (const {page,x,y,w,h} of tracked(marks,'signature')) {
     check(Number.isInteger(page) && page>=1 && page<=doc.numPages &&
       [x,y,w,h].every(Number.isFinite) && x>=0 && y>=0 && w>0 && h>0 &&
       x+w<=1.000001 && y+h<=1.000001, 'Keep signatures inside the page.');
@@ -268,7 +269,7 @@ async function pageMarks(file, doc, id, indices, o) {
   const c = Math.cos(angle*Math.PI/180), s = Math.sin(angle*Math.PI/180);
   const opacity = id==='watermark' ? +o.opacity/100 : 1;
   const keys = id==='headers' ? ['header','footer'] : [id==='number'?'number':'label'];
-  for (const [index,i] of [...new Set(indices)].entries()) {
+  for await (const [index,i] of tracked([...new Set(indices)],'page',true)) {
     const view = (await doc.getPage(i+1)).getViewport({scale:1});
     const {width,height} = view;
     for (const key of keys) {
@@ -304,7 +305,7 @@ async function annotate(file, doc, notes) {
     check(Number.isFinite(v),'Invalid annotation position.');
     return v.toFixed(6);
   };
-  for (const n of notes) {
+  for await (const n of tracked(notes,'annotation')) {
     const view = (await doc.getPage(n.page)).getViewport({scale:1});
     const point = (x,y)=>view.convertToPdfPoint(x,y);
     const [a,b] = point(n.x,n.y), [c,d] = point(n.x+n.w,n.y+n.h);
@@ -359,7 +360,7 @@ serve(async (id, files, o) => {
     const out = await PDFDocument.create();
     const unique = [...new Set(order)];
     const copies = await out.copyPages(src,unique);
-    for (const [i,index] of order.entries()) {
+    for await (const [i,index] of tracked(order,'page',true)) {
       // Each occurrence needs independent rotation, even for repeated pages.
       const node = copies[unique.indexOf(index)].node.clone();
       const page = PDFPage.of(node,out.context.register(node),out);
@@ -385,7 +386,7 @@ serve(async (id, files, o) => {
     if (['number','headers','watermark'].includes(id)) return await pageMarks(files[0],doc,id,indices,o);
     if (id === 'thumbnails') {
       if (!o.pages) self.postMessage({count:doc.numPages});
-      for (const i of indices.slice(0,o.limit || 250)) {
+      for await (const i of tracked(indices.slice(0,o.limit || 250),'thumbnail')) {
         const page = await doc.getPage(i+1);
         const {width,height} = page.getViewport({scale:1});
         const canvas = await draw(page,256/Math.max(width,height),false);

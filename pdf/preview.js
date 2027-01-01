@@ -55,7 +55,15 @@
     status.setAttribute('role', 'status');
     const clear = button(actions, 'Clear', () => { reset(); picker.focus(); });
     clear.className = 'link';
-    const cancel = button(tool, 'Cancel', () => stop('Canceled. Restart to try again.'));
+    const cancel = button(tool, 'Cancel', () => {
+      if (!active) return;
+      revision++;
+      pending = null;
+      active.canceled = cancel.hidden = true;
+      worker.postMessage({id:'cancel'});
+      if (!loaded) reset();
+      status.textContent = 'Canceled.';
+    });
     const restart = button(tool, 'Restart', start);
 
     let worker, timer, file, active, pending, imageUrl, resultUrl;
@@ -70,8 +78,18 @@
     } else options.hidden = true;
     const state = {get page(){return page}, get count(){return count}, get zoom(){return zoom}};
     const edit = setup?.({
+      record:source=>history.record(source),
       ctx, add, group, button, input, adjust, options, side, paper, photo, hint, dpi, discard, state, layout, navigate
     });
+    const row = group(side,'crop-pages');
+    side.prepend(row);
+    const history = edit?.snapshot && mmt.pdfHistory(tool,row,button,edit.snapshot,(value,n)=>{
+      edit.cancel?.();
+      discard();
+      edit.restore(value,n===page);
+      if (!edit.preview && n!==page) navigate(n);
+    },()=>edit.preview?1:page,edit.id==='redact'?' on page ':undefined);
+    row.hidden = !history;
     const save = button(actions, edit?.label, exportPdf);
     save.className = 'primary';
     adjust.hidden = save.hidden = !edit;
@@ -100,6 +118,7 @@
       picker.value = '';
       if (dpi) dpi.value = '120';
       edit?.reset();
+      history?.reset();
       editor.hidden = true;
       title.textContent = 'Choose a PDF or drop it here';
       tool.classList.remove('has-file');
@@ -173,6 +192,7 @@
       if (!file || n<1 || n>(count||1)) return;
       release();
       page = n;
+      history?.update();
       number.value = n;
       edit?.cancel?.();
       hint.textContent = 'Rendering page '+n+'…';
@@ -194,7 +214,7 @@
     function controls() {
       const exporting = active?.exporting;
       picker.disabled = exporting || !worker;
-      cancel.hidden = !active || !file;
+      cancel.hidden = !active || active.canceled || !file;
       prev.disabled = page<=1 || exporting;
       next.disabled = page>=count || exporting;
       number.disabled = !count || exporting;
@@ -204,7 +224,7 @@
       fit.disabled = !loaded;
       minus.disabled = !loaded || zoom === 1;
       plus.disabled = !loaded || zoom === 8;
-      adjust.inert = !loaded || exporting;
+      row.inert = adjust.inert = !loaded || exporting;
       options.inert = exporting;
       main.inert = exporting;
       clear.disabled = exporting;
@@ -214,7 +234,7 @@
       if (!active && pending) {
         active = pending;
         pending = null;
-        worker.postMessage({id:active.id, files:[file], options:active.options});
+        worker.postMessage({id:active.id, files:[file], options:active.options, track:active.exporting});
         timer = setTimeout(() => stop('Time limit reached. Try fewer or smaller pages.'),60000);
       }
       controls();
@@ -226,6 +246,10 @@
       status.textContent = 'Ready · '+Math.ceil(blob.size/1024)+' KiB';
     }
     async function receive({data}) {
+      if (data.progress) {
+        if (active?.revision===revision) mmt.pdfProgress(status,data);
+        return;
+      }
       clearTimeout(timer);
       if (data.ready) {
         if (data.canvas===false) {

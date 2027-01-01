@@ -100,9 +100,11 @@
       readings.setAttribute('aria-live', 'polite');
 
       workspaceEl.append(bar, metricPair, impPair, readings);
+      const history = window.MMT.history(workspaceEl, 'BMI = weight in kg ÷ (height in meters)².');
 
       function render() {
         setNotice('');
+        history.update(false);
         try {
           const res = mode === 'metric'
             ? core.calculateBmiMetric(cmInput.value, kgInput.value)
@@ -114,6 +116,7 @@
               'Healthy weight range': res.healthyRangeText,
               'Height (m)': res.heightMeters + ' m'
             }, true);
+            history.update(true);
           }
         } catch (error) {
           if (showValues) showValues({});

@@ -1,5 +1,34 @@
 // Directory enhancements. The hosted category pages work even without JavaScript.
 (() => {
+  const recent=mk('div');
+  recent.className='recent';
+  $('#popular').before(recent);
+  function renderRecent(){
+    const list=recents();
+    recent.hidden=!list.length;
+    recent.replaceChildren();
+    if(!list.length)return;
+    const title=mk('strong'),clear=mk('button');
+    title.textContent='Recently used';
+    clear.textContent='Clear recent';
+    clear.className='link';
+    clear.onclick=()=>{
+      try{sessionStorage.removeItem('mmt.recent')}catch{}
+      renderRecent();
+      Q.focus();
+    };
+    recent.append(title);
+    for(const [id,name] of list){
+      const a=mk('a');
+      a.href=href(id);
+      a.textContent=name;
+      recent.append(a);
+    }
+    recent.append(clear);
+  }
+  renderRecent();
+  on(W,'pageshow',renderRecent);
+  if(!M)on(W,'hashchange',renderRecent);
   // Honor bookmarks copied from the offline edition, including late catalog batches.
   const legacy = /^#\/([a-z0-9-]{2,48})$/.exec(location.hash);
   if (M && legacy) {

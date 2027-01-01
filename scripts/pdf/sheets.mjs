@@ -1,5 +1,5 @@
 import { PDFDocument, degrees } from 'pdf-lib';
-import { check, result } from './common.mjs';
+import { check, result, tracked } from './common.mjs';
 
 export function paper(o, landscape = o.orientation === 'Landscape') {
   const size = { A4: [595.28, 841.89], Letter: [612, 792], Legal: [612, 1008], A5: [419.53, 595.28] }[o.paper];
@@ -43,7 +43,7 @@ export async function sheets(file, id, o, side) {
   const out = await PDFDocument.create();
   const items = [];
   let slots;
-  for (let n=side || 1; n<=(side || count); n++) {
+  for await (const n of tracked(side?[side]:count,'sheet')) {
     const sheet = out.addPage(size);
     slots = order.slice((n-1)*per,n*per);
     for (const [pos,i] of slots.entries()) {

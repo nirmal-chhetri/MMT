@@ -1,4 +1,9 @@
 .jump { color: var(--secondary); font-size: .91rem; font-weight: 540 }
+.recent{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:.88rem}
+.recent strong{margin-right:6px;font-weight:560}
+.recent a{background:var(--active);border-radius:7px;padding:8px 12px;overflow-wrap:anywhere}
+.recent a:hover{color:var(--accent)}
+.recent button{margin-left:auto}
 .welcome {
   background-color: color-mix(in srgb,var(--accent) 5%,var(--paper));
   background-image: radial-gradient(color-mix(in srgb,var(--accent) 14%,transparent) 1px, transparent 1px);

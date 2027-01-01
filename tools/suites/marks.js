@@ -3,7 +3,7 @@
   const labels = {watermark:'Add watermark', number:'Add numbers', headers:'Apply text'};
   for (const id in labels) window.MMT.pdfPreview('pdf-'+id, api=>setup(id,api));
 
-  function setup(id,{adjust,paper,hint,add,group,input,button,state,discard}) {
+  function setup(id,{adjust,paper,hint,add,group,input,button,state,discard,record}) {
     const water = id==='watermark', numbering = id==='number';
     const measure = document.createElement('canvas').getContext('2d');
     measure.font = '100px Arial, sans-serif';
@@ -35,6 +35,7 @@
         e.preventDefault();
         const step = e.shiftKey?10:1;
         move(m,m.x+step*delta[0],m.y+step*delta[1]);
+        record();
       };
     }
     if (water) mark('label','Watermark','DRAFT');
@@ -67,12 +68,14 @@
       if (e.target===place) return resetPositions();
       discard();
       paint();
+      record(e.target);
     };
     function resetPositions() {
       for (const m of marks) m.at = null;
       if (numbering && place.value==='Custom') place.value=preset;
       discard();
       paint();
+      record();
     }
     function selection() {
       if (!pages.value.trim()) return state.page-1;
@@ -150,8 +153,15 @@
       reset() {
         drag=null; clean=false;
         for (const el of fields) el.value=el.defaultValue;
-        if (place) place.selectedIndex=0;
+        if (place) { place.selectedIndex=0; preset=place.value; }
         for (const m of marks) {m.at=null; m.ink.textContent=''}
+      },
+      snapshot:()=>({values:fields.map(el=>el.value),at:marks.map(m=>m.at),place:place?.value,preset}),
+      restore(saved) {
+        fields.forEach((el,i)=>el.value=saved.values[i]);
+        marks.forEach((m,i)=>m.at=saved.at[i]);
+        if (place) { preset=saved.preset; place.value=saved.place; }
+        paint();
       },
       show(data) { width=data.width; height=data.height; paint() },
       down(e) {
@@ -166,7 +176,7 @@
         move(drag.m,drag.x+(e.clientX-drag.event.clientX)*width/rect.width,
           drag.y+(e.clientY-drag.event.clientY)*height/rect.height);
       },
-      up() { drag=null },
+      up() { if (drag && drag.at!==drag.m.at) record(); drag=null },
       zoom() { this.cancel() },
       cancel() { if (drag) {drag.m.at=drag.at; drag=null; paint()} },
       exportOptions() {

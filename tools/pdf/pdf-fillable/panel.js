@@ -24,11 +24,11 @@ window.MMT.pdfPreview('pdf-fillable', api => {
   const numbers = ['Left','Top','Width','Height'].map((key,i)=>{
     const el = input(add(coords,'label',key+' (pt)'),key,{type:'number',min:i<2?0:8,step:'any'});
     el.onchange = ()=>{
-      if (el.value && el.validity.valid) {
-        current['xywh'[i]] = +el.value;
-        discard();
-      }
+      if (!el.value || !el.validity.valid) return position();
+      current['xywh'[i]] = +el.value;
+      discard();
       position();
+      api.record();
     };
     return el;
   });
@@ -37,6 +37,7 @@ window.MMT.pdfPreview('pdf-fillable', api => {
     current = local()[0];
     discard();
     show();
+    api.record();
   });
   const count = add(adjust,'small');
   const layer = group(paper,'form-design');
@@ -54,13 +55,15 @@ window.MMT.pdfPreview('pdf-fillable', api => {
     fields.push(current);
     discard();
     show();
+    api.record();
   }
-  function change() {
+  function change(e) {
     discard();
     current.name = name.value;
     current.required = required.checked;
     current.choices = choices.value;
     list.selectedOptions[0].text = caption(current);
+    api.record(e.target===required?null:e.target);
     position();
   }
   name.oninput = required.onchange = choices.oninput = change;
@@ -170,6 +173,14 @@ window.MMT.pdfPreview('pdf-fillable', api => {
       name.value=choices.value='';
       show();
     },
+    snapshot:()=>({items:fields.map(f=>({...f})),index:fields.indexOf(current)}),
+    restore({items,index},same) {
+      answers.clear();
+      testing=false;
+      fields=items.map(f=>({...f}));
+      current=fields[index]?.page===state.page?fields[index]:local()[0];
+      if (same) show();
+    },
     show(data) {
       W=data.width; H=data.height;
       current=local()[0];
@@ -188,7 +199,12 @@ window.MMT.pdfPreview('pdf-fillable', api => {
       show();
       return true;
     },
-    move,up(e) { move(e); drag=null; },
+    move,
+    up(e) {
+      move(e);
+      if (drag && [...'xywh'].some(k=>current[k]!==drag.start[k])) api.record();
+      drag=null;
+    },
     exportOptions() {
       const names = fields.map(f=>f.name.trim());
       if (!names.length || names.includes('') || new Set(names).size!==names.length) {

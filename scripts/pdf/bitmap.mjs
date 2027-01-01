@@ -1,10 +1,10 @@
 import { OPS } from 'pdfjs-dist/build/pdf.mjs';
-import { archive, check } from './common.mjs';
+import { archive, check, tracked } from './common.mjs';
 
 export async function embedded(doc,indices){
   const zip=archive();
   let count=0;
-  for(const n of indices){
+  for await(const n of tracked(indices)){
     const page=await doc.getPage(n+1);
     const {fnArray,argsArray}=await page.getOperatorList();
     for(let i=0;i<fnArray.length;i++){
@@ -16,7 +16,7 @@ export async function embedded(doc,indices){
       if(!img)continue;
       const {width:w,height:h,bitmap,data}=img;
       check(w*h<=12000000 && Math.max(w,h)<=8192 && count<250,'Use fewer or smaller images.');
-      const canvas=new OffscreenCanvas(w,h),c=canvas.getContext('2d');
+      const canvas=new OffscreenCanvas(w,h),c=canvas.getContext('2d',{willReadFrequently:true});
       if(bitmap)c.drawImage(bitmap,0,0);
       else if(data && (data.length===3*w*h || data.length===4*w*h)){
         const pixels=c.createImageData(w,h);

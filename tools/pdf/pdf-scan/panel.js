@@ -65,13 +65,21 @@
     const hint=add(main,'p','','scan-hint');
     hint.setAttribute('role','status');
     const side=group(editor,'scan-side');
+    const history=mmt.pdfHistory(tool,group(side,'crop-pages'),button,
+      ()=>({photos:photos.map(p=>({...p})),index,paper:size.value}),
+      saved=>{
+        cancelDrag();
+        photos=saved.photos.map(p=>({...p}));
+        size.value=saved.paper;
+        open(saved.index);
+      });
     const edit=group(side,'crop-pages');
     const toggle=button(edit,'View corrected',()=>{corrected=!corrected; display()});
-    button(edit,'Rotate result',()=>{current().turn=(current().turn+1)%4; change()});
+    button(edit,'Rotate result',()=>{current().turn=(current().turn+1)%4; change();history.record()});
     const corners=group(side,'scan-settings');
     const select=add(add(corners,'label','Adjust corner'),'select');
     for (const [i,name] of names.entries()) select.add(new Option(name,i));
-    button(corners,'Reset corners',()=>{current().points=full(); change()});
+    button(corners,'Reset corners',()=>{current().points=full(); change();history.record()});
     const pair=group(corners,'scan-settings');
     const axes=['X','Y'].map((axis,i)=>{
       const field=Object.assign(add(add(pair,'label',axis+' (%)'),'input'),{type:'number',min:0,max:100,step:.1});
@@ -92,13 +100,16 @@
     const size=add(add(proof,'label','Paper size'),'select');
     size.name='paper';
     for (const name of ['A4','Letter','Legal','A5']) size.add(new Option(name,name));
-    size.onchange=discard;
+    size.onchange=()=>{discard();history.record()};
     const controls=group(side,'crop-pages');
     const earlier=button(controls,'Earlier',()=>reorder(-1));
     const later=button(controls,'Later',()=>reorder(1));
     button(controls,'Remove',()=>{
       photos.splice(index,1);
-      if (photos.length) open(Math.min(index,photos.length-1));
+      if (photos.length) {
+        open(Math.min(index,photos.length-1));
+        history.reset();
+      }
       else reset();
     });
     add(side,'small','The preview is a sample. Each corrected photo fits one PDF page. Text stays in the image.');
@@ -141,6 +152,7 @@
       photos=[];
       lastBatch=null;
       size.selectedIndex=0;
+      history.reset();
       tool.classList.remove('has-file');
       title.textContent='Choose photos or drop them here';
       editor.hidden=true;
@@ -170,6 +182,7 @@
       }
       photos=all;
       open(all.length-batch.length);
+      history.reset();
     }
     for (const el of [picker,camera]) el.onchange=()=>{append(el.files);el.value=''};
     drop.ondragover=e=>e.preventDefault();
@@ -178,6 +191,7 @@
       const n=index+step;
       photos.splice(n,0,...photos.splice(index,1));
       open(n);
+      history.record();
     }
     function layout() {
       if (paper.hidden) return;
@@ -229,7 +243,10 @@
           .map(v=>Math.max(0,Math.min(1,v))));
       };
       el.onpointercancel=cancelDrag;
-      el.onlostpointercapture=()=>{drag=null};
+      el.onlostpointercapture=()=>{
+        if (drag && drag.point!==current().points[i]) history.record();
+        drag=null;
+      };
       el.onkeydown=e=>{
         if (e.key==='Enter' || e.key===' ') {
           e.preventDefault();
@@ -274,6 +291,7 @@
       }
       current().points=p;
       change();
+      if (!drag) history.record();
     }
     function cancelDrag() {
       if (drag) {move(drag.point);drag=null}
@@ -308,6 +326,7 @@
       } else if (lastBatch) {
         photos=lastBatch.photos;
         open(lastBatch.index);
+        history.reset();
         cancel.hidden=true;
       } else reset();
     }
@@ -325,10 +344,14 @@
       if (job || !queued) return;
       job=queued;
       queued=null;
-      worker.postMessage({id:job.id,files:job.files,options:job.options});
+      worker.postMessage({id:job.id,files:job.files,options:job.options,track:job.id==='scan'});
       timer=setTimeout(()=>stop('Time limit reached. Try smaller photos.'),60000);
     }
     function receive({data}) {
+      if (data.progress) {
+        if (job?.revision===revision) mmt.pdfProgress(status,data);
+        return;
+      }
       clearTimeout(timer);
       if (data.ready) {
         if (data.canvas===false) {

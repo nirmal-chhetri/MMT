@@ -1,6 +1,6 @@
 import { PDFDocument, PDFPage, degrees, rgb, StandardFonts, PDFName } from 'pdf-lib';
 import { formData } from './forms.mjs';
-import { archive, pages, report, result, check, serve } from './common.mjs';
+import { archive, pages, report, result, check, serve, tracked } from './common.mjs';
 import { compose, customize } from './layouts.mjs';
 import { extractSource } from './import.mjs';
 import { paper } from './sheets.mjs';
@@ -18,13 +18,13 @@ async function create(id, files, o) {
   const doc = await PDFDocument.create();
   const [width, height] = paper(o);
   if (id === 'images') {
-    for (const file of files) {
+    for await (const file of tracked(files,'file')) {
       let data = new Uint8Array(await file.arrayBuffer());
       if (String.fromCharCode(...data.slice(8,12)) === 'WEBP') {
         const image = await createImageBitmap(file);
         check(image.width*image.height<=16000000,'Use up to 16 megapixels.');
         const canvas = new OffscreenCanvas(image.width,image.height);
-        canvas.getContext('2d').drawImage(image,0,0);
+        canvas.getContext('2d',{willReadFrequently:true}).drawImage(image,0,0);
         image.close();
         data = new Uint8Array(await (await canvas.convertToBlob()).arrayBuffer());
       }
@@ -71,7 +71,8 @@ async function create(id, files, o) {
     const line = (page, x, y, endX, endY) => page.drawLine({
       start: { x, y }, end: { x: endX, y: endY }, thickness: 0.45, color
     });
-    for (let i = 0; i < +o.count; i++) {
+    check(Number.isInteger(+o.count) && +o.count>0 && +o.count<=25,'Choose 1–25 pages.');
+    for await (const pageNumber of tracked(+o.count)) {
       const page = doc.addPage([width, height]);
       if (o.pattern === 'Blank') continue;
       for (let y = 36; y < height - 35; y += 20) {
@@ -136,20 +137,16 @@ async function arrange(id, docs, o, all, selected) {
   return out;
 }
 
-let scanCanceled=false;
-
 async function edit(id, files, o) {
   if (['office','markup','from-eml','from-rtf'].includes(id)) return create('write',[],{...o,body:await extractSource(files[0],id)});
   if (id==='scan-source' || id==='scan-proof') return scanPhoto(files[0],o,id);
   if (id==='scan') {
-    scanCanceled=false;
     const pdf = await PDFDocument.create();
     let bytes=0;
-    for (const [i,file] of files.entries()) {
+    for await (const [i,file] of tracked(files,'photo',true)) {
       const {blob} = await scanPhoto(file,o.photos[i],id).catch(error=>{
         throw Error('Photo '+(i+1)+' · '+error.message);
       });
-      check(!scanCanceled,'Canceled.');
       bytes+=blob.size;
       check(bytes<=60000000,'Output too large. Use fewer photos.');
       const image = await pdf.embedJpg(await blob.arrayBuffer());
@@ -162,7 +159,7 @@ async function edit(id, files, o) {
   if (['write', 'images', 'create'].includes(id)) return create(id, files, o);
   const docs = [];
   let total = 0;
-  for (const file of files) {
+  for await (const file of tracked(files,'file')) {
     const data = new Uint8Array(await file.arrayBuffer());
     check(new TextDecoder().decode(data.subarray(0, 1024)).includes('%PDF-'), 'Choose a valid PDF document.');
     const doc = await PDFDocument.load(data, { updateMetadata: false });
@@ -192,7 +189,7 @@ async function edit(id, files, o) {
   if (id === 'split') {
     check(Number.isInteger(+o.every) && +o.every > 0, 'Choose a positive group size.');
     const zip = archive();
-    for (let i = 0; i < all.length; i += +o.every) {
+    for await (const i of tracked(all.filter(i=>i%o.every===0),'group')) {
       const part = await PDFDocument.create();
       await copyInto(part, doc, all.slice(i, i + +o.every));
       zip.add('part-' + String(i / o.every + 1).padStart(3, '0') + '.pdf', await part.save());
@@ -232,7 +229,7 @@ async function edit(id, files, o) {
         'Use one nonblank, unrotated page as the second file.');
       overlay = await doc.embedPage(other.getPage(0));
     }
-    for (const [index, i] of [...new Set(selected)].entries()) {
+    for await (const [index,i] of tracked([...new Set(selected)],'page',true)) {
       const page = doc.getPage(i);
       const { x, y, width, height } = page.getCropBox();
       if (id === 'rotate') {
@@ -261,4 +258,4 @@ async function edit(id, files, o) {
 serve(async (id, files, o) => {
   const out = await edit(id, files, o);
   return out instanceof PDFDocument ? result(id + '.pdf', await out.save()) : out;
-},()=>{scanCanceled=true});
+});
