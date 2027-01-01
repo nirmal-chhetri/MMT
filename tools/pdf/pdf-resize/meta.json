@@ -8,7 +8,7 @@
   "rank": 1019,
   "tier": 3,
   "template": "file",
-  "module": "./tools/pdf/pdf-resize/panel.js",
+  "module": "./tools/suites/sheets.js",
   "route": "/tools/pdf-resize/",
   "maxInputBytes": 26214400,
   "offline": true

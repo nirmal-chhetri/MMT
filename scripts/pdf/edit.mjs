@@ -1,13 +1,10 @@
-import { PDFDocument, PDFPage, degrees, rgb, StandardFonts, PDFTextField, PDFCheckBox,
-  PDFDropdown, PDFOptionList, PDFRadioGroup, PDFName } from 'pdf-lib';
+import { PDFDocument, PDFPage, degrees, rgb, StandardFonts, PDFName } from 'pdf-lib';
+import { formData } from './forms.mjs';
 import { archive, pages, report, result, check, serve } from './common.mjs';
 import { compose, customize } from './layouts.mjs';
 import { extractSource } from './import.mjs';
-
-function paper(o, landscape = o.orientation === 'Landscape') {
-  const size = { A4: [595.28, 841.89], Letter: [612, 792], Legal: [612, 1008], A5: [419.53, 595.28] }[o.paper];
-  return landscape ? size.reverse() : size;
-}
+import { paper } from './sheets.mjs';
+import { scanPhoto } from './scan.mjs';
 
 function fit(page, item, x, y, w, h, opacity = 1) {
   const scale = Math.min(w / item.width, h / item.height);
@@ -139,76 +136,28 @@ async function arrange(id, docs, o, all, selected) {
   return out;
 }
 
-async function impose(id, doc, o) {
-  const out = await PDFDocument.create();
-  const order = doc.getPageIndices();
-  const per = id === 'resize' ? 1 : id === 'booklet' ? 2 : +o.layout;
-  const cols = Math.ceil(Math.sqrt(per)), rows = per / cols;
-  const size = paper(o, per === 2 || o.orientation === 'Landscape');
-  const w = size[0] / cols, h = size[1] / rows;
-  if (id === 'booklet') {
-    while (order.length % 4) order.push(null);
-    const stack = order.splice(0);
-    while (stack.length) order.push(stack.pop(), stack.shift(), stack.shift(), stack.pop());
-  }
-  let sheet;
-  for (const [index, i] of order.entries()) {
-    const pos = index % per;
-    if (!pos) sheet = out.addPage(size);
-    if (i === null) continue;
-    const page = doc.getPage(i);
-    check(!page.getRotation().angle, 'Use unrotated pages for print layouts.');
-    if (!page.node.Contents()) continue;
-    const { x, y, width, height } = page.getCropBox();
-    const item = await out.embedPage(page, { left: x, bottom: y, right: x + width, top: y + height });
-    fit(sheet, item, pos % cols * w, (rows - 1 - Math.floor(pos / cols)) * h, w, h);
-  }
-  return out;
-}
-
-function formData(doc, o) {
-  const fields = doc.getForm().getFields();
-  check(fields.length, 'No standard form fields found.');
-  const values = Object.create(null);
-  let input;
-  if (o.json) {
-    try { input = JSON.parse(o.json); } catch { throw new Error('Enter valid JSON, for example {"Name":"Sam"}.'); }
-    check(input && typeof input === 'object' && !Array.isArray(input) && Object.keys(input).length, 'Enter a JSON object with field values.');
-  }
-  for (const field of fields) {
-    const name = field.getName();
-    const set = input && Object.hasOwn(input, name);
-    const value = input?.[name];
-    if (set) check(!field.isReadOnly(), 'Cannot change a read-only field.');
-    if (field instanceof PDFCheckBox) {
-      if (set) {
-        check(typeof value === 'boolean', 'Checkboxes need true or false.');
-        if (value) field.check(); else field.uncheck();
-      }
-      values[name] = field.isChecked();
-    } else if (field instanceof PDFTextField) {
-      if (set) {
-        check(typeof value === 'string', 'Text fields need string values.');
-        field.setText(value);
-      }
-      values[name] = field.getText() || '';
-    } else if (field instanceof PDFDropdown || field instanceof PDFOptionList || field instanceof PDFRadioGroup) {
-      if (set) {
-        check(typeof value === 'string' || (Array.isArray(value) && value.every(item => typeof item === 'string')),
-          'Use a string or a list of choices.');
-        if (!value.length) field.clear();
-        else field.select(value);
-      }
-      values[name] = field.getSelected() ?? '';
-    }
-  }
-  if (input) check(Object.keys(input).every(k => Object.hasOwn(values, k)), 'Unknown field. Export form data to check names.');
-  return JSON.stringify(values, null, 2);
-}
+let scanCanceled=false;
 
 async function edit(id, files, o) {
   if (['office','markup','from-eml','from-rtf'].includes(id)) return create('write',[],{...o,body:await extractSource(files[0],id)});
-  if (id === 'scan') return create('images',files,o);
+  if (id==='scan-source' || id==='scan-proof') return scanPhoto(files[0],o,id);
+  if (id==='scan') {
+    scanCanceled=false;
+    const pdf = await PDFDocument.create();
+    let bytes=0;
+    for (const [i,file] of files.entries()) {
+      const {blob} = await scanPhoto(file,o.photos[i],id).catch(error=>{
+        throw Error('Photo '+(i+1)+' · '+error.message);
+      });
+      check(!scanCanceled,'Canceled.');
+      bytes+=blob.size;
+      check(bytes<=60000000,'Output too large. Use fewer photos.');
+      const image = await pdf.embedJpg(await blob.arrayBuffer());
+      const size = paper(o,image.width>image.height);
+      fit(pdf.addPage(size),image,0,0,...size);
+    }
+    return pdf;
+  }
   if (['invoice','form','card'].includes(id)) return compose(id, o, paper(o));
   if (['write', 'images', 'create'].includes(id)) return create(id, files, o);
   const docs = [];
@@ -253,7 +202,6 @@ async function edit(id, files, o) {
   if (['merge','alternate','extract','delete','organize','reverse','parity','repeat','spread'].includes(id)) {
     return arrange(id, docs, o, all, selected);
   }
-  if (['resize','booklet','nup'].includes(id)) return impose(id, doc, o);
   if (id === 'info') {
     const info = ['Pages: ' + all.length, 'Title: ' + (doc.getTitle() || '—'), 'Author: ' + (doc.getAuthor() || '—'),
       'Subject: ' + (doc.getSubject() || '—'), 'Keywords: ' + (doc.getKeywords() || '—'),
@@ -313,4 +261,4 @@ async function edit(id, files, o) {
 serve(async (id, files, o) => {
   const out = await edit(id, files, o);
   return out instanceof PDFDocument ? result(id + '.pdf', await out.save()) : out;
-});
+},()=>{scanCanceled=true});

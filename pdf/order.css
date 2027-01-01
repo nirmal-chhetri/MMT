@@ -1,0 +1,40 @@
+.order-panel{display:grid;gap:12px;margin-bottom:18px;grid-template-columns:minmax(0,1fr)}
+.order-bar,.order-row{display:flex;align-items:center;gap:8px}
+.order-bar{flex-wrap:wrap}
+.order-bar strong{margin-right:auto}
+.order-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(174px,1fr));gap:14px;
+  max-height:60svh;overflow:auto;background:var(--active);padding:12px;border-radius:10px;
+}
+.order-card{background:var(--paper);border-radius:8px;box-shadow:0 1px 4px #10204425;min-width:0;width:100%;max-width:340px;justify-self:center}
+.order-sheet{
+  position:relative;display:grid;place-items:center;aspect-ratio:1;cursor:grab;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+.order-sheet img{position:absolute;width:86%;height:86%;object-fit:contain;pointer-events:none}
+.order-sheet span{position:absolute;top:6px;left:6px;background:#193267;color:white;border-radius:5px;padding:2px 8px;font-size:.8rem}
+.order-row{gap:0;border-top:1px solid var(--line)}
+.order-row button[aria-label]{min-width:0;flex:1;padding:0;border:0;font-size:1.3rem}
+.order-row button:last-child:enabled{color:#bc3645}
+.order .target{outline:3px dashed var(--accent);background:var(--active)}
+.order .moving{position:relative;z-index:1;pointer-events:none;opacity:.78;outline:2px solid var(--accent);box-shadow:0 6px 18px #11254f40}
+.order label small{display:block;margin-top:6px}
+@media(max-width:500px){.order-grid{gap:8px;padding:6px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pdf-live{min-width:0}
+.pdf-live .drop{cursor:pointer;color:var(--accent)}
+#workspace .pdf-live input[type=file]{position:absolute;inset:0;opacity:0;height:100%;margin:0;cursor:pointer}
+.pdf-live .drop:focus-within{outline:2px solid var(--accent)}
+.pdf-live.has-file .drop{min-height:40px;padding:0 12px;width:fit-content;margin:0 0 8px auto;border:0}
+.pdf-live.has-file .drop :is(svg,small){display:none}
+.pdf-live.has-file .drop strong{font-size:.89rem}
+.pdf-live button,.pdf-live .primary{min-height:42px;border:1px solid var(--edge);border-radius:7px;font-size:.9rem;font-weight:530;padding:7px 12px}
+.pdf-live button:not(.primary):enabled:hover,.pdf-live [aria-pressed=true]{background:var(--active);color:var(--accent)}
+.pdf-live .primary{width:100%;overflow-wrap:anywhere}
+.pdf-live .primary:hover{color:white}
+.pdf-live .link{border:0}
+.pdf-live .pdf-actions .primary{width:auto;flex:1}
+.pdf-live .pdf-output:empty,.pdf-live .pdf-status:empty{display:none}
+.pdf-live .pdf-status{margin-bottom:10px}
+.pdf-live .pdf-status:not(:empty)+button{margin-right:12px}
+.order .pdf-actions{display:flex;gap:10px}
+.order .pdf-status{overflow-wrap:anywhere;color:var(--secondary);margin:10px 0}

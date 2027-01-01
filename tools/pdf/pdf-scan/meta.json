@@ -3,7 +3,7 @@
   "name": "Scan to PDF",
   "category": "PDF",
   "icon": "copy",
-  "description": "Take document photos on mobile or select saved scans and combine them into one PDF.",
+  "description": "Correct perspective with four draggable corners, preview document photos and combine them into one PDF.",
   "tags": "camera mobile scanner scan jpg webp png to pdf",
   "rank": 1143,
   "tier": 3,

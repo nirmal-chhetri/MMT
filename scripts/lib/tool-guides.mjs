@@ -346,7 +346,7 @@ const FLAGSHIP_GUIDES = {
       },
       {
         heading: 'How can I make sure the signature placement looks clean?',
-        answer: 'Choose the target page, set the horizontal and vertical position, then open the downloaded PDF in a viewer to verify the mark sits cleanly above the signature line without overlapping surrounding text. If your document also has editable text boxes, flatten form fields afterward to lock entries visually.',
+        answer: 'Drag the signature onto the line. Use a corner to resize it or the arrow keys to move it in small steps. Choose Preview to hide the handles. Check every marked page in the downloaded copy.',
         links: [
           { id: 'pdf-fill', label: 'Fill PDF form' },
           { id: 'pdf-flatten', label: 'Flatten PDF forms' }
@@ -500,8 +500,8 @@ const FLAGSHIP_GUIDES = {
   'photo-editor': {
     sections: [
       {
-        heading: 'How do percentage crop, rotation and adjustments combine?',
-        answer: 'Crop margins trim the chosen percentage from each edge before export—for instance, removing 10% from both left and right of a 1000 px wide photo leaves 800 px before rotation or flipping. Compare brightness, contrast and saturation edits against the original preview so bright highlights and dark shadows do not clip.'
+        heading: 'How do I crop and rotate a photo?',
+        answer: 'Drag the frame or enter exact pixel dimensions. Choose an aspect ratio to center a new crop. Rotating turns the selection with the photo. Preview shows the cropped result before download.'
       },
       {
         heading: 'Which output format should I download after editing?',

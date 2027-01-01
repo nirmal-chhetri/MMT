@@ -55,3 +55,5 @@ function parseImageDimensions(type, bytes) {
   }
   return null;
 }
+
+if (typeof module === 'object') module.exports = parseImageDimensions;

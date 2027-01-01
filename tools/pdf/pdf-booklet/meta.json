@@ -8,7 +8,7 @@
   "rank": 1022,
   "tier": 3,
   "template": "file",
-  "module": "./tools/pdf/pdf-booklet/panel.js",
+  "module": "./tools/suites/sheets.js",
   "route": "/tools/pdf-booklet/",
   "maxInputBytes": 26214400,
   "offline": true

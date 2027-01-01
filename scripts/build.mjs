@@ -257,14 +257,16 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   fs.rmSync(distDir, { recursive: true, force: true });
   fs.mkdirSync(distDir, { recursive: true });
 
-  for (const staticFile of ['styles.css', 'home.css', 'home.js', 'icons.js', 'app.js', 'workspace.js', 'images.js', 'mark.svg', 'og-card.png']) {
+  for (const staticFile of ['home.css', 'home.js', 'icons.js', 'app.js', 'workspace.js', 'images.js', 'mark.svg', 'og-card.png']) {
     const src = path.join(rootDir, staticFile);
     if (fs.existsSync(src)) {
       copyFileEnsuringDir(src, path.join(distDir, staticFile));
     }
   }
-  // Directory pages never mount tool panels. Keep the full sheet for tools and offline use.
+  // Only file:// switches between directory and editor in the same document.
   const css = fs.readFileSync(path.join(rootDir, 'styles.css'), 'utf8');
+  const toolCss = css.replace(/\/\* Directory only \*\/[\s\S]*?\/\* End directory \*\//, '');
+  writeFileEnsuringDir(path.join(distDir, 'styles.css'), toolCss);
   const directoryCss = css.replace(/\/\* Panels only \*\/[\s\S]*?\/\* End panels \*\//, '');
   writeFileEnsuringDir(path.join(distDir, 'directory.css'), directoryCss);
   copyDirFiltered(path.join(rootDir, 'pdf'), path.join(distDir, 'pdf'), () => true);

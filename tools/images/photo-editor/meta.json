@@ -8,7 +8,7 @@
   "rank": 1120,
   "tier": 3,
   "template": "custom",
-  "module": "./tools/suites/pictures.js",
+  "module": "./tools/images/photo-editor/panel.js",
   "route": "/tools/photo-editor/",
   "maxInputBytes": 12582912,
   "offline": true

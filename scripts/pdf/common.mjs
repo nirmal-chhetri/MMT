@@ -48,8 +48,10 @@ export function archive() {
   };
 }
 
-export function serve(process) {
+export function serve(process, cancel) {
   self.onmessage = async ({ data: { id, files, options } }) => {
+    // Cancellation belongs to the active job, which still sends its own reply.
+    if (id==='cancel' && cancel) return cancel();
     try {
       check(files.length <= 50 && files.reduce((sum, f) => sum + f.size, 0) <= 26214400, 'Use up to 50 files totaling 25 MB.');
       self.postMessage(await process(id, files, options));
@@ -61,5 +63,5 @@ export function serve(process) {
       self.postMessage({ error: advice || 'Unable to read this file. Try another copy.' });
     }
   };
-  self.postMessage({ ready: true });
+  self.postMessage({ ready: true, canvas: typeof OffscreenCanvas === 'function' });
 }

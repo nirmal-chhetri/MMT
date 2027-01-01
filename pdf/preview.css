@@ -1,0 +1,120 @@
+.pdf-live{min-width:0}
+.pdf-live .drop{cursor:pointer;color:var(--accent)}
+#workspace .pdf-live input[type=file]{position:absolute;inset:0;opacity:0;height:100%;margin:0;cursor:pointer}
+.pdf-live .drop:focus-within{outline:2px solid var(--accent)}
+.pdf-live.has-file .drop{min-height:40px;padding:0 12px;width:fit-content;margin:0 0 8px auto;border:0}
+.pdf-live.has-file .drop :is(svg,small){display:none}
+.pdf-live.has-file .drop strong{font-size:.89rem}
+.scan-main,.scan-side,.scan-settings{min-width:0}
+.scan-main{align-self:start}
+.scan-side{display:flex;flex-direction:column;gap:16px}
+.scan-bar,.angle-row,.pdf-live .pdf-actions,.scan-export{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scan-bar{margin-bottom:10px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.pdf-live button,.pdf-live .primary{min-height:42px;border:1px solid var(--edge);border-radius:7px;font-size:.9rem;font-weight:530;padding:7px 12px}
+.pdf-live button:not(.primary):enabled:hover,.pdf-live [aria-pressed=true]{background:var(--active);color:var(--accent)}
+.pdf-live [aria-pressed=true]{box-shadow:inset 0 0 0 1px}
+.pdf-live .primary{width:100%;overflow-wrap:anywhere}
+.pdf-live .primary:hover{color:white}
+.pdf-live .link{border:0}
+.pdf-live .pdf-actions .primary{width:auto;flex:1}
+.pdf-live .pdf-output:empty,.pdf-live .pdf-status:empty{display:none}
+.pdf-live .pdf-status,.scan-hint{color:var(--secondary);font-size:.88rem;margin-top:10px;overflow-wrap:anywhere}
+.pdf-live .pdf-status{margin-bottom:10px}
+.pdf-live .pdf-status:not(:empty)+button{margin-right:12px}
+#workspace .scan-bar input{width:4.4em;min-width:0;margin:0;text-align:center;padding:8px 4px}
+.scan-bar button[aria-label],.angle-row button{font-size:1.25rem;min-width:42px;line-height:1}
+.scan-bar button[aria-label="Zoom out"]{margin-left:auto}
+.scan-stage{
+  display:flex;padding:12px;background:var(--active);user-select:none;-webkit-user-select:none;
+}
+.scan-paper{margin:auto;position:relative;overflow:hidden;flex:none;background:white;box-shadow:0 1px 5px #10182935}
+.scan-paper img{display:block;width:100%;height:100%;max-width:none;pointer-events:none}
+.scan-paper.original img{transform:none!important}
+.scan-paper.grid:not(.original)::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(#2557db38 1px,transparent 1px),linear-gradient(90deg,#2557db26 1px,transparent 1px);
+  background-size:30px 30px;background-position:center;
+}
+.zoomed .scan-paper{cursor:grab}
+.zoomed .scan-paper:active{cursor:grabbing}
+.scan-stage .scan-paper.tracing{touch-action:none;cursor:crosshair}
+.scan-line{position:absolute;transform-origin:left center;height:3px;background:#f25818;box-shadow:0 0 0 1px white;z-index:1}
+.scan-line:before,.scan-line:after{content:"";position:absolute;top:-5px;left:-6px;width:9px;height:9px;border:2px solid white;border-radius:50%;background:#e54b11}
+.scan-line:after{left:auto;right:-6px}
+.scan-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.scan-settings>*:nth-child(n+3){grid-column:1/-1}
+.scan-settings small{display:block}
+.scan-settings label small{margin-top:6px}
+.scan-settings .check-row{gap:9px;min-height:32px}
+.scan-settings .angle-label{font-size:.91rem;font-weight:520}
+.angle-row{margin-top:6px;flex-wrap:nowrap}
+#workspace .angle-row input{min-width:0;text-align:center;margin:0;font-variant-numeric:tabular-nums}
+#workspace .scan-settings input[type=range]{margin:0;height:34px}
+.scan-export{align-items:flex-start;gap:12px}
+.scan-export label{flex:1 1 130px}
+.scan-export select{max-width:100%}
+.scan-main,.scan-side{overflow-wrap:anywhere}
+.scan-settings.crop-fields>label{grid-column:auto}
+.crop-pages{display:flex;gap:10px}
+.crop-pages button{flex:1}
+.scan-paper.cropping{overflow:visible}
+.crop-mask{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.crop-shade{position:absolute;box-shadow:0 0 0 100vmax #0a183f80}
+.crop-frame{position:absolute;outline:2px solid #2557db;box-shadow:inset 0 0 0 1px #fffc}
+.crop-frame:not(.pan){cursor:move;touch-action:none}
+.crop-frame:focus-visible{box-shadow:0 0 0 4px white,0 0 0 6px #162e69}
+.crop-frame:active{
+  background:linear-gradient(90deg,#2557db55 1px,transparent 1px),linear-gradient(#2557db55 1px,transparent 1px);
+  background-size:33.3333% 33.3333%;
+}
+.crop-frame span{
+  position:absolute;width:40px;height:40px;transform:translate(-50%,-50%);
+  display:grid;place-items:center;touch-action:none;
+}
+.crop-frame span:before{
+  content:"";width:13px;height:13px;border:2px solid white;border-radius:5px;
+  background:#2557db;box-shadow:0 1px 4px #10265366;
+}
+.crop-frame span:hover:before{background:#133993}
+.scan-stage:has(.cropping){padding:21px}
+.scan-paper.marking{cursor:crosshair;touch-action:none}
+.redact-box{position:absolute;background:#000}
+.marking .redact-box{cursor:move}
+.marking .redact-box.crop-frame{z-index:1;box-shadow:none}
+.redact-box.crop-frame:active{background:black}
+.redact-box.crop-frame span{width:34px;height:34px}
+.redact-box.crop-frame span:before{border-radius:50%}
+.scan-settings .redact-list{margin:0;min-width:0}
+.sign-pad{width:100%;background:white;border:1px solid var(--edge);border-radius:8px;touch-action:none;cursor:crosshair}
+.sign-mark{position:absolute}
+.sign-mark.crop-frame:active{background:none}
+.sign-mark.crop-frame{box-shadow:none}
+.sign-mark span:before{border-radius:50%}
+.sign-mark canvas{display:block;width:100%;height:100%;pointer-events:none}
+.note-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scan-settings:has(.note-tools){grid-template-columns:minmax(0,1fr)}
+.scan-settings .note-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note-tools button:nth-child(-n+3):before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:#14389e}
+.note-tools button:nth-child(2):before{background:#ffce00}
+.note-tools button:nth-child(3):before{background:#c71a2e}
+#workspace .scan-settings textarea[name=label]{min-height:78px}
+#workspace .scan-settings textarea[name=regions]{min-height:68px;font-size:.91rem}
+@media(max-width:850px){
+  .scan-stage{height:clamp(230px,40svh,480px)}
+  .scan-bar{gap:4px}
+  .scan-bar button,.scan-bar button[aria-label]{padding:7px;min-width:34px}
+  #workspace .scan-bar input{width:3.5em}
+  .scan-settings{gap:8px}
+  .scan-hint{font-size:.83rem}
+}
+@media(max-width:850px) and (min-height:640px){
+  .scan-main{position:sticky;top:0;z-index:2;background:var(--paper);padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .scan-side :is(button,input,select,textarea,summary,a){scroll-margin-top:calc(40svh + 150px)}
+}
+@media(min-width:851px) and (min-height:680px){
+  .scan-main{position:sticky;top:8px;background:var(--paper)}
+}
+@media(max-width:375px){
+  .scan-bar button,.scan-bar button[aria-label]{padding:4px;min-width:30px}
+  .scan-bar{gap:3px}
+}

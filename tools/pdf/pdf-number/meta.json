@@ -8,7 +8,7 @@
   "rank": 1024,
   "tier": 3,
   "template": "file",
-  "module": "./tools/pdf/pdf-number/panel.js",
+  "module": "./tools/suites/marks.js",
   "route": "/tools/pdf-number/",
   "maxInputBytes": 26214400,
   "offline": true

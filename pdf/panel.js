@@ -2,9 +2,6 @@
   'use strict';
   const mmt = window.MMT ||= {};
   mmt.panels ||= {};
-  mmt.pdfWorkers ||= {};
-  const base = new URL('.', document.currentScript.src);
-  const loaders = {};
 
   const fields = {
     turn: ['Rotation', ['0°','90°','180°','270°']],
@@ -15,17 +12,13 @@
     bookmarks: ['Bookmarks · page followed by title', 'textarea', '1 Introduction\n2 Methods', true],
     across: ['Sheets across', 2, 1, 10], down: ['Sheets down', 2, 1, 10],
     signer: ['Name', 'text', 'Alex', true],
-    fieldname: ['Field name', 'text', 'First name', true],
-    kind: ['Field type', ['Text', 'Checkbox']],
-    boxwidth: ['Width (pt)', 140, 10, 2000], boxheight: ['Height (pt)', 24, 10, 2000],
     labels: ['Field labels', 'textarea', 'Full name\n[] I agree', true],
     seller: ['From', 'text', 'Business name', true], buyer: ['Bill to', 'text', 'Customer name', true],
     currency: ['Currency', ['USD','EUR','GBP','INR','NPR','CAD','AUD']],
     items: ['Items · description, quantity, price', 'textarea', 'Notebook, 2, 12.50', true],
     message: ['Message', 'text', 'Happy birthday!', true],
     brightness: ['Brightness (%)', 100, 0, 200], contrast: ['Contrast (%)', 100, 0, 200],
-    saturation: ['Saturation (%)', 100, 0, 200], tilt: ['Clockwise angle (tenths of a degree)', 0, -150, 150],
-    regions: ['One region per line · page, left %, top %, width %, height %', 'textarea', '1, 10, 15, 50, 8', true],
+    saturation: ['Saturation (%)', 100, 0, 200],
     pages: ['Pages', 'text', 'All pages'],
     required: ['Page sequence', 'text', 'Example: 3, 1-2, 5', true],
     page: ['Page', 1, 1, 250],
@@ -38,7 +31,6 @@
     direction: ['Reading order', ['Left first', 'Right first']],
     paper: ['Paper size', ['A4','Letter','Legal','A5']],
     orientation: ['Orientation', ['Portrait','Landscape']],
-    layout: ['Pages per sheet', ['2','4','9']],
     pattern: ['Pattern', ['Blank','Ruled','Graph','Dotted']],
     count: ['Page count', 1, 1, 25],
     place: ['Placement', ['Bottom','Top','Center']],
@@ -51,7 +43,6 @@
     title: ['Title', 'text'], author: ['Author', 'text'],
     keywords: ['Keywords', 'text'], subject: ['Subject', 'text'],
     body: ['Text', 'textarea', 'Type or paste text in a Western European language', true],
-    json: ['Field values', 'textarea', '{"Name":"Sam","Confirmed":true}', true],
     query: ['Find', 'text', 'Word or phrase', true],
     format: ['Format', ['PNG','JPEG','WebP']],
     quality: ['JPEG quality (%)', 70, 10, 100],
@@ -93,21 +84,6 @@
   }
   const size = bytes => bytes < 1024 ? bytes + ' B' : bytes < 1048576
     ? Math.ceil(bytes / 1024) + ' KB' : (bytes / 1048576).toFixed(2) + ' MB';
-
-  async function engineURL(engine, fileMode) {
-    const src = new URL(engine + '.worker.js', base);
-    if (!fileMode) return src.href;
-    loaders[engine] ||= new Promise((resolve, reject) => {
-      const script = node('script');
-      script.src = src.href;
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.append(script);
-    });
-    await loaders[engine];
-    const code = '(' + mmt.pdfWorkers[engine].toString() + ')()';
-    return URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
-  }
 
   function mount(root, ctx, action, mode, keys) {
     const id = ctx.id.slice(4);
@@ -187,7 +163,6 @@
       const limit = mode === 'document' ? docs : mode === 'documents' ? '1–50 PDFs' : pair ? '2 PDFs' : mode === 'images' ? 'Up to 50 JPEG, WebP or PNG files' : many ? '2–50 PDFs' : '1 PDF';
       label.append(node('small', limit + '  ·  25 MB total  ·  Stays on this device'));
       Object.assign(picker, { type: 'file', multiple: many, accept: mode === 'document' ? docs : mode === 'images' ? '.jpg,.jpeg,.png,.webp' : '.pdf' });
-      if (id === 'scan') { picker.capture = 'environment'; picker.multiple = false; }
       picker.onchange = () => { add(picker.files); picker.value = ''; };
       label.ondragover = event => { event.preventDefault(); label.classList.add('over'); };
       label.ondragleave = () => label.classList.remove('over');
@@ -206,17 +181,13 @@
       'from-rtf': '4 MB maximum. Western European text only. Formatting and objects are omitted.',
       'from-eml': '4 MB maximum. Exports the first readable message body and selected headers. Check the result before sharing.',
       summary: 'Ranks sentences by recurring words and quotes up to eight in page order. Check the full source for context.',
-      scan: 'Add one photo at a time. Mobile browsers may open the camera.',
       office: 'Text only. Uses Western European fonts. Sheets use cached values. Formatting, graphics and formulas are omitted.',
       markup: 'Text only. Basic markup is stripped. EPUB sections follow filename order.',
       workflow: 'Text is placed on the original page before rotation. Omit it to only reorder and rotate.',
-      redact: 'Measure from the top left of the visible page. Example 1, 0, 0, 100, 20 blacks out the first page’s top fifth. Check every region in the downloaded copy.',
       form: 'Use up to 20 distinct short labels in Western European text.',
       invoice: 'Enter up to 20 lines, one item per line. Use a decimal point and up to two decimal places. Prices include any tax.',
       repair: 'Keep your original. Check every page after recovery.',
-      sign: 'Distances are measured from the top left. This is a visual mark only.',
       organize: 'Enter the full sequence. Repeat numbers for copies and omit pages you don’t want.',
-      number: 'Numbers follow the sequence you enter, starting at the chosen number.',
       write: 'The built-in font supports Western European text.',
       rotate: 'Turns each selected page relative to its current rotation.',
       compress: 'Creates image-only pages. Text and links become pixels. Small files can grow.',
@@ -224,14 +195,12 @@
       overlay: 'Base document first, then a single-page overlay.',
       alternate: 'Place the fronts first and the backs second.',
       metadata: 'Blank fields clear the corresponding document properties. Other metadata may remain.',
-      crop: 'Margins are hidden, not erased. Never use cropping for redaction.',
       spread: 'Each half retains the hidden content of the other half.',
       booklet: 'Print landscape, double sided, flipping on the short edge.',
       split: 'Downloads a ZIP with one PDF per group.',
       text: 'For selectable text. Scanned pages need OCR.',
       compare: 'Checks selectable text by page. Images and layout are ignored.',
       contact: 'Choose up to 36 pages.',
-      fill: 'Use Export PDF form data to find field names.',
       flatten: 'Makes standard form fields permanent in the downloaded copy.'
     }[id];
     if (hint) inputs.append(node('p', hint, 'pdf-hint'));
@@ -297,11 +266,8 @@
       lock(true);
       status.textContent = 'Preparing local PDF tools…';
       try {
-        const src = await engineURL(engine, ctx.isFileMode);
-        try {
-          if (ctx.signal.aborted) return;
-          worker = new Worker(src);
-        } finally { if (ctx.isFileMode) URL.revokeObjectURL(src); }
+        worker = await mmt.startPdfWorker(engine, ctx);
+        if (!worker) return;
         worker.onmessage = receive;
         worker.onerror = () => stop('PDF worker unavailable. Try a current desktop browser.');
         timer = setTimeout(() => stop('Could not start the PDF worker.'), 20000);

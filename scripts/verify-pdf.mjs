@@ -96,6 +96,8 @@ async function run(id, fileMode) {
       assert.equal(await tab.locator('.pdf-output a').count(), 0);
     }
   }
+  if (id === 'fill') await tab.locator('.pdf-live summary').click();
+  if (id === 'fillable') await tab.getByRole('button',{name:'Add text',exact:true}).click();
   if (values[id]) await tab.locator('[name=' + values[id][0] + ']').fill(values[id][1]);
   const options = {
     redact:{regions:'1,0,0,100,100'}, sign:{signer:'Alex'}, headers:{header:'Heading'},
@@ -104,7 +106,8 @@ async function run(id, fileMode) {
     annotate:{label:'Review'},application:{body:'Application letter'}
   };
   for (const [field,value] of Object.entries(options[id] || {})) await tab.locator('[name=' + field + ']').fill(value);
-  await tab.locator('.pdf-actions .primary').click();
+  if (id === 'view') await tab.locator('.pdf-output a').waitFor();
+  else await tab.locator('.pdf-actions .primary').click();
   await tab.waitForFunction(() => {
     const msg = document.querySelector('.pdf-status')?.textContent;
     return msg && !/Processing|Ready offline/.test(msg);
@@ -146,7 +149,7 @@ async function run(id, fileMode) {
     if (id === 'split') assert.equal((await PDFDocument.load(parts[0])).getPageCount(), 1);
   } else if (id === 'text' || id === 'find' || id === 'summary') assert.match(bytes.toString(), /Sample 2/);
   else if (id === 'view' || id === 'contact') {
-    const hasInk = await tab.locator('.pdf-output img').evaluate(async img => {
+    const hasInk = await tab.locator(id === 'view' ? '.scan-paper img' : '.pdf-output img').evaluate(async img => {
       await img.decode();
       const canvas = document.createElement('canvas');
       canvas.width = img.naturalWidth;
