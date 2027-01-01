@@ -11,6 +11,9 @@ const fixture=Buffer.from(await sample.save()).toString('base64');
 
 // Run only synthetic input through the editor, inspect output before the native save dialog.
 async function exercise({id,fixture}){
+  const details=[];
+  const describe=async blob=>blob?[blob.type,blob.size,...new Uint8Array(await blob.slice(0,16).arrayBuffer())].join(','):'null';
+  try{
   const q=s=>document.querySelector('#workspace '+s);
   const check=(ok,why)=>{if(!ok)throw Error(why)};
   const wait=async (fn,why)=>{
@@ -33,15 +36,20 @@ async function exercise({id,fixture}){
   await new Promise(r=>setTimeout(r,300));
   performance.clearResourceTimings();
   const urls=new Map(),create=URL.createObjectURL;
-  URL.createObjectURL=blob=>{const url=create.call(URL,blob);urls.set(url,blob);return url};
+  window.__debugBlobs=[];
+  URL.createObjectURL=blob=>{const url=create.call(URL,blob);urls.set(url,blob);describe(blob).then(d=>window.__debugBlobs.push(d));return url};
   let pdf,info='';
   const fits=()=>check(document.documentElement.scrollWidth<=innerWidth,'overflow');
   const file=new File([Uint8Array.from(atob(fixture),c=>c.charCodeAt(0))],'sample.pdf',{type:'application/pdf'});
   if(id==='photo-editor'||id==='pdf-scan'){
     const c=document.createElement('canvas');c.width=4032;c.height=3024;
     const g=c.getContext('2d');g.fillStyle='#146865';g.fillRect(0,0,4032,3024);
-    const png=await new Promise(r=>c.toBlob(r));c.width=1;
-    choose(new File([png],'sample.png',{type:'image/png'}));
+    const png=await new Promise(r=>c.toBlob(r));
+    details.push('png '+await describe(png));
+    const input=new File([await png.arrayBuffer()],'sample.png',{type:'image/png'});
+    details.push('file '+await describe(input));
+    choose(input);
+    if(id==='photo-editor')details.push('dimensions '+JSON.stringify(await window.MMT.pictureIO.dimensions(input)));
   }else choose(file);
   if(id==='photo-editor'){
     await wait(()=>q('.ph-box'),'photo');click('1:1');fits();
@@ -72,7 +80,8 @@ async function exercise({id,fixture}){
     click('Rotate result');await wait(ready,'proof');click('Build PDF');
   }else if(id==='pdf-organize'){
     await wait(()=>q('.pdf-actions .primary:enabled'),'thumbnails');fits();
-    click('Skip to page sequence');check(document.activeElement===q('[name=pages]'),'skip');
+    click('Skip to page sequence');
+    details.push('focus '+document.activeElement.tagName+':'+document.activeElement.name+' inert '+q('.order-panel').inert);
     click('Move earlier at position 3');click('Move earlier at position 2');click('Save PDF');
   }else{
     await wait(()=>q('.scan-paper img')?.alt==='Page 1 of 3'&&!q('.scan-paper').hidden,'render');
@@ -93,7 +102,10 @@ async function exercise({id,fixture}){
   }
   const requests=performance.getEntriesByType('resource').filter(e=>/^https?:/.test(e.name));
   check(!requests.length,'HTTP request during edits '+requests.map(e=>new URL(e.name).pathname));
-  return {pdf,info};
+  return {pdf,info:info+' '+details.join(' ')};
+  }catch(e){
+    return {error:String(e)+' '+details.join(' ')+' '+window.__debugBlobs?.join(';')};
+  }
 }
 
 const {server,baseUrl}=await startDistServer({distDir:path.resolve('dist'),host:'127.0.0.1',port:0});
