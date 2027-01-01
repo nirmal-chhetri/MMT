@@ -56,4 +56,11 @@ function parseImageDimensions(type, bytes) {
   return null;
 }
 
+function canEncodeWebP(){
+  const c=document.createElement('canvas');
+  c.width=c.height=1;
+  c.getContext('2d',{willReadFrequently:true}).fillRect(0,0,1,1);
+  return c.toDataURL('image/webp').startsWith('data:image/webp');
+}
+
 if (typeof module === 'object') module.exports = parseImageDimensions;

@@ -59,7 +59,7 @@ async function exportImage(image, width, height, type, quality) {
   canvas.width = width;
   canvas.height = height;
   try {
-    const context = canvas.getContext('2d');
+    const context = canvas.getContext('2d',{willReadFrequently:true});
     if (!context) throw new Error('Canvas unavailable');
     if (type === 'image/jpeg') {
       context.fillStyle = '#fff';
@@ -249,6 +249,7 @@ function setupImage(id, converter) {
   let source;
   let version = 0;
   if (!resizer && !converter) format.querySelector('[value="image/png"]').remove();
+  if (!canEncodeWebP()) format.querySelector('[value="image/webp"]').remove();
   f('resize').hidden = !resizer;
   process.textContent = converter ? 'Convert image' : resizer ? 'Resize image' : 'Compress image';
 
@@ -309,6 +310,7 @@ function setupImage(id, converter) {
       f('image-options').hidden = false;
       format.value = converter ? converter.defaultTargetFormat(source.type)
         : !resizer && source.type === 'image/png' ? 'image/webp' : source.type;
+      if (!format.value) format.value = resizer ? 'image/png' : 'image/jpeg';
       invalidate();
     } catch (error) {
       if (request === version) nt.textContent = error.message;
