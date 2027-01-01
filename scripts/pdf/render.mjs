@@ -96,7 +96,8 @@ async function draw(page, scale, gray) {
   const w = Math.ceil(viewport.width), h = Math.ceil(viewport.height);
   check(w > 0 && h > 0 && w * h <= 12000000 && Math.max(w,h) <= 8192, 'This page is too large. Lower the resolution.');
   const canvas = new OffscreenCanvas(w, h);
-  const ctx = canvas.getContext('2d', { alpha: false });
+  // Keep pixels readable for Safari's PNG and JPEG encoders.
+  const ctx = canvas.getContext('2d', { alpha: false, willReadFrequently: true });
   await page.render({ canvas, canvasContext: ctx, viewport, intent: 'print', background: 'white' }).promise;
   if (gray) {
     // Keep pixel readbacks below 8 MiB even at the maximum page width.
@@ -135,7 +136,7 @@ function transform(canvas,id,o,regions,page) {
     return canvas;
   }
   if (!['straighten','invert','adjust'].includes(id)) return canvas;
-  const out = new OffscreenCanvas(w,h), ctx = out.getContext('2d');
+  const out = new OffscreenCanvas(w,h), ctx = out.getContext('2d',{willReadFrequently:true});
   ctx.fillStyle = 'white';
   ctx.fillRect(0,0,w,h);
   ctx.translate(w/2,h/2);
@@ -165,7 +166,7 @@ async function render(id, doc, indices, o) {
     check([2,3,4,5,6].includes(+o.columns),'Choose 2–6 columns.');
     columns = Math.min(+o.columns,indices.length);
     sheet = new OffscreenCanvas(columns*320, Math.ceil(indices.length/columns)*420);
-    const ctx = sheet.getContext('2d');
+    const ctx = sheet.getContext('2d',{willReadFrequently:true});
     ctx.fillStyle = o.background==='White'?'white':'#e9edf3';
     ctx.fillRect(0, 0, sheet.width, sheet.height);
   }

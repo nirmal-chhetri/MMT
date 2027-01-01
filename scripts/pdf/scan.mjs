@@ -37,7 +37,7 @@ function rectify(source, points, turn, limit) {
   const width=Math.max(length(a,b),length(d,c)), height=Math.max(length(a,d),length(b,c));
   const scale=Math.min(1,limit/Math.max(width,height),Math.sqrt(maxPixels/(width*height)));
   const out=canvas(width*scale,height*scale);
-  const ctx=out.getContext('2d');
+  const ctx=out.getContext('2d',{willReadFrequently:true});
   const input=source.getContext('2d').getImageData(0,0,sw,sh).data;
   source.width=1;
   // Reuse a strip instead of allocating a second full-size output bitmap.
@@ -80,7 +80,7 @@ export async function scanPhoto(file,o,id) {
   const scale=id==='scan'?1:Math.min(1,1500/Math.max(photo.width,photo.height));
   const source=canvas(photo.width*scale,photo.height*scale);
   try {
-    const ctx=source.getContext('2d');
+    const ctx=source.getContext('2d',{willReadFrequently:true});
     ctx.fillStyle='white';
     ctx.fillRect(0,0,source.width,source.height);
     ctx.drawImage(photo,0,0,source.width,source.height);

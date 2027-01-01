@@ -72,7 +72,10 @@ async function exercise({id,fixture,picture}){
     HTMLAnchorElement.prototype.click=function(){output=urls.get(this.href)};
     for(const type of ['PNG','WebP']){
       const select=[...document.querySelectorAll('.ph-side select')].find(s=>[...s.options].some(o=>o.value===type));
-      if(type==='WebP'&&!document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp')){
+      const probe=document.createElement('canvas');
+      probe.getContext('2d',{willReadFrequently:true}).fillRect(0,0,1,1);
+      if(type==='WebP'&&!probe.toDataURL('image/webp').startsWith('data:image/webp')){
+        check(!select,'unavailable WebP still offered');
         info='WebP encoder unavailable';continue;
       }
       output=null;change(select,type);click('Download image');

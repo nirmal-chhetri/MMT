@@ -12,7 +12,8 @@
     const w=crop?s.w:s.W,h=crop?s.h:s.H;
     canvas.width=Math.max(1,Math.round(w*scale));
     canvas.height=Math.max(1,Math.round(h*scale));
-    const g=canvas.getContext('2d');
+    // Safari can fail to encode GPU-backed canvases even at small sizes.
+    const g=canvas.getContext('2d',{willReadFrequently:true});
     g.scale(canvas.width/w,canvas.height/h);
     g.translate(s.W/2-(crop?s.x:0),s.H/2-(crop?s.y:0));
     g.rotate(s.turns*Math.PI/2);
@@ -179,7 +180,11 @@
       f.onchange=()=>commit({...s,[key]:+f.value},false);
       return f;
     });
-    const format=field(side,'Output',null,['PNG','JPEG','WebP','BMP']);
+    const probe=document.createElement('canvas');
+    probe.width=probe.height=1;
+    probe.getContext('2d',{willReadFrequently:true}).fillRect(0,0,1,1);
+    const webp=probe.toDataURL('image/webp').startsWith('data:image/webp');
+    const format=field(side,'Output',null,webp?['PNG','JPEG','WebP','BMP']:['PNG','JPEG','BMP']);
     const opaque=()=>['JPEG','BMP'].includes(format.value);
     format.onchange=draw;
     const save=button(side,'Download image',download);
