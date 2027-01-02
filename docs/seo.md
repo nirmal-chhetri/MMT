@@ -2,7 +2,7 @@
 
 MMT publishes a static directory, one page per category and one per tool. The root checkout is for offline use. Deploy **dist/** for search engines. Do not use a hash URL such as `index.html#/json` as a public canonical.
 
-For market benchmarks, keyword architecture, UX standards, GEO (`/llms.txt`), distribution, and the pre-launch rebrand/domain-cutover checklist, see the [growth, SEO and branding playbook](growth-seo-branding-playbook.md).
+For market benchmarks, keyword architecture, UX standards, GEO (`/llms.txt`), distribution, and the pre-launch rebrand/domain-cutover checklist, see the [growth, SEO and branding playbook](growth-seo-branding-playbook.md). For ready-to-post zero-cost launch copy, Cloudflare/GSC/IndexNow setup, and the spend gate, see the [\$0 launch & distribution kit](launch-kit.md).
 
 ## Maintaining the directory
 

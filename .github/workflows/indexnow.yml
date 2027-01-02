@@ -1,0 +1,79 @@
+name: IndexNow Submit
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Production HTTPS origin to submit"
+        required: true
+        type: string
+        default: "https://mmt-tools.pages.dev"
+      dry_run:
+        description: "Validate payload without sending to IndexNow"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    name: Submit IndexNow URLs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Validate IndexNow key configuration
+        env:
+          INDEXNOW_KEY: ${{ vars.MMT_INDEXNOW_KEY || secrets.MMT_INDEXNOW_KEY }}
+          BASE_URL: ${{ github.event.inputs.base_url }}
+        run: |
+          if [ -z "${INDEXNOW_KEY}" ]; then
+            echo "::error::MMT_INDEXNOW_KEY is not configured. Set a 32-char hex key in GitHub repository Variables (or Secrets) and Cloudflare Pages Production env vars before running this workflow."
+            exit 1
+          fi
+          echo "Configured target origin: ${BASE_URL}"
+
+      - name: Build sitemap and IndexNow key file
+        env:
+          INDEXNOW_KEY: ${{ vars.MMT_INDEXNOW_KEY || secrets.MMT_INDEXNOW_KEY }}
+          BASE_URL: ${{ github.event.inputs.base_url }}
+        run: |
+          node scripts/build.mjs --base-url "${BASE_URL}" --indexnow-key "${INDEXNOW_KEY}"
+
+      - name: Verify live IndexNow key file before live submission
+        if: ${{ inputs.dry_run != true }}
+        env:
+          INDEXNOW_KEY: ${{ vars.MMT_INDEXNOW_KEY || secrets.MMT_INDEXNOW_KEY }}
+          BASE_URL: ${{ github.event.inputs.base_url }}
+        run: |
+          node --input-type=module -e '
+            const base = process.env.BASE_URL.replace(/\/+$/, "");
+            const key = process.env.INDEXNOW_KEY.trim();
+            const keyUrl = `${base}/${key}.txt`;
+            const res = await fetch(keyUrl);
+            const body = (await res.text()).trim();
+            if (res.status !== 200 || body !== key) {
+              console.error(`Live key check failed at ${keyUrl}: HTTP ${res.status}, body length=${body.length}`);
+              process.exit(1);
+            }
+            console.log(`Verified live IndexNow key file at ${keyUrl} (HTTP 200).`);
+          '
+
+      - name: Submit URLs to IndexNow
+        env:
+          INDEXNOW_KEY: ${{ vars.MMT_INDEXNOW_KEY || secrets.MMT_INDEXNOW_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "${DRY_RUN}" = "true" ]; then
+            node scripts/notify-indexnow.mjs --key "${INDEXNOW_KEY}" --sitemap dist/sitemap.txt --dry-run
+          else
+            node scripts/notify-indexnow.mjs --key "${INDEXNOW_KEY}" --sitemap dist/sitemap.txt
+          fi

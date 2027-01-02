@@ -179,8 +179,13 @@ test('homepage emits Organization JSON-LD, og:image, twitter:image, and footer l
   const org = blocks.find(b => b['@type'] === 'Organization');
   assert.ok(website, 'Homepage missing WebSite JSON-LD');
   assert.ok(org, 'Homepage missing Organization JSON-LD');
+  assert.equal(website.name, 'MMT Tools');
+  assert.equal(website.alternateName, 'MMT');
+  assert.equal(org.name, 'MMT Tools');
+  assert.equal(org.alternateName, 'MMT');
   assert.equal(org.url, 'https://site.example/');
   assert.deepEqual(org.sameAs, ['https://github.com/nirmal-chhetri/MMT']);
+  assert.ok(html.includes('<meta property="og:site_name" content="MMT Tools">'));
 
   assert.ok(html.includes('<meta property="og:image" content="https://site.example/og-card.png">'));
   assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'));
@@ -295,7 +300,7 @@ test('isolated build emits SITE_PAGES, IndexNow key, and opt-in AdSense assets w
     assert.equal(fs.readFileSync(path.join(dist, 'mmt-test-indexnow-key-1234.txt'), 'utf8'), 'mmt-test-indexnow-key-1234\n');
     assert.equal(fs.existsSync(path.join(dist, 'og-card.png')), true);
     const llmsTxt = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
-    assert.ok(llmsTxt.startsWith('# MMT'), 'llms.txt must start with # MMT');
+    assert.ok(llmsTxt.startsWith('# MMT Tools'), 'llms.txt must start with # MMT Tools');
     assert.ok(llmsTxt.includes('https://tools.example/'), 'llms.txt must use configured baseUrl');
     assert.ok(!llmsTxt.includes('.invalid'), 'llms.txt must not leak .invalid on configured build');
     for (const cat of liveManifest.categories) {

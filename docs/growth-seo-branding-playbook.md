@@ -2,7 +2,7 @@
 
 **Status:** Active Execution Reference  
 **Scope:** Market benchmarks, keyword architecture, UX conversion standards, SEO/GEO distribution, and the rebrand/domain-cutover checklist for MMT.  
-**Related:** [Search visibility & launch checks](seo.md) · [Research grounding & monetization](research-traffic-monetization.md) · [Tool coverage](tool-coverage.md) · [Engineering guide](engineering.md)
+**Related:** [Zero-cost launch kit](launch-kit.md) · [Search visibility & launch checks](seo.md) · [Research grounding & monetization](research-traffic-monetization.md) · [Tool coverage](tool-coverage.md) · [Engineering guide](engineering.md)
 
 ---
 
