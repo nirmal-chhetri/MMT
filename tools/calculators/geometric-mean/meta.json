@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute overflow-safe geometric mean via log-average alongside arithmetic mean for positive series.",
   "tags": "geometric mean growth rate compound average statistics math calculator",
-  "rank": 428,
+  "rank": 438,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/geometric-mean/core.js",

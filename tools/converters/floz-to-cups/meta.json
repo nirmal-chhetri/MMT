@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert US fluid ounces (fl oz) to US cups (8 fl oz = 1 cup), milliliters (mL), US pints (pt), and tbsp.",
   "tags": "fl oz cups cooking baking converter",
-  "rank": 352,
+  "rank": 362,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/floz-to-cups/core.js",

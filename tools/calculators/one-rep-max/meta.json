@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Estimate weightlifting one-rep max via Epley, Brzycki, and Lombardi formulas plus training percentages.",
   "tags": "one rep max 1rm epley brzycki lombardi strength lifting gym fitness calculator",
-  "rank": 465,
+  "rank": 475,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/one-rep-max/core.js",

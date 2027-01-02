@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Pad every line with spaces or zeros to match a target width or longest line.",
   "tags": "pad lines left right zero align fixed width column",
-  "rank": 488,
+  "rank": 498,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/pad-lines/core.js",

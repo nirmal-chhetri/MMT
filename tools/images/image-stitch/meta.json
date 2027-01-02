@@ -1,0 +1,15 @@
+{
+  "id": "image-stitch",
+  "name": "Combine and stitch images",
+  "category": "Images",
+  "icon": "image",
+  "description": "Join up to 12 photos side by side or vertically offline.",
+  "tags": "combine stitch join merge images side by side vertical strip",
+  "rank": 50,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/images/image-stitch/panel.js",
+  "route": "/tools/image-stitch/",
+  "maxInputBytes": 24000000,
+  "offline": true
+}

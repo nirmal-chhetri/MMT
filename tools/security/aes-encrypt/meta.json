@@ -1,0 +1,15 @@
+{
+  "id": "aes-encrypt",
+  "name": "AES-GCM text encryptor",
+  "category": "Security & Crypto",
+  "icon": "lock",
+  "description": "Encrypt or decrypt text locally with AES-256-GCM and PBKDF2.",
+  "tags": "aes encrypt decrypt gcm pbkdf2 password text cipher web crypto",
+  "rank": 49,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/security/aes-encrypt/panel.js",
+  "route": "/tools/aes-encrypt/",
+  "maxInputBytes": 65536,
+  "offline": true
+}

@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute free-field inverse-square sound pressure level (dB SPL) drop between distances d1 and d2.",
   "tags": "db spl sound level distance inverse square acoustics audio live sound physics calculator",
-  "rank": 808,
+  "rank": 818,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/db-spl-distance/core.js",

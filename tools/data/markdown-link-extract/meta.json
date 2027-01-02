@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Extract inline links, image URLs, reference definitions, and autolinks from Markdown.",
   "tags": "markdown links urls images extract audit references",
-  "rank": 543,
+  "rank": 553,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/markdown-link-extract/core.js",

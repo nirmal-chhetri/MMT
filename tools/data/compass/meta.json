@@ -5,7 +5,7 @@
   "icon": "grid",
   "description": "Read a device compass heading where the browser provides absolute orientation.",
   "tags": "device compass phone heading bearing direction",
-  "rank": 1150,
+  "rank": 1160,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/devices.js",

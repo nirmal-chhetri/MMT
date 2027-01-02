@@ -5,7 +5,7 @@
   "icon": "grid",
   "description": "Arrange two, four, or nine PDF pages onto a single printable A4, Letter, Legal, or A5 sheet.",
   "tags": "pdf nup pdf pages per sheet imposition print",
-  "rank": 1051,
+  "rank": 1061,
   "tier": 3,
   "template": "file",
   "module": "./tools/suites/sheets.js",

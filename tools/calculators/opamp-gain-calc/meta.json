@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate inverting and non-inverting op-amp voltage gain, gain in dB, and output voltage.",
   "tags": "opamp op-amp operational amplifier gain inverting non-inverting decibel electronics calculator",
-  "rank": 804,
+  "rank": 814,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/opamp-gain-calc/core.js",

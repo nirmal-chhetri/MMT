@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Look up standard photo print sizes (4×6 to 24×36, A4, A3) with required 300 DPI pixel dimensions.",
   "tags": "photo print size 4x6 8x10 a4 a3 300 dpi pixels inches mm chart",
-  "rank": 1027,
+  "rank": 1037,
   "tier": 3,
   "template": "text",
   "module": "./tools/images/photo-print-sizes/core.js",

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Compute dew point temperature in °C and °F from air temperature and relative humidity (Magnus-Tetens).",
   "tags": "dew point humidity temperature weather hvac meteorology magnus converter",
-  "rank": 739,
+  "rank": 749,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/dew-point-convert/core.js",

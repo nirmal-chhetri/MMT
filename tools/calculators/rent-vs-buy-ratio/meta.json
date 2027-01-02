@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute price-to-rent ratio, gross rental yield, and 1% rule benchmark for housing decisions.",
   "tags": "rent vs buy price to rent ratio housing real estate yield home calculator",
-  "rank": 396,
+  "rank": 406,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/rent-vs-buy-ratio/core.js",

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Calculate feels-like wind chill temperature in °C and °F using the official NWS/Canada formula.",
   "tags": "wind chill feels like temperature weather cold winter nws converter",
-  "rank": 737,
+  "rank": 747,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/wind-chill-convert/core.js",

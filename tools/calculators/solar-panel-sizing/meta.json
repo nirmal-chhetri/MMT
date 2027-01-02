@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Size a PV solar array (kW DC and panel count) from daily kWh demand, peak sun hours, and derating.",
   "tags": "solar panel sizing pv array kwh peak sun hours off grid renewable energy calculator",
-  "rank": 833,
+  "rank": 843,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/solar-panel-sizing/core.js",

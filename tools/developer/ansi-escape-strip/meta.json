@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Strip ANSI terminal color/CSI/OSC escape codes from CI logs or inspect removed sequences offline.",
   "tags": "ansi escape strip terminal color log vt100 csi sgr clean",
-  "rank": 571,
+  "rank": 581,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/ansi-escape-strip/core.js",

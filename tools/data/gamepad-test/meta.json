@@ -1,0 +1,15 @@
+{
+  "id": "gamepad-test",
+  "name": "Gamepad and controller tester",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Test controller buttons, triggers, vibration and stick drift.",
+  "tags": "gamepad controller tester stick drift deadzone buttons vibration",
+  "rank": 53,
+  "tier": 1,
+  "template": "custom",
+  "module": "./tools/data/gamepad-test/panel.js",
+  "route": "/tools/gamepad-test/",
+  "maxInputBytes": 4096,
+  "offline": true
+}

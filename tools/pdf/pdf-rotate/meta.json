@@ -5,7 +5,7 @@
   "icon": "resize",
   "description": "Rotate selected PDF pages 90°, 180° or 270° locally.",
   "tags": "pdf rotate rotate pdf",
-  "rank": 57,
+  "rank": 67,
   "tier": 1,
   "template": "file",
   "module": "./tools/pdf/pdf-rotate/panel.js",

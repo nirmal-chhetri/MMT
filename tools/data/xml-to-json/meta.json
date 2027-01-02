@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Pure-JS XML-to-JSON parser supporting attributes, CDATA, and arrays safely.",
   "tags": "xml json parser convert attributes cdata pure js",
-  "rank": 539,
+  "rank": 549,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/xml-to-json/core.js",

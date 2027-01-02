@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Display reported speed, maximum speed and estimated travel distance during an active session.",
   "tags": "gps speedometer mph km/h speed trip distance location",
-  "rank": 1154,
+  "rank": 1164,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/devices.js",

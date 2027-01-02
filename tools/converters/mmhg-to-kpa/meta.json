@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert millimeters of mercury (mmHg) to kilopascals (kPa), atmospheres (atm), and PSI for clinical and weather readings.",
   "tags": "mmhg kpa blood pressure barometer converter",
-  "rank": 699,
+  "rank": 709,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/mmhg-to-kpa/core.js",

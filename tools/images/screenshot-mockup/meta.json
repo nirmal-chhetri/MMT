@@ -1,0 +1,15 @@
+{
+  "id": "screenshot-mockup",
+  "name": "Screenshot mockup generator",
+  "category": "Images",
+  "icon": "image",
+  "description": "Frame screenshots on gradients with shadows and window chrome.",
+  "tags": "screenshot mockup frame gradient background macos window shadow",
+  "rank": 51,
+  "tier": 1,
+  "template": "custom",
+  "module": "./tools/images/screenshot-mockup/panel.js",
+  "route": "/tools/screenshot-mockup/",
+  "maxInputBytes": 12000000,
+  "offline": true
+}

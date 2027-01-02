@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Solve 1/f = 1/do + 1/di for image distance, focal length, or object distance with magnification.",
   "tags": "thin lens equation focal length magnification optics image distance physics calculator",
-  "rank": 442,
+  "rank": 452,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/thin-lens-eq/core.js",

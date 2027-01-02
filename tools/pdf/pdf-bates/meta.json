@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Apply Bates numbering with a custom prefix, starting number, and zero-padded digits to PDF pages.",
   "tags": "pdf bates bates numbering",
-  "rank": 1055,
+  "rank": 1065,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-bates/panel.js",

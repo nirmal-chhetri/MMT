@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Generate clean robots.txt files for static sites, sitemaps, and crawler rules.",
   "tags": "robots txt seo crawler sitemap allow disallow bot",
-  "rank": 236,
+  "rank": 246,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/robots-txt-gen/core.js",

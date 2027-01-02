@@ -1,0 +1,15 @@
+{
+  "id": "palette-extract",
+  "name": "Image color palette extractor",
+  "category": "Images",
+  "icon": "color",
+  "description": "Extract dominant HEX, RGB and HSL palettes from any photo.",
+  "tags": "color palette extractor dominant colors hex rgb hsl css image",
+  "rank": 52,
+  "tier": 1,
+  "template": "custom",
+  "module": "./tools/images/palette-extract/panel.js",
+  "route": "/tools/palette-extract/",
+  "maxInputBytes": 12000000,
+  "offline": true
+}

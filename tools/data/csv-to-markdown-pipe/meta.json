@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Convert RFC 4180 CSV into an aligned GitHub-Flavored Markdown pipe table.",
   "tags": "csv markdown pipe table gfm github docs convert",
-  "rank": 891,
+  "rank": 901,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/csv-to-markdown-pipe/core.js",

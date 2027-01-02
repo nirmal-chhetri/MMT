@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Estimate daily, monthly and annual electricity usage and cost from wattage and operating hours.",
   "tags": "energy cost consumption electricity kWh power utility bill price",
-  "rank": 1111,
+  "rank": 1121,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/math.js",

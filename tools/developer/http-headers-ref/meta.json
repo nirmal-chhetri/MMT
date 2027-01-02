@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Search standard HTTP request, response, caching, CORS, and security headers offline.",
   "tags": "http headers csp hsts cors cache-control etag security reference",
-  "rank": 252,
+  "rank": 262,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/http-headers-ref/core.js",

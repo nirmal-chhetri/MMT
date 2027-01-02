@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Apply combining long-stroke overlay (U+0336) strikethrough or strip it back.",
   "tags": "strikethrough crossed out unicode combining text",
-  "rank": 884,
+  "rank": 894,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/strikethrough-unicode/core.js",

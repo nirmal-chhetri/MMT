@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Compute exact Shannon entropy (bits/byte and bits/char), total information bits, and redundancy offline.",
   "tags": "shannon entropy randomness bits byte information theory secret detection",
-  "rank": 614,
+  "rank": 624,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/entropy-estimator/core.js",

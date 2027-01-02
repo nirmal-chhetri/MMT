@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert standard atmospheres (atm) to PSI (1 atm ≈ 14.6959 PSI), bar, kilopascals (kPa), and pascals (Pa).",
   "tags": "atm atmospheres psi pressure converter",
-  "rank": 375,
+  "rank": 385,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/atm-to-psi/core.js",

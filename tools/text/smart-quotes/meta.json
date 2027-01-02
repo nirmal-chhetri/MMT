@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Convert straight quotes and dashes to curly typography or straighten back.",
   "tags": "smart curly straight quotes typography em dash ellipsis",
-  "rank": 221,
+  "rank": 231,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/smart-quotes/core.js",

@@ -39,6 +39,11 @@ export const taskTitles = {
   'image-watermark': 'Add Watermark to Image Free — Tiled & Local',
   'circle-crop': 'Circle Crop Image — Round Transparent PNG',
   'image-split': 'Image Grid Splitter — 3×3 & Panorama ZIP',
+  'meme-maker': 'Free Meme Generator — No Watermark & Offline',
+  'image-stitch': 'Combine & Stitch Images Side by Side — Local',
+  'screenshot-mockup': 'Screenshot Mockup & Gradient Frame Maker',
+  'palette-extract': 'Extract Color Palette from Image — HEX & CSS',
+  'image-ascii': 'Image to ASCII Art Converter — Local & Free',
   // Developer (12)
   json: 'JSON Formatter & Validator — Instant & Local',
   base64: 'Base64 Encoder and Decoder for Text',
@@ -62,6 +67,7 @@ export const taskTitles = {
   'pem-inspect': 'PEM & X.509 Certificate Inspector',
   'password-strength': 'Password Strength & Entropy Estimator',
   'checksum-crc32': 'CRC32 & Adler-32 Checksum Calculator',
+  'aes-encrypt': 'AES-256-GCM Text Encryptor — Offline Web Crypto',
   // Text (10)
   words: 'Word & Character Counter — Reading Time',
   notepad: 'Free Online Notepad | Write and Save Text Files',
@@ -75,6 +81,7 @@ export const taskTitles = {
   'find-replace': 'Find and Replace Text with Regex and Case Options',
   'typing-test': 'Typing Speed Test (WPM) — Free & Offline',
   'dice-roller': 'Dice Roller & Coin Flipper — d4 to d100',
+  'fancy-text': 'Fancy Text & Unicode Font Generator — Copy Paste',
   // Calculators (12)
   percent: 'Percentage Calculator | Find a Percent of a Number',
   'scientific-calculator': 'Scientific Calculator with Degrees and Radians',
@@ -91,6 +98,7 @@ export const taskTitles = {
   'cgpa-calc': 'CGPA & SGPA to Percentage Calculator',
   'sip-calc': 'SIP, Step-Up SIP & Lumpsum Return Calculator',
   'spin-wheel': 'Spin the Wheel — Free Random Name Picker',
+  'fd-rd-calc': 'FD & RD Maturity Calculator — Quarterly Interest',
   'wifi-qr': 'Wi-Fi QR Code & Printable Card — 100% Local',
   'barcode-gen': 'Free Barcode Generator — Code 128, EAN-13, SVG',
   // Time & Date (9)
@@ -119,6 +127,8 @@ export const taskTitles = {
   'metronome': 'Free Online Metronome — BPM & Tap Tempo',
   'screen-test': 'Dead Pixel & Monitor Refresh Rate (Hz) Test',
   'reaction-test': 'Reaction Time & Mouse Double-Click Test',
+  'gamepad-test': 'Gamepad & Controller Tester — Stick Drift Check',
+  'speaker-test': 'Speaker & Headphone Stereo Test — L/R & Sweep',
   // Converters (12)
   units: 'Unit Converter for Length, Weight and Temperature',
   color: 'Color Converter | HEX, RGB, HSL and Picker',
@@ -138,6 +148,96 @@ export const taskTitles = {
 // Heavy routes (regex, toml-json, yaml-json, pem-inspect, svg-sanitize, xml-format)
 // are intentionally kept <= 1.2 KiB of text to preserve cold-load route headroom.
 const FLAGSHIP_GUIDES = {
+  'meme-maker': {
+    sections: [
+      {
+        heading: 'Classic Impact memes and top caption bars offline',
+        answer: 'Create classic outlined top-and-bottom memes or modern white caption-bar memes directly inside your browser. Upload a photo, paste with Ctrl+V or start with a blank card, then download PNG or JPG with zero watermarks or uploads.',
+        links: [{ id: 'image-watermark', label: 'Add watermark to image' }, { id: 'circle-crop', label: 'Circle crop image' }]
+      }
+    ]
+  },
+  'image-stitch': {
+    sections: [
+      {
+        heading: 'Combine up to 12 photos side by side or vertically',
+        answer: 'Stitch screenshots, before-and-after photos or chat captures horizontally or vertically with optional spacing and background color. Match-size mode scales images proportionally so edges line up cleanly, capped at 8,192 px per axis for safe browser exports.',
+        links: [{ id: 'photo-collage', label: 'Photo collage' }, { id: 'image-split', label: 'Image grid splitter' }]
+      }
+    ]
+  },
+  'screenshot-mockup': {
+    sections: [
+      {
+        heading: 'Frame screenshots with gradients and window chrome',
+        answer: 'Turn plain app captures into polished shareable graphics using curated gradient presets, custom corner radius, drop shadows, traffic-light window bars and Auto, 16:9, 4:3 or 1:1 aspect framing.',
+        links: [{ id: 'image-blur', label: 'Blur and censor image' }, { id: 'image-stitch', label: 'Combine and stitch images' }]
+      }
+    ]
+  },
+  'palette-extract': {
+    sections: [
+      {
+        heading: 'Deterministic dominant color extraction in your browser',
+        answer: 'Downscales any uploaded image locally and groups visible pixels with deterministic k-means clustering to return 3 to 10 dominant colors with HEX, RGB, HSL and coverage percentage. Export ready-to-paste CSS custom properties or a visual palette PNG card.',
+        links: [{ id: 'color-from-image', label: 'Color picker from image' }, { id: 'color-palette', label: 'Color palette' }]
+      }
+    ]
+  },
+  'image-ascii': {
+    sections: [
+      {
+        heading: 'Convert photos to monochrome ASCII or block art',
+        answer: 'Maps Rec. 709 pixel luminance onto Standard, Detailed, Block shading or Minimal character ramps while compensating for tall monospace character cells. Toggle Invert when pasting into dark terminals or README files.',
+        links: [{ id: 'ascii-art-box', label: 'ASCII art box' }, { id: 'palette-extract', label: 'Image color palette extractor' }]
+      }
+    ]
+  },
+  'aes-encrypt': {
+    sections: [
+      {
+        heading: 'Authenticated AES-256-GCM encryption via Web Crypto',
+        answer: 'Derives a 256-bit key from your passphrase with PBKDF2-SHA256 (200,000 iterations) and a fresh 16-byte random salt, then encrypts with AES-256-GCM and a 12-byte IV inside an MMT1: envelope. Requires HTTPS or localhost because browsers disable crypto.subtle on non-secure file URLs.',
+        links: [{ id: 'passphrase', label: 'Passphrase generator' }, { id: 'password', label: 'Password generator' }]
+      }
+    ]
+  },
+  'gamepad-test': {
+    sections: [
+      {
+        heading: 'Check stick drift, deadzones and 17 controller buttons',
+        answer: 'Inspect live analog stick coordinates, deadzone rings, trigger travel (LT/RT), pressed buttons and optional dual-rumble vibration using the local Gamepad API. Readings stay strictly inside your browser tab.',
+        links: [{ id: 'keyboard-test', label: 'Keyboard tester' }, { id: 'reaction-test', label: 'Reaction time and mouse test' }]
+      }
+    ]
+  },
+  'speaker-test': {
+    sections: [
+      {
+        heading: 'Safe stereo channel checks and logarithmic sweep',
+        answer: 'Verify left/right headphone wiring with StereoPannerNode playback, test sub-bass to treble reference tones and sweep 20 Hz–20 kHz logarithmically. Output volume is hard-capped at 50% to help protect speakers and hearing.',
+        links: [{ id: 'tone-generator', label: 'Tone generator' }, { id: 'mic-test', label: 'Microphone test' }]
+      }
+    ]
+  },
+  'fancy-text': {
+    sections: [
+      {
+        heading: '12 Unicode font styles ready to copy and paste',
+        answer: 'Converts ASCII letters and digits into Bold, Italic, Bold Italic, Script, Fraktur, Double-Struck, Monospace, Small Caps, Circled, Squared, Fullwidth and Strikethrough characters including standard math-symbol exceptions (ℂ, ℍ, ℕ, ℝ, ℤ, ℎ).',
+        links: [{ id: 'case', label: 'Case converter' }, { id: 'small-caps-text', label: 'Small caps text' }]
+      }
+    ]
+  },
+  'fd-rd-calc': {
+    sections: [
+      {
+        heading: 'Fixed Deposit and Recurring Deposit compounding formulas',
+        answer: 'FD compounds principal as P × (1 + r/n)^(n×t) with annual, half-yearly, quarterly or monthly frequency and displays effective annual yield. RD sums quarterly-compounded monthly installments over the chosen tenure. Estimates exclude TDS, income tax and bank-specific rounding.',
+        links: [{ id: 'sip-calc', label: 'SIP and investment calculator' }, { id: 'compound-interest', label: 'Compound interest calculator' }]
+      }
+    ]
+  },
   'typing-test': {
     sections: [
       {

@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Compute IEEE 802.3 CRC32, Adler-32, and FNV-1a 32/64-bit checksums locally.",
   "tags": "crc32 adler32 fnv1a checksum hash integrity hex unsigned",
-  "rank": 110,
+  "rank": 120,
   "tier": 1,
   "template": "text",
   "module": "./tools/security/checksum-crc32/core.js",

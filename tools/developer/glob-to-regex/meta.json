@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert file glob patterns (**, *, ?, [a-z], {ts,js}) into valid JavaScript regular expressions.",
   "tags": "glob regex wildcard pattern path gitignore minimatch convert",
-  "rank": 262,
+  "rank": 272,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/glob-to-regex/core.js",

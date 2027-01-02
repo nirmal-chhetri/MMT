@@ -1,0 +1,15 @@
+{
+  "id": "image-ascii",
+  "name": "Image to ASCII art converter",
+  "category": "Images",
+  "icon": "type",
+  "description": "Convert photos to customizable ASCII or block text art locally.",
+  "tags": "image to ascii art converter photo text blocks monochrome",
+  "rank": 56,
+  "tier": 1,
+  "template": "custom",
+  "module": "./tools/images/image-ascii/panel.js",
+  "route": "/tools/image-ascii/",
+  "maxInputBytes": 12000000,
+  "offline": true
+}

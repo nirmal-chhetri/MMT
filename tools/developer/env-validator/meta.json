@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Validate .env syntax, detect duplicate keys, unclosed quotes, and suspicious hardcoded secrets offline.",
   "tags": "env dotenv lint validate config duplicates secrets syntax",
-  "rank": 263,
+  "rank": 273,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/env-validator/core.js",

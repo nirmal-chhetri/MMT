@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Remove numbers, symbols, and punctuation to keep only Unicode letters.",
   "tags": "keep letters strip numbers symbols alpha clean text",
-  "rank": 493,
+  "rank": 503,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/keep-only-letters/core.js",

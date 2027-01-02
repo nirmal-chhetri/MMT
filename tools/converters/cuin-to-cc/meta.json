@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert cubic inches (in³) to cubic centimeters (1 in³ = 16.387064 cc), liters (L), and milliliters (mL) for engines.",
   "tags": "cuin cc cid engine displacement converter",
-  "rank": 711,
+  "rank": 721,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/cuin-to-cc/core.js",

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert liters (L) to cubic feet (ft³), cubic meters (m³), and US gallons for appliance and aquarium capacities.",
   "tags": "liters cuft volume converter",
-  "rank": 713,
+  "rank": 723,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/liters-to-cuft/core.js",

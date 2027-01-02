@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Reflow text from DOCX, XLSX, PPTX and OpenDocument files. Images and original formatting are omitted.",
   "tags": "word to pdf excel to pdf powerpoint to pdf pptx xlsx docx odt ods odp odg libreoffice office files",
-  "rank": 1161,
+  "rank": 1171,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-office/panel.js",

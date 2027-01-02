@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert Unix timestamps in seconds or milliseconds to ISO 8601 and UTC.",
   "tags": "unix epoch timestamp iso8601 utc date time converter",
-  "rank": 60,
+  "rank": 70,
   "tier": 1,
   "template": "custom",
   "module": "./tools/time/timestamp/panel.js",

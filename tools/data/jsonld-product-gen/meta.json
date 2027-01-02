@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Generate schema.org Product & Offer JSON-LD markup safely escaped for HTML.",
   "tags": "jsonld product offer price ecommerce schema seo",
-  "rank": 552,
+  "rank": 562,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/jsonld-product-gen/core.js",

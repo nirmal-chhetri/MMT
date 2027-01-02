@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Insert one or more duplicate copies directly after selected pages in a PDF document locally.",
   "tags": "pdf repeat duplicate pdf pages",
-  "rank": 1046,
+  "rank": 1056,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-repeat/panel.js",

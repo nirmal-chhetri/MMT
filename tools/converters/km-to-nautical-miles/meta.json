@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert kilometers (km) to nautical miles and related units using exact international factors.",
   "tags": "km nautical miles marine aviation converter",
-  "rank": 309,
+  "rank": 319,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/km-to-nautical-miles/core.js",

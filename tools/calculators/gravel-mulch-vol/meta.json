@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Estimate landscaping gravel, topsoil, or mulch volume in cubic yards, bags (2 cu ft), and gravel tons.",
   "tags": "gravel mulch topsoil landscaping cubic yards bags tons garden diy calculator",
-  "rank": 828,
+  "rank": 838,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/gravel-mulch-vol/core.js",

@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Remove document information and catalog XMP. Embedded file and page metadata can remain.",
   "tags": "pdf strip remove metadata author title",
-  "rank": 1092,
+  "rank": 1102,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-clean/panel.js",

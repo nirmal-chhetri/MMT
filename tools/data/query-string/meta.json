@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Parse URL query parameters into JSON or build encoded query strings.",
   "tags": "url query string params searchparams json parse build",
-  "rank": 84,
+  "rank": 94,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/query-string/core.js",

@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Merge multiple lines into one string using spaces, commas, SQL quotes, or tabs.",
   "tags": "join merge lines delimiter comma space sql single line",
-  "rank": 505,
+  "rank": 515,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/join-lines/core.js",

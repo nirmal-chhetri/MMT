@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Decode hex byte sequences (spaced, 0x, or %XX) into strict UTF-8 text offline.",
   "tags": "hex to utf8 decode bytes unicode emoji string",
-  "rank": 949,
+  "rank": 959,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/hex-to-utf8/core.js",

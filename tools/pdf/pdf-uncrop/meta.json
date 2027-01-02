@@ -5,7 +5,7 @@
   "icon": "resize",
   "description": "Reset crop boxes on selected PDF pages to restore the full underlying media box area locally.",
   "tags": "pdf uncrop reset pdf crop",
-  "rank": 1048,
+  "rank": 1058,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-uncrop/panel.js",

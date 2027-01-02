@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Keep accurate tempo with BPM, tap tempo and time signatures.",
   "tags": "metronome bpm tap tempo rhythm music practice timer",
-  "rank": 52,
+  "rank": 62,
   "tier": 1,
   "template": "custom",
   "module": "./tools/data/metronome/panel.js",

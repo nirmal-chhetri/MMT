@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute volume, surface area, and lateral area for rectangular, triangular, and general prisms.",
   "tags": "prism volume surface area rectangular box triangular 3d geometry calculator",
-  "rank": 454,
+  "rank": 464,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/prism-volume/core.js",

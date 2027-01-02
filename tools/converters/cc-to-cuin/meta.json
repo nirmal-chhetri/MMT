@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert engine displacement in cubic centimeters (cc) to cubic inches (1 in³ ≈ 16.387 cc), liters (L), and milliliters (mL).",
   "tags": "cc cuin engine displacement converter",
-  "rank": 710,
+  "rank": 720,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/cc-to-cuin/core.js",

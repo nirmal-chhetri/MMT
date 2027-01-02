@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Render a JSON array of objects as safely HTML-escaped semantic <table> markup.",
   "tags": "json html table thead tbody escape convert markup",
-  "rank": 898,
+  "rank": 908,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/json-to-html-table/core.js",

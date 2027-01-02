@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert CSS em values to pixels and points using a configurable parent font size (default 16px).",
   "tags": "em px css font size parent typography web design converter",
-  "rank": 729,
+  "rank": 739,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/em-to-px/core.js",

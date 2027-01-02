@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert physical millimeters to pixels at any print DPI (default 300 DPI; 72/96/150/300/600).",
   "tags": "mm pixels print dpi 300dpi resolution graphic design converter",
-  "rank": 731,
+  "rank": 741,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/mm-to-px-print/core.js",

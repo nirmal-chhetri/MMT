@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate right circular cone volume, slant height, lateral area, and total surface area.",
   "tags": "cone volume slant height surface area radius 3d geometry calculator",
-  "rank": 186,
+  "rank": 196,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/cone-volume/core.js",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Search regular expression tokens, anchors, quantifiers, lookarounds, and character classes offline.",
   "tags": "regex regexp cheatsheet syntax lookahead lookbehind character class reference",
-  "rank": 575,
+  "rank": 585,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/regex-cheat-lookup/core.js",

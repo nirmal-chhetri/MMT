@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Generate structured synthetic Markdown sections with headings, lists, and tables.",
   "tags": "lorem markdown placeholder sample document generator",
-  "rank": 886,
+  "rank": 896,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/lorem-markdown/core.js",

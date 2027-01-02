@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Generate escaped Open Graph and Twitter Card meta tags with length checks.",
   "tags": "open graph og twitter card social meta seo preview",
-  "rank": 549,
+  "rank": 559,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/open-graph-preview-meta/core.js",

@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Count sentences, paragraphs, average length, and longest sentence.",
   "tags": "sentence paragraph count writing prose statistics",
-  "rank": 202,
+  "rank": 212,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/sentence-counter/core.js",

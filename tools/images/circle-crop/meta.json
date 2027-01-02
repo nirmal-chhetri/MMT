@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Crop round profile avatars with optional border offline.",
   "tags": "circle crop round image avatar profile picture transparent png",
-  "rank": 53,
+  "rank": 63,
   "tier": 1,
   "template": "custom",
   "module": "./tools/images/circle-crop/panel.js",

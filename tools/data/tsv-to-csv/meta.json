@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Convert tab-separated (TSV) spreadsheet pastes into RFC 4180 CSV cleanly.",
   "tags": "tsv csv tab separated excel paste spreadsheet convert",
-  "rank": 896,
+  "rank": 906,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/tsv-to-csv/core.js",

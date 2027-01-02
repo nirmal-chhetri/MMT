@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute Pearson chi-square statistic (χ²), degrees of freedom, and p-value from observed:expected pairs.",
   "tags": "chi square goodness of fit pearson p value hypothesis testing statistics calculator",
-  "rank": 773,
+  "rank": 783,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/chi-square-calc/core.js",

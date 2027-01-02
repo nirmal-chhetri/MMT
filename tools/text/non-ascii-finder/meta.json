@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Locate every non-ASCII character with line, column, and U+XXXX code point.",
   "tags": "non-ascii finder unicode audit codepoint encoding bug",
-  "rank": 876,
+  "rank": 886,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/non-ascii-finder/core.js",

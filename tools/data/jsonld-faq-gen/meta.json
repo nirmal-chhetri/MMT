@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Convert Q:/A: pairs into escaped schema.org FAQPage JSON-LD structured data.",
   "tags": "jsonld faq schema seo structured data rich snippets",
-  "rank": 551,
+  "rank": 561,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/jsonld-faq-gen/core.js",

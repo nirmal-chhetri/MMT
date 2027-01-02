@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Extract deduplicated #hashtags and @mentions from social posts or notes.",
   "tags": "extract hashtags mentions twitter social tags parse",
-  "rank": 217,
+  "rank": 227,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/extract-hashtags/core.js",

@@ -5,7 +5,7 @@
   "icon": "shield",
   "description": "Validate 8-character ISSN serial publication codes (NNNN-NNNC) with Mod-11 check digit offline.",
   "tags": "issn iso3297 journal serial publication check digit mod11 validator",
-  "rank": 605,
+  "rank": 615,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/issn-validator/core.js",

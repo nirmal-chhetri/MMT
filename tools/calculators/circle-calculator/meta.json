@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute circle radius, diameter, circumference, and area from any one measurement.",
   "tags": "circle radius diameter circumference area pi geometry calculator",
-  "rank": 181,
+  "rank": 191,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/circle-calculator/core.js",

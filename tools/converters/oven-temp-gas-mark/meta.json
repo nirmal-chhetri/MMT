@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert oven temperatures between Celsius, Fahrenheit, Fan/Convection °C, and UK Gas Mark.",
   "tags": "oven temperature gas mark celsius fahrenheit fan convection baking converter",
-  "rank": 736,
+  "rank": 746,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/oven-temp-gas-mark/core.js",

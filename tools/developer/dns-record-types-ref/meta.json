@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Search standard DNS resource record types (A, AAAA, CNAME, MX, TXT, SRV, CAA, HTTPS, TLSA) offline.",
   "tags": "dns record types a aaaa cname mx txt spf dkim dmarc srv caa reference",
-  "rank": 971,
+  "rank": 981,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/dns-record-types-ref/core.js",

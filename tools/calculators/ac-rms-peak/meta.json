@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Convert pure sine-wave AC voltage or current between RMS, Peak (Vp), Peak-to-Peak (Vpp), and Average.",
   "tags": "ac voltage rms peak peak-to-peak vpp sine wave oscilloscope electronics calculator",
-  "rank": 800,
+  "rank": 810,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/ac-rms-peak/core.js",

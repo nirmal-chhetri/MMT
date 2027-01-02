@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Simulate Protanopia, Deuteranopia, Tritanopia, and Achromatopsia hex values.",
   "tags": "color blindness cvd protanopia deuteranopia tritanopia a11y",
-  "rank": 933,
+  "rank": 943,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/color-blindness-sim/core.js",

@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Pick N unbiased random lines locally using Web Crypto CSPRNG (zero Math.random).",
   "tags": "sample random lines pick subset csprng lottery",
-  "rank": 868,
+  "rank": 878,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/sample-random-lines/core.js",

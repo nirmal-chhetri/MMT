@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Wrap paragraphs to 72 or 80 columns while preserving leading indentation.",
   "tags": "wrap indent hanging paragraph columns comment format",
-  "rank": 841,
+  "rank": 851,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/word-wrap-indent/core.js",

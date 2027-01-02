@@ -5,7 +5,7 @@
   "icon": "resize",
   "description": "Simplify pixel ratios, scale dimensions proportionally, and check presets.",
   "tags": "aspect ratio resolution width height 16:9 4:3 resize",
-  "rank": 77,
+  "rank": 87,
   "tier": 1,
   "template": "custom",
   "module": "./tools/calculators/aspect-ratio/panel.js",

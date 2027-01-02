@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Compare two newline lists and report items in both, only A, and only B.",
   "tags": "compare lists diff set operations overlap missing",
-  "rank": 508,
+  "rank": 518,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/compare-lists/core.js",

@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute torus (donut) volume (2π²Rr²), surface area (4π²Rr), and inner/outer diameters.",
   "tags": "torus donut ring volume surface area major minor radius 3d geometry calculator",
-  "rank": 456,
+  "rank": 466,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/torus-volume/core.js",

@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Compute SHA-256, SHA-1, SHA-384, and SHA-512 hex digests locally in your browser.",
   "tags": "hash sha256 sha512 sha1 sha384 digest checksum crypto",
-  "rank": 65,
+  "rank": 75,
   "tier": 1,
   "template": "custom",
   "module": "./tools/security/hash/panel.js",

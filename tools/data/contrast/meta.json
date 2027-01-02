@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Check WCAG 2.2 AA and AAA color contrast ratios for normal, large text, and UI.",
   "tags": "wcag contrast accessibility a11y color ratio aa aaa",
-  "rank": 70,
+  "rank": 80,
   "tier": 1,
   "template": "custom",
   "module": "./tools/data/contrast/panel.js",

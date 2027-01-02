@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Split a restaurant check accurately with pre-tax or post-tax tip calculation and per-person totals.",
   "tags": "tip split bill tax restaurant check per person gratuity dining everyday calculator",
-  "rank": 840,
+  "rank": 850,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/tip-split-tax/core.js",

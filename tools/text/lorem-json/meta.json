@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Generate deterministic synthetic mock JSON datasets for local testing.",
   "tags": "mock json fake data synthetic generator users products fixtures",
-  "rank": 223,
+  "rank": 233,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/lorem-json/core.js",

@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert an ISO 8601 timestamp or Unix epoch across major IANA world timezones offline.",
   "tags": "timezone world clock utc iana est pst cet ist jst convert date time",
-  "rank": 59,
+  "rank": 69,
   "tier": 1,
   "template": "text",
   "module": "./tools/time/timezone-convert/core.js",

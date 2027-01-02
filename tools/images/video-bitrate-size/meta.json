@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Estimate MP4/MKV video file size from video + audio bitrates and duration, or target bitrate for size.",
   "tags": "video bitrate file size mbps kbps mp4 streaming storage calculator",
-  "rank": 1037,
+  "rank": 1047,
   "tier": 3,
   "template": "text",
   "module": "./tools/images/video-bitrate-size/core.js",

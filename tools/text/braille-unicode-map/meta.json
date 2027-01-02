@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Convert ASCII letters and digits to Grade-1 Unicode Braille (U+2800–U+283F) and back.",
   "tags": "braille unicode grade 1 dots accessibility translator",
-  "rank": 880,
+  "rank": 890,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/braille-unicode-map/core.js",

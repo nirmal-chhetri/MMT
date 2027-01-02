@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Convert decimals to reduced fractions and mixed numbers, simplify fractions, or compute GCD and LCM.",
   "tags": "fraction decimal simplify mixed number gcd lcm rational math calculator",
-  "rank": 122,
+  "rank": 132,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/fraction/core.js",

@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Compute classic Dan Bernstein DJB2 (5381) and SDBM 32-bit non-cryptographic hashes offline.",
   "tags": "djb2 sdbm hash 32bit bernstein string table non-crypto",
-  "rank": 991,
+  "rank": 1001,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/djb2-sdbm-hash/core.js",

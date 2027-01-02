@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert mils (thou) to millimeters (mm) and related units using exact international factors.",
   "tags": "mil thou mm pcb thickness engineering converter",
-  "rank": 320,
+  "rank": 330,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/mil-to-mm/core.js",

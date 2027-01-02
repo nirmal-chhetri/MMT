@@ -1,6 +1,6 @@
 # MMT tool coverage
 
-MMT has 1,172 routes across nine categories. This expansion adds 37 PDF tools and 87 other tools. Some routes combine tasks under a mode selector. Route counts measure available pages, not feature parity.
+MMT has 1,182 routes across nine categories. This expansion adds 37 PDF tools and 97 other tools. Some routes combine tasks under a mode selector. Route counts measure available pages, not feature parity.
 
 ## Where to find a task
 

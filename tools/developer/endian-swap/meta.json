@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Swap 16-, 32-, and 64-bit hex values between big-endian and little-endian with integer values.",
   "tags": "endian big little swap hex uint16 uint32 uint64 bytes network order",
-  "rank": 266,
+  "rank": 276,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/endian-swap/core.js",

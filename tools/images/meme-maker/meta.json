@@ -1,0 +1,15 @@
+{
+  "id": "meme-maker",
+  "name": "Meme generator",
+  "category": "Images",
+  "icon": "image",
+  "description": "Create classic or caption-bar memes locally with no watermark.",
+  "tags": "meme generator maker caption impact text photo offline no watermark",
+  "rank": 47,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/images/meme-maker/panel.js",
+  "route": "/tools/meme-maker/",
+  "maxInputBytes": 12000000,
+  "offline": true
+}

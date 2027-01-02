@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert energy, power, voltage, current, frequency and electrical charge in both directions.",
   "tags": "joules kWh electronvolts BTU calories GHz Hz rad/s mV kV megawatts horsepower tons refrigeration hp charge coulombs",
-  "rank": 1116,
+  "rank": 1126,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/conversion.js",

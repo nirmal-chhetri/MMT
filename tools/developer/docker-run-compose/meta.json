@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert a docker run command into a clean compose.yaml service definition offline.",
   "tags": "docker compose yaml container run ports volumes env devops",
-  "rank": 254,
+  "rank": 264,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/docker-run-compose/core.js",

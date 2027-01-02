@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Keep only printable ASCII characters (0x20–0x7E) or transliterate smart punctuation.",
   "tags": "ascii filter strip non-ascii printable clean encoding",
-  "rank": 875,
+  "rank": 885,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/ascii-only-filter/core.js",

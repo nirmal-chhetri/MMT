@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Bump one or more SemVer versions by patch, minor, major, or prerelease across lines offline.",
   "tags": "semver bump patch minor major prerelease version release batch",
-  "rank": 978,
+  "rank": 988,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/semver-bump-batch/core.js",

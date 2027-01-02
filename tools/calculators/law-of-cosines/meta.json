@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Solve missing side (SAS) or all three angles (SSS) using the Law of Cosines c² = a² + b² − 2ab cos C.",
   "tags": "law of cosines sas sss triangle solver angles sides trigonometry geometry calculator",
-  "rank": 459,
+  "rank": 469,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/law-of-cosines/core.js",
