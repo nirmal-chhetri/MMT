@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate exact BigInt permutations (nPr) and combinations (nCr) with or without repetition.",
   "tags": "permutations combinations npr ncr binomial coefficient probability combinatorics calculator",
-  "rank": 370,
+  "rank": 392,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/permutations-combinations/core.js",

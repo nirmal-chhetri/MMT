@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Center every line inside 80, 60, or 40 columns or to the longest line.",
   "tags": "center align text banner columns ascii formatting",
-  "rank": 449,
+  "rank": 471,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/center-text/core.js",

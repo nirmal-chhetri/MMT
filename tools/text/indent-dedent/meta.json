@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Add spaces or tabs to every line, or strip common leading indentation.",
   "tags": "indent dedent outdent spaces tabs code block shift",
-  "rank": 171,
+  "rank": 193,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/indent-dedent/core.js",

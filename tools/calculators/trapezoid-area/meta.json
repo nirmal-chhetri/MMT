@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute trapezoid area, midsegment median length, and equivalent rectangle dimensions.",
   "tags": "trapezoid area midsegment bases height quadrilateral geometry calculator",
-  "rank": 411,
+  "rank": 433,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/trapezoid-area/core.js",

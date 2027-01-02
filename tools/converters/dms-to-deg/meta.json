@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert degrees, minutes, and seconds (D° M' S\") to decimal degrees and radians.",
   "tags": "dms decimal degrees coordinates latitude longitude gps converter",
-  "rank": 686,
+  "rank": 708,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/dms-to-deg/core.js",

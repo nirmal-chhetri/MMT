@@ -2,7 +2,7 @@
 
 Privacy-first, client-side microtools hub — fast on everyday devices, open source, zero-network by design.
 
-MMT includes **1,151 browser tools across 9 categories**, including [79 PDF tools](docs/pdf.md). See the [tool coverage and limits](docs/tool-coverage.md). Use a local checkout for fully offline access or serve the static build.
+MMT includes **1,154 browser tools across 9 categories**, including [79 PDF tools](docs/pdf.md). See the [tool coverage and limits](docs/tool-coverage.md). Use a local checkout for fully offline access or serve the static build.
 
 Contributors are welcome to suggest tools and discuss design ideas in GitHub Issues.
 
@@ -23,9 +23,10 @@ You can repeat the task offline. Your browser remembers favorites, theme and
 layout. This tab lists the last six tools by name and ID. Choose **Clear recent**
 on the home page to remove them. Closing a tool discards its inputs and results.
 
-- Crop a photo, then compress, resize or convert it without re-uploading.
+- Crop a photo, paste from clipboard (`Ctrl+V` / `⌘+V`), or drop files anywhere in the viewport, then compress (with optional target KB presets), resize or convert it without re-uploading.
   Select up to 20 files in the image compressor, resizer or converter for
-  individual downloads. Watch progress or cancel during batch and PDF jobs.
+  individual downloads or a single `.zip` download. Watch progress or cancel during batch and PDF jobs.
+- Create transparent PNG/SVG signatures (`Signature maker`), Code 128/EAN-13/Code 39 barcodes (`Barcode generator`), and weighted CGPA/SGPA conversions (`CGPA and SGPA calculator`) entirely offline.
 - Use **Undo** and **Redo** in Paint, Photo editor, Photo collage and supported
   PDF editors. In a collage, choose a photo and adjust its zoom and position.
 - Calculators show formulas where available and keep up to 20 results while

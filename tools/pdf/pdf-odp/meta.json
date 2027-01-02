@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Convert rendered pages to image slides for OpenDocument presentations.",
   "tags": "pdf to odp libreoffice impress slides",
-  "rank": 1057,
+  "rank": 1064,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-odp/panel.js",

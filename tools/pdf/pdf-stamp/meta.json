@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Stamp custom text at your chosen font size onto the top, bottom, or center of selected PDF pages.",
   "tags": "pdf stamp add text to pdf",
-  "rank": 1027,
+  "rank": 1039,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-stamp/panel.js",

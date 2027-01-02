@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Generate crisp XML-escaped flat SVG status badges (label, value, #color) for READMEs offline.",
   "tags": "svg badge shields readme flat status label svg generator",
-  "rank": 994,
+  "rank": 1016,
   "tier": 3,
   "template": "text",
   "module": "./tools/images/svg-badge-gen/core.js",

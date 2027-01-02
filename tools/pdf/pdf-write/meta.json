@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Wrap typed text into a multi-page document using a built-in font.",
   "tags": "pdf write text to pdf",
-  "rank": 1034,
+  "rank": 1046,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-write/panel.js",

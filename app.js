@@ -150,6 +150,8 @@ const nl=e.name.toLowerCase(),cl=e.category.toLowerCase(),tl=e.tags.toLowerCase(
 let s=100/Math.log2((e.rank||1)+1);
 if(e.id===q||nl===q)s+=1000;else if(e.id.startsWith(q)||nl.startsWith(q))s+=400;
 const w=new Set((nl+' '+tl).split(/[^a-z0-9-]+/).filter(Boolean));
+// Prefer "to" over a partial match in "photos".
+if(ts.length>1&&ts.every(t=>w.has(t)||cl===t))s+=120;
 if(ts.some(t=>w.has(t)))s+=150;if(ts.some(t=>tl.includes(t)||cl.includes(t)))s+=40;
 return s;
 }

@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Reverse characters safely by Unicode code points, reverse words, or flip lines.",
   "tags": "reverse flip mirror text words lines unicode emoji",
-  "rank": 55,
+  "rank": 79,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/reverse-text/core.js",

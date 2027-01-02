@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert pounds to kilograms, grams, ounces, and stone with exact avoirdupois factors.",
   "tags": "lbs pounds kg kilograms oz ounces stone weight mass converter",
-  "rank": 101,
+  "rank": 124,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/lbs-to-kg/core.js",

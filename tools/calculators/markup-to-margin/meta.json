@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Convert between cost markup percentage, gross profit margin percentage, and price multiplier.",
   "tags": "markup margin multiplier pricing retail wholesale profit business calculator",
-  "rank": 724,
+  "rank": 746,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/markup-to-margin/core.js",

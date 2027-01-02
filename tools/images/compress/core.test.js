@@ -6,7 +6,8 @@ const {
   validDimensions,
   fileSize,
   detectImageType,
-  validateImageBounds
+  validateImageBounds,
+  fitTargetBytes
 } = require('./core.js');
 
 test('compress: fileSize and validDimensions enforce bounds', () => {
@@ -39,4 +40,28 @@ test('compress: magic-byte detection and size bounds', () => {
   assert.throws(() => validateImageBounds(maxInputBytes + 1, png), /12 MB/);
   assert.throws(() => validateImageBounds(100, fake), /JPEG, PNG, or WebP/);
   assert.throws(() => validateImageBounds(0, png), /non-empty/);
+});
+
+test('compress: fitTargetBytes solves quality and downscales when needed', async () => {
+  const stub = (w, h, q) => Promise.resolve({ size: Math.round(w * h * (0.05 + q * 0.5)) });
+
+  const already = await fitTargetBytes(stub, 100, 100, 10000);
+  assert.equal(already.met, true);
+  assert.equal(already.width, 100);
+  assert.equal(already.quality, 0.95);
+
+  const byQuality = await fitTargetBytes(stub, 100, 100, 3000);
+  assert.equal(byQuality.met, true);
+  assert.equal(byQuality.width, 100);
+  assert.ok(byQuality.blob.size <= 3000);
+
+  const byScale = await fitTargetBytes(stub, 200, 200, 1500);
+  assert.equal(byScale.met, true);
+  assert.ok(byScale.width < 200 && byScale.height < 200);
+  assert.ok(byScale.blob.size <= 1500);
+
+  const impossible = await fitTargetBytes(() => Promise.resolve({ size: 50000 }), 100, 100, 1000);
+  assert.equal(impossible.met, false);
+
+  await assert.rejects(() => fitTargetBytes(stub, 100, 100, 500), /at least 1 KB/);
 });

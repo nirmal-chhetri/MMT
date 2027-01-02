@@ -16,7 +16,7 @@ Long-term hosting on a custom domain, accessibility testing, and ongoing mainten
 
 ## Current launch policy
 
-The [launch procedure](../deployment.md#adsense-launch) supersedes the original activation and placement details below. A publisher ID alone produces only ads.txt. Serving requires a numeric slot and CMP. Only the homepage and category pages load these scripts. The loader uses TCF signals, without a separate Consent Mode implementation.
+The [launch procedure](../deployment.md#adsense-launch) supersedes the original activation and placement details below. A publisher ID alone produces only ads.txt. `scripts/build.mjs` includes an ownership-verification-only fallback (`ads.txt` plus the homepage AdSense `<meta>` tag, never `ads.js` or ad slots) for `https://mmt-tools.pages.dev`, consistent with [deployment.md](../deployment.md#adsense-launch). Serving requires a numeric slot and CMP. Only the homepage and category pages load these scripts. The loader uses TCF signals, without a separate Consent Mode implementation.
 
 ## Original decision
 

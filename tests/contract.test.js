@@ -562,12 +562,14 @@ test('live shards/tier-0.js and shards/search-index.js evaluate in node:vm and s
     const entry = assetMap[tool.id];
     assert.ok(Array.isArray(entry) && entry.length === 4, `MMT_TOOL_ASSETS entry invalid for ${tool.id}`);
     const [catDir, template, flags, workerPath] = entry;
+    const [baseFlags, suiteName] = flags.split(':');
     assert.equal(template, tool.template);
     assert.equal(workerPath ?? undefined, tool.worker);
     const toolDir = path.join(ROOT_DIR, 'tools', catDir, tool.id);
-    if (flags.includes('c')) assert.ok(fs.existsSync(path.join(toolDir, 'core.js')), `missing core.js for ${tool.id}`);
-    if (flags.includes('p')) assert.ok(fs.existsSync(path.join(toolDir, 'panel.js')), `missing panel.js for ${tool.id}`);
-    if (flags.includes('s')) assert.ok(fs.existsSync(path.join(toolDir, 'panel.css')), `missing panel.css for ${tool.id}`);
+    if (baseFlags.includes('c')) assert.ok(fs.existsSync(path.join(toolDir, 'core.js')), `missing core.js for ${tool.id}`);
+    if (baseFlags.includes('p')) assert.ok(fs.existsSync(path.join(toolDir, 'panel.js')), `missing panel.js for ${tool.id}`);
+    if (baseFlags.includes('s')) assert.ok(fs.existsSync(path.join(toolDir, 'panel.css')), `missing panel.css for ${tool.id}`);
+    if (suiteName) assert.ok(fs.existsSync(path.join(ROOT_DIR, 'tools', 'suites', `${suiteName}.js`)), `missing suite ${suiteName}.js for ${tool.id}`);
     if (workerPath) assert.ok(fs.existsSync(path.resolve(ROOT_DIR, workerPath)), `missing worker for ${tool.id}`);
   }
 

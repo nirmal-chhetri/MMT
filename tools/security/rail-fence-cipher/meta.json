@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Encode and decode zig-zag Rail Fence transposition ciphers (2–20 rails) offline.",
   "tags": "rail fence cipher transposition zigzag classical crypto educational",
-  "rank": 958,
+  "rank": 980,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/rail-fence-cipher/core.js",

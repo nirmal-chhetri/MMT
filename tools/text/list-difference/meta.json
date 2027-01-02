@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Find items in List A missing from List B, B minus A, or symmetric difference.",
   "tags": "list difference subtract exclude delta symmetric set",
-  "rank": 470,
+  "rank": 492,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/list-difference/core.js",

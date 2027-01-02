@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Inspect IEEE-754 Float32 and Float64 sign, exponent, mantissa bits, subnormals, NaN, and hex.",
   "tags": "ieee754 float double binary32 binary64 mantissa exponent sign hex bits",
-  "rank": 227,
+  "rank": 249,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/ieee754-float/core.js",

@@ -41,9 +41,10 @@ async function readImage(file) {
 // viewport divider so it stays put when the images move underneath it.
 function imageDetail(stage, preview, comparison, after, split) {
   const divider = comparison.querySelector('.divider');
-  const bar = document.createElement('div');
-  const modes = document.createElement('div');
-  const help = document.createElement('small');
+  const mk=t=>document.createElement(t);
+  const bar = mk('div');
+  const modes = mk('div');
+  const help = mk('small');
   stage.before(bar);
   stage.after(modes,help);
   Object.assign(help.style,{display:'block',minHeight:'3em'});
@@ -58,7 +59,7 @@ function imageDetail(stage, preview, comparison, after, split) {
     row.className='row';
     row.style.marginBlock='8px';
     for (const name of names) {
-      const b=document.createElement('button');
+      const b=mk('button');
       b.textContent=name;
       b.className='link';
       Object.assign(b.style,{flex:'1',minHeight:'42px',borderRadius:'6px'});
@@ -200,20 +201,21 @@ function setupImage(id, converter) {
   const download = f('download');
   const view = imageDetail(stage,preview,comparison,after,split);
   view.reset();
-  const stats = document.createElement('small');
+  const mk=t=>document.createElement(t);
+  const stats = mk('small');
   stats.style.display = 'block';
   stats.style.marginTop = '8px';
   stats.setAttribute('role','status');
   download.after(stats);
   const options=f('image-options');
   const flow=window.MMT.imageWorkflow(options,()=>after);
-  const list=document.createElement('div');
+  const list=mk('div');
   list.className='batch-results';
   list.style.overflowWrap='anywhere';
   area.append(list);
-  const progress=document.createElement('progress');
+  const progress=mk('progress');
   progress.setAttribute('aria-label','Images processed');
-  const cancel=document.createElement('button');
+  const cancel=mk('button');
   cancel.className='link';
   cancel.textContent='Cancel';
   options.append(progress,cancel);
@@ -225,6 +227,16 @@ function setupImage(id, converter) {
   let version = 0;
   if (!resizer && !converter) format.querySelector('[value="image/png"]').remove();
   if (!canEncodeWebP()) format.querySelector('[value="image/webp"]').remove();
+  let tIn,tVal=()=>tIn&&tIn.valueAsNumber>=1&&tIn.valueAsNumber<=12000?tIn.valueAsNumber*1000:0;
+  const fit=(im,w,h,t,b)=>window.MMT.cores.compress.fitTargetBytes((a,c,q)=>exportImage(im,a,c,t,q),w,h,b);
+  if(!resizer&&!converter){
+    const tw=mk('label'),pr=mk('div');
+    tw.textContent='Target max size (KB)';tIn=mk('input');
+    Object.assign(tIn,{type:'number',min:1,max:12000,inputMode:'numeric',placeholder:'e.g. 100'});
+    tw.append(tIn);pr.className='row';pr.style.marginBlock='6px';
+    [20,50,100,200].forEach(k=>{const b=mk('button');b.type='button';b.className='link';b.textContent=k+' KB';b.onclick=()=>{tIn.value=k;invalidate()};pr.append(b)});
+    f('quality-label').after(tw,pr);tIn.oninput=invalidate;
+  }
   f('resize').hidden = !resizer;
   process.textContent = converter ? 'Convert image' : resizer ? 'Resize image' : 'Compress image';
   const single=process.textContent;
@@ -237,7 +249,7 @@ function setupImage(id, converter) {
     for(const a of list.querySelectorAll('a'))URL.revokeObjectURL(a.href);
     list.replaceChildren();
     for(const item of batch){
-      const row=document.createElement('p');
+      const row=mk('p');
       row.textContent=item.name;
       list.append(row);
     }
@@ -252,7 +264,7 @@ function setupImage(id, converter) {
     download.hidden = true;
     process.disabled = live;
     process.hidden = false;
-    f('quality-label').hidden = format.value === 'image/png';
+    f('quality-label').hidden = format.value === 'image/png' || tVal() > 0;
     ws.querySelector('output').textContent = quality.value + '%';
     view.update(live);
     if (live) timer=setTimeout(convert,300);
@@ -260,6 +272,7 @@ function setupImage(id, converter) {
 
   function clear() {
     live=false;
+    if(batch.length) options.before(area);
     batch=[];
     process.textContent=single;
     height.parentNode.hidden=false;
@@ -314,6 +327,8 @@ function setupImage(id, converter) {
       return;
     }
     batch=selected;
+    // Put the action before a long file list in both reading and keyboard order.
+    options.after(area);
     drop.hidden=true;
     options.hidden=false;
     width.value=1200;
@@ -322,6 +337,11 @@ function setupImage(id, converter) {
     process.textContent=single+'s';
     invalidate();
   }
+  const onPaste=e=>{const el=e.target;if(el&&/INPUT|TEXTAREA/.test(el.tagName)&&el.type!='file')return;const fs=[...(e.clipboardData?.files||[])].filter(x=>x.type.startsWith('image/'));if(fs.length){e.preventDefault();select(fs)}};
+  const onDrag=e=>{if(e.dataTransfer?.types?.includes('Files'))e.preventDefault()};
+  const onDrop=e=>{if(e.dataTransfer?.files?.length&&!area.contains(e.target)){e.preventDefault();select(e.dataTransfer.files)}};
+  const ev=m=>{document[m]('paste',onPaste);document[m]('dragover',onDrag);document[m]('drop',onDrop)};
+  ev('addEventListener');
   file.onchange = () => select(file.files);
   f('choose').onclick = () => file.click();
   area.ondragover = event => event.preventDefault();
@@ -352,6 +372,8 @@ function setupImage(id, converter) {
   async function runBatch(){
     invalidate();
     const id=version,type=format.value,total=batch.length;
+    const ext=type==='image/jpeg'?'jpg':type.slice(6);
+    const packed=[];
     let bytes=0,ready=0;
     process.disabled=true;
     progress.max=total;progress.value=0;
@@ -365,17 +387,23 @@ function setupImage(id, converter) {
         input=await readImage(item);
         if(id!==version)return;
         const {naturalWidth:w,naturalHeight:h}=input.image;
-        const x=resizer?width.valueAsNumber:w,y=Math.max(1,Math.round(x*h/w));
-        const blob=await exportImage(input.image,x,y,type,quality.value/100);
+        const x=resizer?width.valueAsNumber:w,y=Math.max(1,Math.round(x*h/w)),tb=tVal();
+        const res=tb?await fit(input.image,x,y,type,tb):null;
+        const blob=res?res.blob:await exportImage(input.image,x,y,type,quality.value/100);
+        const ow=res?res.width:x,oh=res?res.height:y;
         if(id!==version)return;
         if(bytes+blob.size>96000000)throw Error('96 MB result limit. Try a smaller batch.');
         bytes+=blob.size;
-        const a=document.createElement('a');
+        const raw=new Uint8Array(await blob.arrayBuffer());
+        if(id!==version)return;
+        const filename='mmt-image-'+(i+1)+'.'+ext;
+        const a=mk('a');
         a.className='link';
-        a.download='mmt-image-'+(i+1)+'.'+type.slice(6);
+        a.download=filename;
         a.href=URL.createObjectURL(blob);
-        a.textContent='Download '+x+' × '+y+' · '+fileSize(blob.size);
+        a.textContent='Download '+ow+' × '+oh+' · '+fileSize(blob.size)+(res&&!res.met?' (over target)':'');
         row.append(a);
+        packed.push({name:filename,blob,size:blob.size,crc:crc32(raw)});
         ready++;
       }catch(e){
         if(id!==version)return;
@@ -386,6 +414,13 @@ function setupImage(id, converter) {
       progress.value=i+1;
     }
     stats.textContent=ready+' of '+total+' ready · '+fileSize(bytes);
+    if(packed.length>=2){
+      const archive=buildStoreZip(packed);
+      download.href=URL.createObjectURL(archive);
+      download.download='mmt-images.zip';
+      download.textContent='Download all (.zip · '+fileSize(archive.size)+')';
+      download.hidden=false;
+    }
     cancel.hidden=true;
     process.disabled=false;
   }
@@ -401,7 +436,9 @@ function setupImage(id, converter) {
     nt.textContent = 'Preparing image…';
     try {
       const q = converter ? converter.normalizeQuality(quality.value,type) : quality.value/100;
-      const blob = await exportImage(source.image, width.valueAsNumber, height.valueAsNumber, type, q);
+      const tb = tVal();
+      const res=tb?await fit(source.image,width.valueAsNumber,height.valueAsNumber,type,tb):null;
+      const blob = res ? res.blob : await exportImage(source.image, width.valueAsNumber, height.valueAsNumber, type, q);
       if (request !== version) return;
       download.href = URL.createObjectURL(blob);
       after.src = download.href;
@@ -412,7 +449,7 @@ function setupImage(id, converter) {
       flow(after.naturalWidth,after.naturalHeight);
       cancel.hidden=true;
       view.update(false);
-      download.download = converter ? converter.buildDownloadFilename(type) : 'mmt-image.' + type.split('/')[1];
+      download.download = converter ? converter.buildDownloadFilename(type) : 'mmt-image.' + (type === 'image/jpeg' ? 'jpg' : type.split('/')[1]);
       download.textContent = 'Download ' + fileSize(blob.size);
       process.hidden = true;
       download.hidden = false;
@@ -420,7 +457,8 @@ function setupImage(id, converter) {
       const delta=(blob.size/source.size-1)*100;
       stats.textContent=after.naturalWidth+' × '+after.naturalHeight+' px · '+blob.size.toLocaleString()+' bytes · '+
         (delta===0?'Same size':Math.abs(delta).toFixed(1)+'% '+(delta<0?'smaller':'larger'));
-      nt.textContent=converter ? converter.describeResult(source.type,type,source.size,blob.size)
+      nt.textContent=res&&!res.met?'Smallest result is '+fileSize(blob.size)+'. Try a larger target or WebP.'
+        :converter ? converter.describeResult(source.type,type,source.size,blob.size)
         : !resizer && delta>=0 ? 'Try a lower quality or another format to reduce the size.' : '';
     } catch (error) {
       if (request !== version) return;
@@ -432,10 +470,65 @@ function setupImage(id, converter) {
       if (queued) { queued=false; convert(); }
     }
   }
-  return ()=>{clear();view.close()};
+  return ()=>{ev('removeEventListener');clear();view.close()};
+}
+
+let crcTable;
+function crc32(bytes) {
+  if (!crcTable) {
+    crcTable = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      crcTable[i] = c >>> 0;
+    }
+  }
+  let sum = -1;
+  for (let i = 0; i < bytes.length; i++) sum = crcTable[(sum ^ bytes[i]) & 255] ^ (sum >>> 8);
+  return (sum ^ -1) >>> 0;
+}
+
+function buildStoreZip(entries) {
+  const enc = new TextEncoder();
+  const parts = [];
+  const index = [];
+  let offset = 0;
+  let dirSize = 0;
+  for (const entry of entries) {
+    const name = enc.encode(entry.name);
+    const local = new Uint8Array(30);
+    const lv = new DataView(local.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 2048, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(12, 33, true);
+    lv.setUint32(14, entry.crc >>> 0, true);
+    lv.setUint32(18, entry.size >>> 0, true);
+    lv.setUint32(22, entry.size >>> 0, true);
+    lv.setUint16(26, name.length, true);
+    const central = new Uint8Array(46);
+    const cv = new DataView(central.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    central.set(local.subarray(4), 6);
+    cv.setUint32(42, offset >>> 0, true);
+    parts.push(local, name, entry.blob);
+    index.push(central, name);
+    offset += 30 + name.length + entry.size;
+    dirSize += 46 + name.length;
+  }
+  const end = new Uint8Array(22);
+  const ev = new DataView(end.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, dirSize >>> 0, true);
+  ev.setUint32(16, offset >>> 0, true);
+  return new Blob([...parts, ...index, end], { type: 'application/zip' });
 }
 
 window.MMT = window.MMT || {};
-window.MMT.imageLib = { readImage, parseImageDimensions,
+window.MMT.imageLib = { readImage, parseImageDimensions, buildStoreZip,
   get exportImage(){return exportImage}, get fileSize(){return fileSize}, get validDimensions(){return validDimensions}
 };

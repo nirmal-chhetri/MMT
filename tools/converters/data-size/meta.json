@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert bytes across SI decimal (KB, MB, GB, TB) and IEC binary (KiB, MiB, GiB, TiB) storage units accurately.",
   "tags": "data size bytes kb kib mb mib gb gib tb tib si iec decimal binary storage converter",
-  "rank": 88,
+  "rank": 111,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/data-size/core.js",

@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Compute property Net Operating Income (NOI), effective gross income, vacancy loss, and OER.",
   "tags": "noi net operating income real estate rental vacancy operating expense ratio calculator",
-  "rank": 706,
+  "rank": 728,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/noi-real-estate/core.js",

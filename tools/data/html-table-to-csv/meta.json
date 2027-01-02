@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Extract HTML <table> markup into RFC 4180 CSV, TSV, or JSON without DOMParser.",
   "tags": "html table csv tsv json extract scrape markup",
-  "rank": 500,
+  "rank": 522,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/html-table-to-csv/core.js",

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert carats (ct) to grams (g) and related units using exact international factors.",
   "tags": "carats grams diamonds gemstones converter",
-  "rank": 301,
+  "rank": 323,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/carats-to-grams/core.js",

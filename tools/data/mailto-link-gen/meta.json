@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Build percent-encoded mailto: URIs and HTML anchor tags with subject and body.",
   "tags": "mailto email link uri html anchor subject encode",
-  "rank": 507,
+  "rank": 529,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/mailto-link-gen/core.js",

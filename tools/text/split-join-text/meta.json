@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Split delimited strings into lines or join lines with commas, pipes, or spaces.",
   "tags": "split join delimiter comma pipe semicolon lines",
-  "rank": 174,
+  "rank": 196,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/split-join-text/core.js",

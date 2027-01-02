@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Create a printable PDF greeting card with a custom heading, message, signer, and paper size.",
   "tags": "pdf greeting card invitation print",
-  "rank": 1075,
+  "rank": 1080,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-card/panel.js",

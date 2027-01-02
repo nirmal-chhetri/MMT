@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Find the midpoint, quarter points, and segment length between two 2D or 3D coordinates.",
   "tags": "midpoint center segment 2d 3d coordinates geometry calculator",
-  "rank": 378,
+  "rank": 400,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/midpoint-calc/core.js",

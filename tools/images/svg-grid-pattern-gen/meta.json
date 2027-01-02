@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Generate lightweight tileable SVG <pattern> grid or dot backgrounds with exact spacing and stroke.",
   "tags": "svg pattern grid dots background tileable css wallpaper generator",
-  "rank": 993,
+  "rank": 1015,
   "tier": 3,
   "template": "text",
   "module": "./tools/images/svg-grid-pattern-gen/core.js",

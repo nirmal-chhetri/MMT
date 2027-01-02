@@ -52,6 +52,13 @@ test('ZIP round-trip checks CRC, Unicode filenames, duplicate names and truncate
   assert.equal(await (await entry.read()).text(),'Hello world');
   await assert.rejects(zip([f,f]));
   assert.throws(()=>unzip(data.slice(0,12)));
+  const badCd=data.slice();
+  new DataView(badCd.buffer).setUint32(badCd.length-6,badCd.length+100,true);
+  assert.throws(()=>unzip(badCd),e=>!(e instanceof RangeError)&&/Invalid|Truncated|Unsupported/.test(e.message));
+  const cdPos=new DataView(data.buffer).getUint32(data.length-6,true);
+  const badLocal=data.slice();
+  new DataView(badLocal.buffer).setUint32(cdPos+42,badLocal.length+100,true);
+  assert.throws(()=>unzip(badLocal),e=>!(e instanceof RangeError)&&/Invalid|Truncated|Unsupported/.test(e.message));
   data[30+new TextEncoder().encode(f.name).length+1]^=1;
   await assert.rejects(entry.read());
 });

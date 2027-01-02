@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Lint Dockerfiles offline for :latest tags, root USER, ADD vs COPY, apt-get cache leaks, and secrets.",
   "tags": "dockerfile lint docker security hadolint container best practices",
-  "rank": 935,
+  "rank": 957,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/dockerfile-lint/core.js",

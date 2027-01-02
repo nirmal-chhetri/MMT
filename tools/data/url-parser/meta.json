@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Break down any URL into protocol, host, port, path, query parameters, and hash.",
   "tags": "url parse inspect host origin pathname protocol query hash",
-  "rank": 194,
+  "rank": 216,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/url-parser/core.js",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Test JavaScript String.prototype.split(regex) with indexed output tokens offline.",
   "tags": "regex split string tokenize delimiter javascript test",
-  "rank": 919,
+  "rank": 941,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/regex-split-tester/core.js",

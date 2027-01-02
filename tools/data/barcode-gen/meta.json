@@ -1,0 +1,15 @@
+{
+  "id": "barcode-gen",
+  "name": "Barcode generator",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Create Code 128, EAN-13 or Code 39 barcodes locally and download crisp SVG or PNG labels.",
+  "tags": "barcode maker code128 code 128 ean13 ean-13 code39 upc label svg png",
+  "rank": 49,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/data/barcode-gen/panel.js",
+  "route": "/tools/barcode-gen/",
+  "maxInputBytes": 512,
+  "offline": true
+}

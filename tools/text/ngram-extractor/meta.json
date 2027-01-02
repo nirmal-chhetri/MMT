@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Extract word bigrams, trigrams, 4-grams, or character n-grams with counts.",
   "tags": "ngram bigram trigram phrases nlp tokenize frequency",
-  "rank": 433,
+  "rank": 455,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/ngram-extractor/core.js",

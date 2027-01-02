@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Validate strict RFC 8259 JSON, detect duplicate object keys, and flag proto keys.",
   "tags": "json validate strict rfc8259 duplicate keys lint audit",
-  "rank": 873,
+  "rank": 895,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/json-validate-strict/core.js",

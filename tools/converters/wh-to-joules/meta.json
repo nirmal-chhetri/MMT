@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert watt-hours (Wh) to joules (1 Wh = 3,600 J), kilojoules (kJ), and kilowatt-hours (kWh) for battery energy.",
   "tags": "wh watt hours joules battery energy converter",
-  "rank": 643,
+  "rank": 665,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/wh-to-joules/core.js",

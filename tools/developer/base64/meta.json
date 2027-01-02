@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Encode UTF-8 text to Base64 or decode Base64 strings back to readable text locally.",
   "tags": "unicode utf8",
-  "rank": 10,
+  "rank": 25,
   "tier": 0,
   "template": "text",
   "module": "./tools/developer/base64/core.js",

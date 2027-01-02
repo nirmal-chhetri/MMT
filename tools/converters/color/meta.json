@@ -5,7 +5,7 @@
   "icon": "color",
   "description": "Pick a color or enter a 3- or 6-digit hex code to get HEX, RGB, and HSL values.",
   "tags": "colour palette picker",
-  "rank": 7,
+  "rank": 26,
   "tier": 0,
   "template": "color",
   "module": "./tools/converters/color/core.js",

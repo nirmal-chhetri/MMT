@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Generate white, pink or brown noise locally with a volume control.",
   "tags": "white noise pink brown sound focus audio",
-  "rank": 1115,
+  "rank": 1119,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/audio.js",

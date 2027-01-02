@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Look up, encode, and decode international Morse procedural signals and Q-codes.",
   "tags": "morse prosigns q-codes radio cw ham sos signals",
-  "rank": 472,
+  "rank": 494,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/morse-prosigns/core.js",

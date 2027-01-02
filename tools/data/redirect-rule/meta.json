@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Create an exact-path permanent redirect rule for Apache, Nginx or Cloudflare Pages.",
   "tags": "301 redirect generator htaccess nginx permanent url pages",
-  "rank": 1137,
+  "rank": 1140,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/markup.js",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert arbitrary-precision binary integers to Hex offline with BigInt accuracy.",
   "tags": "binary to hex base2 base16 convert bigint",
-  "rank": 905,
+  "rank": 927,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/bin-to-hex/core.js",

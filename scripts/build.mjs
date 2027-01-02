@@ -205,6 +205,58 @@ function writeSitemaps(distDir, baseUrl, records, lastMod) {
   writeFileEnsuringDir(path.join(distDir, 'sitemap.txt'), allEntries.map(e => e.loc).join('\n') + '\n');
 }
 
+function buildLlmsTxt(baseUrl, records) {
+  const categorySummaries = {
+    text: 'Write notes, count words, change case, pick a name or compare text.',
+    developer: 'Format JSON, test regular expressions and work with code, URLs and encodings.',
+    images: 'Convert, resize, compress and sign images without uploading files.',
+    converters: 'Convert measurements, temperatures, file sizes and other units.',
+    calculators: 'Calculate percentages, loans, grades and everyday math problems.',
+    security: 'Generate passwords, calculate file hashes and inspect encoded data.',
+    time: 'Start a countdown or stopwatch, compare dates and convert timestamps across time zones.',
+    data: 'Create QR codes and barcodes, convert CSV files and work with web formats.',
+    pdf: 'Merge, split, rotate, sign and compress PDFs or convert pages locally.'
+  };
+  const flagship = records
+    .map(r => r.meta)
+    .filter(m => m.rank <= 50)
+    .sort((a, b) => a.rank - b.rank);
+  const categoryLines = CATEGORIES.map(cat => {
+    const slug = categoryToSlug(cat);
+    const count = records.filter(r => r.meta.category === cat).length;
+    return `- [${cat}](${baseUrl}/categories/${slug}/) (${count} tools): ${categorySummaries[slug] || ''}`;
+  });
+  const toolLines = flagship.map(m => `- [${m.name}](${baseUrl}${m.route}): ${m.description}`);
+  return [
+    '# MMT — Free Offline Browser Tools',
+    '',
+    `> ${records.length} free browser tools across ${CATEGORIES.length} categories; 100% client-side with zero file uploads, no accounts, no watermarks, and full offline support.`,
+    '',
+    '## Privacy and technical guarantees',
+    '',
+    '- 100% client-side execution in the browser using plain HTML, CSS, JavaScript and local Web Workers.',
+    '- Strict Content Security Policy with zero network requests during tool processing.',
+    '- Free with no sign-up, no watermarks, and no artificial hourly task limits.',
+    '- Works offline from a local checkout (`index.html`).',
+    '',
+    '## Categories',
+    '',
+    ...categoryLines,
+    '',
+    '## Flagship tools',
+    '',
+    ...toolLines,
+    '',
+    '## Documentation and policies',
+    '',
+    `- [About MMT](${baseUrl}/about/)`,
+    `- [Privacy policy](${baseUrl}/privacy/)`,
+    `- [Benchmarks](${baseUrl}/benchmarks/)`,
+    `- [Full sitemap](${baseUrl}/sitemap.xml)`,
+    ''
+  ].join('\n');
+}
+
 export function runBuild(rootDir = ROOT_DIR, options = {}) {
   const baseUrl = normalizeHttpUrl(options.baseUrl ?? DEFAULT_BASE_URL, 'baseUrl', { stripTrailingSlash: true });
   const sponsorUrl = normalizeHttpUrl(options.sponsorUrl ?? DEFAULT_SPONSOR_URL, 'sponsorUrl');
@@ -282,7 +334,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   );
   // Compact indentation on the image routes. Leave files containing multiline
   // string syntax intact, since leading spaces can be significant there.
-  for (const name of ['images.js','tools/images/photo-editor/panel.js','tools/images/workflow.js','tools/images/project.js']) {
+  for (const name of ['images.js','tools/images/compress/core.js','tools/images/photo-editor/panel.js','tools/images/workflow.js','tools/images/project.js']) {
     const filename = path.join(distDir,name);
     if (!fs.existsSync(filename)) continue;
     const source = fs.readFileSync(filename,'utf8');
@@ -406,6 +458,12 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
     maxJsRoute,
     maxTotalBytes,
     maxTotalRoute,
+    pdfEditWorkerBytes: fs.existsSync(path.join(distDir, 'pdf', 'edit.worker.js'))
+      ? fs.statSync(path.join(distDir, 'pdf', 'edit.worker.js')).size
+      : null,
+    pdfRenderWorkerBytes: fs.existsSync(path.join(distDir, 'pdf', 'render.worker.js'))
+      ? fs.statSync(path.join(distDir, 'pdf', 'render.worker.js')).size
+      : null,
     categories: CATEGORIES.map(name => ({
       name,
       slug: categoryToSlug(name),
@@ -443,6 +501,10 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   writeFileEnsuringDir(
     path.join(distDir, 'robots.txt'),
     `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap.xml\nSitemap: ${baseUrl}/sitemap-index.xml\n`
+  );
+  writeFileEnsuringDir(
+    path.join(distDir, 'llms.txt'),
+    buildLlmsTxt(baseUrl, records)
   );
 
   return {

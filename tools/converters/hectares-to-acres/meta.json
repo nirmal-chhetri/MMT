@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert hectares (ha) to acres and related units using exact international factors.",
   "tags": "hectares acres land area farm converter",
-  "rank": 331,
+  "rank": 353,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/hectares-to-acres/core.js",

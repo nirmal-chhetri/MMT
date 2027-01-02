@@ -294,6 +294,15 @@ test('isolated build emits SITE_PAGES, IndexNow key, and opt-in AdSense assets w
     assert.equal(defaultSummary.indexNowKey, 'mmt-test-indexnow-key-1234');
     assert.equal(fs.readFileSync(path.join(dist, 'mmt-test-indexnow-key-1234.txt'), 'utf8'), 'mmt-test-indexnow-key-1234\n');
     assert.equal(fs.existsSync(path.join(dist, 'og-card.png')), true);
+    const llmsTxt = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
+    assert.ok(llmsTxt.startsWith('# MMT'), 'llms.txt must start with # MMT');
+    assert.ok(llmsTxt.includes('https://tools.example/'), 'llms.txt must use configured baseUrl');
+    assert.ok(!llmsTxt.includes('.invalid'), 'llms.txt must not leak .invalid on configured build');
+    for (const cat of liveManifest.categories) {
+      const slug = cat === 'Security & Crypto' ? 'security' : cat === 'Time & Date' ? 'time' : cat === 'Data & Web' ? 'data' : cat.toLowerCase();
+      assert.ok(llmsTxt.includes(`https://tools.example/categories/${slug}/`), `llms.txt missing category ${slug}`);
+    }
+    assert.ok(llmsTxt.includes('https://tools.example/tools/json/'), 'llms.txt missing flagship tool link');
     assert.equal(fs.existsSync(path.join(dist, 'ads.txt')), false);
     assert.equal(fs.existsSync(path.join(dist, 'ads.js')), false);
     for (const page of SITE_PAGES) {

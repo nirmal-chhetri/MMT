@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Encode and decode UTF-8 text using RFC 4648 §5 URL-safe Base64URL without padding.",
   "tags": "base64url url safe rfc4648 jwt encode decode utf8",
-  "rank": 206,
+  "rank": 228,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/base64url/core.js",

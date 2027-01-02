@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert ISO 8601 ordinal dates (YYYY-DDD) back into YYYY-MM-DD calendar dates with leap-year validation.",
   "tags": "ordinal day of year doy to date yyyy-ddd calendar converter",
-  "rank": 969,
+  "rank": 991,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/ordinal-to-date/core.js",

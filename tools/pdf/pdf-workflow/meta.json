@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Choose pages in order, rotate them and add optional running text in one export.",
   "tags": "pdf workflow reorder rotate combine steps automate",
-  "rank": 1144,
+  "rank": 1147,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-workflow/panel.js",

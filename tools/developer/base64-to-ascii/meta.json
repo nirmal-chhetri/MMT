@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Decode standard Base64 text into UTF-8 or strict 7-bit ASCII offline.",
   "tags": "base64 to ascii utf8 decode string rfc4648",
-  "rank": 911,
+  "rank": 933,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/base64-to-ascii/core.js",

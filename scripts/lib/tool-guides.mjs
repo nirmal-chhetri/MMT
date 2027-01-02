@@ -6,32 +6,33 @@ import { toolNotes, cautionFor } from './tool-notes.mjs';
 // Task-focused titles for flagship tools across all 9 categories (every value <= 54 chars).
 export const taskTitles = {
   // PDF (15)
-  'pdf-merge': 'Merge PDF Files in Your Browser',
-  'pdf-compress': 'Compress PDF Files with Adjustable Quality and DPI',
-  'pdf-split': 'Split a PDF into Separate Files or Page Groups',
-  'pdf-word': 'PDF to Word Converter | Export Text to DOCX',
-  'pdf-images': 'JPG, PNG and WebP to PDF Converter',
+  'pdf-merge': 'Merge PDF Free Online — No Upload or Watermark',
+  'pdf-compress': 'Compress PDF Free Offline — Reduce File Size',
+  'pdf-split': 'Split PDF Pages Free — Extract Online Locally',
+  'pdf-word': 'PDF to Word Converter Free — Export to DOCX',
+  'pdf-images': 'JPG, PNG & WebP to PDF Converter — No Upload',
   'pdf-extract': 'Extract Pages from a PDF by Page Number or Range',
-  'pdf-export': 'PDF to JPG, PNG or WebP Converter',
+  'pdf-export': 'PDF to JPG, PNG & WebP Converter — Offline',
   'pdf-summary': 'PDF Summarizer with Page References',
   'pdf-text': 'Extract Text from PDF Pages to TXT',
   'pdf-rotate': 'Rotate PDF Pages 90, 180 or 270 Degrees Locally',
   'pdf-redact': 'Redact PDF Pages by Area | Local Pixel Redaction',
-  'pdf-sign': 'Add a Visible Signature Mark to PDF Pages',
+  'pdf-sign': 'Sign PDF Free Online — Add Signature Locally',
   'pdf-excel': 'PDF to Excel Converter | Export Tables to XLSX',
   'pdf-organize': 'Reorder and Duplicate PDF Pages in Your Browser',
   'pdf-delete': 'Delete Pages from a PDF by Page Number or Range',
-  // Images (8)
-  compress: 'Image Compressor for JPG, PNG and WebP',
-  'image-convert': 'Image Converter for JPG, PNG and WebP',
+  // Images (9)
+  compress: 'Compress Images to Target KB — Batch & Offline',
+  'image-convert': 'WebP, PNG & JPG Batch Converter — No Upload',
   camera: 'Webcam Test, Online Mirror and Camera Snapshot',
-  resize: 'Image Resizer by Pixels with Aspect Ratio Lock',
+  resize: 'Batch Image Resizer — Same Width, No Upload',
   'svg-sanitize': 'SVG Sanitizer | Strip Scripts and Unsafe Attributes',
   'photo-editor': 'Online Photo Editor | Crop, Rotate and Filter',
   'image-base64': 'Image to Base64 Encoder and Data URI Decoder',
   'color-from-image': 'Color Picker from Image | Sample HEX and RGB',
+  'signature-maker': 'Free Signature Maker — Transparent PNG & SVG',
   // Developer (12)
-  json: 'JSON Formatter and Validator',
+  json: 'JSON Formatter & Validator — Instant & Local',
   base64: 'Base64 Encoder and Decoder for Text',
   url: 'URL Encoder and Decoder | Percent-Encoding Tool',
   uuid: 'UUID Generator | Random v4 and Time-Sorted v7',
@@ -44,7 +45,7 @@ export const taskTitles = {
   'js-minify': 'JavaScript Formatter and Minifier',
   'http-status': 'HTTP Status Code Reference and Lookup',
   // Security & Crypto (9)
-  password: 'Password Generator with Strength Estimates',
+  password: 'Strong Password Generator — Local & Private',
   hash: 'SHA-256 & SHA-512 Hash Generator for Text and Files',
   jwt: 'JWT Decoder | Inspect Header and Payload Claims',
   hmac: 'HMAC Generator for SHA-256 and SHA-512 Signatures',
@@ -54,7 +55,7 @@ export const taskTitles = {
   'password-strength': 'Password Strength & Entropy Estimator',
   'checksum-crc32': 'CRC32 & Adler-32 Checksum Calculator',
   // Text (10)
-  words: 'Word Counter | Characters and Reading Time',
+  words: 'Word & Character Counter — Reading Time',
   notepad: 'Free Online Notepad | Write and Save Text Files',
   'name-picker': 'Random Name Picker | Draw Names from a List',
   case: 'Case Converter | Uppercase, Title, Camel & Snake',
@@ -77,6 +78,8 @@ export const taskTitles = {
   mortgage: 'Mortgage Calculator | Monthly Payment & Amortization',
   tip: 'Tip Calculator & Bill Splitter per Person',
   statistics: 'Statistics Calculator | Mean, Median & Std Dev',
+  'cgpa-calc': 'CGPA & SGPA to Percentage Calculator',
+  'barcode-gen': 'Free Barcode Generator — Code 128, EAN-13, SVG',
   // Time & Date (9)
   'countdown-timer': 'Countdown Timer with Alarm | Hours, Minutes & Seconds',
   stopwatch: 'Online Stopwatch with Lap and Split Times',
@@ -88,7 +91,7 @@ export const taskTitles = {
   'business-days': 'Business Days Calculator | Exclude Weekends',
   'world-clock': 'World Clock | Compare Cities with Analog & Digital',
   // Data & Web (10)
-  'qr-code': 'QR Code Generator for Links & Text | PNG Download',
+  'qr-code': 'Free QR Code Generator — Offline PNG Maker',
   speedometer: 'GPS Speedometer in km/h and mph',
   'csv-json': 'CSV to JSON Converter and Delimited Table Tool',
   contrast: 'WCAG Color Contrast Checker for AA & AAA Text',
@@ -117,6 +120,41 @@ export const taskTitles = {
 // Heavy routes (regex, toml-json, yaml-json, pem-inspect, svg-sanitize, xml-format)
 // are intentionally kept <= 1.2 KiB of text to preserve cold-load route headroom.
 const FLAGSHIP_GUIDES = {
+  'signature-maker': {
+    sections: [
+      {
+        heading: 'How to create a transparent signature PNG or SVG',
+        answer: 'Draw directly with a mouse, stylus or finger, or switch to Type mode to render your name in cursive, italic serif or clean sans-serif. Both PNG and SVG exports crop tightly around your ink with a transparent background so you can place the signature on PDFs, forms or letters without a white box.'
+      },
+      {
+        heading: 'Local privacy and visible-mark notice',
+        answer: 'Your strokes and typed text stay entirely in browser memory and are never uploaded. A drawn or typed signature image is a visible mark, not a cryptographic digital certificate.',
+        links: [{ id: 'pdf-sign', label: 'Sign PDF' }, { id: 'photo-editor', label: 'Photo editor' }]
+      }
+    ]
+  },
+  'barcode-gen': {
+    sections: [
+      {
+        heading: 'Choosing between Code 128, EAN-13 and Code 39',
+        answer: 'Use Code 128 for compact shipping SKUs, inventory tags and mixed ASCII strings. Use EAN-13 for retail products (enter 12 digits to compute the check digit automatically, or 13 digits to verify it). Use Code 39 when legacy scanners require uppercase letters, digits and basic symbols.'
+      },
+      {
+        heading: 'Print quality and verification',
+        answer: 'Download SVG for sharp vector scaling at any print DPI or PNG for quick document placement. Always keep the white quiet zone intact on both sides and test scan a printed proof before labeling products.',
+        links: [{ id: 'qr-code', label: 'QR code generator' }, { id: 'pdf-invoice', label: 'PDF invoice generator' }]
+      }
+    ]
+  },
+  'cgpa-calc': {
+    sections: [
+      {
+        heading: 'Weighted CGPA and conversion formulas',
+        answer: 'CGPA is weighted by semester credit hours: sum(SGPA × credits) divided by total credits. Common percentage formulas include CBSE × 9.5, (CGPA − 0.5) × 10 and direct × 10, while proportional 4.0 GPA multiplies CGPA by 0.4. Because universities define different conversion tables, verify which formula your transcript or application requires.',
+        links: [{ id: 'grade-gpa', label: 'Weighted grade & GPA calculator' }, { id: 'letter-gpa', label: 'Letter grade and GPA converter' }]
+      }
+    ]
+  },
   // === PDF (14) ===
   'pdf-merge': {
     sections: [
@@ -403,60 +441,60 @@ const FLAGSHIP_GUIDES = {
   compress: {
     sections: [
       {
-        heading: 'How do I shrink an image while keeping details sharp?',
-        answer: 'Reduce oversized pixel dimensions first if the photo is wider than where it will be displayed, then test WebP or JPEG around 80% quality. Compare fine lettering, thin lines and skin tones at 100% zoom using the split slider before downloading. For logos or transparent graphics, export as PNG or WebP to keep a clear background.'
+        heading: 'How do I compress multiple photos at once?',
+        answer: 'Select up to 20 images together, choose JPEG or WebP and start at 80% quality. Select Compress images. Each row shows the size of that copy and a download link. Save the copies you want before changing quality, which clears the previous links.'
       },
       {
-        heading: 'What are the input limits and format trade-offs?',
-        answer: 'This compressor handles JPEG, PNG and WebP files up to 12 MB and 16 megapixels locally via the browser canvas API. JPEG uses lossy compression and fills transparent pixels with white, PNG uses lossless compression for flat graphics, and WebP typically gives smaller files with transparency support; animated images export as a single frame.',
+        heading: 'What if my photo is still over 200 KB?',
+        answer: 'Try one photo at a time to see the exact byte count. For a 200 KB limit, aim below 200,000 bytes. Lower quality in small steps and check the preview at 100% zoom. If text gets blurry, resize the original to the width you need and try again. Compression keeps the original pixel dimensions and can make an already small file larger.',
         links: [
           { id: 'resize', label: 'Image resizer' },
           { id: 'image-convert', label: 'Image format converter' }
         ]
       },
       {
-        heading: 'Are my photos uploaded when I compress them?',
-        answer: 'No. Decoding, resizing and re-encoding happen strictly inside your browser tab with zero network activity, and camera EXIF metadata (such as GPS tags) is stripped automatically during canvas export.'
+        heading: 'Can I compress a transparent PNG?',
+        answer: 'Choose WebP if your browser offers it and you need transparency. JPEG fills clear areas with white. To keep a PNG file, use the image resizer and choose PNG. Files stay in your browser. Each input can be up to 12 MB and 16 megapixels, with a 96 MB total input limit per batch.'
       }
     ]
   },
   resize: {
     sections: [
       {
-        heading: 'How does aspect-ratio locking prevent stretched photos?',
-        answer: 'Enter either a target width or height in pixels and the opposite dimension scales proportionally so circles stay round and portraits stay natural. For example, scaling a 1600 × 900 widescreen photo down to 800 px wide yields an exact 800 × 450 export without manual division.'
+        heading: 'How do I batch resize images without stretching them?',
+        answer: 'Choose your photos together, enter 800 in Width (px), pick an output format and select Resize images. A 1600 × 900 landscape becomes 800 × 450. A 1200 × 1800 portrait becomes 800 × 1200. Each row shows the new dimensions and a separate download link. For a specific height, choose one photo at a time.'
       },
       {
-        heading: 'Should I upscale a small photo or change its export format?',
-        answer: 'Downscaling produces sharper results than upscaling, because enlarging a low-resolution bitmap invents interpolated pixels that look soft on high-DPI screens. Pair resizing with WebP or JPEG output when optimizing web banners and hero images, or PNG for UI screenshots that need crisp pixel edges.',
+        heading: 'Why is one photo blurry or too large?',
+        answer: 'The width applies to every photo, even a smaller original. A 400 px photo enlarged to 800 px gains no detail. Set the width to the narrowest original or resize smaller photos separately. If the limit is in KB or MB, check the saved file size as well as its dimensions.',
         links: [
           { id: 'compress', label: 'Image compressor' },
           { id: 'aspect-ratio', label: 'Aspect ratio calculator' }
         ]
       },
       {
-        heading: 'Does resizing run privately offline with zero uploads?',
-        answer: 'Yes. Images up to 12 MB and 16 megapixels are resampled on a local browser canvas with zero server contact, automatically stripping camera EXIF metadata and working offline once loaded.'
+        heading: 'What if only some files are ready?',
+        answer: 'Save successful downloads first. Check the message beside each remaining file. Use JPG, PNG or WebP up to 12 MB and 16 megapixels each. Split a set over 20 photos or 96 MB into smaller batches. Once the page loads, you can work offline.'
       }
     ]
   },
   'image-convert': {
     sections: [
       {
-        heading: 'When should I choose WebP, PNG or JPEG?',
-        answer: 'Choose WebP for modern websites when you want compact file sizes alongside optional alpha transparency. Pick PNG for lossless screenshots, icons and artwork with crisp edges or clear backgrounds, and choose JPEG when an older system requires .jpg files and you do not need transparency (transparent pixels render over a solid white background).'
+        heading: 'How do I convert multiple WebP files to JPG?',
+        answer: 'Select the files together. Under Output format, choose JPEG, the format used by .jpg files. Select Convert images and download each JPG from its row. One format applies to the whole batch. Save your copies before switching formats because that clears the download links.'
       },
       {
-        heading: 'What happens to animated images or embedded EXIF metadata?',
-        answer: 'Browser canvas conversion exports a single still frame from animated inputs and strips embedded camera EXIF metadata such as GPS location, camera model and timestamps. Files up to 12 MB and 16 megapixels convert cleanly in one step.',
+        heading: 'Should I convert WebP to PNG or JPG?',
+        answer: 'Choose PNG for a transparent logo or a screenshot with fine text. JPEG fills transparent areas with white and lets you adjust quality to reduce the file size. Both formats save one still frame from an animation.',
         links: [
           { id: 'compress', label: 'Image compressor' },
           { id: 'pdf-images', label: 'Images to PDF' }
         ]
       },
       {
-        heading: 'Are my pictures uploaded for format conversion?',
-        answer: 'No. All decoding and re-encoding happen locally inside your browser tab with zero external requests, working completely offline once the page loads.'
+        heading: 'Can I convert images offline?',
+        answer: 'Yes. Once the page loads, your browser handles conversion on your device. Choose up to 20 JPG, PNG or WebP files totaling at most 96 MB. Each image must fit within 12 MB and 16 megapixels. If a large batch runs out of space, save the finished copies and retry the rest in smaller groups.'
       }
     ]
   },

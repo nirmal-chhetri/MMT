@@ -332,6 +332,8 @@ test('renderSitePageHtml renders all 6 SITE_PAGES with valid SEO metadata, JSON-
     maxJsRoute: '/tools/regex/',
     maxTotalBytes: 100973,
     maxTotalRoute: '/categories/calculators/',
+    pdfEditWorkerBytes: 469817,
+    pdfRenderWorkerBytes: 2134855,
     categories: [
       { name: 'Text', slug: 'text', count: 142 },
       { name: 'Developer', slug: 'developer', count: 124 },
@@ -452,12 +454,16 @@ test('renderSitePageHtml renders all 6 SITE_PAGES with valid SEO metadata, JSON-
   assert.ok(benchWithStats.includes('40,819 B'));
   assert.ok(benchWithStats.includes('/tools/regex/'));
   assert.ok(benchWithStats.includes('100,973 B'));
+  assert.ok(benchWithStats.includes('469,817 B'));
+  assert.ok(benchWithStats.includes('2,134,855 B'));
   assert.ok(benchWithStats.includes('252'));
   assert.ok(benchWithStats.includes('../categories/calculators/'));
 
   const benchNoStats = renderSitePageHtml({ slug: 'benchmarks', baseUrl, metaCsp, stats: null });
   assert.ok(benchNoStats.includes('Verified via validate-catalog.mjs'));
   assert.ok(!benchNoStats.includes('40,819'));
+  assert.ok(!benchNoStats.includes('469,817'));
+  assert.ok(!benchNoStats.includes('2,134,855'));
 });
 
 test('notify-indexnow.mjs validates keys/hosts, chunks batches <= 10000, supports dry-run and CLI', async () => {

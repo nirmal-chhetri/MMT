@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert megabytes (MB) to decimal gigabytes (1 GB = 1,000 MB), kilobytes (KB), and IEC binary gibibytes (GiB).",
   "tags": "mb gb megabytes gigabytes storage converter",
-  "rank": 603,
+  "rank": 625,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/mb-to-gb/core.js",

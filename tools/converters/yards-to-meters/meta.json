@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert yards (yd) to meters (m) and related units using exact international factors.",
   "tags": "yards meters sports distance converter",
-  "rank": 259,
+  "rank": 281,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/yards-to-meters/core.js",

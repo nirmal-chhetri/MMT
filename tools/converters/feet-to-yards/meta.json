@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert feet (ft) to yards (yd) and related units using exact international factors.",
   "tags": "feet yards imperial length converter",
-  "rank": 262,
+  "rank": 284,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/feet-to-yards/core.js",

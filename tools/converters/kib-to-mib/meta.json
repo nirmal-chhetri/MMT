@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert IEC binary kibibytes (KiB) to mebibytes (1 MiB = 1,024 KiB), exact bytes (B), and decimal megabytes (MB).",
   "tags": "kib mib iec binary storage converter",
-  "rank": 608,
+  "rank": 630,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/kib-to-mib/core.js",

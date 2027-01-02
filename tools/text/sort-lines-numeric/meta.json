@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Sort lines by leading or embedded numbers ascending or descending.",
   "tags": "sort lines numeric numbers ascending descending version",
-  "rank": 824,
+  "rank": 846,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/sort-lines-numeric/core.js",

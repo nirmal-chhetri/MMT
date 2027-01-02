@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Generate deterministic RFC 9562 UUID v5 identifiers from DNS, URL, OID, X500, or custom namespaces offline.",
   "tags": "uuid v5 sha1 rfc9562 rfc4122 namespace dns url deterministic",
-  "rank": 965,
+  "rank": 987,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/uuid-v5-sha1-gen/core.js",

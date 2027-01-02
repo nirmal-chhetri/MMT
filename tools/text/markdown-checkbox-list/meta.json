@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Format lines into GitHub-Flavored Markdown task lists (- [ ] or - [x]).",
   "tags": "markdown checkbox checklist todo task list github",
-  "rank": 817,
+  "rank": 839,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/markdown-checkbox-list/core.js",

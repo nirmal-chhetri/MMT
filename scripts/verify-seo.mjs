@@ -75,6 +75,20 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
     }
     assert.equal((await robots.text()).trim(),
       `User-agent: *\nAllow: /\nSitemap: ${home.href}sitemap.xml\nSitemap: ${home.href}sitemap-index.xml`);
+    const llms = await request('/llms.txt');
+    assert.equal(llms.status, 200, '/llms.txt');
+    assert.match(llms.headers.get('content-type'), /^text\/plain/, '/llms.txt');
+    const llmsText = await llms.text();
+    assert.ok(llmsText.startsWith('# MMT'), '/llms.txt must start with # MMT');
+    assert.ok(llmsText.includes(home.href), '/llms.txt must include site origin');
+    for (const c of manifest.categories) {
+      assert.ok(llmsText.includes(`${home.href}categories/${categoryToSlug(c)}/`), `/llms.txt missing category ${c}`);
+    }
+    for (const id of ['pdf-merge', 'compress', 'words', 'json']) {
+      if (manifest.tools.some(t => t.id === id)) {
+        assert.ok(llmsText.includes(`${home.href}tools/${id}/`), `/llms.txt missing flagship tool ${id}`);
+      }
+    }
     assert.equal((await request('/missing-mmt-tool/')).status, 404);
     assert.match(fs.readFileSync(path.join(distDir, '_redirects'), 'utf8'), /^\/favicon\.ico \/mark\.svg 301$/m);
     const icon = await request('/mark.svg');

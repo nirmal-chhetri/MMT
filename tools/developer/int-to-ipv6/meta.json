@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert an unsigned 128-bit decimal or 0x hex integer into expanded and compressed IPv6.",
   "tags": "uint128 integer to ipv6 bigint rfc5952 address convert",
-  "rank": 930,
+  "rank": 952,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/int-to-ipv6/core.js",

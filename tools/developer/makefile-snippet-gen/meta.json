@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Generate clean GNU Makefile templates with .PHONY, strict bash shell, and self-documenting help.",
   "tags": "makefile gnu make phony targets help build test devops",
-  "rank": 936,
+  "rank": 958,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/makefile-snippet-gen/core.js",

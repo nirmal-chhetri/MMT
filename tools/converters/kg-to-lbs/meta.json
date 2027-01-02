@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert between kilograms, pounds, ounces, stone, and grams with compound lb + oz and stone breakdowns.",
   "tags": "kg lbs pounds kilograms ounces oz stone mass weight converter metric imperial",
-  "rank": 83,
+  "rank": 106,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/kg-to-lbs/core.js",

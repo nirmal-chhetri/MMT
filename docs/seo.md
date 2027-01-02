@@ -2,6 +2,8 @@
 
 MMT publishes a static directory, one page per category and one per tool. The root checkout is for offline use. Deploy **dist/** for search engines. Do not use a hash URL such as `index.html#/json` as a public canonical.
 
+For market benchmarks, keyword architecture, UX standards, GEO (`/llms.txt`), distribution, and the pre-launch rebrand/domain-cutover checklist, see the [growth, SEO and branding playbook](growth-seo-branding-playbook.md).
+
 ## Maintaining the directory
 
 The home page has three sections. Popular tools is an editorial selection. Categories lists every collection with its current count. All tools supports search, favorites and browsing in batches. Catalog rank controls loading order. MMT does not collect visitor-level usage data.
@@ -83,6 +85,29 @@ Use the complete sitemap for bulk discovery. Reserve [manual indexing requests](
 If Search Console reports **Couldn't fetch**, check the affected file with **URL inspection → Test live URL**. Check the robots.txt report and manual actions. Check the live response for redirects, XML errors or an HTML challenge. After a robots change, use the robots.txt report to request a refresh. A successful live test does not confirm that the sitemap processor read the file. [Google retries failed fetches for a few days](https://support.google.com/webmasters/answer/7451001). The SEO check verifies the index and all groups against the catalog and both flat files. Avoid repeatedly submitting an unchanged file. The SEO check also confirms that category and tool pages link to all other categories and that each category links directly to every tool it lists, even without JavaScript.
 
 In **Settings → Crawl stats**, compare the report dates with the submission date. Check the host status and expand each response group to see the example URLs. A live inspection tests access at that moment. The examples are a sample and may predate the submission. Use **Sitemaps** to confirm processing and **Page indexing** to check indexed pages. [Google's troubleshooting guide](https://support.google.com/webmasters/answer/7451001?hl=en) explains fetch errors and retries.
+
+## First search experiment for image tools
+
+Start with people preparing photos for a listing. These are example searches
+to test, not measured traffic. Keep one address per tool. A visitor should
+land directly on the file picker and see the relevant settings after choosing
+photos.
+
+| Example search | Page to share | How to check success with synthetic files |
+| --- | --- | --- |
+| batch resize images to the same width | [Image resizer](https://mmt-tools.pages.dev/tools/resize/) | Set width to 800 px. A 1600 × 900 landscape and a 1200 × 1800 portrait should download at 800 × 450 and 800 × 1200. |
+| convert multiple WebP to JPG | [Image converter](https://mmt-tools.pages.dev/tools/image-convert/) | Choose two WebP images and JPEG output. Both JPGs should open. Transparent areas should be white. |
+| reduce image size without uploading | [Image compressor](https://mmt-tools.pages.dev/tools/compress/) | Try a detailed photo at 80% quality. Compare the exact byte count with the original and check lettering at 100% zoom. Adjust quality if needed. |
+
+1. **Before release**, open [Search Console](https://search.google.com/search-console/) for the production URL prefix. In the [Performance report](https://support.google.com/webmasters/answer/7576553), filter by one exact page at a time. Record the last 28 complete days of Web search clicks, impressions, CTR and average position. Note which queries and devices contribute. Mark unavailable data as unknown.
+2. **On release**, follow [the deployment guide](deployment.md#ongoing-releases). Check the live title, file picker and download for each page. Inspect each URL in Search Console, including the Google-selected canonical. Record the release and recrawl dates. Use the existing sitemap.
+3. **Reach people directly**, where sharing is welcome. For example, in a tutorial about preparing listing photos, show the landscape and portrait sizes above and link the words “resize photos to the same width” to the resizer. Disclose your connection to MMT. Direct visits from that link are separate from Google search clicks.
+4. **Test completion** with five people using phones. Give each person the two sample images and ask them to save both at 800 px wide without stretching them. Start from the tool link. Record only the number who finish unaided and the first confusing step. Keep files, names and recordings out of the notes. This small test helps find usability issues. It cannot measure the completion rate of all visitors.
+5. **After 28 complete days following recrawl**, compare the same pages, queries and devices with the baseline. If a page is missing from Google, investigate indexing first. If an indexed page rarely appears, check the queries and whether the tool meets those needs. If it appears often but gets few clicks at a similar position, compare the displayed title and snippet with the task. Google can choose [different snippets by query](https://developers.google.com/search/docs/appearance/snippet). If testers cannot finish, fix that step before expanding to more pages. With little data, extend the observation period.
+
+Run `node scripts/verify-workflows.mjs` after a build to reproduce the
+directory search, phone layout and offline download checks. These checks
+exercise MMT's own search. They cannot establish a Google ranking.
 
 ## Reproduce the Lighthouse SEO audit
 

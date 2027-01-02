@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert terabytes (TB) to gigabytes (1,000 GB per TB), megabytes (MB), and IEC tebibytes (TiB) for drive sizing.",
   "tags": "tb gb terabytes gigabytes storage converter",
-  "rank": 605,
+  "rank": 627,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/tb-to-gb/core.js",

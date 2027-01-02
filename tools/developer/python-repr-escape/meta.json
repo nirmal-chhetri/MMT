@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Format text as safe Python single/double-quoted string literals or triple-quoted docstrings.",
   "tags": "python repr string escape literal quotes docstring developer",
-  "rank": 943,
+  "rank": 965,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/python-repr-escape/core.js",

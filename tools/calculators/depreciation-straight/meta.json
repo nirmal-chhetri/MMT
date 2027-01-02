@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Compute annual and monthly straight-line depreciation plus book value schedule.",
   "tags": "straight line depreciation asset salvage book value accounting schedule calculator",
-  "rank": 364,
+  "rank": 386,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/depreciation-straight/core.js",

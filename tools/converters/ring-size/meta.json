@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert ring sizes across US/Canada, UK/AU letters, EU/ISO circumference (mm), and inside diameter.",
   "tags": "ring size us uk eu iso mm diameter circumference jewelry converter",
-  "rank": 123,
+  "rank": 146,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/ring-size/core.js",

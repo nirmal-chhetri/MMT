@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Encode UTF-8 text and emoji into spaced, compact, or percent-encoded hex bytes offline.",
   "tags": "utf8 to hex bytes encode unicode emoji percent",
-  "rank": 910,
+  "rank": 932,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/utf8-to-hex/core.js",

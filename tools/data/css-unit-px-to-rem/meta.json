@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Convert px values in CSS rules or lists to rem (16px root) and back cleanly.",
   "tags": "css px rem em units convert responsive typography",
-  "rank": 888,
+  "rank": 910,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/css-unit-px-to-rem/core.js",

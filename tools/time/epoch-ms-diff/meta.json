@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Compute exact elapsed milliseconds, seconds, and human duration between two Unix epochs or ISO timestamps.",
   "tags": "epoch diff latency milliseconds duration timestamp delta profiler",
-  "rank": 977,
+  "rank": 999,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/epoch-ms-diff/core.js",

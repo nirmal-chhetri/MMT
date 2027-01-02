@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Generate international SEO HTML <link rel=\"alternate\" hreflang> or XML tags.",
   "tags": "hreflang seo i18n locale alternate link sitemap html",
-  "rank": 513,
+  "rank": 535,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/hreflang-tag-gen/core.js",

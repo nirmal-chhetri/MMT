@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Correct perspective with four draggable corners, preview document photos and combine them into one PDF.",
   "tags": "camera mobile scanner scan jpg webp png to pdf",
-  "rank": 1143,
+  "rank": 1146,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-scan/panel.js",

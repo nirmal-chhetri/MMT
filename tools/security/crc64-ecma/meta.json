@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Compute exact 64-bit CRC-64/ECMA-182 and reflected CRC-64/XZ checksums offline in BigInt.",
   "tags": "crc64 ecma 182 xz checksum integrity polynomial 64bit hash",
-  "rank": 559,
+  "rank": 581,
   "tier": 2,
   "template": "text",
   "module": "./tools/security/crc64-ecma/core.js",

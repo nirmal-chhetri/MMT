@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Create an image-only dark-mode PDF with inverted page colors at selectable DPI and JPEG quality.",
   "tags": "pdf invert negative color raster",
-  "rank": 1059,
+  "rank": 1066,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-invert/panel.js",

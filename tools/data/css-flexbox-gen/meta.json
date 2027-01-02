@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Generate ready-to-paste CSS Flexbox container rules for common UI layout patterns.",
   "tags": "css flexbox flex center navbar row column layout",
-  "rank": 889,
+  "rank": 911,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/css-flexbox-gen/core.js",

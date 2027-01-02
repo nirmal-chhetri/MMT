@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Preview individual PDF pages at selectable DPI locally without running embedded document content.",
   "tags": "pdf view pdf viewer reader preview",
-  "rank": 1011,
+  "rank": 1024,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-view/panel.js",

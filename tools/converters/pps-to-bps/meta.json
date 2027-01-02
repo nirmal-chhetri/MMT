@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert network packets per second (PPS) to bps, kbps, Mbps, and Gbps for a given packet size.",
   "tags": "pps bps mbps packets per second mtu ethernet networking converter",
-  "rank": 619,
+  "rank": 641,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/pps-to-bps/core.js",

@@ -5,7 +5,7 @@
   "icon": "grid",
   "description": "See your display dimensions, device pixel ratio and current browser viewport size.",
   "tags": "monitor my screen resolution tester pixels window size width height detection",
-  "rank": 1126,
+  "rank": 1129,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/devices.js",

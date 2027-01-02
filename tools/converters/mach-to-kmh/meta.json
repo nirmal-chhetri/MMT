@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert Mach numbers at ISA sea level (340.29 m/s) to kilometers per hour (km/h), mph, and meters per second (m/s).",
   "tags": "mach km/h supersonic aviation speed converter",
-  "rank": 629,
+  "rank": 651,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/mach-to-kmh/core.js",

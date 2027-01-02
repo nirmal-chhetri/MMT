@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Infer TypeScript interfaces or type aliases locally from sample JSON payloads.",
   "tags": "json typescript interface type codegen schema ts",
-  "rank": 192,
+  "rank": 214,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/json-to-ts/core.js",

@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Convert power ratios, voltage/amplitude ratios, dBm, and milliwatts/watts using exact 10·log₁₀ / 20·log₁₀.",
   "tags": "decibel db dbm gain attenuation power voltage ratio rf audio electronics calculator",
-  "rank": 154,
+  "rank": 176,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/decibel-calculator/core.js",

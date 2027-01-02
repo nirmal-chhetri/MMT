@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute Cost Per Click (CPC), Cost Per Mille (CPM), and Click-Through Rate (CTR %) from ad metrics.",
   "tags": "cpc cpm ctr ad spend impressions clicks digital marketing advertising calculator",
-  "rank": 719,
+  "rank": 741,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/cpc-cpm-ctr-calc/core.js",

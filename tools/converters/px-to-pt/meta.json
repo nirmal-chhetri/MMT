@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert CSS pixels (px) to typographic points (1 px = 0.75 pt at 96 DPI) and back for font sizing.",
   "tags": "px pt pixels points typography css converter",
-  "rank": 688,
+  "rank": 710,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/px-to-pt/core.js",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Turn line- or comma-separated values into an escaped, deduplicated SQL IN (...) clause.",
   "tags": "sql in clause list quote escape database query developer",
-  "rank": 220,
+  "rank": 242,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/sql-in-clause/core.js",

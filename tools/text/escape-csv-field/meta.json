@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Safely quote and escape strings for RFC 4180 CSV cells (quotes, commas, newlines).",
   "tags": "escape csv field quote rfc4180 cell sanitize",
-  "rank": 810,
+  "rank": 832,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/escape-csv-field/core.js",

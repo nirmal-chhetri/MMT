@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Search common HTML5 named entities, decimal/hex numeric references, and characters offline.",
   "tags": "html entity table nbsp amp lt gt copy emdash reference unicode",
-  "rank": 917,
+  "rank": 939,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/html-entity-table/core.js",

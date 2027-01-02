@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert current, voltage, real power and apparent power for DC and balanced AC circuits.",
   "tags": "amps volts watts VA kVA kW mA power factor single phase three phase voltage",
-  "rank": 1090,
+  "rank": 1094,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/conversion.js",

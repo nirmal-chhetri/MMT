@@ -5,7 +5,7 @@
   "icon": "list",
   "description": "Keep a running tally with +1 and −1 controls and reset the counter to zero with one tap.",
   "tags": "tally click counter count up down",
-  "rank": 1104,
+  "rank": 1108,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/daily.js",

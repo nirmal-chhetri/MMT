@@ -136,10 +136,10 @@ function renderFilterOptions(categories, selectedCategory) {
 
 // Editorial picks, independent of the loading order and without visitor tracking.
 const popular = [
-  ['pdf-merge', 'Combine documents'], ['compress', 'Reduce image size'],
-  ['words', 'Count words and characters'], ['qr-code', 'Create a scannable PNG'],
-  ['password', 'Make a strong password'], ['json', 'Format and validate'],
-  ['percent', 'Find a percentage'], ['countdown-timer', 'Set a time limit']
+  ['pdf-merge', 'Combine PDFs locally'], ['pdf-compress', 'Shrink PDF file size'],
+  ['compress', 'Hit a target KB size'], ['image-convert', 'WebP, PNG and JPG'],
+  ['words', 'Count words and time'], ['qr-code', 'Create a scannable PNG'],
+  ['json', 'Format and validate'], ['percent', 'Find a percentage']
 ];
 const categoryIcons = {
   text: 'type', developer: 'code', images: 'image', converters: 'swap', calculators: 'percent',
@@ -166,7 +166,7 @@ export function renderHomeStart(catalog, offline = false) {
 <main class="wrap" id="main" tabindex="-1">
 <section id="directory" aria-labelledby="heading">
 <noscript>Enable JavaScript in your browser to use the local tools.</noscript>
-${offline ? '' : '<p class="intro">Free browser tools for writers, developers and anyone working with documents, images or numbers. No uploads or sign-up.</p>'}<div class="collections">
+${offline ? '' : '<p class="intro">Free browser tools for PDFs, images, calculators and code. Zero uploads, no sign-up, no watermarks.</p>'}<div class="collections">
 <h2 id="popular">Popular tools</h2>
 <div class="picks">${picks.join('\n')}</div>
 <h2 id="categories">Categories</h2>

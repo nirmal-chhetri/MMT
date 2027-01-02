@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert frequency in hertz (Hz) to revolutions per minute (RPM = Hz × 60) and radians per second (rad/s).",
   "tags": "hz rpm frequency motor rotation converter",
-  "rank": 634,
+  "rank": 656,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/hz-to-rpm/core.js",

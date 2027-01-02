@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Split a JSON array into fixed-size batch sub-arrays for API pagination or sharding.",
   "tags": "json array chunk batch partition split paginate",
-  "rank": 870,
+  "rank": 892,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/json-array-chunk/core.js",

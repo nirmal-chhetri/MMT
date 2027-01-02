@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Add custom running header and footer text at selectable point sizes to chosen PDF pages.",
   "tags": "pdf add header footer stamp",
-  "rank": 1064,
+  "rank": 1071,
   "tier": 3,
   "template": "file",
   "module": "./tools/suites/marks.js",

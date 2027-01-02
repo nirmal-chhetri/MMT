@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Calculate optimal 90-minute sleep cycle bedtimes from a target wake-up time (with fall-asleep buffer).",
   "tags": "sleep bedtime wake up 90 minute rem cycle circadian calculator",
-  "rank": 984,
+  "rank": 1006,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/sleep-bedtime-calc/core.js",

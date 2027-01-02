@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert bytes (B) to bits (1 B = 8 b), decimal kilobytes (KB), and binary kibibytes (KiB) for protocol and key sizes.",
   "tags": "bytes bits binary data converter",
-  "rank": 612,
+  "rank": 634,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/bytes-to-bits/core.js",

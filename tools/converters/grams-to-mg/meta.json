@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert grams (g) to milligrams (mg) and related units using exact international factors.",
   "tags": "grams mg milligrams dosage mass converter",
-  "rank": 284,
+  "rank": 306,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/grams-to-mg/core.js",

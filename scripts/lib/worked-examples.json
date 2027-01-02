@@ -1,4 +1,23 @@
 {
+  "mortgage": {
+    "mode": "Monthly Payment",
+    "sample": "350000, 6.5%, 30",
+    "format": "Enter \"loan, rate%, years\" (e.g., 350000, 6.5%, 30)",
+    "result": "Loan principal   : 350000.00\nInterest rate    : 6.5% APR\nTerm             : 30 years (360 payments)\nMonthly P&I      : 2212.24\nTotal interest   : 446405.71\nTotal paid       : 796405.71"
+  },
+  "timezone-convert": {
+    "mode": "World Clocks",
+    "sample": "2026-06-15T12:00:00Z",
+    "format": "ISO timestamp (2026-06-15T12:00:00Z), epoch, or \"… -> Asia/Tokyo\"",
+    "alternatives": [
+      "JSON"
+    ]
+  },
+  "cgpa-calc": {
+    "mode": "CGPA from semesters",
+    "sample": "8.2, 20\n8.6, 22\n9.0, 24",
+    "result": "CGPA (10-point): 8.62\nSemesters: 3\nTotal credits: 66\nEst. percentage (× 9.5): 81.93%\nEst. percentage (× 10): 86.24%\nProportional 4.0 GPA: 3.45\nNote: Conversion formulas vary by university; verify your institution rule."
+  },
   "json-path": {
     "mode": "Extract all paths",
     "sample": "{\"app\":\"MMT\",\"version\":3,\"tools\":[{\"id\":\"json\",\"tier\":0},{\"id\":\"json-path\",\"tier\":1}]}",
@@ -142,14 +161,6 @@
     "sample": "aladdin:open:sesame",
     "format": "Enter username:password or paste \"Authorization: Basic …\"",
     "result": "Authorization: Basic YWxhZGRpbjpvcGVuOnNlc2FtZQ=="
-  },
-  "timezone-convert": {
-    "mode": "World Clocks",
-    "sample": "2026-06-15T12:00:00Z",
-    "format": "ISO timestamp (2026-06-15T12:00:00Z), epoch, or \"… -> Asia/Tokyo\"",
-    "alternatives": [
-      "JSON"
-    ]
   },
   "business-days": {
     "mode": "Count between dates",
@@ -480,12 +491,6 @@
     "sample": "10 L/min",
     "format": "Enter flow rate (e.g., 10 L/min, 5 gpm, or 20 cfm)",
     "result": "Liters/minute     : 10 L/min\nLiters/second     : 0.166667 L/s\nCubic meters/hr   : 0.6 m³/h\nCubic meters/sec  : 0.000167 m³/s\nUS gallons/min    : 2.641721 GPM\nCubic feet/min    : 0.353147 CFM"
-  },
-  "mortgage": {
-    "mode": "Monthly Payment",
-    "sample": "350000, 6.5%, 30",
-    "format": "Enter \"loan, rate%, years\" (e.g., 350000, 6.5%, 30)",
-    "result": "Loan principal   : 350000.00\nInterest rate    : 6.5% APR\nTerm             : 30 years (360 payments)\nMonthly P&I      : 2212.24\nTotal interest   : 446405.71\nTotal paid       : 796405.71"
   },
   "simple-interest": {
     "mode": "Calculate",

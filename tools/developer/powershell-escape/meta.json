@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Escape strings safely for PowerShell 5.1 / 7+ single-quoted literals or backtick double-quoted strings.",
   "tags": "powershell escape quote backtick windows script safe cli",
-  "rank": 945,
+  "rank": 967,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/powershell-escape/core.js",

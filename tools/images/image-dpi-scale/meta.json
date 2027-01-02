@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Calculate physical print size (inches & cm) from image pixels and DPI, or required pixels for print.",
   "tags": "image dpi ppi print scale inches cm pixels resolution calculator",
-  "rank": 996,
+  "rank": 1018,
   "tier": 3,
   "template": "text",
   "module": "./tools/images/image-dpi-scale/core.js",

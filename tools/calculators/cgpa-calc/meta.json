@@ -1,0 +1,15 @@
+{
+  "id": "cgpa-calc",
+  "name": "CGPA and SGPA calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate weighted CGPA from semester SGPAs and convert between CGPA and percentage locally.",
+  "tags": "cgpa sgpa percentage converter gpa university grade 10 point scale cbse",
+  "rank": 50,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/calculators/cgpa-calc/core.js",
+  "route": "/tools/cgpa-calc/",
+  "maxInputBytes": 65536,
+  "offline": true
+}
