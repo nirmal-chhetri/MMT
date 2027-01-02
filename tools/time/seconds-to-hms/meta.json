@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert raw seconds into HH:MM:SS, days + clock time, minutes, and decimal hours offline.",
   "tags": "seconds to hh:mm:ss duration clock days hours minutes convert",
-  "rank": 609,
+  "rank": 617,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/seconds-to-hms/core.js",

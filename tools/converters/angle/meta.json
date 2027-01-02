@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert angles between degrees, radians, gradians (gon), turns, and DMS (degrees, minutes, seconds).",
   "tags": "angle degrees radians gradians gon turns dms trigonometry geometry converter",
-  "rank": 117,
+  "rank": 125,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/angle/core.js",

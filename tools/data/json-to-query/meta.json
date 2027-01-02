@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Convert JSON objects into encoded URL query strings and parse query strings back.",
   "tags": "json query string url params form encode decode",
-  "rank": 512,
+  "rank": 520,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/json-to-query/core.js",

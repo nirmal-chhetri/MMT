@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Inspect and validate otpauth:// TOTP/HOTP 2FA URIs (masking secrets by default) or build them.",
   "tags": "otpauth totp hotp 2fa mfa authenticator uri qr parse build security",
-  "rank": 257,
+  "rank": 265,
   "tier": 2,
   "template": "text",
   "module": "./tools/security/otp-uri-parser/core.js",

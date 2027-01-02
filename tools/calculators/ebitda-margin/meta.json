@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate EBITDA and EBITDA margin percentage directly or from operating income and D&A.",
   "tags": "ebitda margin operating income depreciation amortization valuation finance calculator",
-  "rank": 374,
+  "rank": 382,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/ebitda-margin/core.js",

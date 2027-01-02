@@ -5,7 +5,7 @@
   "icon": "shield",
   "description": "Compute and constant-time verify pure-JS HMAC-SHA256 signatures (hex, sha256=, Base64) offline.",
   "tags": "hmac sha256 verify webhook signature constant time crypto auth",
-  "rank": 578,
+  "rank": 586,
   "tier": 2,
   "template": "text",
   "module": "./tools/security/sha256-hmac-verify/core.js",

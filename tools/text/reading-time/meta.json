@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Estimate reading and speaking duration across slow, average, and fast speeds.",
   "tags": "reading time speaking duration wpm speech script",
-  "rank": 185,
+  "rank": 193,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/reading-time/core.js",

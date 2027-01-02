@@ -3,7 +3,7 @@
   "name": "PDF to Word",
   "category": "PDF",
   "icon": "copy",
-  "description": "Export selectable text and page breaks to an editable DOCX. Complex layout and images are omitted.",
+  "description": "Export selectable PDF text to editable DOCX locally.",
   "tags": "pdf to docx word text office",
   "rank": 5,
   "tier": 0,

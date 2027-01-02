@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Find common items appearing in both List A and List B with case-insensitive, exact, or sorted output.",
   "tags": "list intersection common shared items overlap set",
-  "rank": 491,
+  "rank": 499,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/list-intersection/core.js",

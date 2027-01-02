@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Generate a GitHub-style Markdown Table of Contents from document headings.",
   "tags": "markdown toc table of contents headings anchor links",
-  "rank": 524,
+  "rank": 532,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/markdown-toc-gen/core.js",

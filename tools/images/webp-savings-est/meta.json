@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Estimate WebP and AVIF payload reduction, transfer time savings, and monthly CDN bandwidth savings offline.",
   "tags": "webp avif jpeg png savings bandwidth cdn compression estimator performance",
-  "rank": 1022,
+  "rank": 1030,
   "tier": 3,
   "template": "text",
   "module": "./tools/images/webp-savings-est/core.js",

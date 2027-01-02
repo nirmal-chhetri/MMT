@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Generate lightweight XML-escaped SVG placeholder images and ready-to-use data:image/svg+xml URIs.",
   "tags": "svg placeholder wireframe mockup data uri img src generator",
-  "rank": 1017,
+  "rank": 1025,
   "tier": 3,
   "template": "text",
   "module": "./tools/images/svg-placeholder-gen/core.js",

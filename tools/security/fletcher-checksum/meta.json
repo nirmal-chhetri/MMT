@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Compute RFC 1146 / ISO Fletcher-16 and Fletcher-32 error-detection checksums offline.",
   "tags": "fletcher fletcher16 fletcher32 checksum embedded error detection",
-  "rank": 977,
+  "rank": 985,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/fletcher-checksum/core.js",

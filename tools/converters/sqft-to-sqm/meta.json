@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert square feet (ft²) to square meters (m²) and related units using exact international factors.",
   "tags": "sqft sqm square feet meters area converter",
-  "rank": 352,
+  "rank": 360,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/sqft-to-sqm/core.js",

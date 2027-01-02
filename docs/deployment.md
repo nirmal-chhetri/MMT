@@ -94,3 +94,14 @@ Use Cloudflare Pages **production** variables only. Keep the existing HTTPS
 
 To stop serving, unset the slot and CMP URL and redeploy. Keep the publisher ID
 for verification or remove it as well to drop ads.txt.
+
+## Self-host with Docker
+
+Build and serve the static site locally or on your own server with zero runtime dependencies and strict zero-network CSP headers (`docker/nginx.conf`):
+
+```sh
+docker build -t mmt-tools .
+docker run --rm -p 8080:8080 mmt-tools
+```
+
+Open `http://127.0.0.1:8080/` in your browser. The default build uses `https://mmt.invalid` (`noindex`) for safe private self-hosting. For a public self-hosted origin, pass `--build-arg MMT_PUBLIC_URL=https://tools.example` during `docker build`. The container runs unprivileged on port `8080` and serves all 1,162 tools offline after load.

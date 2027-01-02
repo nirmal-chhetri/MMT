@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Compute fixed periodic annuity payouts for ordinary annuities and annuities due over a set term.",
   "tags": "annuity payout retirement income ordinary due periodic payment finance calculator",
-  "rank": 385,
+  "rank": 393,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/annuity-payout/core.js",

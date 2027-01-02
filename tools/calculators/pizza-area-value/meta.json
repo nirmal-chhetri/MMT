@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Compare two pizza sizes by area, price per square inch, and percentage value savings.",
   "tags": "pizza area value price per square inch diameter food compare everyday calculator",
-  "rank": 819,
+  "rank": 827,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/pizza-area-value/core.js",

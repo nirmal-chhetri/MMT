@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Collapse repeated consecutive characters or keep each unique character once.",
   "tags": "deduplicate characters collapse repeated letters unique",
-  "rank": 474,
+  "rank": 482,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/dedupe-chars/core.js",

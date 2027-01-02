@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert kilojoules (kJ) to food kilocalories (kcal = kJ / 4.184), joules (J), and watt-hours (Wh).",
   "tags": "kj kilojoules kcal calories nutrition converter",
-  "rank": 362,
+  "rank": 370,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/kj-to-kcal/core.js",

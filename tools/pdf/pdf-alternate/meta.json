@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Interleave pages from two PDF scans, with an option to reverse the back-side stack automatically.",
   "tags": "pdf alternate mix pdf pages",
-  "rank": 1026,
+  "rank": 1034,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-alternate/panel.js",

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Translate text to International Morse code and decode Morse back to text.",
   "tags": "morse code telegraph dots dashes encode decode translator",
-  "rank": 69,
+  "rank": 77,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/morse/core.js",

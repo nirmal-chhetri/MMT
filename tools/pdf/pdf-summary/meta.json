@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Find key sentences in selectable PDF text and save an extractive summary with source page numbers.",
   "tags": "pdf summary summarize key points highlight extractive abstract text",
-  "rank": 1152,
+  "rank": 1160,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-summary/panel.js",

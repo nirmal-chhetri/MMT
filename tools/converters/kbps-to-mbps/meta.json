@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert kilobits per second (kbps) to megabits per second (1 Mbps = 1,000 kbps), bps, and kilobytes per second (KB/s).",
   "tags": "kbps mbps bandwidth network speed converter",
-  "rank": 635,
+  "rank": 643,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/kbps-to-mbps/core.js",

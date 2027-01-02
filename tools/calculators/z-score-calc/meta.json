@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute standard normal Z-score, percentile CDF P(Z <= z), and one/two-tailed p-values.",
   "tags": "z score standard normal distribution percentile cdf p value statistics calculator",
-  "rank": 407,
+  "rank": 415,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/z-score-calc/core.js",

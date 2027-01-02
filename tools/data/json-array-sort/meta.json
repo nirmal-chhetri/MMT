@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Sort a JSON array of primitives or objects by property name ascending or descending.",
   "tags": "json array sort order key property numeric ascending",
-  "rank": 891,
+  "rank": 899,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/json-array-sort/core.js",

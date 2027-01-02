@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert dotted IPv4 addresses into 0x-prefixed, dotted, and uppercase 32-bit hexadecimal.",
   "tags": "ipv4 to hex 32bit network address convert",
-  "rank": 944,
+  "rank": 952,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/ipv4-to-hex/core.js",

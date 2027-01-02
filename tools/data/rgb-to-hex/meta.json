@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Convert RGB or RGBA triplets (rgb(37, 99, 235) or 37 99 235) to HEX and HSL.",
   "tags": "rgb rgba hex hsl color convert css",
-  "rank": 919,
+  "rank": 927,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/rgb-to-hex/core.js",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Inspect HTML <h1>–<h6> document outline and flag skipped heading levels (WCAG).",
   "tags": "html headings h1 h2 outline accessibility wcag seo audit",
-  "rank": 907,
+  "rank": 915,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/html-heading-outline/core.js",

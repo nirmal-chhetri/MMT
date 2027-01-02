@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert square kilometers (km²) to hectares (1 km² = 100 ha), square meters (m²), and acres for land planning.",
   "tags": "sqkm hectares land area converter",
-  "rank": 689,
+  "rank": 697,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/sqkm-to-hectares/core.js",

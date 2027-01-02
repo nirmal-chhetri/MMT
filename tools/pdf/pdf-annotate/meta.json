@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Add draggable text boxes, highlights and freehand drawings to PDF pages with live previews.",
   "tags": "pdf annotation note comment highlight draw markup pen",
-  "rank": 1077,
+  "rank": 1085,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-annotate/panel.js",

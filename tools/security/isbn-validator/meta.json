@@ -5,7 +5,7 @@
   "icon": "shield",
   "description": "Validate ISBN-10 and ISBN-13 check digits and convert between ISBN-10 and ISBN-13 offline.",
   "tags": "isbn isbn10 isbn13 book barcode check digit validate convert",
-  "rank": 584,
+  "rank": 592,
   "tier": 2,
   "template": "text",
   "module": "./tools/security/isbn-validator/core.js",

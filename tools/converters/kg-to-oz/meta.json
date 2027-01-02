@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert kilograms (kg) to ounces (oz) and related units using exact international factors.",
   "tags": "kg ounces oz weight converter",
-  "rank": 314,
+  "rank": 322,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/kg-to-oz/core.js",

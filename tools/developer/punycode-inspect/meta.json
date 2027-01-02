@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Inspect domain labels for xn-- Punycode, mixed-script confusables, and non-ASCII phishing risks.",
   "tags": "punycode idn domain homograph spoof security dns inspect",
-  "rank": 938,
+  "rank": 946,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/punycode-inspect/core.js",

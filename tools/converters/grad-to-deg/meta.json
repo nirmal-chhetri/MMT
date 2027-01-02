@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert gradians (gon) to degrees (1 gon = 0.9°), radians (rad), and turns (rev) for geodesy and civil engineering.",
   "tags": "gradians gon degrees surveying angle converter",
-  "rank": 706,
+  "rank": 714,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/grad-to-deg/core.js",

@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Estimate educational Blood Alcohol Content (BAC %) using the Widmark formula (not for driving decisions).",
   "tags": "bac blood alcohol content widmark formula drinks metabolism educational health calculator",
-  "rank": 808,
+  "rank": 816,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/bac-estimator/core.js",

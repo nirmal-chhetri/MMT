@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Search common 5-field Unix crontab schedules, @macros, and field syntax offline.",
   "tags": "cron crontab schedule presets linux unix job timer macro reference",
-  "rank": 554,
+  "rank": 562,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/crontab-presets/core.js",

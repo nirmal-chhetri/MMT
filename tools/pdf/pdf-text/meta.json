@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Extract selectable text from chosen PDF pages and save the output as a plain TXT file locally.",
   "tags": "pdf text pdf to text txt convert",
-  "rank": 1023,
+  "rank": 1031,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-text/panel.js",

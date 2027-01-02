@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute Student’s one-sample t-score, degrees of freedom, and standard error from sample stats.",
   "tags": "t score student t test hypothesis statistic standard error df statistics calculator",
-  "rank": 756,
+  "rank": 764,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/t-score-calc/core.js",

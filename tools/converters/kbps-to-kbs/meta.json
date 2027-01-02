@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert kilobits per second (kbps) to kilobytes per second (KB/s = kbps / 8), bps, and Mbps for transfer rates.",
   "tags": "kbps kb/s audio stream bitrate converter",
-  "rank": 640,
+  "rank": 648,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/kbps-to-kbs/core.js",

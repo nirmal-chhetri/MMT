@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Calculate IPv4 network, broadcast, netmask, wildcard, usable host range, and RFC 1918 scope.",
   "tags": "cidr subnet ipv4 ip network mask broadcast wildcard rfc1918 rfc3021",
-  "rank": 61,
+  "rank": 69,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/cidr/core.js",

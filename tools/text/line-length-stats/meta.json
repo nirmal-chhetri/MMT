@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Measure min, max, average, median line lengths and flag lines over 80 chars.",
   "tags": "line length stats width 80 chars histogram code lint",
-  "rank": 824,
+  "rank": 832,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/line-length-stats/core.js",

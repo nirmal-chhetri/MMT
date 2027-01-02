@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert temperatures between Celsius, Fahrenheit, and Kelvin with strict absolute-zero validation.",
   "tags": "celsius fahrenheit kelvin temperature temp converter absolute zero c f k",
-  "rank": 109,
+  "rank": 117,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/celsius-to-fahrenheit/core.js",

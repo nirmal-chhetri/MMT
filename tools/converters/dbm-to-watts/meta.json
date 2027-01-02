@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert RF power between dBm, dBW, Watts (W), and milliwatts (mW) with exact logarithmic formulas.",
   "tags": "dbm dbw watts mw rf power radio wifi antenna wireless converter",
-  "rank": 722,
+  "rank": 730,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/dbm-to-watts/core.js",

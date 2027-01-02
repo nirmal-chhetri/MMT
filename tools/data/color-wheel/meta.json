@@ -5,7 +5,7 @@
   "icon": "color",
   "description": "Pick a hue or enter RGB, HEX, CMYK or HSV values. Compare complements and web-safe colors.",
   "tags": "color wheel color picker rgb to hsv hsv to rgb hex to cmyk web safe color codes palette",
-  "rank": 1151,
+  "rank": 1159,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/wheel.js",

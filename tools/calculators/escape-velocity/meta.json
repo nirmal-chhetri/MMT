@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute planetary escape velocity v_e = √(2GM/R) and circular orbital velocity from mass and radius.",
   "tags": "escape velocity gravity orbit planet astrophysics space rocket physics calculator",
-  "rank": 792,
+  "rank": 800,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/escape-velocity/core.js",

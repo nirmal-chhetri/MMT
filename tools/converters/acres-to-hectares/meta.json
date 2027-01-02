@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert land area between acres, hectares, square meters, square feet, km², and mi².",
   "tags": "acres hectares ha land area farm property sqm sqft km2 mi2 converter",
-  "rank": 136,
+  "rank": 144,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/acres-to-hectares/core.js",

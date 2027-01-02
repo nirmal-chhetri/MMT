@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Interpolate Y at target X between two points, or compute lerp and inverse-lerp.",
   "tags": "linear interpolation lerp inverse lerp extrapolate curve math engineering calculator",
-  "rank": 401,
+  "rank": 409,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/linear-interpolation/core.js",

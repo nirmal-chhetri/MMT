@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Percent-encode text for URL query strings or decode encoded URL components locally.",
   "tags": "link query percent escape",
-  "rank": 41,
+  "rank": 48,
   "tier": 0,
   "template": "text",
   "module": "./tools/developer/url/core.js",

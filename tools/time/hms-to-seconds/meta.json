@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert HH:MM:SS or Dd HH:MM:SS clock durations into exact total seconds, ms, minutes, and hours.",
   "tags": "hh:mm:ss to seconds duration time convert minutes milliseconds",
-  "rank": 610,
+  "rank": 618,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/hms-to-seconds/core.js",

@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Add sales tax or VAT to a net price, or reverse-extract pre-tax subtotal and tax from a tax-inclusive total.",
   "tags": "sales tax vat gst inclusive exclusive reverse tax subtotal calculator",
-  "rank": 120,
+  "rank": 128,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/sales-tax/core.js",

@@ -2,14 +2,14 @@
 
 Privacy-first, client-side microtools hub — fast on everyday devices, open source, zero-network by design.
 
-MMT includes **1,154 browser tools across 9 categories**, including [79 PDF tools](docs/pdf.md). See the [tool coverage and limits](docs/tool-coverage.md). Use a local checkout for fully offline access or serve the static build.
+MMT includes **1,162 browser tools across 9 categories**, including [79 PDF tools](docs/pdf.md). See the [tool coverage and limits](docs/tool-coverage.md). Use a local checkout for fully offline access or serve the static build.
 
 Contributors are welcome to suggest tools and discuss design ideas in GitHub Issues.
 
 ## Start here
 
 [Open MMT](https://mmt-tools.pages.dev/) in a modern browser. For fully offline
-access, open [index.html](index.html) from a local copy of the repository.
+access, open [index.html](index.html) from a local copy of the repository, or [self-host with Docker](docs/deployment.md#self-host-with-docker).
 All assets ship with the repository. There is no install or build step.
 Search with **Ctrl K**, **⌘ K**, or **/**, use a category, or star a favorite.
 **Popular tools** offers eight editorial picks. **Categories** groups tools by task.
@@ -26,7 +26,8 @@ on the home page to remove them. Closing a tool discards its inputs and results.
 - Crop a photo, paste from clipboard (`Ctrl+V` / `⌘+V`), or drop files anywhere in the viewport, then compress (with optional target KB presets), resize or convert it without re-uploading.
   Select up to 20 files in the image compressor, resizer or converter for
   individual downloads or a single `.zip` download. Watch progress or cancel during batch and PDF jobs.
-- Create transparent PNG/SVG signatures (`Signature maker`), Code 128/EAN-13/Code 39 barcodes (`Barcode generator`), and weighted CGPA/SGPA conversions (`CGPA and SGPA calculator`) entirely offline.
+- Create transparent PNG/SVG signatures (`Signature maker`), Code 128/EAN-13/Code 39 barcodes (`Barcode generator`), private Wi-Fi QR cards (`Wi-Fi QR code generator`), full `.ico` favicon ZIP packs (`Favicon generator`), sanitized SVG→PNG exports (`SVG to PNG converter`), passport/exam photos with 4×6 print sheets (`Passport photo maker`), screenshot censorship (`Blur and censor image`), lossless JPEG/PNG metadata removal (`EXIF metadata viewer and stripper`), SIP/step-up estimates (`SIP and investment calculator`), weighted CGPA/SGPA conversions (`CGPA and SGPA calculator`), and an interactive choice wheel (`Spin the wheel`).
+- Compress PDFs to a target KB preset (`100 KB`, `200 KB`, `500 KB`, `1 MB`) or manual DPI/quality directly in the browser.
 - Use **Undo** and **Redo** in Paint, Photo editor, Photo collage and supported
   PDF editors. In a collage, choose a photo and adjust its zoom and position.
 - Calculators show formulas where available and keep up to 20 results while

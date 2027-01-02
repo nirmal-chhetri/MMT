@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute RC time constant (τ = R·C), 5τ charge time, and -3 dB low-pass cutoff frequency with SI prefixes.",
   "tags": "rc time constant tau cutoff frequency low pass filter capacitor resistor electronics",
-  "rank": 174,
+  "rank": 182,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/rc-time-constant/core.js",

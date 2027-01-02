@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert stone (st) to kilograms (kg) and related units using exact international factors.",
   "tags": "stone kg uk body weight converter",
-  "rank": 309,
+  "rank": 317,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/stone-to-kg/core.js",

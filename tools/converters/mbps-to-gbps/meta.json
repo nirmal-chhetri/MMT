@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert megabits per second (Mbps) to gigabits per second (1 Gbps = 1,000 Mbps), kbps, and megabytes per second (MB/s).",
   "tags": "mbps gbps gigabit ethernet speed converter",
-  "rank": 636,
+  "rank": 644,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/mbps-to-gbps/core.js",

@@ -1,0 +1,15 @@
+{
+  "id": "favicon-maker",
+  "name": "Favicon generator",
+  "category": "Images",
+  "icon": "image",
+  "description": "Generate favicon.ico, Apple PNGs, manifest and tags ZIP.",
+  "tags": "favicon ico maker png apple touch webmanifest zip",
+  "rank": 14,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/images/favicon-maker/panel.js",
+  "route": "/tools/favicon-maker/",
+  "maxInputBytes": 12000000,
+  "offline": true
+}

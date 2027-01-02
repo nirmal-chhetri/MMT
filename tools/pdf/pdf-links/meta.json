@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Inspect web link destinations as plain text without visiting them.",
   "tags": "pdf links list pdf links",
-  "rank": 1048,
+  "rank": 1056,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-links/panel.js",

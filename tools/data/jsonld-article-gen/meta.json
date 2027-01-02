@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Generate schema.org Article or BlogPosting JSON-LD scripts escaped for HTML.",
   "tags": "jsonld schema article blogposting seo structured data",
-  "rank": 532,
+  "rank": 540,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/jsonld-article-gen/core.js",

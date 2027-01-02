@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Rebuild visible pages as a new image-only PDF at your chosen resolution.",
   "tags": "pdf image rasterize flatten print",
-  "rank": 1068,
+  "rank": 1076,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-rasterize/panel.js",

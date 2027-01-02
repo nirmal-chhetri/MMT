@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Check whether a phrase or each line reads the same forward and backward.",
   "tags": "palindrome reverse check word phrase mirror",
-  "rank": 200,
+  "rank": 208,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/palindrome-check/core.js",

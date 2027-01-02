@@ -5,7 +5,7 @@
   "icon": "shield",
   "description": "Validate 17-character vehicle identification numbers (VIN), check digit (pos 9), and WMI/VDS/VIS.",
   "tags": "vin vehicle iso3779 check digit wmi automotive validator",
-  "rank": 586,
+  "rank": 594,
   "tier": 2,
   "template": "text",
   "module": "./tools/security/vin-checkdigit/core.js",

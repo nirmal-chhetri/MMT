@@ -1,0 +1,15 @@
+{
+  "id": "passport-photo",
+  "name": "Passport photo maker",
+  "category": "Images",
+  "icon": "image",
+  "description": "US, India, EU passport, visa and exam photos with 4×6 sheet.",
+  "tags": "passport visa exam photo 2x2 35x45mm 20kb 50kb sheet",
+  "rank": 10,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/images/passport-photo/panel.js",
+  "route": "/tools/passport-photo/",
+  "maxInputBytes": 12000000,
+  "offline": true
+}

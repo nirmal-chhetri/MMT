@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Calculate regular pay, overtime pay (1.5× or 2×), total gross pay, and blended hourly rate.",
   "tags": "overtime pay time and a half double time hourly wages payroll calculator",
-  "rank": 368,
+  "rank": 376,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/overtime-pay/core.js",

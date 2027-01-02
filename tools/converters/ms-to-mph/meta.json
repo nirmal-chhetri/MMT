@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert meters per second (m/s) to miles per hour (1 mph = 0.44704 m/s), km/h, and feet per second (ft/s).",
   "tags": "m/s mph speed velocity converter",
-  "rank": 645,
+  "rank": 653,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/ms-to-mph/core.js",

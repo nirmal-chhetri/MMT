@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Estimate monthly auto loan payments, total interest, and payoff cost with down payment and tax.",
   "tags": "auto loan car payment financing apr down payment interest finance calculator",
-  "rank": 363,
+  "rank": 371,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/auto-loan/core.js",

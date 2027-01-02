@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert power between watts, kilowatts, mechanical horsepower (hp), metric PS, and BTU/h.",
   "tags": "watts kw horsepower hp ps metric power electrical motor converter",
-  "rank": 141,
+  "rank": 149,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/watts-to-hp/core.js",

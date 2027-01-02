@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert feet to meters, centimeters, inches, yards, and kilometers accurately.",
   "tags": "feet ft meters m yards inches cm length height converter",
-  "rank": 129,
+  "rank": 137,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/feet-to-meters/core.js",

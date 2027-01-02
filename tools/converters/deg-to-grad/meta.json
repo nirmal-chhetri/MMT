@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert degrees (°) to gradians (90° = 100 gon), radians (rad), and full turns (rev) for surveying and navigation.",
   "tags": "degrees gradians gon surveying angle converter",
-  "rank": 705,
+  "rank": 713,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/deg-to-grad/core.js",

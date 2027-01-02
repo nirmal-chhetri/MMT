@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Query nested XML elements by slash path (/root/item/name or //item) without DOMParser.",
   "tags": "xml xpath path query extract tags pure js selector",
-  "rank": 903,
+  "rank": 911,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/xpath-like-extract/core.js",

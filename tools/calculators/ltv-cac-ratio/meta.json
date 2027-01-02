@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute customer Lifetime Value (LTV), LTV:CAC ratio, and CAC payback months for SaaS unit economics.",
   "tags": "ltv cac ratio customer acquisition cost payback saas unit economics calculator",
-  "rank": 739,
+  "rank": 747,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/ltv-cac-ratio/core.js",

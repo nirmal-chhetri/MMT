@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Explain 5-field cron expressions and preview the next 5 UTC run times.",
   "tags": "cron crontab schedule expression utc next run",
-  "rank": 56,
+  "rank": 64,
   "tier": 1,
   "template": "custom",
   "module": "./tools/time/cron/panel.js",

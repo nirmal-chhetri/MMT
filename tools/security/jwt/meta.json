@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Decode JWT headers, payloads, and timestamps offline without verifying signatures.",
   "tags": "jwt json web token decode base64url claims exp iat",
-  "rank": 45,
+  "rank": 50,
   "tier": 0,
   "template": "custom",
   "module": "./tools/security/jwt/panel.js",

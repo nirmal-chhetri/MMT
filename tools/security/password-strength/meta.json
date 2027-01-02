@@ -5,7 +5,7 @@
   "icon": "shield",
   "description": "Estimate password entropy, detect weak patterns, and compute offline crack times without storing input.",
   "tags": "password strength entropy zxcvbn audit crack time security offline",
-  "rank": 254,
+  "rank": 262,
   "tier": 2,
   "template": "text",
   "module": "./tools/security/password-strength/core.js",

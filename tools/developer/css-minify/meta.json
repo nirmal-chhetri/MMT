@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Format or minify CSS stylesheets while preserving strings and comments.",
   "tags": "css format beautify minify compress stylesheet pretty",
-  "rank": 76,
+  "rank": 84,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/css-minify/core.js",

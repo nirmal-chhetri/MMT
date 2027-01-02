@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Draw or type a signature and place it on PDF pages locally. Adds a visible mark.",
   "tags": "pdf electronic signature sign name",
-  "rank": 16,
+  "rank": 25,
   "tier": 0,
   "template": "file",
   "module": "./tools/pdf/pdf-sign/panel.js",

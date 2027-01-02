@@ -5,7 +5,7 @@
   "icon": "back",
   "description": "Reverse the page order of an entire PDF document from last page to first locally in your browser.",
   "tags": "pdf reverse reverse pdf",
-  "rank": 1025,
+  "rank": 1033,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-reverse/panel.js",

@@ -5,7 +5,7 @@
   "icon": "list",
   "description": "Extract a PDF document's bookmarks and table-of-contents outline as an indented text list.",
   "tags": "pdf outline export pdf bookmarks",
-  "rank": 1049,
+  "rank": 1057,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-outline/panel.js",

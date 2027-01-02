@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute Euler’s totient function φ(n), distinct prime factors, and totient ratio φ(n)/n.",
   "tags": "euler totient phi function coprime number theory rsa cryptography math calculator",
-  "rank": 768,
+  "rank": 776,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/euler-totient/core.js",

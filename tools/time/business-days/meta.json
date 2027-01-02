@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Count weekdays between two dates or add and subtract N business days skipping weekends.",
   "tags": "business days weekdays working days add subtract deadline date calendar",
-  "rank": 100,
+  "rank": 108,
   "tier": 1,
   "template": "text",
   "module": "./tools/time/business-days/core.js",

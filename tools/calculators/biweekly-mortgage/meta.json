@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Compare standard monthly vs accelerated biweekly mortgage payments, interest saved, and time shaved.",
   "tags": "biweekly mortgage accelerated payoff interest savings home loan real estate calculator",
-  "rank": 731,
+  "rank": 739,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/biweekly-mortgage/core.js",

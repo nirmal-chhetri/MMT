@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Calculate display PPI, dot pitch, megapixels, or print dimensions in inches and mm from pixel size.",
   "tags": "dpi ppi pixels per inch screen density dot pitch print resolution converter",
-  "rank": 148,
+  "rank": 156,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/dpi-ppi/core.js",

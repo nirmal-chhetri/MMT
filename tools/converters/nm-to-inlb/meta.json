@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert newton-meters (N·m) to inch-pounds (1 N·m ≈ 8.8507 in·lb) and foot-pounds (ft·lb) for precision fasteners.",
   "tags": "nm in-lb torque fasteners converter",
-  "rank": 677,
+  "rank": 685,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/nm-to-inlb/core.js",

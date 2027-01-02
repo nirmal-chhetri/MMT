@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Generate cryptographically random passwords with entropy estimates.",
   "tags": "password passphrase random generator security entropy csprng",
-  "rank": 13,
+  "rank": 22,
   "tier": 0,
   "template": "custom",
   "module": "./tools/security/password/panel.js",

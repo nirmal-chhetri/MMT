@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Encode and decode RFC 2045 Quoted-Printable email bodies with 76-char soft line wrapping.",
   "tags": "quoted printable qp rfc2045 mime email encode decode utf8",
-  "rank": 550,
+  "rank": 558,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/quoted-printable/core.js",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Escape arbitrary text into safe double-quoted C/C++/JavaScript string literals with \\x / \\u escapes.",
   "tags": "c cpp string literal escape quotes backslash newline hex",
-  "rank": 964,
+  "rank": 972,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/ascii-escape-c/core.js",

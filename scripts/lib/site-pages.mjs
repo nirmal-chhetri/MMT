@@ -378,14 +378,14 @@ export function renderSitePageHtml({
     description: page.description,
     isPartOf: {
       '@type': 'WebSite',
-      name: 'MMT',
+      name: 'MMT Tools',
       url: `${cleanBase}/`
     },
     ...(page.schemaType === 'TechArticle'
       ? {
           author: {
             '@type': 'Organization',
-            name: 'MMT',
+            name: 'MMT Tools',
             url: `${cleanBase}/`
           }
         }
@@ -442,7 +442,7 @@ ${preview ? '<meta name="robots" content="noindex">\n' : ''}<title>${escapeHtml(
 <meta name="description" content="${escapeHtml(page.description)}">
 <link rel="canonical" href="${escapeHtml(pageUrl)}">
 <meta property="og:type" content="${page.schemaType === 'TechArticle' ? 'article' : 'website'}">
-<meta property="og:site_name" content="MMT">
+<meta property="og:site_name" content="MMT Tools">
 <meta property="og:title" content="${escapeHtml(page.title)}">
 <meta property="og:description" content="${escapeHtml(page.description)}">
 <meta property="og:url" content="${escapeHtml(pageUrl)}">

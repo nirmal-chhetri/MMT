@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Order lines from shortest to longest or longest to shortest by code-point length.",
   "tags": "sort lines length shortest longest order list",
-  "rank": 845,
+  "rank": 853,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/sort-lines-length/core.js",

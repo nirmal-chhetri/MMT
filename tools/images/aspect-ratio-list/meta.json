@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Search common photo, video, cinema, and monitor aspect ratios with exact pixel resolutions offline.",
   "tags": "aspect ratio 16:9 4:3 21:9 9:16 1:1 resolution display video cinema",
-  "rank": 1008,
+  "rank": 1016,
   "tier": 3,
   "template": "text",
   "module": "./tools/images/aspect-ratio-list/core.js",

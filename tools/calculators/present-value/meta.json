@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Discount a future cash sum back to present value using discount rate, periods, and compounding.",
   "tags": "present value pv discounted cash flow dcf time value of money finance calculator",
-  "rank": 383,
+  "rank": 391,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/present-value/core.js",

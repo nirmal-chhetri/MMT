@@ -7,7 +7,7 @@ import { toolNotes, cautionFor } from './tool-notes.mjs';
 export const taskTitles = {
   // PDF (15)
   'pdf-merge': 'Merge PDF Free Online — No Upload or Watermark',
-  'pdf-compress': 'Compress PDF Free Offline — Reduce File Size',
+  'pdf-compress': 'Compress PDF to Target KB — Free & Offline',
   'pdf-split': 'Split PDF Pages Free — Extract Online Locally',
   'pdf-word': 'PDF to Word Converter Free — Export to DOCX',
   'pdf-images': 'JPG, PNG & WebP to PDF Converter — No Upload',
@@ -31,6 +31,11 @@ export const taskTitles = {
   'image-base64': 'Image to Base64 Encoder and Data URI Decoder',
   'color-from-image': 'Color Picker from Image | Sample HEX and RGB',
   'signature-maker': 'Free Signature Maker — Transparent PNG & SVG',
+  'passport-photo': 'Passport & Exam Photo Maker — 20 KB & 4×6 Sheet',
+  'image-blur': 'Blur, Pixelate & Censor Image — 100% Private',
+  'svg-to-png': 'SVG to PNG, WebP & JPG Converter — Sanitized',
+  'favicon-maker': 'Free Favicon & .ico Generator — Full ZIP Pack',
+  'exif-strip': 'Remove EXIF & GPS Metadata from Photos Locally',
   // Developer (12)
   json: 'JSON Formatter & Validator — Instant & Local',
   base64: 'Base64 Encoder and Decoder for Text',
@@ -79,6 +84,9 @@ export const taskTitles = {
   tip: 'Tip Calculator & Bill Splitter per Person',
   statistics: 'Statistics Calculator | Mean, Median & Std Dev',
   'cgpa-calc': 'CGPA & SGPA to Percentage Calculator',
+  'sip-calc': 'SIP, Step-Up SIP & Lumpsum Return Calculator',
+  'spin-wheel': 'Spin the Wheel — Free Random Name Picker',
+  'wifi-qr': 'Wi-Fi QR Code & Printable Card — 100% Local',
   'barcode-gen': 'Free Barcode Generator — Code 128, EAN-13, SVG',
   // Time & Date (9)
   'countdown-timer': 'Countdown Timer with Alarm | Hours, Minutes & Seconds',
@@ -120,6 +128,86 @@ export const taskTitles = {
 // Heavy routes (regex, toml-json, yaml-json, pem-inspect, svg-sanitize, xml-format)
 // are intentionally kept <= 1.2 KiB of text to preserve cold-load route headroom.
 const FLAGSHIP_GUIDES = {
+  'passport-photo': {
+    sections: [
+      {
+        heading: 'Passport, visa and exam photo sizes included',
+        answer: 'Choose US Passport (2×2 in / 600×600 px), India/EU/UK (35×45 mm / 413×531 px), Visa Square (600×600 px), Exam Photo (200×230 px, ≤ 50 KB) or Exam Signature (140×60 px, ≤ 20 KB). Use the optional target KB box to fit strict portal upload limits automatically, or export a tiled 4×6 in (300 DPI) printable sheet.'
+      },
+      {
+        heading: 'Privacy and alignment guide note',
+        answer: 'Your portrait stays strictly inside this browser tab with zero uploads. The blue dashed eye line and oval help frame your face on screen and are never drawn into downloaded JPG files.',
+        links: [{ id: 'compress', label: 'Image compressor' }, { id: 'resize', label: 'Image resizer' }]
+      }
+    ]
+  },
+  'image-blur': {
+    sections: [
+      {
+        heading: 'Blur, pixelate or solid redaction',
+        answer: 'Pixelate averages blocks inside each rectangle, Blur applies a smooth two-pass box blur identical across browsers, and Solid redact paints an opaque dark box with zero residual pixel detail. For sensitive documents, API keys or credit card numbers, choose Solid redact because heavy blurs can sometimes be partially guessed.'
+      },
+      {
+        heading: 'Zero uploads for private screenshots',
+        answer: 'Press Ctrl+V (or ⌘+V) to paste any screenshot directly into the canvas. All masking runs in local memory on the full native image resolution.',
+        links: [{ id: 'exif-strip', label: 'EXIF metadata viewer and stripper' }, { id: 'pdf-redact', label: 'Redact PDF' }]
+      }
+    ]
+  },
+  'svg-to-png': {
+    sections: [
+      {
+        heading: 'Safe local SVG sanitization and crisp scaling',
+        answer: 'Every SVG file or pasted snippet passes through MMT’s local SVG sanitizer before rasterizing to remove scripts, external resource references and unsafe attributes. Export at 1×, 2×, 4× or exact custom pixel dimensions as transparent PNG, WebP or white-background JPEG.',
+        links: [{ id: 'svg-sanitize', label: 'SVG sanitizer' }, { id: 'favicon-maker', label: 'Favicon generator' }]
+      }
+    ]
+  },
+  'wifi-qr': {
+    sections: [
+      {
+        heading: 'Why generate Wi-Fi QR codes offline?',
+        answer: 'Sharing a network password with an online QR service exposes your credentials to third-party servers. Here, the WIFI:T:WPA;S:...;P:...;; payload and printable SVG/PNG card are built strictly inside your browser with zero network requests.',
+        links: [{ id: 'qr-code', label: 'QR code generator' }, { id: 'password', label: 'Password generator' }]
+      }
+    ]
+  },
+  'favicon-maker': {
+    sections: [
+      {
+        heading: 'What is inside the favicon ZIP pack?',
+        answer: 'Each download includes a multi-frame favicon.ico (16×16, 32×32 and 48×48), favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png (180×180), android-chrome-192x192.png, android-chrome-512x512.png, site.webmanifest and ready-to-paste head-tags.html.',
+        links: [{ id: 'favicon-tags-gen', label: 'Modern HTML favicon tags generator' }, { id: 'ico-sizes-ref', label: 'Favicon, ICO, PWA & OS icon sizes chart' }]
+      }
+    ]
+  },
+  'exif-strip': {
+    sections: [
+      {
+        heading: 'Lossless JPEG and PNG metadata cleaning',
+        answer: 'For JPEG files, MMT copies image scan data verbatim while dropping APP1 (EXIF/XMP), APP2–APP15 and COM segments (including GPS tag 0x8825) without re-compressing pixels. For PNG files, it drops eXIf, tEXt, zTXt, iTXt and tIME chunks. WebP files are cleanly re-encoded via Canvas to remove EXIF/XMP chunks.',
+        links: [{ id: 'image-blur', label: 'Blur and censor image' }, { id: 'compress', label: 'Image compressor' }]
+      }
+    ]
+  },
+  'sip-calc': {
+    sections: [
+      {
+        heading: 'Monthly SIP, step-up SIP and lumpsum formulas',
+        answer: 'Monthly SIP compounds beginning-of-month installments: P × (((1 + r)^n − 1) / r) × (1 + r), handling 0% rates cleanly. Step-up SIP increases the monthly deposit by your chosen percentage every 12 months. Lumpsum uses P × (1 + R)^t. Estimates exclude taxes, exit loads, expense ratios and inflation.',
+        links: [{ id: 'compound-interest', label: 'Compound interest calculator' }, { id: 'loan-emi', label: 'Loan & EMI calculator' }]
+      }
+    ]
+  },
+  'spin-wheel': {
+    sections: [
+      {
+        heading: 'Unbiased browser random wheel selection',
+        answer: 'Each spin draws a uniform slice index using Web Crypto rejection sampling so every entry has an equal chance regardless of list length. Use Shuffle to reorder slices or Remove winner to run giveaways and classroom turns without repeats.',
+        links: [{ id: 'name-picker', label: 'Random name picker' }, { id: 'random-number', label: 'Random number generator' }]
+      }
+    ]
+  },
   'signature-maker': {
     sections: [
       {
@@ -180,7 +268,7 @@ const FLAGSHIP_GUIDES = {
     sections: [
       {
         heading: 'Why did my compressed PDF get larger than the original?',
-        answer: 'A digital text page can take less space than a JPEG image of the same page, because rasterizing converts compact vector glyphs into pixel data. For scanned notes or photo-heavy packets, start at 120 dpi and 70% JPEG quality, then raise the DPI if small print looks soft. Always compare both files at 100% zoom before deleting the original.'
+        answer: 'A digital text page can take less space than a JPEG image of the same page, because rasterizing converts compact vector glyphs into pixel data. Use a target max KB preset (100 KB, 200 KB, 500 KB or 1 MB) to automatically test DPI and JPEG quality combinations locally, or start at 120 dpi and 70% quality manually. Always compare both files at 100% zoom before deleting the original.'
       },
       {
         heading: 'What changes when a PDF is compressed this way?',

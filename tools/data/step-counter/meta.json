@@ -5,7 +5,7 @@
   "icon": "grid",
   "description": "Estimate steps, distance and calories from phone motion while the page is active.",
   "tags": "pedometer step counter walking accelerometer distance",
-  "rank": 1134,
+  "rank": 1142,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/devices.js",

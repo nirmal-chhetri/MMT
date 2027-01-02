@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Build multi-layer CSS box-shadow declarations from offset, blur, spread, and color.",
   "tags": "css box shadow elevation drop shadow inset generator",
-  "rank": 223,
+  "rank": 231,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/css-box-shadow/core.js",

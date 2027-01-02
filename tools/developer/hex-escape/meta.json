@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Escape and unescape JavaScript/JSON Unicode sequences and control chars.",
   "tags": "unicode escape unescape json string utf16 codepoint surrogate",
-  "rank": 71,
+  "rank": 79,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/hex-escape/core.js",

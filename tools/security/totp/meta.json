@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Generate RFC 6238 TOTP 2FA codes locally from a Base32 secret with countdown timer.",
   "tags": "totp 2fa otp authenticator mfa rfc6238 hotp base32 sha1 sha256",
-  "rank": 91,
+  "rank": 99,
   "tier": 1,
   "template": "custom",
   "module": "./tools/security/totp/panel.js",

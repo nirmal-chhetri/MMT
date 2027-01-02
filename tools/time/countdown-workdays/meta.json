@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Count remaining Mon–Fri business workdays (with optional excluded holiday dates) until a deadline.",
   "tags": "countdown workdays business days remaining deadline weekdays holidays",
-  "rank": 996,
+  "rank": 1004,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/countdown-workdays/core.js",

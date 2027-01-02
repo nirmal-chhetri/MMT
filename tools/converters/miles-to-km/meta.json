@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert statute miles to kilometers, meters, nautical miles, yards, and feet.",
   "tags": "miles mi km kilometers nautical meters distance converter",
-  "rank": 126,
+  "rank": 134,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/miles-to-km/core.js",

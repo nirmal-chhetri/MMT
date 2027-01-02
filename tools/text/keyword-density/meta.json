@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Compute 1-word and 2-word keyword density percentages excluding stop words.",
   "tags": "keyword density seo frequency words copywriting audit",
-  "rank": 872,
+  "rank": 880,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/keyword-density/core.js",

@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Convert pipe-separated (PSV) files and SQL CLI tables into RFC 4180 CSV or TSV.",
   "tags": "psv pipe delimited csv tsv sql table convert",
-  "rank": 879,
+  "rank": 887,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/psv-to-csv/core.js",

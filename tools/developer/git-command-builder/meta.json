@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Search safe, modern Git commands for undoing commits, rebasing, stashing, bisecting, and worktrees.",
   "tags": "git command undo amend rebase stash worktree bisect cherry-pick reflog",
-  "rank": 558,
+  "rank": 566,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/git-command-builder/core.js",

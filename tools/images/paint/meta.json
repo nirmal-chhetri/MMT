@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Draw on a blank canvas with adjustable brush width, colors and an eraser. Save as PNG.",
   "tags": "paint drawing whiteboard brush sketch canvas art",
-  "rank": 1124,
+  "rank": 1132,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/pictures.js",

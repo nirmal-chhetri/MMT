@@ -226,7 +226,7 @@ export function discoverTools(rootDir) {
       if (meta.id === 'pdf-scan') flags += 'vx'; // Preview styling, standalone photo controls
       if (meta.template === 'text' || meta.template === 'numbers' || meta.template === 'color') flags += 'w';
       if (meta.template === 'image') flags += 'i';
-      if (['qr-code', 'countdown-timer', 'stopwatch', 'random-number', 'name-picker', 'notepad', 'signature-maker', 'barcode-gen'].includes(meta.id)) flags += 'u';
+      if (['qr-code', 'countdown-timer', 'stopwatch', 'random-number', 'name-picker', 'notepad', 'signature-maker', 'barcode-gen', 'passport-photo', 'image-blur', 'svg-to-png', 'wifi-qr', 'favicon-maker', 'exif-strip', 'spin-wheel'].includes(meta.id)) flags += 'u';
       if (suite) flags = (catDir === 'pdf' ? 'v:' : 'u:') + suite;
 
       discovered.push({

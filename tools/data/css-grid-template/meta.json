@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Generate responsive CSS Grid layouts (auto-fit minmax, fixed columns, or areas).",
   "tags": "css grid layout template columns minmax responsive gap",
-  "rank": 537,
+  "rank": 545,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/css-grid-template/core.js",

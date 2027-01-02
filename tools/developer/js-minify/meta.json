@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Minify or indent JavaScript safely while preserving strings, templates, and regexes.",
   "tags": "javascript js minify format compress strip comments pretty",
-  "rank": 78,
+  "rank": 86,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/js-minify/core.js",

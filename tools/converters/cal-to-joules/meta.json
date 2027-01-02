@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert thermochemical calories (cal) to joules (1 cal = 4.184 J), kilojoules (kJ), and kilocalories (kcal).",
   "tags": "calories joules energy converter",
-  "rank": 664,
+  "rank": 672,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/cal-to-joules/core.js",

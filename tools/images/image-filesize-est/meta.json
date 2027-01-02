@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Estimate uncompressed RGBA RAM, megapixels, and typical PNG, JPEG, WebP, and AVIF file sizes offline.",
   "tags": "image file size estimator resolution megapixel png jpeg webp avif ram bytes",
-  "rank": 622,
+  "rank": 630,
   "tier": 3,
   "template": "text",
   "module": "./tools/images/image-filesize-est/core.js",

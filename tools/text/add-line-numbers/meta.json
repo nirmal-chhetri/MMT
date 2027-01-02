@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Add or strip line numbers, or wrap lines into a quoted comma-separated list.",
   "tags": "line numbers prefix strip wrap list csv sql quote",
-  "rank": 85,
+  "rank": 93,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/add-line-numbers/core.js",

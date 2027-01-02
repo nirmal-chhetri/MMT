@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Decompose precomposed Unicode characters into canonical NFD or NFKD sequences.",
   "tags": "unicode normalize nfd nfkd decompose combining marks",
-  "rank": 856,
+  "rank": 864,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/normalize-unicode-nfd/core.js",

@@ -5,7 +5,7 @@
   "icon": "shield",
   "description": "Generate spec-compliant CORS response headers while blocking wildcard + credentials misconfigurations.",
   "tags": "cors access-control-allow-origin preflight headers security http api",
-  "rank": 591,
+  "rank": 599,
   "tier": 2,
   "template": "text",
   "module": "./tools/security/cors-header-gen/core.js",

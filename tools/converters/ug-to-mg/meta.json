@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert micrograms (µg) to milligrams (mg) and related units using exact international factors.",
   "tags": "micrograms mcg ug mg dosage converter",
-  "rank": 307,
+  "rank": 315,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/ug-to-mg/core.js",

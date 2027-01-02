@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert US gallons per minute (GPM) to liters per minute (L/min), m³/h, and cubic feet per minute (CFM) for plumbing.",
   "tags": "gpm lpm flow rate pump hydraulic converter",
-  "rank": 660,
+  "rank": 668,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/gpm-to-lpm/core.js",

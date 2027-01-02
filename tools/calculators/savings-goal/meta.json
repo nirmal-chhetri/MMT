@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Find months to reach a savings goal or monthly deposit needed with compound interest.",
   "tags": "savings goal monthly deposit compound interest target finance calculator",
-  "rank": 159,
+  "rank": 167,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/savings-goal/core.js",

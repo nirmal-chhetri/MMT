@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute weighted percentage grades (score:weight%) or course 4.0 GPA from course, credit, and grade lines.",
   "tags": "grade gpa weighted average course credits 4.0 scale school college calculator",
-  "rank": 123,
+  "rank": 131,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/grade-gpa/core.js",

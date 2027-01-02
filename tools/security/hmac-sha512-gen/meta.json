@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Compute pure-JS RFC 2104 HMAC-SHA512 (128-byte block) digests in hex and Base64 offline.",
   "tags": "hmac sha512 rfc2104 signature mac digest hex base64 crypto",
-  "rank": 970,
+  "rank": 978,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/hmac-sha512-gen/core.js",

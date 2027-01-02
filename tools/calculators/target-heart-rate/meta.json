@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute Max HR (Fox & Tanaka) and 5 aerobic training zones using %Max HR or Karvonen HRR.",
   "tags": "target heart rate zones karvonen max hr bpm cardio running fitness health calculator",
-  "rank": 448,
+  "rank": 456,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/target-heart-rate/core.js",

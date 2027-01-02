@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Check Gregorian leap years (4 / 100 / 400 rule) for a single year or list leap years in a range.",
   "tags": "leap year gregorian calendar feb 29 366 days range check",
-  "rank": 263,
+  "rank": 271,
   "tier": 2,
   "template": "text",
   "module": "./tools/time/leap-year-check/core.js",

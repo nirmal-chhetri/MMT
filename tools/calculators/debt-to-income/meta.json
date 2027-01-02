@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute back-end and optional front-end debt-to-income ratio with lending tier benchmarks.",
   "tags": "dti debt to income mortgage underwriting lending ratio personal finance calculator",
-  "rank": 379,
+  "rank": 387,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/debt-to-income/core.js",

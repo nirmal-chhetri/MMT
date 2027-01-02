@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert arbitrary-precision binary integers to Decimal offline with BigInt accuracy.",
   "tags": "binary to decimal base2 base10 convert bigint",
-  "rank": 924,
+  "rank": 932,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/bin-to-dec/core.js",

@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Extract integers and decimals from text and compute their sum and average.",
   "tags": "extract numbers integers decimals sum stats scrape",
-  "rank": 198,
+  "rank": 206,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/extract-numbers/core.js",

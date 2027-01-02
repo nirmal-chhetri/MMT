@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Create a cover letter and append a résumé and supporting PDFs in the order you choose.",
   "tags": "pdf application job resume cover letter create",
-  "rank": 1148,
+  "rank": 1156,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-application/panel.js",

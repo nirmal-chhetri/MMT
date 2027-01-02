@@ -9,15 +9,15 @@ const SUGGEST_URL = 'https://github.com/nirmal-chhetri/MMT/issues/new';
 export const CATEGORY_SSR_CAP = 32;
 
 const collections = {
-  text: ['Text tools', 'Write notes, count words, change case, pick a name or compare text.'],
+  text: ['Text tools', 'Write notes, count words, change case, spin a choice wheel or compare text.'],
   developer: ['Developer tools', 'Format JSON, test regular expressions and work with code, URLs and encodings.'],
-  images: ['Image tools', 'Convert, resize and compress images without uploading your photos.'],
+  images: ['Image tools', 'Compress, resize, blur, make passport photos, favicons or convert SVG locally.'],
   converters: ['Unit converters', 'Convert measurements, temperatures, file sizes and other units.'],
-  calculators: ['Calculators', 'Calculate percentages, estimate costs and solve everyday math problems.'],
+  calculators: ['Calculators', 'Calculate percentages, SIP returns, loans, grades and everyday math.'],
   security: ['Security and cryptography tools', 'Generate passwords, calculate file hashes and inspect encoded data.'],
   time: ['Date and time tools', 'Start a countdown or stopwatch, compare dates and convert timestamps across time zones.'],
-  data: ['Data and web tools', 'Create QR codes, convert CSV files, prepare tables and work with web formats.'],
-  pdf: ['PDF tools', 'Merge, split, rotate and compress PDFs, extract text or convert pages to images.']
+  data: ['Data and web tools', 'Create Wi-Fi QR codes and barcodes, convert CSV files and prepare web formats.'],
+  pdf: ['PDF tools', 'Compress to a target KB, merge, split, rotate, sign and convert PDFs locally.']
 };
 
 function searchMeta(title, description, url, ogImageUrl) {
@@ -28,7 +28,7 @@ function searchMeta(title, description, url, ogImageUrl) {
 <meta name="description" content="${escapeHtml(description)}">
 <link rel="canonical" href="${escapeHtml(url)}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MMT">
+<meta property="og:site_name" content="MMT Tools">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:url" content="${escapeHtml(url)}">
@@ -136,10 +136,10 @@ function renderFilterOptions(categories, selectedCategory) {
 
 // Editorial picks, independent of the loading order and without visitor tracking.
 const popular = [
-  ['pdf-merge', 'Combine PDFs locally'], ['pdf-compress', 'Shrink PDF file size'],
-  ['compress', 'Hit a target KB size'], ['image-convert', 'WebP, PNG and JPG'],
-  ['words', 'Count words and time'], ['qr-code', 'Create a scannable PNG'],
-  ['json', 'Format and validate'], ['percent', 'Find a percentage']
+  ['pdf-merge', 'Combine PDFs locally'], ['pdf-compress', 'Shrink PDF to target KB'],
+  ['compress', 'Compress images to target KB'], ['passport-photo', 'Passport & exam photos'],
+  ['image-blur', 'Blur & censor screenshots'], ['svg-to-png', 'Convert SVG to crisp PNG'],
+  ['wifi-qr', 'Private Wi-Fi QR cards'], ['favicon-maker', 'Generate .ico & PNG pack']
 ];
 const categoryIcons = {
   text: 'type', developer: 'code', images: 'image', converters: 'swap', calculators: 'percent',
@@ -197,14 +197,16 @@ export function renderHubHtml({
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'MMT',
+    name: 'MMT Tools',
+    alternateName: 'MMT',
     url: `${cleanBase}/`,
     description: `Explore ${totalTools.toLocaleString('en-US')} free browser tools for PDFs, images, text, code, calculations and unit conversions. Work offline and keep your files on your device.`
   };
   const orgJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'MMT',
+    name: 'MMT Tools',
+    alternateName: 'MMT',
     url: `${cleanBase}/`,
     logo: `${cleanBase}/mark.svg`,
     sameAs: [GITHUB_URL]
@@ -240,7 +242,7 @@ export function renderHubHtml({
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${escapeHtml(metaCsp)}">
 <meta name="referrer" content="no-referrer">
-${verification}${searchMeta('MMT | Free offline tools for PDFs, images, text and code', jsonLd.description, jsonLd.url, ogImageUrl)}
+${verification}${searchMeta('MMT Tools | Free offline PDF, image, calc & code tools', jsonLd.description, jsonLd.url, ogImageUrl)}
 <link rel="icon" href="./mark.svg">
 <link rel="stylesheet" href="./directory.css">
 <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
@@ -485,7 +487,7 @@ export function renderToolHtml({
     url: `${cleanBase}${route}`,
     description: tool.description,
     isAccessibleForFree: true,
-    isPartOf: { '@type': 'WebSite', name: 'MMT', url: cleanBase + '/' },
+    isPartOf: { '@type': 'WebSite', name: 'MMT Tools', url: cleanBase + '/' },
     applicationCategory: appCategory,
     operatingSystem: 'All',
     browserRequirements: 'Requires JavaScript and HTML5 support',
@@ -524,6 +526,12 @@ export function renderToolHtml({
   if (flags.includes('u')) {
     styles.push('<link rel="stylesheet" href="../../tools/utilities.css">');
     scripts.push('<script defer src="../../tools/utilities.js"></script>');
+  }
+  if (tool.id === 'wifi-qr') {
+    scripts.push('<script defer src="../../tools/data/qr-code/core.js"></script>');
+  }
+  if (tool.id === 'svg-to-png') {
+    scripts.push('<script defer src="../../tools/images/svg-sanitize/core.js"></script>');
   }
   if (record.hasCore) {
     scripts.push(`<script defer src="../../tools/${record.catDir}/${tool.id}/core.js"></script>`);

@@ -5,7 +5,7 @@
   "icon": "grid",
   "description": "Turn a link or plain text into a scannable QR code and download it as a PNG.",
   "tags": "qr code maker url link generator image barcode png",
-  "rank": 10,
+  "rank": 15,
   "tier": 0,
   "template": "custom",
   "module": "./tools/data/qr-code/panel.js",

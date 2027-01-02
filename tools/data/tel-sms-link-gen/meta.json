@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Create RFC 3966 tel: and sms: links with normalized E.164 phone numbers and HTML.",
   "tags": "tel sms phone link e164 mobile html anchor click-to-call",
-  "rank": 530,
+  "rank": 538,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/tel-sms-link-gen/core.js",

@@ -51,6 +51,10 @@ Users rarely search "all-in-one microtools website." They search the exact immed
 
 Client-side HEIC decoding works natively only in Safari (and limited OS decoders). Supporting HEIC→JPG reliably on Chrome and Firefox requires shipping a large third-party WASM decoder (`libheif`-class), which exceeds MMT's `<= 40 KiB` JS cold-load budget and requires an ADR before bundling. Until an ADR approves a worker-isolated lazy WASM codec, HEIC-to-JPG remains documented as deferred.
 
+### Shipped Wave 2 High-ROI Additions
+
+The catalog now includes **1,162 tools** with Wave 2 shipping a root MIT `LICENSE`, target-KB fitting on `pdf-compress` (`100 KB / 200 KB / 500 KB / 1 MB` presets), `passport-photo`, `image-blur`, `svg-to-png`, `wifi-qr`, `favicon-maker`, `exif-strip`, `sip-calc`, and `spin-wheel` — all zero-dependency, offline-capable, and featured across Tier 0 and the homepage **Popular tools** section.
+
 ---
 
 ## 3. UX Conversion & Retention Standards

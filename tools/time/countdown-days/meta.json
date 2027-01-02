@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Count exact UTC days, weeks, hours, and minutes until (or since) any target calendar date.",
   "tags": "countdown days until date remaining deadline target calendar utc",
-  "rank": 262,
+  "rank": 270,
   "tier": 2,
   "template": "text",
   "module": "./tools/time/countdown-days/core.js",

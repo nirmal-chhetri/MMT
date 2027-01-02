@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert US teaspoons (tsp) to milliliters (mL), US tablespoons (tbsp), and US fluid ounces (fl oz).",
   "tags": "tsp teaspoons ml cooking converter",
-  "rank": 345,
+  "rank": 353,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/tsp-to-ml/core.js",

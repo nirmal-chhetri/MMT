@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Record microphone audio to a local file, with optional voice effects.",
   "tags": "voice recorder sound audio mic record call speakerphone changer robot effects",
-  "rank": 1115,
+  "rank": 1123,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/capture.js",

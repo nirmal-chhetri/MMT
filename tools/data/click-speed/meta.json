@@ -5,7 +5,7 @@
   "icon": "list",
   "description": "Measure your clicking speed in clicks per second (CPS) over a 5-, 10-, 15-, or 30-second round.",
   "tags": "cps click speed test mouse tap",
-  "rank": 1109,
+  "rank": 1117,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/daily.js",

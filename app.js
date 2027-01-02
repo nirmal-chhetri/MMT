@@ -175,6 +175,8 @@ if(cd==='calculators'||id==='units')d.push(loadJs(B+'/tools/suites/history.js'))
 if((has('i')||pic)&&!W.parseImageDimensions)await loadJs(B+'/tools/image-size.js');
 if(pic&&!MM.pictureIO)d.push(loadJs(B+'/tools/picture-io.js'));
 if(has('i')&&!MM.imageLib)d.push(loadJs(B+'/images.js'));
+if(id==='wifi-qr'&&!MM.cores?.['qr-code'])d.push(loadJs(B+'/tools/data/qr-code/core.js'));
+if(id==='svg-to-png'&&!MM.cores?.['svg-sanitize'])d.push(loadJs(B+'/tools/images/svg-sanitize/core.js'));
 if(has('c')&&!MM.cores?.[id])d.push(loadJs(dir+'/core.js'));
 if(has('w')&&!MM.workspace)d.push(loadJs(B+'/workspace.js'));
 await Promise.all(d);if(sig.aborted)return null;

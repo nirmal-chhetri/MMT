@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Write plain text, check the word count and save a UTF-8 text file on your device.",
   "tags": "notepad notes scratchpad memo text editor write txt draft pad",
-  "rank": 29,
+  "rank": 40,
   "tier": 0,
   "template": "custom",
   "module": "./tools/text/notepad/panel.js",

@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Flatten nested JSON objects to dot-notation keys and unflatten back safely.",
   "tags": "json flatten unflatten dot notation nested keys object",
-  "rank": 211,
+  "rank": 219,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/json-flatten/core.js",

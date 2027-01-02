@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert volumetric flow in cubic meters per hour (m³/h) to cubic feet per minute (CFM), L/min, and US GPM.",
   "tags": "m3/h cfm hvac airflow ventilation converter",
-  "rank": 662,
+  "rank": 670,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/m3h-to-cfm/core.js",

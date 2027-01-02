@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute linear expansion ΔL = α·L0·ΔT and final length using material CTE (steel, aluminum, copper, custom).",
   "tags": "thermal expansion cte linear delta length temperature steel aluminum engineering calculator",
-  "rank": 796,
+  "rank": 804,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/thermal-expansion/core.js",
