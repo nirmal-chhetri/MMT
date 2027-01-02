@@ -5,7 +5,7 @@
   "icon": "grid",
   "description": "Create a ZIP or extract selected files from ZIP, TAR, GZ and TAR.GZ archives locally.",
   "tags": "zip unzip compress extract archive files folders gzip tar",
-  "rank": 1150,
+  "rank": 1158,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/archive.js",

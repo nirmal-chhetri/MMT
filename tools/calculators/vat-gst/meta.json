@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Add or remove VAT/GST using custom rates or standard presets (UK, EU, AU, CA, IN, JP).",
   "tags": "vat gst tax uk eu australia india canada japan net gross calculator",
-  "rank": 156,
+  "rank": 164,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/vat-gst/core.js",

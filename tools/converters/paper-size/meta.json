@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Look up ISO A0–A7, Letter, Legal, and Tabloid dimensions in mm, inches, and pixels at 72/150/300 DPI.",
   "tags": "paper size a4 a3 a5 letter legal tabloid mm inches 300 dpi print converter",
-  "rank": 147,
+  "rank": 155,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/paper-size/core.js",

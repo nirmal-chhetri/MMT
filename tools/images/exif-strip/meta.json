@@ -1,0 +1,15 @@
+{
+  "id": "exif-strip",
+  "name": "EXIF metadata viewer and stripper",
+  "category": "Images",
+  "icon": "lock",
+  "description": "Inspect and strip EXIF, GPS and photo metadata locally.",
+  "tags": "exif metadata stripper gps privacy jpeg png webp",
+  "rank": 19,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/images/exif-strip/panel.js",
+  "route": "/tools/exif-strip/",
+  "maxInputBytes": 12000000,
+  "offline": true
+}

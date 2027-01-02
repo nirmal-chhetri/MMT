@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute exponents (x^y) and real Nth roots (x^(1/n)), including odd roots of negative numbers.",
   "tags": "power exponent nth root square cube root radical algebra math calculator",
-  "rank": 395,
+  "rank": 403,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/power-root-calc/core.js",

@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Rotate rendered scans by a fine angle. Check the image-only output for clipping at the edges.",
   "tags": "pdf deskew scan rotate straighten",
-  "rank": 1069,
+  "rank": 1077,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-straighten/panel.js",

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert square inches (in²) to square centimeters (1 in² = 6.4516 cm²), square feet (ft²), and square meters (m²).",
   "tags": "sqin sqcm in2 cm2 area converter",
-  "rank": 683,
+  "rank": 691,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/sqin-to-sqcm/core.js",

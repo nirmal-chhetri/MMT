@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Save supported embedded bitmap images from PDF pages as individual PNG files in a ZIP.",
   "tags": "pdf extract images embedded pictures photos",
-  "rank": 1145,
+  "rank": 1153,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-embedded/panel.js",

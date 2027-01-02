@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Estimate VO2 max (mL/kg/min) and aerobic fitness tier from Cooper 12-minute run distance.",
   "tags": "vo2 max cooper 12 minute run aerobic fitness endurance cardio health calculator",
-  "rank": 449,
+  "rank": 457,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/vo2-max-cooper/core.js",

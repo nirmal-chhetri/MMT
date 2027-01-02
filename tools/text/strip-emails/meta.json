@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Remove email addresses from text or redact them with [email] placeholders.",
   "tags": "strip remove emails redact privacy pii clean text",
-  "rank": 479,
+  "rank": 487,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/strip-emails/core.js",

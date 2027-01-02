@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate Compound Annual Growth Rate (CAGR %) or project future value from a starting value and CAGR.",
   "tags": "cagr compound annual growth rate investing projection finance calculator",
-  "rank": 162,
+  "rank": 170,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/cagr-calculator/core.js",

@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Strip or replace punctuation marks while optionally keeping hyphens or apostrophes.",
   "tags": "remove strip punctuation symbols clean text",
-  "rank": 189,
+  "rank": 197,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/remove-punctuation/core.js",

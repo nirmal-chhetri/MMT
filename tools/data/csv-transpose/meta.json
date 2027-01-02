@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Flip CSV rows into columns and columns into rows preserving RFC 4180 quoting.",
   "tags": "csv transpose pivot flip rows columns table matrix",
-  "rank": 499,
+  "rank": 507,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/csv-transpose/core.js",

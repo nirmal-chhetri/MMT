@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Generate unbiased URL-safe NanoIDs using Web Crypto CSPRNG (custom length 4–128, batch 1–50).",
   "tags": "nanoid id generator csprng url safe random token shortid",
-  "rank": 570,
+  "rank": 578,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/nanoid-gen/core.js",

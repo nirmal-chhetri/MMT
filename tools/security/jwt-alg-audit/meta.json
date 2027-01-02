@@ -5,7 +5,7 @@
   "icon": "shield",
   "description": "Audit JWT headers locally for alg:none, jku/x5u SSRF risks, embedded jwk, kid traversal, and weak alg.",
   "tags": "jwt header audit alg none jku x5u kid security vulnerability lint",
-  "rank": 588,
+  "rank": 596,
   "tier": 2,
   "template": "text",
   "module": "./tools/security/jwt-alg-audit/core.js",

@@ -207,15 +207,15 @@ function writeSitemaps(distDir, baseUrl, records, lastMod) {
 
 function buildLlmsTxt(baseUrl, records) {
   const categorySummaries = {
-    text: 'Write notes, count words, change case, pick a name or compare text.',
+    text: 'Write notes, count words, change case, spin a choice wheel or compare text.',
     developer: 'Format JSON, test regular expressions and work with code, URLs and encodings.',
-    images: 'Convert, resize, compress and sign images without uploading files.',
+    images: 'Compress to target KB, resize, blur/censor, make passport photos, favicons, strip EXIF or convert SVG locally.',
     converters: 'Convert measurements, temperatures, file sizes and other units.',
-    calculators: 'Calculate percentages, loans, grades and everyday math problems.',
+    calculators: 'Calculate percentages, SIP returns, CGPA, loans and everyday math problems.',
     security: 'Generate passwords, calculate file hashes and inspect encoded data.',
     time: 'Start a countdown or stopwatch, compare dates and convert timestamps across time zones.',
-    data: 'Create QR codes and barcodes, convert CSV files and work with web formats.',
-    pdf: 'Merge, split, rotate, sign and compress PDFs or convert pages locally.'
+    data: 'Create Wi-Fi QR codes, QR codes and barcodes, convert CSV files and work with web formats.',
+    pdf: 'Compress PDFs to target KB, merge, split, rotate, sign and convert pages locally.'
   };
   const flagship = records
     .map(r => r.meta)
@@ -228,7 +228,7 @@ function buildLlmsTxt(baseUrl, records) {
   });
   const toolLines = flagship.map(m => `- [${m.name}](${baseUrl}${m.route}): ${m.description}`);
   return [
-    '# MMT — Free Offline Browser Tools',
+    '# MMT Tools — Free Offline Browser Tools',
     '',
     `> ${records.length} free browser tools across ${CATEGORIES.length} categories; 100% client-side with zero file uploads, no accounts, no watermarks, and full offline support.`,
     '',
@@ -237,7 +237,7 @@ function buildLlmsTxt(baseUrl, records) {
     '- 100% client-side execution in the browser using plain HTML, CSS, JavaScript and local Web Workers.',
     '- Strict Content Security Policy with zero network requests during tool processing.',
     '- Free with no sign-up, no watermarks, and no artificial hourly task limits.',
-    '- Works offline from a local checkout (`index.html`).',
+    '- Works offline from a local checkout (`index.html`) or self-hosted via the included `Dockerfile` (`docker build` / `docker run`) with zero network calls.',
     '',
     '## Categories',
     '',
@@ -249,7 +249,7 @@ function buildLlmsTxt(baseUrl, records) {
     '',
     '## Documentation and policies',
     '',
-    `- [About MMT](${baseUrl}/about/)`,
+    `- [About MMT Tools](${baseUrl}/about/)`,
     `- [Privacy policy](${baseUrl}/privacy/)`,
     `- [Benchmarks](${baseUrl}/benchmarks/)`,
     `- [Full sitemap](${baseUrl}/sitemap.xml)`,
@@ -489,9 +489,9 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   // 4. Emit the error page, Cloudflare headers, sitemaps, optional IndexNow key and robots.txt
   writeFileEnsuringDir(path.join(distDir, '404.html'),
     '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">' +
-    '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | MMT</title>' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | MMT Tools</title>' +
     '<main><h1>Page not found</h1><p>This link may be out of date.</p>' +
-    `<a href="${escapeXml(new URL(baseUrl).pathname.replace(/\/+$/, ''))}/">Browse all MMT tools</a></main></html>\n`);
+    `<a href="${escapeXml(new URL(baseUrl).pathname.replace(/\/+$/, ''))}/">Browse all MMT Tools</a></main></html>\n`);
   writeFileEnsuringDir(path.join(distDir, '_headers'), generateHeadersContent(policy));
   writeFileEnsuringDir(path.join(distDir, '_redirects'), '/favicon.ico /mark.svg 301\n');
   writeSitemaps(distDir, baseUrl, records, lastMod);

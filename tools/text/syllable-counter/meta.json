@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Estimate English syllables per word and line plus Flesch reading ease.",
   "tags": "syllable counter haiku readability flesch poetry words",
-  "rank": 458,
+  "rank": 466,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/syllable-counter/core.js",

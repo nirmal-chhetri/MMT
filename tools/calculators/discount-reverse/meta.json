@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Find original pre-discount price and amount saved from a sale price and discount percentage.",
   "tags": "reverse discount original price sale markdown savings retail calculator",
-  "rank": 155,
+  "rank": 163,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/discount-reverse/core.js",

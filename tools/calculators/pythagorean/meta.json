@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Solve right-triangle hypotenuse or missing leg (a² + b² = c²) with area, perimeter, and angles.",
   "tags": "pythagorean theorem right triangle hypotenuse leg trigonometry geometry calculator",
-  "rank": 169,
+  "rank": 177,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/pythagorean/core.js",

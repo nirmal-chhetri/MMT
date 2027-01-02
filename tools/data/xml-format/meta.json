@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Format, minify, and validate XML markup locally without DOMParser.",
   "tags": "xml format minify validate pretty print markup soap rss",
-  "rank": 68,
+  "rank": 76,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/xml-format/core.js",

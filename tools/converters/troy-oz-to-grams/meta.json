@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert troy ounces (ozt) to grams (g) and related units using exact international factors.",
   "tags": "troy ounces grams gold silver converter",
-  "rank": 325,
+  "rank": 333,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/troy-oz-to-grams/core.js",

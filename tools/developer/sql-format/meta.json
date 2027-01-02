@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Format or minify SQL queries while preserving strings and comments.",
   "tags": "sql query format beautify minify postgres mysql sqlite",
-  "rank": 67,
+  "rank": 75,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/sql-format/core.js",

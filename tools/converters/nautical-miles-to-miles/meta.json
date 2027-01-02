@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert nautical miles to miles (mi) and related units using exact international factors.",
   "tags": "nautical miles statute miles navigation converter",
-  "rank": 292,
+  "rank": 300,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/nautical-miles-to-miles/core.js",

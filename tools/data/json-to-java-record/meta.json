@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Infer immutable Java 17+ record declarations from sample JSON payloads.",
   "tags": "json java record dto pojo codegen jackson types",
-  "rank": 887,
+  "rank": 895,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/json-to-java-record/core.js",

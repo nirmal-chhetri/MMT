@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate standard error of the mean (SEM), sample standard deviation, and 95% margin of error.",
   "tags": "standard error sem mean sample deviation statistics margin of error calculator",
-  "rank": 412,
+  "rank": 420,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/standard-error/core.js",

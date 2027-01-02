@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Keep or remove lines matching a search phrase locally, like offline grep.",
   "tags": "filter lines grep match exclude contains search",
-  "rank": 195,
+  "rank": 203,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/filter-lines/core.js",

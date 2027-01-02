@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Surround each line with (...), [...], {...}, or <...> brackets cleanly.",
   "tags": "bracket wrap lines parentheses braces angle surround",
-  "rank": 836,
+  "rank": 844,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/bracket-wrap-lines/core.js",

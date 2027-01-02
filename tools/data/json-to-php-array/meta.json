@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert JSON payloads into short-syntax [...] or legacy array(...) PHP code.",
   "tags": "json php array codegen associative syntax convert",
-  "rank": 883,
+  "rank": 891,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/json-to-php-array/core.js",

@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Browse calendar months and years, check the day of the year and see your local date.",
   "tags": "monthly yearly calendar today day of year week date leap year",
-  "rank": 1104,
+  "rank": 1112,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/clocks.js",

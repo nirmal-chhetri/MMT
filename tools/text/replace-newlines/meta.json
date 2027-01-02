@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Replace line breaks with spaces, literal \\n escapes, HTML <br>, or commas.",
   "tags": "replace newlines single line escape br comma flatten",
-  "rank": 853,
+  "rank": 861,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/replace-newlines/core.js",

@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Solve isobaric thermal gas expansion using Charles’s Law V1/T1 = V2/T2 with Kelvin/Celsius support.",
   "tags": "charles law gas volume temperature kelvin celsius isobaric chemistry physics calculator",
-  "rank": 778,
+  "rank": 786,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/charles-law/core.js",

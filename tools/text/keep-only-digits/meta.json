@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Strip letters and punctuation to keep only digits or one digit group per line.",
   "tags": "keep digits numbers strip phone card sku clean",
-  "rank": 476,
+  "rank": 484,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/keep-only-digits/core.js",

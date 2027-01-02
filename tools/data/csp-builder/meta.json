@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Build strict Content-Security-Policy headers or audit a policy for unsafe tokens.",
   "tags": "csp content security policy header audit xss strict",
-  "rank": 221,
+  "rank": 229,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/csp-builder/core.js",

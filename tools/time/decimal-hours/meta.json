@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert decimal hours (7.75) to HH:MM:SS (07:45:00) and back for timesheets and billing.",
   "tags": "decimal hours hh:mm:ss timesheet payroll minutes seconds convert",
-  "rank": 266,
+  "rank": 274,
   "tier": 2,
   "template": "text",
   "module": "./tools/time/decimal-hours/core.js",

@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Sort CSV data rows ascending or descending by header name or column index.",
   "tags": "csv sort column order numeric ascending descending table",
-  "rank": 500,
+  "rank": 508,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/csv-sort-column/core.js",

@@ -5,7 +5,7 @@
   "icon": "case",
   "description": "Convert lowercase Latin letters into Unicode Small Capitals (ꜱᴍᴀʟʟ ᴄᴀᴘꜱ).",
   "tags": "small caps unicode typography fancy letters text",
-  "rank": 864,
+  "rank": 872,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/small-caps-text/core.js",

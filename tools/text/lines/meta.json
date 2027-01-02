@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Sort text lines A to Z or Z to A with natural numbering, or remove duplicate lines.",
   "tags": "order unique list",
-  "rank": 53,
+  "rank": 61,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/lines/core.js",

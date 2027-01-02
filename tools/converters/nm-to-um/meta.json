@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert nanometers (nm) to micrometers (µm) and related units using exact international factors.",
   "tags": "nanometers micrometers wavelength optics converter",
-  "rank": 294,
+  "rank": 302,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/nm-to-um/core.js",

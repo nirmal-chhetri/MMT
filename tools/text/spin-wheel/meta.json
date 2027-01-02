@@ -1,0 +1,15 @@
+{
+  "id": "spin-wheel",
+  "name": "Spin the wheel",
+  "category": "Text",
+  "icon": "type",
+  "description": "Spin an unbiased custom wheel of names or choices.",
+  "tags": "spin wheel names random picker classroom giveaway",
+  "rank": 18,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/text/spin-wheel/panel.js",
+  "route": "/tools/spin-wheel/",
+  "maxInputBytes": 65536,
+  "offline": true
+}

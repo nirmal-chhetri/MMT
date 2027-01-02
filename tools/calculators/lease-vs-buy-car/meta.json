@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Compute monthly car lease payment (depreciation + money factor finance fee) and total lease cost.",
   "tags": "car lease money factor residual value depreciation buyout auto finance calculator",
-  "rank": 734,
+  "rank": 742,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/lease-vs-buy-car/core.js",

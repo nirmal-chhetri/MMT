@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Look up ASCII codes (0–127) in decimal, hex, binary, and control names offline.",
   "tags": "ascii table char code dec hex bin control character lookup",
-  "rank": 230,
+  "rank": 238,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/ascii-table/core.js",

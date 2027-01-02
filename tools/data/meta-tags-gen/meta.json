@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Generate properly escaped SEO, Open Graph, and Twitter Card HTML meta tags.",
   "tags": "meta tags seo open graph og twitter card html head",
-  "rank": 219,
+  "rank": 227,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/meta-tags-gen/core.js",

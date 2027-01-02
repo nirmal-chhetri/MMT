@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Decode 4-band and 5-band resistor color bands to ohms + tolerance, or encode ohms to color bands.",
   "tags": "resistor color code bands ohms tolerance electronics 4-band 5-band calculator",
-  "rank": 172,
+  "rank": 180,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/resistor-color-code/core.js",

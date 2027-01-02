@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert angles from degrees (°) to radians (rad = deg × π/180), gradians (gon), and full turns for trigonometry.",
   "tags": "degrees radians trig angle converter",
-  "rank": 703,
+  "rank": 711,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/deg-to-rad/core.js",

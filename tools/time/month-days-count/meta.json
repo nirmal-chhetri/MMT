@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Count exact days, weekdays, and weekend days for any YYYY-MM month or full year offline.",
   "tags": "days in month calendar february leap year weekdays count",
-  "rank": 992,
+  "rank": 1000,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/month-days-count/core.js",

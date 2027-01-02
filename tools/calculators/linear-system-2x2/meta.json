@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Solve two linear equations a1x + b1y = c1 and a2x + b2y = c2 via Cramer’s rule.",
   "tags": "linear system 2x2 simultaneous equations cramer rule algebra math calculator",
-  "rank": 749,
+  "rank": 757,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/linear-system-2x2/core.js",

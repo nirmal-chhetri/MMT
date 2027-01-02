@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Export JSON arrays of objects to RFC 4180 CSV or TSV with optional flattening.",
   "tags": "json csv tsv export flatten table spreadsheet array",
-  "rank": 210,
+  "rank": 218,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/json-to-csv/core.js",

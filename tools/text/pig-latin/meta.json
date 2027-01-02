@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Translate English text to Pig Latin preserving punctuation and capitalization.",
   "tags": "pig latin translator wordplay language game text",
-  "rank": 495,
+  "rank": 503,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/pig-latin/core.js",

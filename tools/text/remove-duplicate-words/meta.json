@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Remove repeated consecutive words or deduplicate all words across text.",
   "tags": "duplicate words repeated dedupe unique clean text",
-  "rank": 190,
+  "rank": 198,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/remove-duplicate-words/core.js",

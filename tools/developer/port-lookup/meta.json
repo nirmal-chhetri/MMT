@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Look up common IANA TCP and UDP port numbers, services, protocols, and port ranges offline.",
   "tags": "port tcp udp iana service lookup ssh http https postgres redis dns",
-  "rank": 241,
+  "rank": 249,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/port-lookup/core.js",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Normalize MAC addresses (colon, hyphen, Cisco dot), inspect UAA/LAA flags, and derive IPv6 EUI-64.",
   "tags": "mac address oui eui64 ipv6 link local fe80 cisco format unicast multicast",
-  "rank": 240,
+  "rank": 248,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/mac-address/core.js",

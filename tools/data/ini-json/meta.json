@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Convert .ini and .env configuration files to JSON or JSON back to INI/ENV.",
   "tags": "ini env dotenv config json convert parse properties",
-  "rank": 86,
+  "rank": 94,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/ini-json/core.js",

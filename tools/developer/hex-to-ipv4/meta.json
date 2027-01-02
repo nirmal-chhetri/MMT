@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert 32-bit hexadecimal values (0xc0a80101 or c0.a8.01.01) into dotted IPv4 addresses.",
   "tags": "hex to ipv4 32bit network address convert",
-  "rank": 945,
+  "rank": 953,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/hex-to-ipv4/core.js",

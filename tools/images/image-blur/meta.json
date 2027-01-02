@@ -1,0 +1,15 @@
+{
+  "id": "image-blur",
+  "name": "Blur and censor image",
+  "category": "Images",
+  "icon": "image",
+  "description": "Blur, pixelate or redact sensitive photo areas locally.",
+  "tags": "blur pixelate censor redact face screenshot privacy",
+  "rank": 11,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/images/image-blur/panel.js",
+  "route": "/tools/image-blur/",
+  "maxInputBytes": 12000000,
+  "offline": true
+}

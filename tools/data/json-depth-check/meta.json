@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Measure maximum JSON nesting depth, deepest path, and counts by value type.",
   "tags": "json depth nesting analyzer path audit complexity",
-  "rank": 515,
+  "rank": 523,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/json-depth-check/core.js",

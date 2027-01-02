@@ -1,0 +1,15 @@
+{
+  "id": "wifi-qr",
+  "name": "Wi-Fi QR code generator",
+  "category": "Data & Web",
+  "icon": "grid",
+  "description": "Create private Wi-Fi QR codes and printable cards locally.",
+  "tags": "wifi wi-fi qr code wpa wpa2 printable sign offline",
+  "rank": 13,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/data/wifi-qr/panel.js",
+  "route": "/tools/wifi-qr/",
+  "maxInputBytes": 512,
+  "offline": true
+}

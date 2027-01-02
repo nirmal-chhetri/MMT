@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Project future value, total contributions, and compound interest earned over time.",
   "tags": "compound interest savings investment future value apy contribution finance",
-  "rank": 22,
+  "rank": 33,
   "tier": 0,
   "template": "custom",
   "module": "./tools/calculators/compound-interest/panel.js",

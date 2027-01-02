@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Encode ASCII or UTF-8 text into standard RFC 4648 Base64 or MIME 76-char wrapped lines.",
   "tags": "ascii to base64 utf8 encode mime rfc4648",
-  "rank": 934,
+  "rank": 942,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/ascii-to-base64/core.js",

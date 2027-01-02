@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Add and subtract multiple HH:MM:SS or 1h 30m durations with exact integer-second arithmetic.",
   "tags": "time add subtract duration sum hh:mm:ss hours minutes seconds calculator",
-  "rank": 264,
+  "rank": 272,
   "tier": 2,
   "template": "text",
   "module": "./tools/time/time-addition/core.js",

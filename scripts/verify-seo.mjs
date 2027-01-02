@@ -79,7 +79,7 @@ export async function verifySeo(root = process.cwd(), { publicUrl } = {}) {
     assert.equal(llms.status, 200, '/llms.txt');
     assert.match(llms.headers.get('content-type'), /^text\/plain/, '/llms.txt');
     const llmsText = await llms.text();
-    assert.ok(llmsText.startsWith('# MMT'), '/llms.txt must start with # MMT');
+    assert.ok(llmsText.startsWith('# MMT Tools'), '/llms.txt must start with # MMT Tools');
     assert.ok(llmsText.includes(home.href), '/llms.txt must include site origin');
     for (const c of manifest.categories) {
       assert.ok(llmsText.includes(`${home.href}categories/${categoryToSlug(c)}/`), `/llms.txt missing category ${c}`);

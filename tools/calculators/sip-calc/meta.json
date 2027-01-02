@@ -1,0 +1,15 @@
+{
+  "id": "sip-calc",
+  "name": "SIP and investment calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Monthly SIP, step-up SIP and lumpsum return estimator.",
+  "tags": "sip mutual fund step up lumpsum return calculator",
+  "rank": 17,
+  "tier": 0,
+  "template": "text",
+  "module": "./tools/calculators/sip-calc/core.js",
+  "route": "/tools/sip-calc/",
+  "maxInputBytes": 65536,
+  "offline": true
+}

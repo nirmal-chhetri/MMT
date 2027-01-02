@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Convert between pH, pOH, hydronium [H+] and hydroxide [OH-] molarity at 25 °C (Kw = 10⁻¹⁴).",
   "tags": "ph poh hydrogen hydronium hydroxide acid base chemistry concentration calculator",
-  "rank": 775,
+  "rank": 783,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/ph-poh-calc/core.js",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert internationalized domain names (IDN) to and from RFC 3492 Punycode (xn--) offline.",
   "tags": "punycode idna idn domain xn-- rfc3492 unicode ascii dns",
-  "rank": 232,
+  "rank": 240,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/punycode/core.js",

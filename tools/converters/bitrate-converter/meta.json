@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert network and media bitrates between bps, kbps, Mbps, Gbps, KB/s, MB/s, and MiB/s.",
   "tags": "bitrate bandwidth bps kbps mbps gbps mb/s mib/s network video converter",
-  "rank": 150,
+  "rank": 158,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/bitrate-converter/core.js",

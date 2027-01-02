@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Recursively prune null values, empty strings, and empty objects/arrays from JSON.",
   "tags": "json strip null empty prune compact clean payload",
-  "rank": 893,
+  "rank": 901,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/json-null-strip/core.js",

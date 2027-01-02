@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Convert an SVG <circle> or <ellipse> (cx, cy, rx[, ry]) into an exact two-arc <path d=\"...\">.",
   "tags": "svg circle ellipse to path d arc geometry vector convert",
-  "rank": 1011,
+  "rank": 1019,
   "tier": 3,
   "template": "text",
   "module": "./tools/images/svg-circle-path/core.js",

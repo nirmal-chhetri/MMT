@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Compute cumulative totals, fastest/slowest lap, and average split from MM:SS.sss lap times offline.",
   "tags": "stopwatch lap split running track fastest average time math",
-  "rank": 1000,
+  "rank": 1008,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/stopwatch-lap-math/core.js",

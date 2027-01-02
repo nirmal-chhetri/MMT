@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert kilowatt-hours (kWh) to Joules, kJ, MJ, Wh, kcal, and BTU.",
   "tags": "kwh joules j kj mj wh btu kcal electricity energy converter",
-  "rank": 140,
+  "rank": 148,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/kwh-to-joules/core.js",

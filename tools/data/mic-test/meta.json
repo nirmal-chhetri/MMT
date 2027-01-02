@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Check microphone levels in dBFS and measure the approximate pitch of a sustained note.",
   "tags": "test mic sound level decibel meter pitch tuner guitar violin ukulele microphone frequency Hz",
-  "rank": 1116,
+  "rank": 1124,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/capture.js",

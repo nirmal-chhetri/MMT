@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Convert CSV or TSV data into cleanly aligned GitHub-flavored Markdown tables.",
   "tags": "csv tsv markdown table gfm align convert spreadsheet",
-  "rank": 88,
+  "rank": 96,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/markdown-table/core.js",

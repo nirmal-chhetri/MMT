@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Serialize JSON objects and nested tables into valid TOML configuration.",
   "tags": "json toml config cargo pyproject rust convert",
-  "rank": 511,
+  "rank": 519,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/json-to-toml/core.js",

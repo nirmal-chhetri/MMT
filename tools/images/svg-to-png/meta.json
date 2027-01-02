@@ -1,0 +1,15 @@
+{
+  "id": "svg-to-png",
+  "name": "SVG to PNG converter",
+  "category": "Images",
+  "icon": "image",
+  "description": "Sanitize and convert SVG to PNG, WebP or JPG (1×–4×).",
+  "tags": "svg png jpg webp rasterize vector icon high dpi",
+  "rank": 12,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/images/svg-to-png/panel.js",
+  "route": "/tools/svg-to-png/",
+  "maxInputBytes": 500000,
+  "offline": true
+}

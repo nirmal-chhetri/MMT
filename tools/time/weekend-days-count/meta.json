@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Count exact Saturdays, Sundays, and Mon–Fri weekdays between any two calendar dates in O(1) math.",
   "tags": "weekend days saturday sunday weekdays count date range calendar",
-  "rank": 994,
+  "rank": 1002,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/weekend-days-count/core.js",

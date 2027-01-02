@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert UK imperial gallons to liters (1 UK gal = 4.54609 L), US gallons, and milliliters (mL) for fuel and liquid volume.",
   "tags": "imperial gallons uk liters fuel volume converter",
-  "rank": 700,
+  "rank": 708,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/imp-gal-to-liters/core.js",

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert between Arabic integers (1–3999) and canonical Roman numerals with strict validation.",
   "tags": "roman numerals arabic numbers converter iv xl cd cm",
-  "rank": 64,
+  "rank": 72,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/roman/core.js",

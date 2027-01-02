@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute real estate Cash-on-Cash return percentage, payback period, and monthly net cash flow.",
   "tags": "cash on cash return roi rental property real estate cash flow investing calculator",
-  "rank": 727,
+  "rank": 735,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/cash-on-cash-roi/core.js",

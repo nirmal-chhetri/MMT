@@ -1,9 +1,22 @@
 {
+  "sip-calc": {
+    "mode": "Monthly SIP",
+    "sample": "5000, 12, 10",
+    "alternatives": [
+      "Step-up SIP",
+      "Lumpsum investment"
+    ]
+  },
   "mortgage": {
     "mode": "Monthly Payment",
     "sample": "350000, 6.5%, 30",
     "format": "Enter \"loan, rate%, years\" (e.g., 350000, 6.5%, 30)",
     "result": "Loan principal   : 350000.00\nInterest rate    : 6.5% APR\nTerm             : 30 years (360 payments)\nMonthly P&I      : 2212.24\nTotal interest   : 446405.71\nTotal paid       : 796405.71"
+  },
+  "cgpa-calc": {
+    "mode": "CGPA from semesters",
+    "sample": "8.2, 20\n8.6, 22\n9.0, 24",
+    "result": "CGPA (10-point): 8.62\nSemesters: 3\nTotal credits: 66\nEst. percentage (× 9.5): 81.93%\nEst. percentage (× 10): 86.24%\nProportional 4.0 GPA: 3.45\nNote: Conversion formulas vary by university; verify your institution rule."
   },
   "timezone-convert": {
     "mode": "World Clocks",
@@ -12,11 +25,6 @@
     "alternatives": [
       "JSON"
     ]
-  },
-  "cgpa-calc": {
-    "mode": "CGPA from semesters",
-    "sample": "8.2, 20\n8.6, 22\n9.0, 24",
-    "result": "CGPA (10-point): 8.62\nSemesters: 3\nTotal credits: 66\nEst. percentage (× 9.5): 81.93%\nEst. percentage (× 10): 86.24%\nProportional 4.0 GPA: 3.45\nNote: Conversion formulas vary by university; verify your institution rule."
   },
   "json-path": {
     "mode": "Extract all paths",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Compute the next 10 exact UTC execution timestamps for a 5-field cron expression offline.",
   "tags": "cron next runs schedule utc timestamp parser 5-field",
-  "rank": 942,
+  "rank": 950,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/cron-next-utc/core.js",

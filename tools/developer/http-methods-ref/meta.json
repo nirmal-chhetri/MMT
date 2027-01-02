@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Look up RFC 9110 HTTP methods (GET, POST, PUT, PATCH, DELETE) with safe, idempotent, and cacheable flags.",
   "tags": "http methods verbs get post put patch delete options safe idempotent rest",
-  "rank": 954,
+  "rank": 962,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/http-methods-ref/core.js",

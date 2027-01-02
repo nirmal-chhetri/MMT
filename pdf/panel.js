@@ -109,7 +109,7 @@
     actions.append(submit, clear, cancel);
     const picker = node('input');
     const files = [];
-    let url, worker, timer, canceled, busy = false;
+    let url, worker, timer, canceled, busy = false, passResolve = null;
 
     function discard() {
       if (url) URL.revokeObjectURL(url);
@@ -182,6 +182,32 @@
       for (const key of keys.split(' ')) settings.append(field(key));
       inputs.append(settings);
     }
+    let targetInput = null;
+    if (id === 'compress' && mmt.cores?.['pdf-compress']) {
+      const wrap = node('label', 'Target max size (KB, optional)');
+      targetInput = node('input');
+      Object.assign(targetInput, {
+        type: 'number',
+        name: 'targetKb',
+        min: 10,
+        max: 25000,
+        step: 1,
+        inputMode: 'numeric',
+        placeholder: 'Optional, e.g. 200'
+      });
+      wrap.append(targetInput);
+      const presetRow = node('div', '', 'pdf-actions');
+      for (const kb of mmt.cores['pdf-compress'].COMPRESS_PRESETS) {
+        const label = kb >= 1000 ? (kb / 1000) + ' MB' : kb + ' KB';
+        presetRow.append(button(label, () => {
+          targetInput.value = String(kb);
+          invalidate();
+        }));
+      }
+      wrap.append(presetRow);
+      wrap.className = 'pdf-wide';
+      settings.append(wrap);
+    }
     const hint = {
       'from-rtf': '4 MB maximum. Western European text only. Formatting and objects are omitted.',
       'from-eml': '4 MB maximum. Exports the first readable message body and selected headers. Check the result before sharing.',
@@ -224,6 +250,11 @@
     }
     function stop(message) {
       clearTimeout(timer);
+      if (passResolve) {
+        const done = passResolve;
+        passResolve = null;
+        done(null);
+      }
       worker?.terminate();
       busy = canceled = false;
       lock(true);
@@ -233,12 +264,42 @@
       actions.append(restart);
       restart.addEventListener('click', () => restart.remove(), { once: true });
     }
+    function renderResult(data, noteSuffix = '', extraNote = '') {
+      const { name, blob, text } = data;
+      url = URL.createObjectURL(blob);
+      const link = node('a', 'Download ' + name, 'primary');
+      link.href = url;
+      link.download = name;
+      output.append(link);
+      const change = id === 'compress' ? ' · ' + size(files[0].size) + ' original' : '';
+      status.textContent = 'Ready · ' + size(blob.size) + noteSuffix + change + extraNote;
+      if (text !== undefined) {
+        const preview = node('textarea');
+        preview.setAttribute('aria-label', 'Result preview');
+        preview.readOnly = true;
+        preview.value = text;
+        output.append(preview);
+        if (text.length === 50000) output.append(node('small', 'Download for the full result.'));
+      } else if (blob.type.startsWith('image/') && blob.type !== 'image/tiff') {
+        const preview = node('img');
+        preview.alt = 'Export preview';
+        preview.src = url;
+        output.append(preview);
+      }
+    }
     function receive({ data }) {
       if (data.progress) {
         if (!canceled) mmt.pdfProgress(status,data);
         return;
       }
       clearTimeout(timer);
+      if (passResolve) {
+        const done = passResolve;
+        passResolve = null;
+        if (canceled || data.error) done(data.error ? { error: data.error } : null);
+        else done(data);
+        return;
+      }
       busy = false;
       lock(false);
       if (canceled) {
@@ -254,27 +315,7 @@
         status.textContent = data.error;
         return;
       }
-      const { name, blob, text } = data;
-      url = URL.createObjectURL(blob);
-      const link = node('a', 'Download ' + name, 'primary');
-      link.href = url;
-      link.download = name;
-      output.append(link);
-      const change = id === 'compress' ? ' · ' + size(files[0].size) + ' original' : '';
-      status.textContent = 'Ready · ' + size(blob.size) + change;
-      if (text !== undefined) {
-        const preview = node('textarea');
-        preview.setAttribute('aria-label', 'Result preview');
-        preview.readOnly = true;
-        preview.value = text;
-        output.append(preview);
-        if (text.length === 50000) output.append(node('small', 'Download for the full result.'));
-      } else if (blob.type.startsWith('image/') && blob.type !== 'image/tiff') {
-        const preview = node('img');
-        preview.alt = 'Export preview';
-        preview.src = url;
-        output.append(preview);
-      }
+      renderResult(data);
     }
     async function start() {
       lock(true);
@@ -287,6 +328,42 @@
         timer = setTimeout(() => stop('Could not start the PDF worker.'), 20000);
       } catch { if (!ctx.signal.aborted) stop('Unable to start the local PDF tools.'); }
     }
+    async function runTargetCompress(options, targetBytes) {
+      const helper = mmt.cores['pdf-compress'];
+      let passError = null;
+      const runPass = (step) => new Promise(resolve => {
+        if (canceled) { resolve(null); return; }
+        passResolve = res => {
+          if (res?.error) { passError = res.error; resolve(null); }
+          else resolve(res);
+        };
+        timer = setTimeout(() => stop('Time limit reached. Try fewer or smaller pages.'), 60000);
+        worker.postMessage({
+          id,
+          files,
+          options: { ...options, dpi: step.dpi, quality: String(step.quality) },
+          track: true
+        });
+      });
+      const fitted = await helper.solveTargetPdf(runPass, targetBytes, (step, n) => {
+        status.textContent = 'Pass ' + n + ': testing ' + step.dpi + ' dpi, quality ' + step.quality + '%…';
+      });
+      clearTimeout(timer);
+      busy = false;
+      lock(false);
+      if (canceled) {
+        status.textContent = 'Canceled.';
+        canceled = false;
+        return;
+      }
+      if (passError) {
+        status.textContent = passError;
+        return;
+      }
+      if (!fitted) return;
+      const warn = fitted.met ? '' : ' · Smallest copy is ' + size(fitted.blob.size) + '. Try Grayscale or a larger target.';
+      renderResult(fitted, ' (' + fitted.dpi + ' dpi, Q' + fitted.quality + ')', warn);
+    }
     form.onsubmit = event => {
       event.preventDefault();
       if (submit.disabled) return;
@@ -298,11 +375,25 @@
         for (const input of settings.querySelectorAll('[required]')) {
           if (!input.value.trim()) { status.textContent = 'Complete the required fields.'; input.focus(); return; }
         }
+        let targetBytes = 0;
+        if (targetInput && targetInput.value.trim()) {
+          try {
+            targetBytes = mmt.cores['pdf-compress'].parseTargetBytes(targetInput.value);
+          } catch (err) {
+            status.textContent = err.message;
+            targetInput.focus();
+            return;
+          }
+        }
         busy = true;
         lock(true);
-        status.textContent = 'Processing on this device…';
-        timer = setTimeout(() => stop('Time limit reached. Try fewer or smaller pages.'), 60000);
-        worker.postMessage({ id, files, options, track:true });
+        if (targetBytes > 0) {
+          runTargetCompress(options, targetBytes);
+        } else {
+          status.textContent = 'Processing on this device…';
+          timer = setTimeout(() => stop('Time limit reached. Try fewer or smaller pages.'), 60000);
+          worker.postMessage({ id, files, options, track: true });
+        }
       }
     };
     start();

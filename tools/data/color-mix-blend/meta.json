@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Mix two colors in sRGB at any percentage or generate a 5-step color ramp.",
   "tags": "color mix blend interpolate gradient midpoint hex css",
-  "rank": 916,
+  "rank": 924,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/color-mix-blend/core.js",

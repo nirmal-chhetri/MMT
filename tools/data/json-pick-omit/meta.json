@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Keep (pick) or strip (omit) specified keys from a JSON object or array of objects.",
   "tags": "json pick omit filter keys prune strip redact",
-  "rank": 517,
+  "rank": 525,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/json-pick-omit/core.js",

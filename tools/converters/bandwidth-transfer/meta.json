@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Estimate file download or upload duration from file size (SI/IEC) and network bandwidth.",
   "tags": "bandwidth transfer time download upload speed mbps gb gib network converter",
-  "rank": 149,
+  "rank": 157,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/bandwidth-transfer/core.js",

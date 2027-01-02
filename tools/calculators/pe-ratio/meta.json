@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute stock Price-to-Earnings (P/E) ratio, earnings yield, or implied target share price.",
   "tags": "pe ratio price earnings eps stock valuation earnings yield investing calculator",
-  "rank": 375,
+  "rank": 383,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/pe-ratio/core.js",

@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Set the default page layout and opening panel in compatible PDF readers.",
   "tags": "pdf preferences view bookmarks layout",
-  "rank": 1072,
+  "rank": 1080,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-viewer/panel.js",

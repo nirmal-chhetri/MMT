@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Extract <img> src URLs and audit missing alt text attributes without DOMParser.",
   "tags": "html img image src alt audit accessibility extract",
-  "rank": 905,
+  "rank": 913,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/html-img-extract/core.js",

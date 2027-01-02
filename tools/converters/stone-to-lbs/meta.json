@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert stone (st) to pounds (lb) and related units using exact international factors.",
   "tags": "stone lbs pounds uk weight converter",
-  "rank": 311,
+  "rank": 319,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/stone-to-lbs/core.js",

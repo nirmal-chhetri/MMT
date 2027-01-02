@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert area between square meters, square feet, square yards, acres, hectares, km², and mi².",
   "tags": "area m2 ft2 yd2 acres hectares km2 mi2 square meters feet land converter",
-  "rank": 114,
+  "rank": 122,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/area/core.js",

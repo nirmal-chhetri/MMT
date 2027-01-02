@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert International Table BTU (BTU IT) to kilowatt-hours (kWh), watt-hours (Wh), and joules (J) for heating loads.",
   "tags": "btu kwh hvac heating energy converter",
-  "rank": 667,
+  "rank": 675,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/btu-to-kwh/core.js",

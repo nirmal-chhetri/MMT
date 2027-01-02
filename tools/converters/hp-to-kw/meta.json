@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert mechanical horsepower (hp) to kilowatts (1 hp ≈ 0.7457 kW) and watts (W) for automotive and industrial ratings.",
   "tags": "hp horsepower kw kilowatts car engine converter",
-  "rank": 674,
+  "rank": 682,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/hp-to-kw/core.js",

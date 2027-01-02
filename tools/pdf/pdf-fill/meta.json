@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Click PDF form fields to enter text, check boxes and choose options. Preview changes and save an editable copy locally.",
   "tags": "pdf fill fill pdf form",
-  "rank": 1044,
+  "rank": 1052,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-fill/panel.js",

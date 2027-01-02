@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert weeks to months and back cleanly offline (1 avg Gregorian month = 365.2425 / 12 days = 4.348125 weeks).",
   "tags": "weeks to months time duration gregorian average convert",
-  "rank": 614,
+  "rank": 622,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/weeks-to-months/core.js",

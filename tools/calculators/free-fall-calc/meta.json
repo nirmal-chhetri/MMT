@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute free-fall time, drop height, and impact speed in m/s and km/h (vacuum gravity model).",
   "tags": "free fall gravity drop height impact velocity kinematics physics calculator",
-  "rank": 415,
+  "rank": 423,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/free-fall-calc/core.js",

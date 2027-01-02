@@ -5,7 +5,7 @@
   "icon": "list",
   "description": "Browse a small curated list of names by initial and choose a random suggestion.",
   "tags": "baby boy girl names picker generator suggestions",
-  "rank": 1111,
+  "rank": 1119,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/daily.js",

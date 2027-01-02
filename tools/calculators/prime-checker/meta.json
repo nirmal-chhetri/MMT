@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Check primality deterministically up to 9×10¹⁵ and find nearest previous and next primes.",
   "tags": "prime number checker primality miller rabin next prime number theory math calculator",
-  "rank": 388,
+  "rank": 396,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/prime-checker/core.js",

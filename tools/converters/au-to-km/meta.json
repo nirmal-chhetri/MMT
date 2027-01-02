@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert astronomical units (AU) to kilometers (km), miles (mi), and light-years (ly) using IAU constants.",
   "tags": "au astronomical units km solar system converter",
-  "rank": 297,
+  "rank": 305,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/au-to-km/core.js",

@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Record a shared tab, window or screen without audio, or capture a still PNG.",
   "tags": "screen video recorder screenshot screen capture monitor tab share",
-  "rank": 1114,
+  "rank": 1122,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/capture.js",

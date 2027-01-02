@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Normalize Windows CRLF (\\r\\n) and legacy CR (\\r) line endings to Unix LF (\\n).",
   "tags": "crlf lf line endings unix windows normalize git",
-  "rank": 830,
+  "rank": 838,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/crlf-to-lf/core.js",

@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Convert plain text to classic or advanced 1337speak and decode back to text.",
   "tags": "leetspeak 1337 hacker text converter decode encode",
-  "rank": 496,
+  "rank": 504,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/leetspeak/core.js",

@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Extract text, checkbox, and choice field values from a PDF form into editable JSON locally.",
   "tags": "pdf fields export pdf form data",
-  "rank": 1043,
+  "rank": 1051,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-fields/panel.js",

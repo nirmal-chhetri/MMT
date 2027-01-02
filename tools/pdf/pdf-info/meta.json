@@ -5,7 +5,7 @@
   "icon": "list",
   "description": "Inspect properties, page dimensions, rotation and form field names.",
   "tags": "pdf info pdf information page count size properties",
-  "rank": 1040,
+  "rank": 1048,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-info/panel.js",
