@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Generate clean 4-corner CSS border-radius shorthand and elliptical slash syntax.",
   "tags": "css border-radius rounded corners pill blob shorthand",
-  "rank": 554,
+  "rank": 564,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/css-border-radius/core.js",

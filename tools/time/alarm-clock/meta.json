@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Choose a local alarm time with a sound and a visual alert while the tab stays open.",
   "tags": "wake up alarm clock online reminder sound",
-  "rank": 1123,
+  "rank": 1133,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/clocks.js",

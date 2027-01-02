@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Plan optimal bedtimes or wake-up times aligned to 90-minute sleep cycles plus fall-asleep latency.",
   "tags": "sleep cycle rem 90 minute bedtime wake up time circadian health calculator",
-  "rank": 468,
+  "rank": 478,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/sleep-cycle-calc/core.js",

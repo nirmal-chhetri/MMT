@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Unwrap double- or triple-stringified JSON strings back into pretty formatted JSON.",
   "tags": "json stringified unwrap parse double encoded escape log",
-  "rank": 912,
+  "rank": 922,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/json-string-to-obj/core.js",

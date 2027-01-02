@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate right square or rectangular pyramid volume, slant heights, lateral area, and total surface area.",
   "tags": "pyramid volume surface area slant height square rectangular 3d geometry calculator",
-  "rank": 455,
+  "rank": 465,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/pyramid-volume/core.js",

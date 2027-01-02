@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Hash UTF-8 text or raw hex bytes with pure-JS SHA-256 and optionally verify against an expected digest.",
   "tags": "sha256 hex bytes file chunk verify checksum digest fips180",
-  "rank": 986,
+  "rank": 996,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/sha256-file-hex/core.js",

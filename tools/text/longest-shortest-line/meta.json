@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Find the longest and shortest non-empty lines with exact line numbers and lengths.",
   "tags": "longest shortest line finder extrema length code",
-  "rank": 843,
+  "rank": 853,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/longest-shortest-line/core.js",

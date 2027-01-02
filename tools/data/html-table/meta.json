@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Create an accessible table from tab-separated rows, with a caption and column headings.",
   "tags": "table html code generator tsv web spreadsheet",
-  "rank": 1159,
+  "rank": 1169,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/markup.js",

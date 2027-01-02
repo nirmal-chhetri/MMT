@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert UTC dates to GPS Week Number, 10-bit rollover week, and Time-of-Week (TOW) seconds and back.",
   "tags": "gps week tow time of week gnss leap seconds 1980 rollover utc",
-  "rank": 626,
+  "rank": 636,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/gps-week-seconds/core.js",

@@ -5,7 +5,7 @@
   "icon": "case",
   "description": "Convert identifiers, CSS classes, and titles into lowercase kebab-case.",
   "tags": "kebab case hyphen dash css class slug param-case",
-  "rank": 484,
+  "rank": 494,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/kebab-case/core.js",

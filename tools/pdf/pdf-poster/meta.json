@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Tile each PDF page over multiple sheets for a larger print. The cropped tiles retain the source content.",
   "tags": "pdf poster print split tile enlarge",
-  "rank": 1094,
+  "rank": 1104,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-poster/panel.js",

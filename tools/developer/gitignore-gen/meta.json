@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Generate clean deduplicated .gitignore files for Node, Python, Go, Rust, Java, OS, and IDEs offline.",
   "tags": "gitignore git template node python rust go java vscode macos windows",
-  "rank": 253,
+  "rank": 263,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/gitignore-gen/core.js",

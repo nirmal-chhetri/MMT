@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Find a word or phrase in selectable text and list matching pages.",
   "tags": "pdf find search pdf text",
-  "rank": 1065,
+  "rank": 1075,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-find/panel.js",

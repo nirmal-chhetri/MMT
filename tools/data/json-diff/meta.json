@@ -5,7 +5,7 @@
   "icon": "diff",
   "description": "Compare two JSON documents structurally and list added, removed, and changed paths.",
   "tags": "json diff compare patch structural changes added removed",
-  "rank": 107,
+  "rank": 117,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/json-diff/core.js",

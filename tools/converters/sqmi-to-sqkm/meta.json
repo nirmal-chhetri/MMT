@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert square miles (mi²) to square kilometers (1 mi² ≈ 2.5900 km²), hectares (ha), and acres for land surveys.",
   "tags": "sqmi sqkm mi2 km2 geography area converter",
-  "rank": 706,
+  "rank": 716,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/sqmi-to-sqkm/core.js",

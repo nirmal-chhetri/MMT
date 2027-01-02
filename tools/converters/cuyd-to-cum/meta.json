@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert cubic yards (yd³) to cubic meters (1 yd³ ≈ 0.7646 m³), cubic feet (ft³), and liters (L) for concrete and mulch.",
   "tags": "cuyd cum concrete mulch volume converter",
-  "rank": 716,
+  "rank": 726,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/cuyd-to-cum/core.js",

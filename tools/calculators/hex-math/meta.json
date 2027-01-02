@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate in hexadecimal using exact integer addition, subtraction, multiplication or division.",
   "tags": "hexadecimal calculator multiply divide hex binary arithmetic",
-  "rank": 1110,
+  "rank": 1120,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/math.js",

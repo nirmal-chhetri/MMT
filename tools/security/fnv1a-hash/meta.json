@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Compute Fowler–Noll–Vo FNV-1a 32-bit and 64-bit non-cryptographic hashes offline.",
   "tags": "fnv1a fnv hash 32bit 64bit checksum fast non-crypto",
-  "rank": 989,
+  "rank": 999,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/fnv1a-hash/core.js",

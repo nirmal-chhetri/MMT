@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Frame multi-line text inside Unicode single, double, rounded, or ASCII boxes.",
   "tags": "ascii box frame border banner comment unicode art",
-  "rank": 222,
+  "rank": 232,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/ascii-art-box/core.js",

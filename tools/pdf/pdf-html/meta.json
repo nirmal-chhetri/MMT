@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Turn selectable text into an accessible HTML file with one section per page.",
   "tags": "pdf to html text web page",
-  "rank": 1076,
+  "rank": 1086,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-html/panel.js",

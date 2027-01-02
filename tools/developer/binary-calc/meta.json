@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Perform exact arbitrary-precision binary arithmetic (+, -, *, /, %, &, |, ^, <<, >>) offline.",
   "tags": "binary calculator base2 arithmetic bitwise add subtract multiply divide",
-  "rank": 556,
+  "rank": 566,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/binary-calc/core.js",

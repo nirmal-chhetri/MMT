@@ -5,7 +5,7 @@
   "icon": "shield",
   "description": "Scan text/configs 100% locally for AWS, GitHub, Slack, Stripe, PEM keys, and credentials with masked output.",
   "tags": "secret scan leak api key aws github pem token credential detector privacy",
-  "rank": 615,
+  "rank": 625,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/secret-pattern-scan/core.js",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Decode single- or double-encoded URL percent strings (+ as space optional) with iteration count.",
   "tags": "url decode recursive double encoded percent query string",
-  "rank": 954,
+  "rank": 964,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/url-decode-all/core.js",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Strictly validate IPv4 addresses (rejecting leading zeros) and classify private/reserved RFC ranges.",
   "tags": "ipv4 validate rfc1918 private public cgnat loopback multicast network",
-  "rank": 581,
+  "rank": 591,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/ipv4-validator/core.js",

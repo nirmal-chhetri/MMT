@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Export JSON arrays of objects to spreadsheet-ready tab-separated (TSV) rows.",
   "tags": "json tsv tab spreadsheet excel export flatten table",
-  "rank": 525,
+  "rank": 535,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/json-to-tsv/core.js",

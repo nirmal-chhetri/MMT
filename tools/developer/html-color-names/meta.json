@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Search all 148 standard CSS/HTML named colors by name, hex code, or find the nearest named color.",
   "tags": "css html color names hex rgb palette lookup nearest standard 148",
-  "rank": 570,
+  "rank": 580,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/html-color-names/core.js",

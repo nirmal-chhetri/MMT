@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate Nth term, partial sum S_n, and infinite sum S_∞ (when |r| < 1) of a geometric series.",
   "tags": "geometric sequence series ratio infinite sum convergence algebra math calculator",
-  "rank": 769,
+  "rank": 779,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/geometric-series/core.js",

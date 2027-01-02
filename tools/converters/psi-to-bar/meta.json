@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert tire and engineering pressure between PSI, bar, kPa, Pa, atm, and mmHg.",
   "tags": "psi bar kpa atm tire pressure engineering pascal converter",
-  "rank": 157,
+  "rank": 167,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/psi-to-bar/core.js",

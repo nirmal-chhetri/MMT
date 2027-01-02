@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Convert dog (small, medium, large) and cat ages to human years using AVMA and epigenetic formulas.",
   "tags": "dog age cat age pet human years avma veterinary lifespan everyday calculator",
-  "rank": 470,
+  "rank": 480,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/dog-cat-age/core.js",

@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Compute pure-JS RFC 2104 HMAC-SHA1 digests in hex and Base64 offline for legacy/OAuth 1.0a verification.",
   "tags": "hmac sha1 rfc2104 oauth1 signature mac digest hex base64",
-  "rank": 987,
+  "rank": 997,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/hmac-sha1-gen/core.js",

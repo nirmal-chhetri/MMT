@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Search and replace text locally with case-sensitive and whole-word options.",
   "tags": "find replace search substitute text words string",
-  "rank": 98,
+  "rank": 108,
   "tier": 1,
   "template": "custom",
   "module": "./tools/text/find-replace/panel.js",

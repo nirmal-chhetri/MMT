@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Calculate calendar years, months, days, and total duration between two dates.",
   "tags": "date difference duration days months years calendar",
-  "rank": 58,
+  "rank": 68,
   "tier": 1,
   "template": "custom",
   "module": "./tools/time/date-diff/panel.js",

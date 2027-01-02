@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Sort words alphabetically or by character length across lines or whole text.",
   "tags": "sort words alphabetical length order list",
-  "rank": 209,
+  "rank": 219,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/sort-words/core.js",

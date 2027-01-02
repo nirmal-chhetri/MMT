@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Generate up to 100 CSPRNG UUID v4, time-ordered UUID v7, or Crockford ULIDs in lines, JSON, or SQL.",
   "tags": "uuid v4 v7 ulid bulk guid csprng rfc9562 generator json sql",
-  "rank": 277,
+  "rank": 287,
   "tier": 2,
   "template": "text",
   "module": "./tools/security/uuid-bulk/core.js",

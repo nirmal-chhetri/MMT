@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Encode username:password to an RFC 7617 Authorization: Basic header or decode it locally.",
   "tags": "basic auth http authorization header rfc7617 base64 credentials encode decode",
-  "rank": 117,
+  "rank": 127,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/basic-auth/core.js",

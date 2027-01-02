@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Build GitHub Actions workflow on.schedule cron blocks (UTC) with workflow_dispatch and concurrency.",
   "tags": "github actions yaml workflow cron schedule ci utc",
-  "rank": 977,
+  "rank": 987,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/github-actions-cron/core.js",

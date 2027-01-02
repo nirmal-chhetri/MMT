@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Decode spaced, compact, 0x, or \\x hex byte sequences back into UTF-8 or strict 7-bit ASCII text.",
   "tags": "hex to ascii utf8 decode bytes string developer",
-  "rank": 563,
+  "rank": 573,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/hex-to-ascii/core.js",

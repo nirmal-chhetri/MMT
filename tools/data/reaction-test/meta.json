@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Measure reaction speed and detect mouse double-click faults.",
   "tags": "reaction time test mouse double click test switch latency",
-  "rank": 55,
+  "rank": 65,
   "tier": 1,
   "template": "custom",
   "module": "./tools/data/reaction-test/panel.js",

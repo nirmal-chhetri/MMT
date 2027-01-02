@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Encrypt and decrypt text with the classical polyalphabetic Vigenère cipher preserving case offline.",
   "tags": "vigenere cipher classical polyalphabetic crypto educational encode decode",
-  "rank": 997,
+  "rank": 1007,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/vigenere-cipher/core.js",

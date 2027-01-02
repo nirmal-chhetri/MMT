@@ -5,7 +5,7 @@
   "icon": "shield",
   "description": "Parse and grade Content-Security-Policy headers offline, flagging unsafe-inline, unsafe-eval, and wildcards.",
   "tags": "csp content security policy audit grade xss unsafe-inline header lint",
-  "rank": 607,
+  "rank": 617,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/csp-grade-audit/core.js",

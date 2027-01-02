@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Extract all <a href=\"...\"> URLs and anchor text from raw HTML without DOMParser.",
   "tags": "html links href anchor extract scrape urls seo",
-  "rank": 922,
+  "rank": 932,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/html-link-extract/core.js",

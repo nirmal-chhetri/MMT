@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Generate escaped SQL INSERT INTO statements from a JSON object or array.",
   "tags": "json sql insert table database seed query export",
-  "rank": 899,
+  "rank": 909,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/json-to-sql-insert/core.js",

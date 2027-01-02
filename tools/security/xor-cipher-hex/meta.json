@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Apply bytewise repeating-key XOR to text/hex for CTF, bitwise study, and protocol debugging offline.",
   "tags": "xor cipher hex repeating key bitwise ctf educational encode decode",
-  "rank": 996,
+  "rank": 1006,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/xor-cipher-hex/core.js",

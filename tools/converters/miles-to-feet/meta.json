@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert miles (mi) to feet (ft) and related units using exact international factors.",
   "tags": "miles feet 5280 distance converter",
-  "rank": 303,
+  "rank": 313,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/miles-to-feet/core.js",

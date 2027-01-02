@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Validate and explain JavaScript RegExp flags (d, g, i, m, s, u, v, y) including ES2024 u/v rules.",
   "tags": "regex flags regexp javascript d g i m s u v y unicode reference",
-  "rank": 574,
+  "rank": 584,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/regex-flags-ref/core.js",

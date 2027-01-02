@@ -1,0 +1,15 @@
+{
+  "id": "fd-rd-calc",
+  "name": "FD and RD maturity calculator",
+  "category": "Calculators",
+  "icon": "percent",
+  "description": "Calculate Fixed Deposit and Recurring Deposit maturity offline.",
+  "tags": "fd rd calculator fixed recurring deposit maturity interest india",
+  "rank": 55,
+  "tier": 1,
+  "template": "custom",
+  "module": "./tools/calculators/fd-rd-calc/panel.js",
+  "route": "/tools/fd-rd-calc/",
+  "maxInputBytes": 4096,
+  "offline": true
+}

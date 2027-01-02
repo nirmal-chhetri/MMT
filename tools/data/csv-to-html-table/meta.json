@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert RFC 4180 CSV into clean, HTML-escaped semantic table markup with header and body sections.",
   "tags": "csv html table thead tbody markup escape export",
-  "rank": 522,
+  "rank": 532,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/csv-to-html-table/core.js",

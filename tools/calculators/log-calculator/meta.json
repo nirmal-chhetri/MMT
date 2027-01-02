@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate logarithms in any custom base along with natural log (ln), base-10, and base-2.",
   "tags": "logarithm log ln log10 log2 custom base algebra math calculator",
-  "rank": 414,
+  "rank": 424,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/log-calculator/core.js",

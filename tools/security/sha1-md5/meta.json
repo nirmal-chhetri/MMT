@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Compute pure-JS RFC 1321 MD5 and FIPS 180-4 SHA-1 checksums offline for legacy verification.",
   "tags": "md5 sha1 hash checksum legacy digest rfc1321 fips180 offline",
-  "rank": 268,
+  "rank": 278,
   "tier": 2,
   "template": "text",
   "module": "./tools/security/sha1-md5/core.js",

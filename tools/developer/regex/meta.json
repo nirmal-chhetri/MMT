@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Test JavaScript regular expressions with match groups, flags, and ReDoS guards.",
   "tags": "regex regexp regular expression pattern match test flags",
-  "rank": 45,
+  "rank": 41,
   "tier": 0,
   "template": "custom",
   "module": "./tools/developer/regex/panel.js",

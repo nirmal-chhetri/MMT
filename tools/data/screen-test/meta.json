@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Check dead pixels with solid colors and measure display Hz.",
   "tags": "dead pixel test screen check monitor refresh rate hz",
-  "rank": 54,
+  "rank": 64,
   "tier": 1,
   "template": "custom",
   "module": "./tools/data/screen-test/panel.js",

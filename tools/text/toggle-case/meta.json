@@ -5,7 +5,7 @@
   "icon": "case",
   "description": "Swap every uppercase letter to lowercase and every lowercase letter to uppercase.",
   "tags": "toggle invert swap case caps lock fix reverse case",
-  "rank": 479,
+  "rank": 489,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/toggle-case/core.js",

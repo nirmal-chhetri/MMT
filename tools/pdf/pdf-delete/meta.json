@@ -5,7 +5,7 @@
   "icon": "close",
   "description": "Remove selected pages or ranges from a PDF and download a clean copy without uploading files.",
   "tags": "pdf delete delete pdf pages",
-  "rank": 61,
+  "rank": 71,
   "tier": 1,
   "template": "file",
   "module": "./tools/pdf/pdf-delete/panel.js",

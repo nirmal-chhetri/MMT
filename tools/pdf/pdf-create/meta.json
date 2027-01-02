@@ -5,7 +5,7 @@
   "icon": "grid",
   "description": "Generate printable blank, ruled, dotted, or graph paper PDFs in A4, Letter, Legal, or A5.",
   "tags": "pdf create create blank pdf",
-  "rank": 1063,
+  "rank": 1073,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-create/panel.js",

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert feet (ft) to inches (in) and related units using exact international factors.",
   "tags": "feet inches height imperial length converter",
-  "rank": 297,
+  "rank": 307,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/feet-to-inches/core.js",

@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Reflow selectable text into an offline e-book with navigation by page.",
   "tags": "pdf to epub ebook text",
-  "rank": 1083,
+  "rank": 1093,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-epub/panel.js",

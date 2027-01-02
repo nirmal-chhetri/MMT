@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Convert selectable text and page breaks from chosen PDF pages into an editable RTF document.",
   "tags": "pdf rich text rtf word",
-  "rank": 1077,
+  "rank": 1087,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-rtf/panel.js",

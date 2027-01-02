@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Combine two newline lists into one deduplicated union with optional sorting.",
   "tags": "list union combine merge unique deduplicate set",
-  "rank": 511,
+  "rank": 521,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/list-union/core.js",

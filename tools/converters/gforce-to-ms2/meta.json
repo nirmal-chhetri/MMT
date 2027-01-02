@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert standard g-force (1 g = 9.80665 m/s²) to acceleration in meters per second squared (m/s²) and back.",
   "tags": "g-force g m/s2 acceleration gravity converter",
-  "rank": 675,
+  "rank": 685,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/gforce-to-ms2/core.js",

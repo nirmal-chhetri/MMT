@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert square miles (mi²) to acres (1 mi² = 640 acres), hectares (ha), and square kilometers (km²) for real estate.",
   "tags": "sqmi acres 640 land area converter",
-  "rank": 708,
+  "rank": 718,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/sqmi-to-acres/core.js",

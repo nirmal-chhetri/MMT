@@ -2,6 +2,16 @@ import fs from 'node:fs';
 
 
 const examples = {
+  'meme-maker': 'Start with the blank card or upload a photo, enter top and bottom captions and switch between Classic Impact overlay and Top white caption bar. Download PNG or JPG with zero watermark.',
+  'image-stitch': 'Select two or more screenshots, choose Side by side with Match size and an 8 px gap, then reorder with the arrow buttons before downloading a single PNG or JPG.',
+  'screenshot-mockup': 'Paste any app screenshot with Ctrl+V, click the Ocean or Sunset gradient preset, enable window titlebar controls and export a crisp PNG or WebP mockup.',
+  'palette-extract': 'Upload a photo and choose 6 colors to inspect dominant HEX, RGB, HSL and coverage percentages. Copy individual swatches, CSS variables or download a palette card PNG.',
+  'image-ascii': 'Upload a high-contrast portrait, pick the Standard or Block shading ramp at 80 characters wide and toggle Invert for dark terminals. Copy the text or download a .txt file.',
+  'aes-encrypt': 'Enter a synthetic passphrase and sample message on HTTPS or localhost to generate a salted MMT1: AES-256-GCM envelope. Switch to Decrypt with the same passphrase to verify round-trip integrity.',
+  'gamepad-test': 'Connect a controller and press any button to inspect live button states, analog trigger values and stick drift crosshairs against your chosen deadzone.',
+  'speaker-test': 'Lower your volume first, then click Left Channel and Right Channel to confirm stereo orientation. Try the 20 Hz – 20 kHz sweep to check driver clarity across frequencies.',
+  'fancy-text': 'Type Hello World 2027 to preview 12 Unicode font styles including Bold, Script, Fraktur, Double-Struck and Circled. Click Copy beside any style to paste it anywhere.',
+  'fd-rd-calc': 'Enter 100000 at 7.1% for 5 years with quarterly compounding to view FD maturity and effective yield, or switch to Recurring Deposit for monthly deposit projections.',
   'typing-test': 'Choose 30 seconds and begin typing the passage shown. Your WPM, raw speed and accuracy update live with every keystroke and stop automatically when the timer reaches zero.',
   'keyboard-test': 'Press keys across your keyboard to verify each switch turns teal after release. Hold several keys together to check active and maximum rollover, and watch for chatter warnings under 25 ms.',
   'dice-roller': 'Click 1d20 for a quick tabletop roll or choose Flip Coin for an unbiased toss. Set custom dice count, sides and modifiers up to 20d1000 and review the last 10 results below.',

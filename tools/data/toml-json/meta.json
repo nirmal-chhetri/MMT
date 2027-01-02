@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Convert safe TOML tables, arrays, and scalars to JSON or JSON back to TOML.",
   "tags": "toml json config cargo pyproject convert parser",
-  "rank": 105,
+  "rank": 115,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/toml-json/core.js",

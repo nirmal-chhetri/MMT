@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Detect, highlight, and strip zero-width spaces, BOM, NBSP, and bidi controls.",
   "tags": "invisible zero width zwsp bom nbsp bidi trojan source unicode",
-  "rank": 220,
+  "rank": 230,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/invisible-chars/core.js",

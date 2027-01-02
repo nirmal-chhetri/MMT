@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Format and parse RFC 9110 IMF-fixdate HTTP headers (Date, Last-Modified, Expires) in GMT.",
   "tags": "http date imf-fixdate rfc9110 rfc7231 last-modified expires header gmt",
-  "rank": 621,
+  "rank": 631,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/http-date-format/core.js",

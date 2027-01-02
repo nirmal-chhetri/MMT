@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Infer a Draft 2020-12 JSON Schema with types, formats, and required fields.",
   "tags": "json schema infer generator draft 2020-12 validation",
-  "rank": 537,
+  "rank": 547,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/json-schema-infer/core.js",

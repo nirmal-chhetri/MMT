@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Calculate exact SVG path d=\"...\" bounding boxes (M/L/H/V/C/Q/S/T/A/Z) with Bezier extrema offline.",
   "tags": "svg path d bbox bounding box bezier viewbox vector geometry",
-  "rank": 637,
+  "rank": 647,
   "tier": 3,
   "template": "text",
   "module": "./tools/images/svg-path-bbox/core.js",

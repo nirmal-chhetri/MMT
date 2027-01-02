@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert energy in joules (J) to electronvolts (eV) using the exact 2019 SI elementary charge constant, plus kilojoules (kJ).",
   "tags": "joules ev electronvolts quantum physics converter",
-  "rank": 689,
+  "rank": 699,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/joules-to-ev/core.js",

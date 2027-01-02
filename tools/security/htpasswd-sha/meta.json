@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Generate Apache/LDAP {SHA} and CSPRNG-salted {SSHA} htpasswd entries locally in pure JS.",
   "tags": "htpasswd apache ldap sha ssha basic auth password hash offline",
-  "rank": 276,
+  "rank": 286,
   "tier": 2,
   "template": "text",
   "module": "./tools/security/htpasswd-sha/core.js",

@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Flatten filled standard PDF form fields into static, non-editable page content locally.",
   "tags": "pdf flatten flatten pdf forms",
-  "rank": 1060,
+  "rank": 1070,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-flatten/panel.js",

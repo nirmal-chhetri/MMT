@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert audio sample counts to milliseconds/seconds and estimate uncompressed stereo PCM size.",
   "tags": "audio samples sample rate 44100 48000 pcm wav dsp time latency",
-  "rank": 1022,
+  "rank": 1032,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/audio-samples-time/core.js",

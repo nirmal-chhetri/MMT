@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Reverse the order of words on each line individually or flip all words across the entire text.",
   "tags": "reverse words order sentence flip backwards text",
-  "rank": 861,
+  "rank": 871,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/reverse-words-only/core.js",

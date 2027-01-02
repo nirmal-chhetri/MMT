@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert vehicle fuel economy between US MPG, UK MPG, L/100km, and km/L accurately.",
   "tags": "fuel economy mpg us uk l/100km km/l gas mileage car consumption converter",
-  "rank": 162,
+  "rank": 172,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/fuel-economy/core.js",

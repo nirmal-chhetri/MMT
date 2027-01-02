@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Solve incompressible steady fluid flow P1 + ½ρv1² + ρgh1 = P2 + ½ρv2² + ρgh2 for downstream pressure P2.",
   "tags": "bernoulli equation fluid dynamics pressure velocity head pipe engineering physics calculator",
-  "rank": 813,
+  "rank": 823,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/bernoulli-pressure/core.js",

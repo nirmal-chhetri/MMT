@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert between URL percent-encoded strings (%20, UTF-8) and Base64 / Base64URL offline.",
   "tags": "url percent encode base64 base64url query string convert",
-  "rank": 567,
+  "rank": 577,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/url-to-base64/core.js",

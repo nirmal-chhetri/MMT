@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Determine calendar Q1–Q4, custom fiscal year/quarter, quarter date bounds, and day progress.",
   "tags": "quarter fiscal year fy q1 q2 q3 q4 finance calendar accounting date",
-  "rank": 289,
+  "rank": 299,
   "tier": 2,
   "template": "text",
   "module": "./tools/time/quarter-fiscal/core.js",

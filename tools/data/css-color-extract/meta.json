@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Extract unique HEX, rgb(), hsl(), and oklch() color values from CSS stylesheets.",
   "tags": "css color extract palette hex rgb hsl audit stylesheet",
-  "rank": 926,
+  "rank": 936,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/css-color-extract/core.js",

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert avoirdupois and troy ounces to grams, milligrams, kilograms, and pounds.",
   "tags": "oz ounces troy grams g mg kg pounds mass weight converter",
-  "rank": 149,
+  "rank": 159,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/oz-to-grams/core.js",

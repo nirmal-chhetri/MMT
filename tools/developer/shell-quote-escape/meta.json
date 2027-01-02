@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Safely single-quote arbitrary strings for POSIX sh / Bash to prevent globbing and command injection.",
   "tags": "bash posix shell quote escape argument injection safe cli",
-  "rank": 984,
+  "rank": 994,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/shell-quote-escape/core.js",

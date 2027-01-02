@@ -5,7 +5,7 @@
   "icon": "grid",
   "description": "Arrange and rotate up to 36 PDF page thumbnails, choose columns and labels, then preview and download a PNG contact sheet.",
   "tags": "pdf contact pdf contact sheet",
-  "rank": 1070,
+  "rank": 1080,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-contact/panel.js",

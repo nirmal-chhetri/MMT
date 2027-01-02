@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Convert NDJSON / JSON Lines streams into flat RFC 4180 CSV tables locally.",
   "tags": "ndjson jsonl csv logs convert export table",
-  "rank": 914,
+  "rank": 924,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/ndjson-to-csv/core.js",

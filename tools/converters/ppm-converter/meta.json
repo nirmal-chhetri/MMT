@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert decimal concentrations, percent, ppm, ppb, ppt and mg/L with a specified solution density.",
   "tags": "percent decimal ppb ppt ppm to mg/L chemistry concentration",
-  "rank": 1117,
+  "rank": 1127,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/conversion.js",

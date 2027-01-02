@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Plot a formula over an interval, inspect sampled values and save the graph as a PNG.",
   "tags": "function plot graph equation plotter math x y",
-  "rank": 1099,
+  "rank": 1109,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/expressions.js",

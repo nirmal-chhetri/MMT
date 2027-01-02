@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Look up Unix chmod octal/symbolic permissions (600–777, SUID/SGID/sticky) and decode modes.",
   "tags": "chmod symbolic octal table rwx suid sgid sticky unix permissions",
-  "rank": 577,
+  "rank": 587,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/chmod-symbolic-table/core.js",

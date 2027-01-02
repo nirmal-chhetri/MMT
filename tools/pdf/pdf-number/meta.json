@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Add sequential page numbers to the top, bottom, or center of selected PDF pages locally.",
   "tags": "pdf number number pdf pages",
-  "rank": 1054,
+  "rank": 1064,
   "tier": 3,
   "template": "file",
   "module": "./tools/suites/marks.js",

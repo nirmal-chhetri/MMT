@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Wrap every CSV cell in RFC 4180 double quotes or strip unnecessary quotes.",
   "tags": "csv quote all unquote minimal rfc4180 format table",
-  "rank": 895,
+  "rank": 905,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/csv-quote-all/core.js",

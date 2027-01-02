@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert non-drop-frame SMPTE HH:MM:SS:FF timecodes to frame counts and seconds across 24/25/30/60 fps.",
   "tags": "smpte timecode video frames fps 24 25 30 60 editing convert",
-  "rank": 1021,
+  "rank": 1031,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/video-timecode-calc/core.js",

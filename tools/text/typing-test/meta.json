@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Measure typing WPM, raw speed and accuracy offline.",
   "tags": "typing speed test wpm cpm accuracy keyboard practice",
-  "rank": 47,
+  "rank": 43,
   "tier": 0,
   "template": "custom",
   "module": "./tools/text/typing-test/panel.js",

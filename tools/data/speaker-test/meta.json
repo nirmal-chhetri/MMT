@@ -1,0 +1,15 @@
+{
+  "id": "speaker-test",
+  "name": "Speaker and headphone test",
+  "category": "Data & Web",
+  "icon": "lines",
+  "description": "Check left/right stereo channels, tones and 20 Hz–20 kHz sweep.",
+  "tags": "speaker test headphone stereo left right channel frequency sweep audio",
+  "rank": 54,
+  "tier": 1,
+  "template": "custom",
+  "module": "./tools/data/speaker-test/panel.js",
+  "route": "/tools/speaker-test/",
+  "maxInputBytes": 4096,
+  "offline": true
+}

@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Convert Markdown documents into clean plain text by removing syntax markers.",
   "tags": "strip markdown plain text clean md remove formatting",
-  "rank": 495,
+  "rank": 505,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/strip-markdown/core.js",

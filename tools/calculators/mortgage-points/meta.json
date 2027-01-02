@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Compute mortgage discount point upfront cost, monthly payment savings, and break-even months.",
   "tags": "mortgage points buydown break even interest rate refinance real estate calculator",
-  "rank": 748,
+  "rank": 758,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/mortgage-points/core.js",

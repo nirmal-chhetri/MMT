@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Format or minify HTML locally with a pure-JS tokenizer and zero DOMParser.",
   "tags": "html format beautify minify markup pretty indent",
-  "rank": 95,
+  "rank": 105,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/html-format/core.js",

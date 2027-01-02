@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute an ending amount from a starting value, rate and elapsed periods.",
   "tags": "exponential growth decay calculator",
-  "rank": 1106,
+  "rank": 1116,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/math.js",

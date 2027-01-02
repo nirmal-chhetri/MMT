@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert pressure in Torr to standard atmospheres (760 Torr = 1 atm), pascals (Pa), and kilopascals (kPa) for vacuum work.",
   "tags": "torr atm vacuum chemistry pressure converter",
-  "rank": 700,
+  "rank": 710,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/torr-to-atm/core.js",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Preview basic SVG shapes and paths with solid fills. Export a PNG or safe SVG.",
   "tags": "svg to png jpg viewer editor raster convert image vector",
-  "rank": 1156,
+  "rank": 1166,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/markup.js",

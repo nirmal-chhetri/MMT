@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Deduplicate primitives or objects in a JSON array by deep value or key field.",
   "tags": "json array dedupe unique objects primitives clean",
-  "rank": 908,
+  "rank": 918,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/json-array-dedupe/core.js",

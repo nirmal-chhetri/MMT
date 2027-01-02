@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert months to years and back cleanly offline (1 year = 12 months (exact)).",
   "tags": "months to years time duration convert 12 month year",
-  "rank": 633,
+  "rank": 643,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/months-to-years/core.js",

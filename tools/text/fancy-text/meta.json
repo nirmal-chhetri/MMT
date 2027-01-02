@@ -1,0 +1,15 @@
+{
+  "id": "fancy-text",
+  "name": "Fancy text and Unicode font generator",
+  "category": "Text",
+  "icon": "type",
+  "description": "Convert text into 12 copy-paste Unicode font styles offline.",
+  "tags": "fancy text generator unicode fonts bold italic script copy paste",
+  "rank": 48,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/text/fancy-text/panel.js",
+  "route": "/tools/fancy-text/",
+  "maxInputBytes": 16384,
+  "offline": true
+}
