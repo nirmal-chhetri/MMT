@@ -7,6 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>MMT Tools · All tools</title>
   <link rel="icon" href="mark.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <script defer src="icons.js"></script>
   <script defer src="shards/tier-0.js"></script>
@@ -222,10 +223,10 @@
           <option value="image/png">PNG</option>
         </select>
       </label>
-      <label id="quality-label">Quality <output for="quality">80%</output>
+      <label id="quality-label" for="quality">Quality <output for="quality">80%</output>
         <input id="quality" type="range" min="10" max="100" value="80">
       </label>
-      <button class="primary" id="process"></button>
+      <button class="primary" id="process">Process image</button>
       <a class="primary" id="download" hidden></a>
     </div>
   </template>
