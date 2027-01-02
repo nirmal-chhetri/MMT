@@ -1007,3 +1007,50 @@ test('shared asset caps, validate-catalog budgets, and dist/ outputs satisfy con
     }
   }
 });
+
+test('self-hosting Dockerfile, .dockerignore, and docker/nginx.conf enforce strict zero-network CSP', () => {
+  const dockerfilePath = path.join(ROOT_DIR, 'Dockerfile');
+  const dockerignorePath = path.join(ROOT_DIR, '.dockerignore');
+  const nginxPath = path.join(ROOT_DIR, 'docker', 'nginx.conf');
+  assert.ok(fs.existsSync(dockerfilePath), 'Dockerfile must exist');
+  assert.ok(fs.existsSync(dockerignorePath), '.dockerignore must exist');
+  assert.ok(fs.existsSync(nginxPath), 'docker/nginx.conf must exist');
+
+  const dockerfile = fs.readFileSync(dockerfilePath, 'utf8');
+  assert.match(dockerfile, /EXPOSE 8080/);
+  assert.match(dockerfile, /scripts\/build\.mjs/);
+
+  const nginx = fs.readFileSync(nginxPath, 'utf8');
+  assert.ok(nginx.includes("default-src 'none'"), 'nginx CSP must set default-src none');
+  assert.ok(nginx.includes("connect-src 'none'"), 'nginx CSP must set connect-src none');
+  assert.ok(nginx.includes("frame-ancestors 'none'"), 'nginx CSP must set frame-ancestors none');
+  assert.ok(nginx.includes('X-Content-Type-Options'), 'nginx must set X-Content-Type-Options');
+  assert.ok(nginx.includes('Referrer-Policy'), 'nginx must set Referrer-Policy');
+  assert.ok(nginx.includes('/404.html'), 'nginx must configure /404.html');
+  assert.ok(!nginx.includes("'unsafe-inline'"), 'nginx CSP must forbid unsafe-inline');
+  assert.ok(!nginx.includes("'unsafe-eval'"), 'nginx CSP must forbid unsafe-eval');
+
+  const fontsBlock = /location\s+~\*\s+\^\/fonts\/\s*\{([\s\S]*?)\}/.exec(nginx);
+  const assetsBlock = /location\s+~\*\s+\^\/\(shards\|pdf\)\/\s*\{([\s\S]*?)\}/.exec(nginx);
+  assert.ok(fontsBlock && fontsBlock[1].includes('max-age=31536000, immutable'), 'nginx /fonts/ must use immutable long-term caching');
+  assert.ok(assetsBlock && assetsBlock[1].includes('max-age=3600') && !assetsBlock[1].includes('immutable'), 'nginx /shards/ and /pdf/ must use max-age=3600 without immutable');
+  const permsMatches = nginx.match(/Permissions-Policy "([^"]+)"/g) || [];
+  assert.ok(permsMatches.length >= 3, 'nginx must set Permissions-Policy in server and asset blocks');
+  for (const line of permsMatches) {
+    assert.ok(line.includes('payment=(), usb=(), interest-cohort=()'), `Permissions-Policy missing parity directives: ${line}`);
+  }
+});
+
+test('IndexNow GitHub Actions workflow uses read-only permissions, safe env binding, and dry-run default', () => {
+  const workflowPath = path.join(ROOT_DIR, '.github', 'workflows', 'indexnow.yml');
+  assert.ok(fs.existsSync(workflowPath), '.github/workflows/indexnow.yml must exist');
+  const yml = fs.readFileSync(workflowPath, 'utf8');
+  assert.match(yml, /workflow_dispatch:/);
+  assert.match(yml, /permissions:\s*\r?\n\s*contents:\s*read/);
+  assert.match(yml, /dry_run:[\s\S]*?default:\s*true/);
+  assert.ok(yml.includes('scripts/notify-indexnow.mjs'), 'workflow must invoke scripts/notify-indexnow.mjs');
+  const runBlocks = [...yml.matchAll(/run:\s*\|([\s\S]*?)(?=\n\s{6}-|\n\s{4}\w|$)/g)].map(m => m[1]);
+  for (const block of runBlocks) {
+    assert.ok(!block.includes('${{ github.event.inputs'), 'workflow run blocks must not interpolate github.event.inputs directly');
+  }
+});
