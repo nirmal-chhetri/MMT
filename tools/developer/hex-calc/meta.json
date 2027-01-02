@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Perform exact arbitrary-precision hex arithmetic (+, -, *, /, %, &, |, ^, <<, >>) offline.",
   "tags": "hex hexadecimal calculator base16 arithmetic bitwise add subtract",
-  "rank": 547,
+  "rank": 557,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/hex-calc/core.js",

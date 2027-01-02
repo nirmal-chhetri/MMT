@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Apply combining low-line (U+0332) or double underline (U+0333) and remove cleanly.",
   "tags": "underline unicode combining low line text formatting",
-  "rank": 875,
+  "rank": 885,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/underline-unicode/core.js",

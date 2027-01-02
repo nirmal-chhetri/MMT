@@ -5,7 +5,7 @@
   "icon": "shield",
   "description": "Generate validated RFC 9116 /.well-known/security.txt files with Contact, Expires, Policy, and Canonical.",
   "tags": "security.txt rfc9116 well-known disclosure bug bounty contact expires",
-  "rank": 602,
+  "rank": 612,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/security-txt-gen/core.js",

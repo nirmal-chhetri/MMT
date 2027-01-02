@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Format delimited lines into SQL VALUES (...), (...) tuples with safe escaping.",
   "tags": "sql values tuple insert rows database escape list",
-  "rank": 850,
+  "rank": 860,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/sql-values-list/core.js",

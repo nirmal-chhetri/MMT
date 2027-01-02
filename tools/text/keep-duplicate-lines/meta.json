@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Extract lines that appear more than once (opposite of deduplicate).",
   "tags": "duplicate lines find repeated keep only filter",
-  "rank": 856,
+  "rank": 866,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/keep-duplicate-lines/core.js",

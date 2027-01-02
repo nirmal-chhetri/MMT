@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert Celsius to Kelvin and Fahrenheit with exact absolute-zero validation.",
   "tags": "celsius kelvin temperature c to k absolute zero physics converter",
-  "rank": 356,
+  "rank": 366,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/celsius-to-kelvin/core.js",

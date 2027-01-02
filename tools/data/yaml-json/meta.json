@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Convert safe YAML mappings and lists to JSON or JSON back to YAML.",
   "tags": "yaml yml json config convert parser serialize",
-  "rank": 73,
+  "rank": 83,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/yaml-json/core.js",

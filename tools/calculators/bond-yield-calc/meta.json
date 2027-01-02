@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate bond current yield, annual coupon payment, and approximate/exact Yield to Maturity (YTM).",
   "tags": "bond yield ytm coupon face value fixed income treasury finance calculator",
-  "rank": 733,
+  "rank": 743,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/bond-yield-calc/core.js",

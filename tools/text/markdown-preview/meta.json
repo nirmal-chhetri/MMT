@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Preview Markdown headings, lists, and code safely offline without HTML injection.",
   "tags": "markdown md preview commonmark headings links code",
-  "rank": 59,
+  "rank": 69,
   "tier": 1,
   "template": "custom",
   "module": "./tools/text/markdown-preview/panel.js",

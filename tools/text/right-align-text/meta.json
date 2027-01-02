@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Right-align text lines to the longest line or a fixed 40/60/80 column width.",
   "tags": "right align text columns numbers format monospace",
-  "rank": 480,
+  "rank": 490,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/right-align-text/core.js",

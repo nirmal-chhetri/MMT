@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Calculate monthly student loan payment, total interest, and time saved with optional extra payment.",
   "tags": "student loan repayment amortization extra payment interest education finance calculator",
-  "rank": 740,
+  "rank": 750,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/student-loan-calc/core.js",

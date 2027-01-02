@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Adjust brightness, contrast and saturation on rasterized PDF pages.",
   "tags": "pdf brightness contrast saturation color filter",
-  "rank": 1075,
+  "rank": 1085,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-adjust/panel.js",

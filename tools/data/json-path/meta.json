@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Extract JSON paths, unique keys, flattened maps, or query a dot/bracket path.",
   "tags": "json path jsonpath keys flatten query extract dot notation",
-  "rank": 83,
+  "rank": 93,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/json-path/core.js",

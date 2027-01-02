@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert square kilometers (km²) to square miles (mi²), hectares (ha), and acres for geographic and map areas.",
   "tags": "sqkm sqmi km2 mi2 geography area converter",
-  "rank": 695,
+  "rank": 705,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/sqkm-to-sqmi/core.js",

@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Turn titles and Unicode phrases into clean hyphen or underscore URL-friendly slugs.",
   "tags": "slug url permalink kebab snake normalize unicode",
-  "rank": 65,
+  "rank": 75,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/slug/core.js",

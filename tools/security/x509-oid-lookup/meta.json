@@ -5,7 +5,7 @@
   "icon": "shield",
   "description": "Search common X.509 certificate, signature algorithm, elliptic curve, and EKU ASN.1 OIDs offline.",
   "tags": "x509 oid asn1 pki tls certificate rsa ecdsa ed25519 eku lookup",
-  "rank": 992,
+  "rank": 1002,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/x509-oid-lookup/core.js",

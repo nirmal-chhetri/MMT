@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Convert RFC 4180 CSV files into streaming NDJSON / JSON Lines records.",
   "tags": "csv ndjson jsonl stream logs convert export",
-  "rank": 905,
+  "rank": 915,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/csv-to-ndjson/core.js",

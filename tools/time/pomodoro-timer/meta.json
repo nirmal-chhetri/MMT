@@ -1,0 +1,15 @@
+{
+  "id": "pomodoro-timer",
+  "name": "Pomodoro focus timer",
+  "category": "Time & Date",
+  "icon": "clock",
+  "description": "Stay focused with 25/5 Pomodoro intervals and chimes.",
+  "tags": "pomodoro timer focus study clock break 25 5 interval",
+  "rank": 50,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/time/pomodoro-timer/panel.js",
+  "route": "/tools/pomodoro-timer/",
+  "maxInputBytes": 4096,
+  "offline": true
+}

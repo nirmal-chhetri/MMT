@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate exact coffee grounds (g) and water (mL) for pour-over, French press, cold brew, and espresso.",
   "tags": "coffee brew ratio pour over french press espresso cold brew grams water kitchen calculator",
-  "rank": 828,
+  "rank": 838,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/coffee-ratio-calc/core.js",

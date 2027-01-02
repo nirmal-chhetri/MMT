@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute cycling Watts/kg, estimated FTP (95% of 20-min test), and Coggan power training zones.",
   "tags": "cycling watts w/kg ftp power to weight coggan zones bike fitness calculator",
-  "rank": 812,
+  "rank": 822,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/cycling-watts-wkg/core.js",

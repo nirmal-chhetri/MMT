@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Convert basic Rich Text Format files to a printable plain text PDF. Pictures and formatting are omitted.",
   "tags": "rtf to pdf rich text document print",
-  "rank": 1161,
+  "rank": 1171,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-from-rtf/panel.js",

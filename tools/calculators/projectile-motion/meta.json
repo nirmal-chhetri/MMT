@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute projectile range, maximum height, time of flight, and impact speed from speed and angle.",
   "tags": "projectile motion trajectory range max height flight time kinematics physics calculator",
-  "rank": 424,
+  "rank": 434,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/projectile-motion/core.js",

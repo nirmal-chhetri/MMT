@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Read a passage aloud with an installed local voice when supported by your device.",
   "tags": "voice reader tts speech speak listen text",
-  "rank": 1130,
+  "rank": 1140,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/speech.js",

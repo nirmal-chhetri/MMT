@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Compute target freelance hourly and day rates from desired net income, overhead, billable hours, and taxes.",
   "tags": "freelance rate consulting hourly day rate self employed billing calculator",
-  "rank": 378,
+  "rank": 388,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/freelance-rate/core.js",

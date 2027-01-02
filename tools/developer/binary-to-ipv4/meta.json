@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert 32-bit continuous or dotted binary bitstrings into standard IPv4 addresses.",
   "tags": "binary to ipv4 32bit bits octets network convert",
-  "rank": 955,
+  "rank": 965,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/binary-to-ipv4/core.js",

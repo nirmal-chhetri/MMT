@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Estimate ideal body weight with Devine, Robinson, Miller, and Hamwi formulas plus healthy BMI range.",
   "tags": "ideal weight devine robinson miller hamwi bmi health fitness calculator",
-  "rank": 185,
+  "rank": 195,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/ideal-weight/core.js",

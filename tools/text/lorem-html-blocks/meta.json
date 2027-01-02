@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Generate clean semantic HTML5 placeholder sections, articles, lists, and cards.",
   "tags": "lorem html placeholder semantic mockup blocks generator",
-  "rank": 877,
+  "rank": 887,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/lorem-html-blocks/core.js",

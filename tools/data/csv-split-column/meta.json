@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Split one CSV column on a delimiter into two new columns cleanly.",
   "tags": "csv split column divide delimiter full name email table",
-  "rank": 884,
+  "rank": 894,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/csv-split-column/core.js",

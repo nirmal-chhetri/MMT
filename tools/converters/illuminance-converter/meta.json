@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert light illuminance between lux (lx), foot-candles (fc), phot (ph), and nox (nx).",
   "tags": "illuminance lux lx foot-candle fc phot nox lighting photography converter",
-  "rank": 159,
+  "rank": 169,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/illuminance-converter/core.js",

@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert Gregorian UTC dates to astronomical Julian Day (JD), JDN, and Modified Julian Date (MJD).",
   "tags": "julian day jd jdn mjd modified julian astronomy gregorian utc epoch",
-  "rank": 275,
+  "rank": 285,
   "tier": 2,
   "template": "text",
   "module": "./tools/time/julian-day/core.js",

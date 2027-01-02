@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate Return on Ad Spend (ROAS), net ad profit, and break-even ROAS from product gross margin.",
   "tags": "roas return on ad spend break even margin ecommerce marketing calculator",
-  "rank": 750,
+  "rank": 760,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/roas-calculator/core.js",

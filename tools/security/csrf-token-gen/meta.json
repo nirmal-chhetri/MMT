@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Generate 256- to 512-bit URL-safe anti-CSRF synchronizer tokens using Web Crypto CSPRNG offline.",
   "tags": "csrf xsrf token csprng random base64url hex security session",
-  "rank": 994,
+  "rank": 1004,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/csrf-token-gen/core.js",

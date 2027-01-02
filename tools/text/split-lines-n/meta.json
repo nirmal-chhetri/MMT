@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Split a string into fixed-length chunks or group lines into N-line batches.",
   "tags": "split chunk batch lines fixed length group partition",
-  "rank": 496,
+  "rank": 506,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/split-lines-n/core.js",

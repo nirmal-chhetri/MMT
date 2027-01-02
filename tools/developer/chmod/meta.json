@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Convert Unix file permissions between checkboxes, octal (000–777), and symbolic (rwxr-xr-x).",
   "tags": "chmod unix linux file permissions octal symbolic rwx 755 644",
-  "rank": 68,
+  "rank": 78,
   "tier": 1,
   "template": "custom",
   "module": "./tools/developer/chmod/panel.js",

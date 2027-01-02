@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Check YAML files for tab indentation, unbalanced quotes, bad colons, and duplicate keys.",
   "tags": "yaml yml validate lint syntax tabs config check",
-  "rank": 906,
+  "rank": 916,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/yaml-validator/core.js",

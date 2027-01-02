@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Convert common raster images between PNG, JPEG, BMP and WebP. Import GIF or browser-supported HEIC as a still.",
   "tags": "jpg png webp gif bmp heic image photo conversion jpg to bmp",
-  "rank": 1136,
+  "rank": 1146,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/pictures.js",

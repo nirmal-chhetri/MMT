@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Convert CSS colors with alpha transparency across HEX, RGBA, and HSLA.",
   "tags": "color hex rgb rgba hsl hsla alpha transparency css convert",
-  "rank": 234,
+  "rank": 244,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/hex-rgba-hsl/core.js",

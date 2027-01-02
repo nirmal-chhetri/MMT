@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Wrap every line in single quotes with optional comma suffix for SQL or code.",
   "tags": "quote lines single quotes sql array list wrap",
-  "rank": 842,
+  "rank": 852,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/quote-lines-single/core.js",

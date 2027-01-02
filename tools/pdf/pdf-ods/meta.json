@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Save selectable rows as an OpenDocument spreadsheet. Check the inferred columns before use.",
   "tags": "pdf to ods libreoffice calc spreadsheet",
-  "rank": 1071,
+  "rank": 1081,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-ods/panel.js",

@@ -2,7 +2,7 @@
 
 Privacy-first, client-side microtools hub — fast on everyday devices, open source, zero-network by design.
 
-MMT includes **1,162 browser tools across 9 categories**, including [79 PDF tools](docs/pdf.md). See the [tool coverage and limits](docs/tool-coverage.md). Use a local checkout for fully offline access or serve the static build.
+MMT includes **1,172 browser tools across 9 categories**, including [79 PDF tools](docs/pdf.md). See the [tool coverage and limits](docs/tool-coverage.md). Use a local checkout for fully offline access or serve the static build.
 
 Contributors are welcome to suggest tools and discuss design ideas in GitHub Issues.
 
@@ -27,6 +27,7 @@ on the home page to remove them. Closing a tool discards its inputs and results.
   Select up to 20 files in the image compressor, resizer or converter for
   individual downloads or a single `.zip` download. Watch progress or cancel during batch and PDF jobs.
 - Create transparent PNG/SVG signatures (`Signature maker`), Code 128/EAN-13/Code 39 barcodes (`Barcode generator`), private Wi-Fi QR cards (`Wi-Fi QR code generator`), full `.ico` favicon ZIP packs (`Favicon generator`), sanitized SVG→PNG exports (`SVG to PNG converter`), passport/exam photos with 4×6 print sheets (`Passport photo maker`), screenshot censorship (`Blur and censor image`), lossless JPEG/PNG metadata removal (`EXIF metadata viewer and stripper`), SIP/step-up estimates (`SIP and investment calculator`), weighted CGPA/SGPA conversions (`CGPA and SGPA calculator`), and an interactive choice wheel (`Spin the wheel`).
+- Test typing WPM (`Typing speed test`), keyboard rollover & chatter (`Keyboard tester`), dead pixels & display Hz (`Dead pixel and refresh rate test`), reaction latency & mouse double-click faults (`Reaction time and mouse test`), roll unbiased dice or flip coins (`Dice roller and coin flipper`), keep tempo with Web Audio (`Online metronome`), stay focused (`Pomodoro focus timer`), add full-resolution photo watermarks (`Add watermark to image`), crop round transparent avatars (`Circle crop image`), and slice photos into grid ZIP packs (`Image grid splitter`).
 - Compress PDFs to a target KB preset (`100 KB`, `200 KB`, `500 KB`, `1 MB`) or manual DPI/quality directly in the browser.
 - Use **Undo** and **Redo** in Paint, Photo editor, Photo collage and supported
   PDF editors. In a collage, choose a photo and adjust its zoom and position.

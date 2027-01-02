@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert dotted IPv4 addresses into 8-bit dotted binary octets and 32-bit continuous bitstrings.",
   "tags": "ipv4 to binary 32bit octets bits network subnetting",
-  "rank": 954,
+  "rank": 964,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/ipv4-to-binary/core.js",

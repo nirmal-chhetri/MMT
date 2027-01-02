@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Parse seconds, ms, HH:MM:SS, human durations, or ISO 8601 into unit equivalents.",
   "tags": "duration time seconds milliseconds hhmmss iso8601 hours minutes convert",
-  "rank": 82,
+  "rank": 92,
   "tier": 1,
   "template": "text",
   "module": "./tools/time/epoch-duration/core.js",

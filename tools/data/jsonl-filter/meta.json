@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Filter NDJSON / JSON Lines logs by dot-path rules (key=val, key!=val, key~sub).",
   "tags": "jsonl ndjson filter logs query json lines grep",
-  "rank": 528,
+  "rank": 538,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/jsonl-filter/core.js",

@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Play a steady test tone with adjustable frequency, waveform and volume.",
   "tags": "oscillator frequency sine square triangle audio hertz tone",
-  "rank": 1126,
+  "rank": 1136,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/audio.js",

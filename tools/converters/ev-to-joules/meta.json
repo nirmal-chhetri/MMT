@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert electronvolts (eV) to joules (1 eV = 1.602176634×10⁻¹⁹ J) and kilojoules (kJ) for atomic and particle physics.",
   "tags": "ev electronvolts joules quantum physics converter",
-  "rank": 678,
+  "rank": 688,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/ev-to-joules/core.js",

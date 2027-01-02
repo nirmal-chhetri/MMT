@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Generate placeholder paragraphs, sentences, or words locally with optional classic opening.",
   "tags": "lorem ipsum placeholder dummy text paragraphs sentences words generator",
-  "rank": 71,
+  "rank": 81,
   "tier": 1,
   "template": "custom",
   "module": "./tools/text/lorem/panel.js",

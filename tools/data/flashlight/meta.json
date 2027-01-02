@@ -5,7 +5,7 @@
   "icon": "grid",
   "description": "Turn the screen into a solid white or warm reading light with a full-screen option.",
   "tags": "torch flashlight online light white full screen",
-  "rank": 1139,
+  "rank": 1149,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/devices.js",

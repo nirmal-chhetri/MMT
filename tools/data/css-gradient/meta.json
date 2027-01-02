@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Generate linear, radial, and conic CSS gradient rules from angles and stops.",
   "tags": "css gradient linear radial conic color stops background",
-  "rank": 230,
+  "rank": 240,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/css-gradient/core.js",

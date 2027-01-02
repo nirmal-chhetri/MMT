@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Scale recipe ingredient quantities and fractions up or down by servings (from -> to) or multiplier.",
   "tags": "recipe cooking scaler servings fractions ingredients baking kitchen calculator",
-  "rank": 189,
+  "rank": 199,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/cooking-scaler/core.js",

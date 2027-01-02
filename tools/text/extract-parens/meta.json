@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Extract contents inside (...), [...], or {...} pairs with nesting support.",
   "tags": "extract parentheses brackets braces delimiters parse",
-  "rank": 494,
+  "rank": 504,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/extract-parens/core.js",

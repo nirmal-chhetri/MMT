@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert volumetric flow rate between L/min, L/s, m³/h, m³/s, US GPM, and CFM.",
   "tags": "flow rate l/min l/s m3/h gpm cfm hydraulic fluid volume converter",
-  "rank": 161,
+  "rank": 171,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/flow-rate/core.js",

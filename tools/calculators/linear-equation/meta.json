@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Solve ax + b = cx + d and identify inconsistent or equivalent equations.",
   "tags": "algebra linear equation x solve",
-  "rank": 1095,
+  "rank": 1105,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/math.js",

@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Solve ax² + bx + c = 0 for real, repeated, or complex conjugate roots, discriminant, and vertex.",
   "tags": "quadratic equation solver roots complex discriminant parabola algebra calculator",
-  "rank": 178,
+  "rank": 188,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/quadratic-solver/core.js",

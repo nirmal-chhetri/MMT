@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Reverse characters inside every word while preserving word order and spacing.",
   "tags": "reverse each word characters mirror letters unicode",
-  "rank": 852,
+  "rank": 862,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/reverse-each-word/core.js",

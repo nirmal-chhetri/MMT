@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute LED current-limiting resistor, nearest E24 standard value, actual current, and power rating.",
   "tags": "led resistor current limiting forward voltage e24 electronics circuit calculator",
-  "rank": 181,
+  "rank": 191,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/led-resistor/core.js",

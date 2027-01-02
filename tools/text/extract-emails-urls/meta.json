@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Extract deduplicated email addresses, URLs, and IPv4 addresses from text locally.",
   "tags": "extract email url link ipv4 scrape list deduplicate",
-  "rank": 81,
+  "rank": 91,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/extract-emails-urls/core.js",

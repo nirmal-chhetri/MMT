@@ -5,7 +5,7 @@
   "icon": "case",
   "description": "Convert snake_case, kebab-case, and spaced words into JavaScript camelCase.",
   "tags": "camel case javascript variable identifier lowerCamelCase",
-  "rank": 476,
+  "rank": 486,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/camel-case/core.js",

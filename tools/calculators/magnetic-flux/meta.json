@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute magnetic flux in Webers (Wb) and Maxwells (Mx) from field B (T), area A (m²), and angle.",
   "tags": "magnetic flux weber tesla maxwell electromagnetism faraday physics calculator",
-  "rank": 788,
+  "rank": 798,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/magnetic-flux/core.js",

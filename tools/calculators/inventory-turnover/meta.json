@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute annual inventory turnover ratio and Days Inventory Outstanding (DIO) from COGS and stock.",
   "tags": "inventory turnover dio days sales stock cogs supply chain retail accounting calculator",
-  "rank": 755,
+  "rank": 765,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/inventory-turnover/core.js",

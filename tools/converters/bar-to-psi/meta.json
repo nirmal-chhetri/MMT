@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert bar to PSI (1 bar ≈ 14.5038 PSI), kilopascals (kPa), pascals (Pa), and atmospheres (atm).",
   "tags": "bar psi tire hydraulic pressure converter",
-  "rank": 364,
+  "rank": 374,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/bar-to-psi/core.js",

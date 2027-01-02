@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Estimate daily hydration targets in liters, mL, fl oz, and glasses from body weight and exercise minutes.",
   "tags": "water intake hydration liters ounces weight exercise health fitness calculator",
-  "rank": 187,
+  "rank": 197,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/water-intake/core.js",

@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Calculate daily, monthly, and yearly electricity usage in kWh and utility cost from wattage.",
   "tags": "power consumption kwh electricity bill watts appliance energy cost utility calculator",
-  "rank": 438,
+  "rank": 448,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/power-consumption-kwh/core.js",

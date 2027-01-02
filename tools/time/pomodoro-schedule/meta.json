@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Plan timestamped Pomodoro focus blocks, short breaks, and long breaks with exact finish time.",
   "tags": "pomodoro timer schedule focus break productivity timebox planner",
-  "rank": 624,
+  "rank": 634,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/pomodoro-schedule/core.js",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert JSON objects and arrays into valid, escaped XML documents safely.",
   "tags": "json xml convert serialize document elements tags",
-  "rank": 516,
+  "rank": 526,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/json-to-xml/core.js",

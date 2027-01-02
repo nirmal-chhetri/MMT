@@ -5,7 +5,7 @@
   "icon": "shield",
   "description": "Inspect X.509 PEM or DER certificates offline with a pure-JS ASN.1 parser and SHA-256 fingerprint.",
   "tags": "pem x509 certificate ssl tls asn1 der inspector fingerprint oid",
-  "rank": 102,
+  "rank": 112,
   "tier": 1,
   "template": "text",
   "module": "./tools/security/pem-inspect/core.js",

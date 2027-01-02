@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert meters (m) to kilometers (km) and related units using exact international factors.",
   "tags": "meters km metric distance converter",
-  "rank": 297,
+  "rank": 307,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/meters-to-km/core.js",

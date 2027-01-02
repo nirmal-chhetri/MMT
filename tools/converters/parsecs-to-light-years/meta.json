@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert parsecs (pc) to light-years (ly) and related units using exact international factors.",
   "tags": "parsecs light years astronomy distance converter",
-  "rank": 306,
+  "rank": 316,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/parsecs-to-light-years/core.js",

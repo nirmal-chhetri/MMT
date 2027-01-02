@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert Fahrenheit temperatures to Kelvin and Celsius with exact absolute-zero bounds.",
   "tags": "fahrenheit kelvin temperature f to k absolute zero physics converter",
-  "rank": 358,
+  "rank": 368,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/fahrenheit-to-kelvin/core.js",

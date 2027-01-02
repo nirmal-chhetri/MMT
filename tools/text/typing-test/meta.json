@@ -1,0 +1,15 @@
+{
+  "id": "typing-test",
+  "name": "Typing speed test",
+  "category": "Text",
+  "icon": "type",
+  "description": "Measure typing WPM, raw speed and accuracy offline.",
+  "tags": "typing speed test wpm cpm accuracy keyboard practice",
+  "rank": 47,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/text/typing-test/panel.js",
+  "route": "/tools/typing-test/",
+  "maxInputBytes": 65536,
+  "offline": true
+}

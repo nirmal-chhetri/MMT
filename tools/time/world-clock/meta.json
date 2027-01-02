@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Check the current time and date across cities and time zones with a live digital or analog clock.",
   "tags": "online clock seconds current time today date India Nepal London Tokyo Paris New York Sydney USA UTC Asia cities",
-  "rank": 1111,
+  "rank": 1121,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/clocks.js",

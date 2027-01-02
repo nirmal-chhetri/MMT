@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Estimate daily calorie target and weeks to reach a weight goal using 7,700 kcal/kg (3,500 kcal/lb).",
   "tags": "calorie deficit weight loss tdee timeline kcal nutrition diet health calculator",
-  "rank": 813,
+  "rank": 823,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/calorie-deficit/core.js",

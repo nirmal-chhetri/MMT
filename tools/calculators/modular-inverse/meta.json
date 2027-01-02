@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Find exact BigInt modular inverse a⁻¹ mod m and Bézout coefficients via Extended Euclidean Algorithm.",
   "tags": "modular inverse extended euclidean bezout rsa cryptography number theory math calculator",
-  "rank": 775,
+  "rank": 785,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/modular-inverse/core.js",

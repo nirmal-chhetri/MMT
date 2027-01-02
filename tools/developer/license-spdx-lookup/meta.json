@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Search common OSI SPDX license identifiers (MIT, Apache-2.0, BSD, MPL, GPL, ISC) and terms offline.",
   "tags": "spdx license mit apache bsd gpl lgpl mpl isc open source osi lookup",
-  "rank": 971,
+  "rank": 981,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/license-spdx-lookup/core.js",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Validate TOML v1.0 tables, keys, strings, booleans, numbers, and duplicate keys.",
   "tags": "toml validate lint syntax cargo pyproject config check",
-  "rank": 907,
+  "rank": 917,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/toml-validator/core.js",

@@ -36,6 +36,9 @@ export const taskTitles = {
   'svg-to-png': 'SVG to PNG, WebP & JPG Converter — Sanitized',
   'favicon-maker': 'Free Favicon & .ico Generator — Full ZIP Pack',
   'exif-strip': 'Remove EXIF & GPS Metadata from Photos Locally',
+  'image-watermark': 'Add Watermark to Image Free — Tiled & Local',
+  'circle-crop': 'Circle Crop Image — Round Transparent PNG',
+  'image-split': 'Image Grid Splitter — 3×3 & Panorama ZIP',
   // Developer (12)
   json: 'JSON Formatter & Validator — Instant & Local',
   base64: 'Base64 Encoder and Decoder for Text',
@@ -70,6 +73,8 @@ export const taskTitles = {
   lines: 'Line Sorter | Deduplicate, Sort and Filter Lines',
   lorem: 'Lorem Ipsum Generator for Paragraphs and Words',
   'find-replace': 'Find and Replace Text with Regex and Case Options',
+  'typing-test': 'Typing Speed Test (WPM) — Free & Offline',
+  'dice-roller': 'Dice Roller & Coin Flipper — d4 to d100',
   // Calculators (12)
   percent: 'Percentage Calculator | Find a Percent of a Number',
   'scientific-calculator': 'Scientific Calculator with Degrees and Radians',
@@ -98,6 +103,7 @@ export const taskTitles = {
   'timezone-convert': 'World Timezone Converter | Compare Local Times',
   'business-days': 'Business Days Calculator | Exclude Weekends',
   'world-clock': 'World Clock | Compare Cities with Analog & Digital',
+  'pomodoro-timer': 'Pomodoro Focus Timer — 25/5 Study Clock',
   // Data & Web (10)
   'qr-code': 'Free QR Code Generator — Offline PNG Maker',
   speedometer: 'GPS Speedometer in km/h and mph',
@@ -109,6 +115,10 @@ export const taskTitles = {
   'toml-json': 'TOML to JSON Converter and Config Parser',
   'query-string': 'URL Query String Parser and Parameter Builder',
   'json-diff': 'JSON Structural Diff | Compare Two JSON Objects',
+  'keyboard-test': 'Online Keyboard Tester — Rollover & Key Check',
+  'metronome': 'Free Online Metronome — BPM & Tap Tempo',
+  'screen-test': 'Dead Pixel & Monitor Refresh Rate (Hz) Test',
+  'reaction-test': 'Reaction Time & Mouse Double-Click Test',
   // Converters (12)
   units: 'Unit Converter for Length, Weight and Temperature',
   color: 'Color Converter | HEX, RGB, HSL and Picker',
@@ -128,6 +138,96 @@ export const taskTitles = {
 // Heavy routes (regex, toml-json, yaml-json, pem-inspect, svg-sanitize, xml-format)
 // are intentionally kept <= 1.2 KiB of text to preserve cold-load route headroom.
 const FLAGSHIP_GUIDES = {
+  'typing-test': {
+    sections: [
+      {
+        heading: 'How WPM, raw WPM and accuracy are calculated',
+        answer: 'One word equals five typed characters including spaces. Raw WPM counts all typed characters divided by five per minute, while net WPM counts only correctly matched characters divided by five per minute. Accuracy is correct characters divided by total typed characters.',
+        links: [{ id: 'keyboard-test', label: 'Keyboard tester' }, { id: 'words', label: 'Word counter' }]
+      }
+    ]
+  },
+  'keyboard-test': {
+    sections: [
+      {
+        heading: 'Testing rollover and switch chatter locally',
+        answer: 'Hold multiple keys simultaneously to measure your keyboard’s active and peak N-key rollover. Release and press individual keys quickly to spot unintended switch bounce under 25 ms (chatter). All key events stay strictly inside this browser tab.',
+        links: [{ id: 'typing-test', label: 'Typing speed test' }, { id: 'reaction-test', label: 'Reaction time and mouse test' }]
+      }
+    ]
+  },
+  'dice-roller': {
+    sections: [
+      {
+        heading: 'Unbiased dice and coin simulation',
+        answer: 'Every roll and flip uses Web Crypto rejection sampling so modulo bias cannot skew outcomes on d6, d20, d100 or custom dice up to 1,000 sides. Roll up to 20 dice at once with modifiers from −100 to +100 and keep the last 10 results visible.',
+        links: [{ id: 'spin-wheel', label: 'Spin the wheel' }, { id: 'random-number', label: 'Random number generator' }]
+      }
+    ]
+  },
+  'metronome': {
+    sections: [
+      {
+        heading: 'Sample-accurate Web Audio scheduling',
+        answer: 'Instead of relying on drifting JavaScript timers alone, MMT schedules each click ahead on the hardware Web Audio clock (audioCtx.currentTime). Use Tap tempo to average up to six recent taps while automatically resetting after pauses longer than 2.5 seconds.',
+        links: [{ id: 'virtual-piano', label: 'Virtual piano' }, { id: 'tone-generator', label: 'Tone generator' }]
+      }
+    ]
+  },
+  'screen-test': {
+    sections: [
+      {
+        heading: 'Checking dead pixels and real refresh rate',
+        answer: 'Inspect Black, White, Red, Green, Blue, Gray 50%, Yellow and Cyan in fullscreen to reveal stuck bright sub-pixels or dark dead pixels. Meanwhile, requestAnimationFrame samples frame intervals and reports the median display refresh rate (such as 60, 120 or 144 Hz).',
+        links: [{ id: 'screen-info', label: 'Screen info' }, { id: 'camera', label: 'Webcam test' }]
+      }
+    ]
+  },
+  'reaction-test': {
+    sections: [
+      {
+        heading: 'Reaction latency and double-click switch checks',
+        answer: 'The 5-round reaction test waits a randomized 1.5 to 4.5 seconds before turning green so timing cannot be guessed, then reports mean, median and best millisecond scores. Switch to Mouse double-click test to catch failing switches firing twice under 80 ms.',
+        links: [{ id: 'click-speed', label: 'Click speed test' }, { id: 'keyboard-test', label: 'Keyboard tester' }]
+      }
+    ]
+  },
+  'image-watermark': {
+    sections: [
+      {
+        heading: 'Full-resolution offline photo watermarking',
+        answer: 'Place a corner copyright mark, centered label or diagonal tiled grid directly onto your image without uploading anything. Adjust opacity (10–100%), angle (−60° to 60°), font size and color live, then download PNG or JPG at native resolution.',
+        links: [{ id: 'pdf-watermark', label: 'Watermark PDF' }, { id: 'exif-strip', label: 'EXIF metadata stripper' }]
+      }
+    ]
+  },
+  'circle-crop': {
+    sections: [
+      {
+        heading: 'Crisp transparent round avatars for any platform',
+        answer: 'Frame your portrait with zoom and pan sliders, pick 256, 512 or 1024 px square output and optionally add a solid border ring. Export transparent-corner PNG or WebP ready for GitHub, Slack, LinkedIn or Discord profiles.',
+        links: [{ id: 'passport-photo', label: 'Passport photo maker' }, { id: 'favicon-maker', label: 'Favicon generator' }]
+      }
+    ]
+  },
+  'image-split': {
+    sections: [
+      {
+        heading: 'Exact pixel-aligned grids and ZIP export',
+        answer: 'Slice images into 1–6 columns and rows such as 3×3 Instagram grids, 3×1 panoramas or 2×2 splits with zero gaps or missing edge pixels. Dashed guide lines are preview-only and never appear in the downloaded tiles or ZIP archive.',
+        links: [{ id: 'image-convert', label: 'Image converter' }, { id: 'compress', label: 'Image compressor' }]
+      }
+    ]
+  },
+  'pomodoro-timer': {
+    sections: [
+      {
+        heading: 'Drift-free Pomodoro cycles in one tab',
+        answer: 'Choose Classic 25/5/15, Deep 50/10/20, Sprint 15/3/10 or enter custom minutes. Countdown timing anchors to Date.now() so background tab throttling never loses accuracy, with an optional Web Audio chime when each focus block or break finishes.',
+        links: [{ id: 'countdown-timer', label: 'Countdown timer' }, { id: 'stopwatch', label: 'Stopwatch' }]
+      }
+    ]
+  },
   'passport-photo': {
     sections: [
       {

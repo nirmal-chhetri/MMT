@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert arbitrary-precision decimal integers to Octal offline with BigInt accuracy.",
   "tags": "decimal to octal base10 base8 chmod convert",
-  "rank": 938,
+  "rank": 948,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/dec-to-oct/core.js",

@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Estimate battery runtime in hours and days from capacity (mAh or Wh), load current/power, and efficiency.",
   "tags": "battery life runtime mah ma wh watts efficiency iot embedded electronics calculator",
-  "rank": 437,
+  "rank": 447,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/battery-life-calc/core.js",

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert cubic meters (m³) to cubic feet (1 m³ ≈ 35.3147 ft³), liters (L), and cubic yards (yd³) for freight and gas.",
   "tags": "cum cuft m3 ft3 shipping volume converter",
-  "rank": 705,
+  "rank": 715,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/cum-to-cuft/core.js",

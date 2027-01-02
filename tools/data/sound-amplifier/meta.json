@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Listen to microphone audio through headphones with adjustable gain and a peak limiter.",
   "tags": "amplify sound microphone boost audio volume gain monitor",
-  "rank": 1125,
+  "rank": 1135,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/capture.js",

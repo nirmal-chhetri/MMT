@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Look up standard favicon.ico, Apple Touch Icon, PWA manifest, Windows, and macOS icon pixel sizes.",
   "tags": "ico favicon pwa manifest apple-touch-icon app icon sizes reference",
-  "rank": 1029,
+  "rank": 1039,
   "tier": 3,
   "template": "text",
   "module": "./tools/images/ico-sizes-ref/core.js",

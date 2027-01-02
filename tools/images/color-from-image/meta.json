@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Sample individual pixels from a local picture and copy their RGB and hexadecimal values.",
   "tags": "eyedropper rgb hex color picker from image photo pixel",
-  "rank": 1134,
+  "rank": 1144,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/pictures.js",

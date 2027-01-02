@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate net profit margin percentage and expense ratio from revenue and net income or expenses.",
   "tags": "net profit margin revenue net income earnings ratio business finance calculator",
-  "rank": 380,
+  "rank": 390,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/net-profit-margin/core.js",

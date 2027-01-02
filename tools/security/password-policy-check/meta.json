@@ -5,7 +5,7 @@
   "icon": "shield",
   "description": "Check candidate passwords against NIST SP 800-63B or strict 16-char policies without echoing input.",
   "tags": "password policy nist 800-63b compliance length complexity check offline",
-  "rank": 603,
+  "rank": 613,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/password-policy-check/core.js",

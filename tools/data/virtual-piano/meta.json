@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Play individual notes over two octaves with a pointer, touch or keyboard controls.",
   "tags": "piano music keyboard notes pitch instrument",
-  "rank": 1128,
+  "rank": 1138,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/audio.js",

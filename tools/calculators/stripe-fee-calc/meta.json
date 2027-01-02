@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Compute Stripe processing fees (2.9% + $0.30 default), net payout, and reverse charge to net a target.",
   "tags": "stripe fee payment processing merchant ecommerce net payout charge calculator",
-  "rank": 751,
+  "rank": 761,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/stripe-fee-calc/core.js",

@@ -1,0 +1,15 @@
+{
+  "id": "keyboard-test",
+  "name": "Keyboard tester",
+  "category": "Data & Web",
+  "icon": "code",
+  "description": "Test keys, rollover, event codes and chatter offline.",
+  "tags": "keyboard tester key test rollover ghosting chatter code",
+  "rank": 48,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/data/keyboard-test/panel.js",
+  "route": "/tools/keyboard-test/",
+  "maxInputBytes": 4096,
+  "offline": true
+}

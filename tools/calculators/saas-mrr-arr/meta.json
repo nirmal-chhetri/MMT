@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Compute Monthly Recurring Revenue (MRR), Annual Run Rate (ARR), net new MRR, and ARPU.",
   "tags": "saas mrr arr arpu subscription revenue startup metrics business calculator",
-  "rank": 745,
+  "rank": 755,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/saas-mrr-arr/core.js",

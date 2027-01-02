@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Save the headers and readable body of a local EML email as a PDF. Attachments and remote images are omitted.",
   "tags": "email to pdf eml message print mail export",
-  "rank": 1162,
+  "rank": 1172,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-from-eml/panel.js",

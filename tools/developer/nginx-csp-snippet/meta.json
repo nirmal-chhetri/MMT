@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Generate hardened Nginx add_header blocks for CSP, HSTS, nosniff, Referrer-Policy, and Permissions.",
   "tags": "nginx csp security headers hsts nosniff add_header server config",
-  "rank": 585,
+  "rank": 595,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/nginx-csp-snippet/core.js",

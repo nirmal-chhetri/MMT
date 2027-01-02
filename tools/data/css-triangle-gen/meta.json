@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Generate pure-CSS border triangles or clip-path arrows for tooltips and popovers.",
   "tags": "css triangle arrow tooltip border clip-path shape",
-  "rank": 920,
+  "rank": 930,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/css-triangle-gen/core.js",

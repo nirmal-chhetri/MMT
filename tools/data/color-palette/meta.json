@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Generate 10-step tint/shade scales and harmonious color schemes from any HEX.",
   "tags": "color palette shades tints complementary analogous triadic css",
-  "rank": 233,
+  "rank": 243,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/color-palette/core.js",

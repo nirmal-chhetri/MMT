@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Drag thumbnails to reorder, rotate, delete or repeat PDF pages locally.",
   "tags": "pdf organize reorder pdf pages sort rearrange",
-  "rank": 53,
+  "rank": 63,
   "tier": 1,
   "template": "file",
   "module": "./tools/pdf/pdf-organize/panel.js",

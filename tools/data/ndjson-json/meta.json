@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Convert NDJSON / JSON Lines streams to JSON arrays and back locally.",
   "tags": "ndjson jsonl json lines stream logs array convert",
-  "rank": 223,
+  "rank": 233,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/ndjson-json/core.js",

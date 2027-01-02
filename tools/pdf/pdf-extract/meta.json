@@ -5,7 +5,7 @@
   "icon": "list",
   "description": "Extract specific pages or page ranges from a PDF and save them as a new document locally.",
   "tags": "pdf extract extract pdf pages",
-  "rank": 52,
+  "rank": 62,
   "tier": 1,
   "template": "file",
   "module": "./tools/pdf/pdf-extract/panel.js",

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert grams (g) to kilograms (kg) and related units using exact international factors.",
   "tags": "grams kg metric weight mass converter",
-  "rank": 311,
+  "rank": 321,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/grams-to-kg/core.js",

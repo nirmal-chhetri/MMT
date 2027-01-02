@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert between kilometers, statute miles, international nautical miles, meters, yards, and feet.",
   "tags": "km miles mi nautical miles nmi meters distance length converter",
-  "rank": 116,
+  "rank": 126,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/km-to-miles/core.js",
