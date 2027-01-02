@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Expand tab characters into 2, 4, or 8 spaces using tab stops or fixed width.",
   "tags": "tabs spaces expand indent code formatting whitespace",
-  "rank": 806,
+  "rank": 828,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/tabs-to-spaces/core.js",

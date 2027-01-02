@@ -5,7 +5,7 @@
   "icon": "case",
   "description": "Format academic titles using MLA 9th Edition capitalization rules.",
   "tags": "title case mla academic citation headline bibliography",
-  "rank": 447,
+  "rank": 469,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/title-case-mla/core.js",

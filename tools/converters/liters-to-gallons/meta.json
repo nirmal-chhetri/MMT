@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert between liters, US gallons, UK imperial gallons, milliliters, and US/UK fluid ounces.",
   "tags": "liters gallons us uk imperial ml milliliters fl oz fluid ounces volume converter",
-  "rank": 87,
+  "rank": 110,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/liters-to-gallons/core.js",

@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute mechanical work (W = Fd cos θ) in Joules and power (P = W/t) in Watts and horsepower.",
   "tags": "work power joules watts horsepower force distance angle physics mechanics calculator",
-  "rank": 397,
+  "rank": 419,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/work-power-calc/core.js",

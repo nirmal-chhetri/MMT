@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Randomize line or word order locally using cryptographic randomness.",
   "tags": "shuffle randomize lines words list picker fisher yates",
-  "rank": 175,
+  "rank": 197,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/shuffle-lines/core.js",

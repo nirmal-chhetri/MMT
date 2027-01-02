@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert adult shoe sizes between US Men, US Women, UK, EU, and foot length (cm / inches).",
   "tags": "shoe size us uk eu cm inches footwear brannock mondopoint converter",
-  "rank": 122,
+  "rank": 145,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/shoe-size/core.js",

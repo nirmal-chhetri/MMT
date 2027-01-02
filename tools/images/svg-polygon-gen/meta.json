@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Generate clean standalone SVG regular polygons (triangle to 24-gon) and star shapes offline.",
   "tags": "svg polygon hexagon octagon star points vector generator",
-  "rank": 991,
+  "rank": 1013,
   "tier": 3,
   "template": "text",
   "module": "./tools/images/svg-polygon-gen/core.js",

@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute Mean Arterial Pressure (MAP = DBP + (SBP−DBP)/3), pulse pressure, and AHA BP category.",
   "tags": "blood pressure map mean arterial pressure pulse pressure systolic diastolic health calculator",
-  "rank": 787,
+  "rank": 809,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/blood-pressure-map/core.js",

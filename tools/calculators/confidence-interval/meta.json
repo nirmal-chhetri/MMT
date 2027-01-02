@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate Z-based confidence interval bounds, standard error, and margin of error for a mean.",
   "tags": "confidence interval margin of error standard error statistics z critical mean calculator",
-  "rank": 386,
+  "rank": 408,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/confidence-interval/core.js",

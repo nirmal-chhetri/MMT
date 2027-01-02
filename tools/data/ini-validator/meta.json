@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Validate INI configuration files for malformed sections, bad assignments, and duplicates.",
   "tags": "ini config validate lint sections keys check",
-  "rank": 878,
+  "rank": 900,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/ini-validator/core.js",

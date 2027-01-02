@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Encrypt and decrypt classical 5×5 Playfair digraph ciphers (I/J merged) offline.",
   "tags": "playfair cipher digraph 5x5 grid classical crypto educational",
-  "rank": 959,
+  "rank": 981,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/playfair-cipher/core.js",

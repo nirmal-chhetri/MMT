@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute Euclidean modulo, quotient, modular exponentiation (a^b mod m), and modular inverse.",
   "tags": "modulo mod remainder modular exponentiation inverse number theory math calculator",
-  "rank": 372,
+  "rank": 394,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/modulo-calc/core.js",

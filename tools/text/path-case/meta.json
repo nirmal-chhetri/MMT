@@ -5,7 +5,7 @@
   "icon": "case",
   "description": "Convert identifiers or titles into forward-slash path/case segments.",
   "tags": "path case slash route directory url identifier",
-  "rank": 441,
+  "rank": 463,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/path-case/core.js",

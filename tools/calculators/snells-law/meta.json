@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute refraction angle (n1 sin θ1 = n2 sin θ2), Total Internal Reflection, critical and Brewster angles.",
   "tags": "snells law refraction optics refractive index critical angle tir brewster physics calculator",
-  "rank": 401,
+  "rank": 423,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/snells-law/core.js",

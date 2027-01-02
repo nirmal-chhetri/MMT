@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Draw a random whole number between two inclusive limits, including negative numbers.",
   "tags": "rng random integer number generator range dice rolls",
-  "rank": 1046,
+  "rank": 1055,
   "tier": 3,
   "template": "custom",
   "module": "./tools/calculators/random-number/panel.js",

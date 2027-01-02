@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute exact ASTM B258 AWG wire diameter (mm/in), cross-sectional area (mm²/kcmil), and copper resistance.",
   "tags": "wire gauge awg diameter mm2 resistance copper electrical wiring engineering calculator",
-  "rank": 409,
+  "rank": 431,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/wire-gauge-awg/core.js",

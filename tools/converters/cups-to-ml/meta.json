@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert US and metric cups to milliliters, liters, fluid ounces, tablespoons, and teaspoons.",
   "tags": "cups ml milliliters cooking baking metric cup tbsp tsp fl oz converter",
-  "rank": 110,
+  "rank": 133,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/cups-to-ml/core.js",

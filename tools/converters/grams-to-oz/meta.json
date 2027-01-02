@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert grams to ounces, troy ounces, pounds, kilograms, and milligrams accurately.",
   "tags": "grams g oz ounces troy lb pounds kg mg mass weight converter",
-  "rank": 109,
+  "rank": 132,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/grams-to-oz/core.js",

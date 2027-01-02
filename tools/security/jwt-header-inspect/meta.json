@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Decode JWT JOSE header, payload keys, and signature byte length locally without verifying signatures.",
   "tags": "jwt jose header payload segment decode base64url inspect token",
-  "rank": 961,
+  "rank": 983,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/jwt-header-inspect/core.js",

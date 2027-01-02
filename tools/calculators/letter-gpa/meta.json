@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Convert grades and GPA on a sample US 4.0 scale or calculate a credit-weighted high school GPA.",
   "tags": "letter to gpa high school grades A B C grade point average",
-  "rank": 1081,
+  "rank": 1085,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/math.js",

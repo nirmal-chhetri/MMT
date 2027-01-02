@@ -5,7 +5,7 @@
   "icon": "list",
   "description": "Make a checklist, mark items done and download a text copy for later.",
   "tags": "to do list todo tasks notes checklist organizer",
-  "rank": 1102,
+  "rank": 1106,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/daily.js",

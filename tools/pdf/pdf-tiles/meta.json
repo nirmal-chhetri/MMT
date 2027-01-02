@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Export rendered pages as standalone SVG files with embedded PNGs or lossless RGB TIFF images.",
   "tags": "pdf to svg tiff raster images",
-  "rank": 1146,
+  "rank": 1149,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-tiles/panel.js",

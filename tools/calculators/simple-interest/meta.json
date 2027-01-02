@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate simple interest (I = P·r·t), final balance, and monthly interest from principal, rate, and years.",
   "tags": "simple interest principal rate time finance loan savings calculator",
-  "rank": 132,
+  "rank": 154,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/simple-interest/core.js",

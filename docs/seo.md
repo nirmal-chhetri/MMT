@@ -2,6 +2,8 @@
 
 MMT publishes a static directory, one page per category and one per tool. The root checkout is for offline use. Deploy **dist/** for search engines. Do not use a hash URL such as `index.html#/json` as a public canonical.
 
+For market benchmarks, keyword architecture, UX standards, GEO (`/llms.txt`), distribution, and the pre-launch rebrand/domain-cutover checklist, see the [growth, SEO and branding playbook](growth-seo-branding-playbook.md).
+
 ## Maintaining the directory
 
 The home page has three sections. Popular tools is an editorial selection. Categories lists every collection with its current count. All tools supports search, favorites and browsing in batches. Catalog rank controls loading order. MMT does not collect visitor-level usage data.

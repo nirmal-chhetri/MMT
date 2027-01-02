@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Count occurrences of every line like Unix sort | uniq -c sorted by count.",
   "tags": "count duplicates uniq frequency lines log histogram",
-  "rank": 827,
+  "rank": 849,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/count-duplicates/core.js",

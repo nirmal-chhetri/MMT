@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Search systemd.time OnCalendar expressions and generate .timer unit snippets offline.",
   "tags": "systemd timer oncalendar linux unit cron schedule devops reference",
-  "rank": 533,
+  "rank": 555,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/systemd-timer-ref/core.js",

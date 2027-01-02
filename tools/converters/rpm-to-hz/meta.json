@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert rotational speed in RPM to frequency in hertz (1 Hz = 60 RPM) and angular velocity in radians per second (rad/s).",
   "tags": "rpm hz frequency motor rotation converter",
-  "rank": 633,
+  "rank": 655,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/rpm-to-hz/core.js",

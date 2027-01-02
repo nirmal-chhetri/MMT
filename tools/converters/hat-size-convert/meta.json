@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert head circumference (cm / inches) to US fitted, UK fitted, and S/M/L/XL hat sizes.",
   "tags": "hat size cm inches fitted us uk cap head circumference converter",
-  "rank": 695,
+  "rank": 717,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/hat-size-convert/core.js",

@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Separate selectable text rows into cells at tabs or multiple spaces and save a new XLSX workbook.",
   "tags": "pdf to xlsx excel spreadsheet table",
-  "rank": 1053,
+  "rank": 1060,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-excel/panel.js",

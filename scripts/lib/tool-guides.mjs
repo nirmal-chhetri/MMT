@@ -6,32 +6,33 @@ import { toolNotes, cautionFor } from './tool-notes.mjs';
 // Task-focused titles for flagship tools across all 9 categories (every value <= 54 chars).
 export const taskTitles = {
   // PDF (15)
-  'pdf-merge': 'Merge PDF Files in Your Browser',
-  'pdf-compress': 'Compress PDF Files with Adjustable Quality and DPI',
-  'pdf-split': 'Split a PDF into Separate Files or Page Groups',
-  'pdf-word': 'PDF to Word Converter | Export Text to DOCX',
-  'pdf-images': 'JPG, PNG and WebP to PDF Converter',
+  'pdf-merge': 'Merge PDF Free Online — No Upload or Watermark',
+  'pdf-compress': 'Compress PDF Free Offline — Reduce File Size',
+  'pdf-split': 'Split PDF Pages Free — Extract Online Locally',
+  'pdf-word': 'PDF to Word Converter Free — Export to DOCX',
+  'pdf-images': 'JPG, PNG & WebP to PDF Converter — No Upload',
   'pdf-extract': 'Extract Pages from a PDF by Page Number or Range',
-  'pdf-export': 'PDF to JPG, PNG or WebP Converter',
+  'pdf-export': 'PDF to JPG, PNG & WebP Converter — Offline',
   'pdf-summary': 'PDF Summarizer with Page References',
   'pdf-text': 'Extract Text from PDF Pages to TXT',
   'pdf-rotate': 'Rotate PDF Pages 90, 180 or 270 Degrees Locally',
   'pdf-redact': 'Redact PDF Pages by Area | Local Pixel Redaction',
-  'pdf-sign': 'Add a Visible Signature Mark to PDF Pages',
+  'pdf-sign': 'Sign PDF Free Online — Add Signature Locally',
   'pdf-excel': 'PDF to Excel Converter | Export Tables to XLSX',
   'pdf-organize': 'Reorder and Duplicate PDF Pages in Your Browser',
   'pdf-delete': 'Delete Pages from a PDF by Page Number or Range',
-  // Images (8)
-  compress: 'Batch Image Compressor for JPG, PNG and WebP',
-  'image-convert': 'WebP to JPG and PNG | Batch Image Converter',
+  // Images (9)
+  compress: 'Compress Images to Target KB — Batch & Offline',
+  'image-convert': 'WebP, PNG & JPG Batch Converter — No Upload',
   camera: 'Webcam Test, Online Mirror and Camera Snapshot',
-  resize: 'Batch Image Resizer | Resize Photos to the Same Width',
+  resize: 'Batch Image Resizer — Same Width, No Upload',
   'svg-sanitize': 'SVG Sanitizer | Strip Scripts and Unsafe Attributes',
   'photo-editor': 'Online Photo Editor | Crop, Rotate and Filter',
   'image-base64': 'Image to Base64 Encoder and Data URI Decoder',
   'color-from-image': 'Color Picker from Image | Sample HEX and RGB',
+  'signature-maker': 'Free Signature Maker — Transparent PNG & SVG',
   // Developer (12)
-  json: 'JSON Formatter and Validator',
+  json: 'JSON Formatter & Validator — Instant & Local',
   base64: 'Base64 Encoder and Decoder for Text',
   url: 'URL Encoder and Decoder | Percent-Encoding Tool',
   uuid: 'UUID Generator | Random v4 and Time-Sorted v7',
@@ -44,7 +45,7 @@ export const taskTitles = {
   'js-minify': 'JavaScript Formatter and Minifier',
   'http-status': 'HTTP Status Code Reference and Lookup',
   // Security & Crypto (9)
-  password: 'Password Generator with Strength Estimates',
+  password: 'Strong Password Generator — Local & Private',
   hash: 'SHA-256 & SHA-512 Hash Generator for Text and Files',
   jwt: 'JWT Decoder | Inspect Header and Payload Claims',
   hmac: 'HMAC Generator for SHA-256 and SHA-512 Signatures',
@@ -54,7 +55,7 @@ export const taskTitles = {
   'password-strength': 'Password Strength & Entropy Estimator',
   'checksum-crc32': 'CRC32 & Adler-32 Checksum Calculator',
   // Text (10)
-  words: 'Word Counter | Characters and Reading Time',
+  words: 'Word & Character Counter — Reading Time',
   notepad: 'Free Online Notepad | Write and Save Text Files',
   'name-picker': 'Random Name Picker | Draw Names from a List',
   case: 'Case Converter | Uppercase, Title, Camel & Snake',
@@ -77,6 +78,8 @@ export const taskTitles = {
   mortgage: 'Mortgage Calculator | Monthly Payment & Amortization',
   tip: 'Tip Calculator & Bill Splitter per Person',
   statistics: 'Statistics Calculator | Mean, Median & Std Dev',
+  'cgpa-calc': 'CGPA & SGPA to Percentage Calculator',
+  'barcode-gen': 'Free Barcode Generator — Code 128, EAN-13, SVG',
   // Time & Date (9)
   'countdown-timer': 'Countdown Timer with Alarm | Hours, Minutes & Seconds',
   stopwatch: 'Online Stopwatch with Lap and Split Times',
@@ -88,7 +91,7 @@ export const taskTitles = {
   'business-days': 'Business Days Calculator | Exclude Weekends',
   'world-clock': 'World Clock | Compare Cities with Analog & Digital',
   // Data & Web (10)
-  'qr-code': 'QR Code Generator for Links & Text | PNG Download',
+  'qr-code': 'Free QR Code Generator — Offline PNG Maker',
   speedometer: 'GPS Speedometer in km/h and mph',
   'csv-json': 'CSV to JSON Converter and Delimited Table Tool',
   contrast: 'WCAG Color Contrast Checker for AA & AAA Text',
@@ -117,6 +120,41 @@ export const taskTitles = {
 // Heavy routes (regex, toml-json, yaml-json, pem-inspect, svg-sanitize, xml-format)
 // are intentionally kept <= 1.2 KiB of text to preserve cold-load route headroom.
 const FLAGSHIP_GUIDES = {
+  'signature-maker': {
+    sections: [
+      {
+        heading: 'How to create a transparent signature PNG or SVG',
+        answer: 'Draw directly with a mouse, stylus or finger, or switch to Type mode to render your name in cursive, italic serif or clean sans-serif. Both PNG and SVG exports crop tightly around your ink with a transparent background so you can place the signature on PDFs, forms or letters without a white box.'
+      },
+      {
+        heading: 'Local privacy and visible-mark notice',
+        answer: 'Your strokes and typed text stay entirely in browser memory and are never uploaded. A drawn or typed signature image is a visible mark, not a cryptographic digital certificate.',
+        links: [{ id: 'pdf-sign', label: 'Sign PDF' }, { id: 'photo-editor', label: 'Photo editor' }]
+      }
+    ]
+  },
+  'barcode-gen': {
+    sections: [
+      {
+        heading: 'Choosing between Code 128, EAN-13 and Code 39',
+        answer: 'Use Code 128 for compact shipping SKUs, inventory tags and mixed ASCII strings. Use EAN-13 for retail products (enter 12 digits to compute the check digit automatically, or 13 digits to verify it). Use Code 39 when legacy scanners require uppercase letters, digits and basic symbols.'
+      },
+      {
+        heading: 'Print quality and verification',
+        answer: 'Download SVG for sharp vector scaling at any print DPI or PNG for quick document placement. Always keep the white quiet zone intact on both sides and test scan a printed proof before labeling products.',
+        links: [{ id: 'qr-code', label: 'QR code generator' }, { id: 'pdf-invoice', label: 'PDF invoice generator' }]
+      }
+    ]
+  },
+  'cgpa-calc': {
+    sections: [
+      {
+        heading: 'Weighted CGPA and conversion formulas',
+        answer: 'CGPA is weighted by semester credit hours: sum(SGPA × credits) divided by total credits. Common percentage formulas include CBSE × 9.5, (CGPA − 0.5) × 10 and direct × 10, while proportional 4.0 GPA multiplies CGPA by 0.4. Because universities define different conversion tables, verify which formula your transcript or application requires.',
+        links: [{ id: 'grade-gpa', label: 'Weighted grade & GPA calculator' }, { id: 'letter-gpa', label: 'Letter grade and GPA converter' }]
+      }
+    ]
+  },
   // === PDF (14) ===
   'pdf-merge': {
     sections: [

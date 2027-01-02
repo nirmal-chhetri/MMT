@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Project 5K, 10K, Half Marathon, and Marathon finish times plus even split checkpoints.",
   "tags": "running split race finish time 5k 10k half marathon pacing fitness calculator",
-  "rank": 781,
+  "rank": 803,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/running-split-calc/core.js",

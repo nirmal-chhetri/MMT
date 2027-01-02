@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Count paragraphs, average words per paragraph, and inspect per-paragraph lengths.",
   "tags": "paragraph counter prose writing stats structure",
-  "rank": 435,
+  "rank": 457,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/paragraph-counter/core.js",

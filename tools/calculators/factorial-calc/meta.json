@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute exact BigInt factorial (n!), double factorial (n!!), digit count, and trailing zeros.",
   "tags": "factorial double factorial bigint combinatorics trailing zeros math calculator",
-  "rank": 369,
+  "rank": 391,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/factorial-calc/core.js",

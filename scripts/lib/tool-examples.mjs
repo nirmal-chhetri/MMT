@@ -198,6 +198,8 @@ const examples = {
   'extract-emails-urls': 'Paste hello@example.org twice and select email extraction. Check that the result contains only one copy.',
   'epoch-duration': 'Enter 01:30:00 for one hour and thirty minutes. The equivalent duration is 90 minutes or 5,400 seconds.',
   'qr-code': 'Paste a full URL such as https://example.org/ and generate the code. Scan the PNG with a phone before printing. Keep the white border intact.',
+  'signature-maker': 'Draw your signature inside the canvas or switch to Type mode, then download a tightly cropped transparent PNG or vector SVG for documents.',
+  'barcode-gen': 'Select Code 128 for mixed SKUs such as MMT-2027, or EAN-13 with 12 digits to compute the check digit automatically. Test scan the SVG or PNG before printing.',
   'countdown-timer': 'For a study session, enter 25 minutes and press Start. Keep this tab open. Sleeping devices and background tabs may delay the alert.',
   stopwatch: 'Press Start at the beginning of a run and Lap at each checkpoint. Each split shows total elapsed time. Reset clears all laps.',
   'random-number': 'To simulate a six-sided die, enter 1 and 6. Either endpoint can be drawn. Each draw is independent.',

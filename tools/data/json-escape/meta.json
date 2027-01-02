@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Escape raw text into a valid JSON string literal or unescape back to plain text.",
   "tags": "json string escape unescape quotes newlines serialize",
-  "rank": 191,
+  "rank": 213,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/json-escape/core.js",

@@ -5,7 +5,7 @@
   "icon": "diff",
   "description": "Compare selectable text across two PDF documents locally and list every page that differs.",
   "tags": "pdf compare compare pdf text",
-  "rank": 1039,
+  "rank": 1051,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-compare/panel.js",

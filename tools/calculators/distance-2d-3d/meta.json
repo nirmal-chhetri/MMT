@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute Euclidean, Manhattan, and Chebyshev distances between two 2D or 3D points.",
   "tags": "distance 2d 3d euclidean manhattan chebyshev coordinates geometry vector calculator",
-  "rank": 377,
+  "rank": 399,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/distance-2d-3d/core.js",

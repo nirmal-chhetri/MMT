@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Minify XML by stripping inter-tag whitespace and optional comments safely.",
   "tags": "xml minify compress strip whitespace comments size",
-  "rank": 879,
+  "rank": 901,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/xml-minify/core.js",

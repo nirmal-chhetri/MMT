@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Calculate exact age in years, months, days, total days, and next birthday countdown.",
   "tags": "age birthday dob years months days countdown leap year date",
-  "rank": 31,
+  "rank": 21,
   "tier": 0,
   "template": "custom",
   "module": "./tools/time/age/panel.js",

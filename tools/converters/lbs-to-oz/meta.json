@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert pounds (lb) to ounces (oz) and related units using exact international factors.",
   "tags": "lbs pounds ounces oz weight converter",
-  "rank": 290,
+  "rank": 312,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/lbs-to-oz/core.js",

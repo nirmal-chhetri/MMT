@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Solve PV = nRT for pressure (kPa/atm), volume (L), moles (mol), or temperature (K/°C).",
   "tags": "ideal gas law pv=nrt pressure volume moles kelvin chemistry thermodynamics calculator",
-  "rank": 399,
+  "rank": 421,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/ideal-gas-law/core.js",

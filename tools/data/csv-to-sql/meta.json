@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Convert CSV rows into SQL INSERT INTO and CREATE TABLE statements safely.",
   "tags": "csv sql insert create table database seed export",
-  "rank": 481,
+  "rank": 503,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/csv-to-sql/core.js",

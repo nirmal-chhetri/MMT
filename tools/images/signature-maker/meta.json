@@ -1,0 +1,15 @@
+{
+  "id": "signature-maker",
+  "name": "Signature maker",
+  "category": "Images",
+  "icon": "image",
+  "description": "Draw or type a signature locally and download a transparent PNG or SVG with zero uploads.",
+  "tags": "signature generator sign draw transparent png svg e-signature cursive online free",
+  "rank": 48,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/images/signature-maker/panel.js",
+  "route": "/tools/signature-maker/",
+  "maxInputBytes": 262144,
+  "offline": true
+}

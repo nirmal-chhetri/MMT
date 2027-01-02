@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute triangle area via Heron’s formula, semiperimeter, altitudes, inradius, and circumradius.",
   "tags": "heron formula triangle area semiperimeter inradius circumradius altitude geometry calculator",
-  "rank": 418,
+  "rank": 440,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/heron-triangle/core.js",

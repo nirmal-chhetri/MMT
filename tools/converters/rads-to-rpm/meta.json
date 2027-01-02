@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert angular velocity in radians per second (rad/s) to RPM (rad/s × 30/π) and frequency in hertz (Hz).",
   "tags": "rad/s rpm angular velocity motor converter",
-  "rank": 632,
+  "rank": 654,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/rads-to-rpm/core.js",

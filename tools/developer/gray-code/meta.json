@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert between standard binary/decimal integers and reflected binary Gray code offline.",
   "tags": "gray code reflected binary encoder decoder digital logic hardware",
-  "rank": 520,
+  "rank": 542,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/gray-code/core.js",

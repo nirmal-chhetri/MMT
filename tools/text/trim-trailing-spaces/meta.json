@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Strip trailing whitespace, leading indentation, or both on every line.",
   "tags": "trim trailing leading whitespace spaces strip clean",
-  "rank": 805,
+  "rank": 827,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/trim-trailing-spaces/core.js",

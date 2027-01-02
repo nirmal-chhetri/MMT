@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute NE555 astable oscillator frequency, period, high/low times, and duty cycle from R1, R2, and C.",
   "tags": "555 timer ne555 astable oscillator frequency duty cycle pwm electronics circuit calculator",
-  "rank": 765,
+  "rank": 787,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/timer-555-astable/core.js",

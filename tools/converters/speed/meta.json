@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert velocity between km/h, mph, m/s, knots, ft/s, and Mach (ISA sea level).",
   "tags": "speed velocity kmh mph ms knots fps mach converter",
-  "rank": 90,
+  "rank": 113,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/speed/core.js",

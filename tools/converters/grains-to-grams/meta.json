@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert grains (gr) to grams (g) and related units using exact international factors.",
   "tags": "grains grams archery reloading mass converter",
-  "rank": 305,
+  "rank": 327,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/grains-to-grams/core.js",

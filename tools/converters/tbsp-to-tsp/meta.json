@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert tablespoons, teaspoons, milliliters, fluid ounces, and cups for cooking measurements.",
   "tags": "tbsp tsp tablespoons teaspoons ml cups fl oz cooking kitchen converter",
-  "rank": 111,
+  "rank": 134,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/tbsp-to-tsp/core.js",

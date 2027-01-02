@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert megabytes per second (MB/s) to megabits per second (1 MB/s = 8 Mbps), KB/s, and Gbps for bandwidth sizing.",
   "tags": "mb/s mbps download speed bandwidth converter",
-  "rank": 617,
+  "rank": 639,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/mbs-to-mbps/core.js",

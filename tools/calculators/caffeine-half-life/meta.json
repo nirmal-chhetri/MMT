@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Estimate remaining caffeine in mg after elapsed hours using a 5-hour default pharmacokinetic half-life.",
   "tags": "caffeine half life coffee sleep clearance mg pharmacokinetics health calculator",
-  "rank": 785,
+  "rank": 807,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/caffeine-half-life/core.js",

@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Format with 2 or 4 spaces, validate syntax, or minify JSON locally in your browser.",
   "tags": "pretty print beautify compact",
-  "rank": 3,
+  "rank": 12,
   "tier": 0,
   "template": "text",
   "module": "./tools/developer/json/core.js",

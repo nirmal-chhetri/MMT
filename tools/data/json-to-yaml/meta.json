@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert JSON payloads into clean, readable YAML with proper scalar quoting.",
   "tags": "json yaml yml config convert kubernetes docker",
-  "rank": 487,
+  "rank": 509,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/json-to-yaml/core.js",

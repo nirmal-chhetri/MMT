@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute rectangular fish tank volume in US gallons, liters, and estimated water weight.",
   "tags": "aquarium fish tank volume gallons liters water weight pet everyday calculator",
-  "rank": 794,
+  "rank": 816,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/aquarium-volume/core.js",

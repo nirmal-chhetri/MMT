@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate any percentage of a number quickly for tips, taxes, markups, and ratios.",
   "tags": "math tip",
-  "rank": 6,
+  "rank": 11,
   "tier": 0,
   "template": "numbers",
   "module": "./tools/calculators/percent/core.js",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Generate Rust structs with #[derive(Serialize, Deserialize)] from sample JSON.",
   "tags": "json rust struct serde derive codegen types",
-  "rank": 864,
+  "rank": 886,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/json-to-rust-struct/core.js",

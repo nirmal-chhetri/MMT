@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate funnel conversion rate (CVR %), visitors per conversion, and optional revenue per visitor.",
   "tags": "conversion rate cvr funnel visitors ecommerce marketing analytics calculator",
-  "rank": 718,
+  "rank": 740,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/conversion-rate-calc/core.js",

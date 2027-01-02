@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert miles per hour (mph) to km/h, m/s, knots, and feet per second.",
   "tags": "mph kmh kph speed velocity driving miles per hour km/h converter",
-  "rank": 114,
+  "rank": 137,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/mph-to-kmh/core.js",

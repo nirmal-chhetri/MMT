@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert nautical knots (kn) to kilometers per hour (1 kn = 1.852 km/h), mph, and m/s for aviation and sailing.",
   "tags": "knots km/h marine aviation speed converter",
-  "rank": 627,
+  "rank": 649,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/knots-to-kmh/core.js",

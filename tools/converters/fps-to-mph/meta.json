@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert feet per second (ft/s) to miles per hour (mph), meters per second (m/s), and km/h for ballistics and sports.",
   "tags": "ft/s fps mph ballistics speed converter",
-  "rank": 625,
+  "rank": 647,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/fps-to-mph/core.js",

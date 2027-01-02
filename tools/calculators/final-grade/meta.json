@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Find the score you need on the final exam to reach a target course grade.",
   "tags": "school weighted final exam test grade score",
-  "rank": 1079,
+  "rank": 1083,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/math.js",

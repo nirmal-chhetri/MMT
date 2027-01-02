@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute mortgage Loan-to-Value (LTV) ratio, home equity percentage, and PMI threshold check.",
   "tags": "ltv loan to value mortgage equity pmi real estate underwriting finance calculator",
-  "rank": 707,
+  "rank": 729,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/ltv-ratio-calc/core.js",

@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate minimum PCB copper trace width in mils and mm per IPC-2221 for external and internal layers.",
   "tags": "pcb trace width ipc 2221 copper current temperature rise electronics hardware calculator",
-  "rank": 410,
+  "rank": 432,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/pcb-trace-width/core.js",

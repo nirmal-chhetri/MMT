@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Validate Conventional Commits messages (type, scope, breaking !, subject length) and infer SemVer bump.",
   "tags": "conventional commits git lint feat fix chore breaking semver commitlint",
-  "rank": 939,
+  "rank": 961,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/conventional-commit-check/core.js",

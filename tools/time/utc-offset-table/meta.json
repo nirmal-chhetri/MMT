@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Search major world UTC timezone offsets (UTC-12 to UTC+14 including half/quarter-hour offsets) offline.",
   "tags": "utc offset timezone world cities gmt table reference half hour",
-  "rank": 975,
+  "rank": 997,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/utc-offset-table/core.js",

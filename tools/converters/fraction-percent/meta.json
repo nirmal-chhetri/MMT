@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert decimals and percentages to reduced fractions or divide a numerator by a denominator.",
   "tags": "fraction percent decimal rational simplify",
-  "rank": 1097,
+  "rank": 1101,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/conversion.js",

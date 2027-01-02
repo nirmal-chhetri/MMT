@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert gigabits per second (Gbps) to megabits per second (1,000 Mbps per Gbps), MB/s, and kbps for link speeds.",
   "tags": "gbps mbps fiber ethernet speed converter",
-  "rank": 615,
+  "rank": 637,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/gbps-to-mbps/core.js",

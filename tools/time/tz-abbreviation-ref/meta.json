@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Disambiguate timezone abbreviations (CST, IST, EST, PST, CET, JST, AEST, UTC) and their exact offsets.",
   "tags": "timezone abbreviation ist cst est pst edt cet bst jst utc disambiguate lookup",
-  "rank": 976,
+  "rank": 998,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/tz-abbreviation-ref/core.js",

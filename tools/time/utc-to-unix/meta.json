@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert UTC calendar dates and ISO-8601 timestamps into Unix seconds, ms, µs, and ns.",
   "tags": "utc date to unix epoch timestamp seconds milliseconds nanoseconds",
-  "rank": 577,
+  "rank": 599,
   "tier": 2,
   "template": "text",
   "module": "./tools/time/utc-to-unix/core.js",

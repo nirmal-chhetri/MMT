@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Generate lowercase letter-prefixed base36 CSPRNG IDs (HTML/CSS/URL safe, 8–64 chars) offline.",
   "tags": "cuid2 cuid id generator base36 lowercase csprng random unique",
-  "rank": 549,
+  "rank": 571,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/cuid2-like-gen/core.js",

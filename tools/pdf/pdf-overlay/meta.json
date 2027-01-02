@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Stamp a single-page PDF overlay with adjustable opacity onto every page of a base PDF document.",
   "tags": "pdf overlay overlay pdfs",
-  "rank": 1023,
+  "rank": 1035,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-overlay/panel.js",

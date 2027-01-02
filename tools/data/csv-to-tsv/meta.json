@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Convert RFC 4180 CSV to TSV, semicolon, or pipe-delimited tables and back.",
   "tags": "csv tsv delimiter tab semicolon pipe table convert",
-  "rank": 186,
+  "rank": 208,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/csv-to-tsv/core.js",

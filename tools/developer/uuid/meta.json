@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Generate RFC 9562 UUID v4, time-ordered UUID v7, and ULIDs locally.",
   "tags": "uuid guid v4 v7 ulid rfc9562 unique id generator",
-  "rank": 8,
+  "rank": 40,
   "tier": 0,
   "template": "custom",
   "module": "./tools/developer/uuid/panel.js",

@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Generate valid XML sitemaps from a list of URLs with strict escaping.",
   "tags": "sitemap xml seo urls generator google crawler",
-  "rank": 198,
+  "rank": 220,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/sitemap-xml-gen/core.js",

@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Arrange up to nine images in a grid and save the collage as a PNG.",
   "tags": "photo collage grid picture images layout combine",
-  "rank": 1124,
+  "rank": 1127,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/pictures.js",

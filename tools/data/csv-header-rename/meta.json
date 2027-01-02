@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Rename CSV column headers via old:new mappings or snake_case / camelCase rules.",
   "tags": "csv header rename columns snake camel transform table",
-  "rank": 852,
+  "rank": 874,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/csv-header-rename/core.js",

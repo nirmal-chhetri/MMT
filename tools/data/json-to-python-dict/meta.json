@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert JSON into valid Python dict/list literals (True, False, None).",
   "tags": "json python dict literal true false none codegen",
-  "rank": 862,
+  "rank": 884,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/json-to-python-dict/core.js",

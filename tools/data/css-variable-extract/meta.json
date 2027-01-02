@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Extract all --custom-property declarations and var(--...) references from CSS.",
   "tags": "css variables custom properties tokens design system extract",
-  "rank": 887,
+  "rank": 909,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/css-variable-extract/core.js",

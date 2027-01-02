@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Encode safe SVG markup into compact CSS url() or Base64 Data URIs and decode back.",
   "tags": "svg data uri css background url base64 encode decode inline",
-  "rank": 205,
+  "rank": 227,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/svg-to-data-uri/core.js",

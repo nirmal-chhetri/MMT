@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Estimate paint gallons and liters needed by total wall area or room dimensions and coats.",
   "tags": "paint coverage gallons liters wall area room diy home improvement calculator",
-  "rank": 421,
+  "rank": 443,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/paint-coverage/core.js",

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert foot-pounds (ft·lb) to newton-meters (1 ft·lb ≈ 1.3558 N·m) and inch-pounds (in·lb) for torque wrenches.",
   "tags": "ft-lb nm torque wrench automotive converter",
-  "rank": 654,
+  "rank": 676,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/ftlb-to-nm/core.js",

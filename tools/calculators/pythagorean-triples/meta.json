@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Generate exact Pythagorean triples (a, b, c) via Euclid’s formula (m, n) or verify a² + b² = c².",
   "tags": "pythagorean triples euclid formula right triangle number theory geometry calculator",
-  "rank": 744,
+  "rank": 766,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/pythagorean-triples/core.js",

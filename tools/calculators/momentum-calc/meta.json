@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute linear momentum (p = mv), velocity from momentum, or impulse (J = FΔt).",
   "tags": "momentum impulse p=mv force duration collision physics mechanics calculator",
-  "rank": 396,
+  "rank": 418,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/momentum-calc/core.js",

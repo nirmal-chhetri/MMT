@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Build clean UTM campaign links or inspect existing UTM parameters locally.",
   "tags": "utm campaign url builder marketing source medium analytics",
-  "rank": 195,
+  "rank": 217,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/utm-builder/core.js",

@@ -5,7 +5,7 @@
   "icon": "list",
   "description": "Pair pages for folded booklets. Print double sided and flip on the short edge.",
   "tags": "pdf booklet pdf booklet",
-  "rank": 1022,
+  "rank": 1034,
   "tier": 3,
   "template": "file",
   "module": "./tools/suites/sheets.js",

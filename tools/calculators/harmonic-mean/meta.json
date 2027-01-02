@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute harmonic mean for rates and speeds alongside geometric and arithmetic means.",
   "tags": "harmonic mean average speed rates ratios f1 score statistics math calculator",
-  "rank": 389,
+  "rank": 411,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/harmonic-mean/core.js",

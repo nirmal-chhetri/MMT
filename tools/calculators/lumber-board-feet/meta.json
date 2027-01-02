@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Compute lumber board feet (T_in × W_in × L_ft / 12), total across multiple boards, and lumber cost.",
   "tags": "lumber board feet woodworking timber carpentry plywood cost diy calculator",
-  "rank": 789,
+  "rank": 811,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/lumber-board-feet/core.js",

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert US pints (pt) to US cups (1 pt = 2 cups), US fluid ounces (fl oz), milliliters (mL), and quarts.",
   "tags": "pints cups cooking baking converter",
-  "rank": 317,
+  "rank": 339,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/pints-to-cups/core.js",
