@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Evaluate math, powers, logs and trig in degrees or radians.",
   "tags": "simple basic division multiply addition subtraction sine cosine tangent arcsin arccos arctan scientific math calculator history",
-  "rank": 43,
+  "rank": 42,
   "tier": 0,
   "template": "custom",
   "module": "./tools/suites/expressions.js",

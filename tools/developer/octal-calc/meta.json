@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Perform exact arbitrary-precision octal arithmetic (+, -, *, /, %, &, |, ^, <<, >>) offline.",
   "tags": "octal calculator base8 arithmetic bitwise chmod unix",
-  "rank": 548,
+  "rank": 558,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/octal-calc/core.js",

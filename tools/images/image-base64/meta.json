@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Encode a PNG, JPEG, GIF, WebP or BMP as Base64 or restore the original file from its encoded bytes.",
   "tags": "base64 to image encode decode data URI image binary",
-  "rank": 1133,
+  "rank": 1143,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/pictures.js",

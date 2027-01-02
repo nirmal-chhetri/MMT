@@ -5,7 +5,7 @@
   "icon": "filter",
   "description": "Keep only odd-numbered or even-numbered PDF pages to separate double-sided scans cleanly.",
   "tags": "pdf parity odd or even pdf pages",
-  "rank": 1035,
+  "rank": 1045,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-parity/panel.js",

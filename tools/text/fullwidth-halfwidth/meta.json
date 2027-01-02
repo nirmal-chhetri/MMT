@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Convert ASCII between fullwidth CJK aesthetic characters (ＡＢＣ) and halfwidth.",
   "tags": "fullwidth halfwidth vaporwave cjk width unicode ascii",
-  "rank": 871,
+  "rank": 881,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/fullwidth-halfwidth/core.js",

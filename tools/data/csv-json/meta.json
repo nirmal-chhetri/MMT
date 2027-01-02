@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Convert RFC 4180 CSV tables to JSON and convert JSON arrays back to CSV locally.",
   "tags": "csv json table spreadsheet tsv parse export",
-  "rank": 56,
+  "rank": 66,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/csv-json/core.js",

@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Export selectable text for editing in an OpenDocument word processor.",
   "tags": "pdf to odt libreoffice writer text",
-  "rank": 1070,
+  "rank": 1080,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-odt/panel.js",

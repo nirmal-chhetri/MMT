@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Sum daily shifts with break deductions and overnight wraparound into HH:MM and decimal hours.",
   "tags": "work hours timesheet shift break overtime clock payroll calculator",
-  "rank": 278,
+  "rank": 288,
   "tier": 2,
   "template": "text",
   "module": "./tools/time/work-hours-calc/core.js",

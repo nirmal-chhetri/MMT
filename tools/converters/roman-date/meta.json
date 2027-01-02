@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Write the day, month and year in Roman numerals and choose the order.",
   "tags": "date to roman numerals birthday year",
-  "rank": 1110,
+  "rank": 1120,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/conversion.js",

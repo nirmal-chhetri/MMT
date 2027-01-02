@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Convert between Cartesian (x, y) and Polar (r, θ) coordinates in degrees or radians.",
   "tags": "polar cartesian coordinates radius angle degrees radians trigonometry geometry calculator",
-  "rank": 414,
+  "rank": 424,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/polar-cartesian/core.js",

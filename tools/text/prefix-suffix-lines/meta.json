@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Prepend or append strings to every line, or format bullets and quotes.",
   "tags": "prefix suffix lines prepend append bullets quote wrap",
-  "rank": 202,
+  "rank": 212,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/prefix-suffix-lines/core.js",

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert US short tons (2,000 lb) to pounds (lb), kilograms (kg), and metric tonnes (t) with exact factors.",
   "tags": "us short tons pounds 2000 lb converter",
-  "rank": 328,
+  "rank": 338,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/us-tons-to-lbs/core.js",

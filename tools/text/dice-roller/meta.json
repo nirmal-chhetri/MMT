@@ -1,0 +1,15 @@
+{
+  "id": "dice-roller",
+  "name": "Dice roller and coin flipper",
+  "category": "Text",
+  "icon": "type",
+  "description": "Roll unbiased dice (d4 to d100) or flip coins offline.",
+  "tags": "dice roller coin flipper d20 d6 d100 dnd random",
+  "rank": 51,
+  "tier": 1,
+  "template": "custom",
+  "module": "./tools/text/dice-roller/panel.js",
+  "route": "/tools/dice-roller/",
+  "maxInputBytes": 4096,
+  "offline": true
+}

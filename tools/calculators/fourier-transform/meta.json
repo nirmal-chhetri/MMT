@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate real, imaginary and magnitude values for a discrete Fourier transform or its inverse.",
   "tags": "dft fft discrete fourier transform signal frequency spectrum",
-  "rank": 1098,
+  "rank": 1108,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/math.js",

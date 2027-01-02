@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Build an itemized PDF invoice with totals locally.",
   "tags": "pdf invoice bill receipt items price",
-  "rank": 42,
+  "rank": 41,
   "tier": 0,
   "template": "file",
   "module": "./tools/pdf/pdf-invoice/panel.js",

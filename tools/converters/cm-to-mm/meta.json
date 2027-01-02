@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert centimeters (cm) to millimeters (mm) and related units using exact international factors.",
   "tags": "cm mm metric length converter",
-  "rank": 284,
+  "rank": 294,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/cm-to-mm/core.js",

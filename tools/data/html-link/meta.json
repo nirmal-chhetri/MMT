@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Create an escaped HTML link for an HTTP or HTTPS destination with an optional new tab.",
   "tags": "hyperlink anchor link html code generator a href",
-  "rank": 1147,
+  "rank": 1157,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/markup.js",

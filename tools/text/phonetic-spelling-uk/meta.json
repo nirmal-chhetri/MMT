@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Spell text using British/RAF/Police or NATO phonetic alphabets cleanly.",
   "tags": "phonetic alphabet uk raf british police nato spelling",
-  "rank": 869,
+  "rank": 879,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/phonetic-spelling-uk/core.js",

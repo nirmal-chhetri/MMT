@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Look up IPv4 /0–/32 CIDR prefixes, subnet masks, wildcard masks, and usable host counts.",
   "tags": "subnet mask cidr table ipv4 wildcard hosts prefix network cheatsheet",
-  "rank": 568,
+  "rank": 578,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/subnet-mask-table/core.js",

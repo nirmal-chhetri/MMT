@@ -5,7 +5,7 @@
   "icon": "hash",
   "description": "Compute exact MurmurHash3_x86_32 non-cryptographic hashes with optional custom seed offline.",
   "tags": "murmur3 murmurhash3 32bit hash seed bloom filter non-crypto",
-  "rank": 980,
+  "rank": 990,
   "tier": 3,
   "template": "text",
   "module": "./tools/security/murmur3-hash/core.js",

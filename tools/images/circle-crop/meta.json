@@ -1,0 +1,15 @@
+{
+  "id": "circle-crop",
+  "name": "Circle crop image",
+  "category": "Images",
+  "icon": "image",
+  "description": "Crop round profile avatars with optional border offline.",
+  "tags": "circle crop round image avatar profile picture transparent png",
+  "rank": 53,
+  "tier": 1,
+  "template": "custom",
+  "module": "./tools/images/circle-crop/panel.js",
+  "route": "/tools/circle-crop/",
+  "maxInputBytes": 12000000,
+  "offline": true
+}

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert gigabytes (GB) to decimal terabytes (1 TB = 1,000 GB), megabytes (MB), and binary tebibytes (TiB).",
   "tags": "gb tb gigabytes terabytes storage converter",
-  "rank": 634,
+  "rank": 644,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/gb-to-tb/core.js",

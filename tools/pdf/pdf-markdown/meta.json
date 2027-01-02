@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Save selectable PDF text with page headings in a Markdown document.",
   "tags": "pdf to md markdown text export",
-  "rank": 1065,
+  "rank": 1075,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-markdown/panel.js",

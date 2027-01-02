@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Count word occurrences and shares sorted by frequency or alphabetically.",
   "tags": "word frequency count occurrences histogram stats text",
-  "rank": 461,
+  "rank": 471,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/word-frequency/core.js",

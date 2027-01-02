@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Calculate months to pay off credit card debt or the monthly payment required to clear it.",
   "tags": "credit card payoff debt apr monthly payment interest finance calculator",
-  "rank": 372,
+  "rank": 382,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/credit-card-payoff/core.js",

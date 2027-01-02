@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Estimate PayPal commercial fees (3.49% + $0.49 or 2.99% + $0.49), net payout, and reverse invoice total.",
   "tags": "paypal fee merchant invoice payout reverse fee ecommerce calculator",
-  "rank": 752,
+  "rank": 762,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/paypal-fee-calc/core.js",

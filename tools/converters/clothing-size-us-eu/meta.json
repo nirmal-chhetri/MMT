@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert international apparel sizes across US, UK, EU, IT, FR, JP, and XS–XXL labels.",
   "tags": "clothing size us eu uk it fr jp apparel fashion chart converter",
-  "rank": 723,
+  "rank": 733,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/clothing-size-us-eu/core.js",

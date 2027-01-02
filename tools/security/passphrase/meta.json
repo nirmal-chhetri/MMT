@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Generate memorable Diceware passphrases locally with CSPRNG word selection and exact entropy.",
   "tags": "passphrase diceware password words csprng entropy security generator",
-  "rank": 98,
+  "rank": 108,
   "tier": 1,
   "template": "custom",
   "module": "./tools/security/passphrase/panel.js",

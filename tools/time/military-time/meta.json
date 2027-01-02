@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert between 24-hour military time (0000–2359 / 00:00–23:59) and 12-hour AM/PM clock time.",
   "tags": "military time 24 hour 12 hour am pm clock convert midnight noon",
-  "rank": 273,
+  "rank": 283,
   "tier": 2,
   "template": "text",
   "module": "./tools/time/military-time/core.js",

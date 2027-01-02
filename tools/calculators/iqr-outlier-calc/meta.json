@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute Q1, median, Q3, Interquartile Range (IQR), 1.5×IQR fences, and detected outliers.",
   "tags": "iqr interquartile range quartiles boxplot tukey outliers anomaly statistics calculator",
-  "rank": 768,
+  "rank": 778,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/iqr-outlier-calc/core.js",

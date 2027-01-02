@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Encode or decode text with ROT13, ROT47, Atbash, and Caesar shift ciphers.",
   "tags": "rot13 rot47 caesar cipher atbash shift encode decode",
-  "rank": 90,
+  "rank": 100,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/rot13-caesar/core.js",

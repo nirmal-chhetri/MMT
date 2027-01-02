@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Project future cost and today-dollar purchasing power loss under annual inflation over N years.",
   "tags": "inflation purchasing power cpi future value money erosion finance calculator",
-  "rank": 168,
+  "rank": 178,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/inflation-impact/core.js",

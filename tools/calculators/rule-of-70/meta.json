@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Estimate doubling or halving time with the Rule of 70 alongside exact continuous and annual formulas.",
   "tags": "rule of 70 doubling time inflation growth rate exponential finance calculator",
-  "rank": 734,
+  "rank": 744,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/rule-of-70/core.js",

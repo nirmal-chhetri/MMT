@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Identify legacy classful IPv4 class (A, B, C, D, E), default mask, and RFC 1918 private status.",
   "tags": "ipv4 class a b c d e classful network default mask lookup",
-  "rank": 957,
+  "rank": 967,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/ipv4-class-lookup/core.js",

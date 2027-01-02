@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Calculate PARIS standard Morse dit/dah/space durations and message air time.",
   "tags": "morse code timing wpm farnsworth dit dah radio cw",
-  "rank": 868,
+  "rank": 878,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/morse-timing-wpm/core.js",

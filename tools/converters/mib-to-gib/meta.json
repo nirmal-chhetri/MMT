@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert binary mebibytes (MiB) to gibibytes (1 GiB = 1,024 MiB), kibibytes (KiB), and decimal gigabytes (GB).",
   "tags": "mib gib iec binary storage converter",
-  "rank": 639,
+  "rank": 649,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/mib-to-gib/core.js",

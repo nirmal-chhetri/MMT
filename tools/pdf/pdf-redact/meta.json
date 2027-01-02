@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Replace selected rectangles with black pixels and rebuild all pages as images. Review the output before sharing.",
   "tags": "pdf redact blackout mask erase pixels",
-  "rank": 1078,
+  "rank": 1088,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-redact/panel.js",

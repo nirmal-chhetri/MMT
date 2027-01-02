@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Convert Unix LF (\\n) line endings to Windows CRLF (\\r\\n) cleanly without doubling.",
   "tags": "lf crlf windows line endings convert rfc normalize",
-  "rank": 839,
+  "rank": 849,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/lf-to-crlf/core.js",

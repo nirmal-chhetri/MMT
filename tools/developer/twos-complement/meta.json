@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert signed integers to 8-, 16-, 32-, or 64-bit two's complement binary/hex and back.",
   "tags": "twos complement signed binary int8 int16 int32 int64 hex negative",
-  "rank": 549,
+  "rank": 559,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/twos-complement/core.js",

@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Turn plain lines into clean Markdown unordered lists (-, *, or +).",
   "tags": "markdown bullet list unordered format dash asterisk",
-  "rank": 845,
+  "rank": 855,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/markdown-bullet-list/core.js",

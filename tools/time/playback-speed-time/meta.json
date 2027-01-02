@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Calculate exact watch/listen duration and time saved at 1.25x, 1.5x, 1.75x, 2x, or custom speeds.",
   "tags": "playback speed video podcast lecture 1.5x 2x time saved duration",
-  "rank": 1013,
+  "rank": 1023,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/playback-speed-time/core.js",

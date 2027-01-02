@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute Poisson PMF P(X = k), cumulative P(X <= k), and P(X >= k) from rate λ and count k.",
   "tags": "poisson distribution lambda rate events probability statistics math calculator",
-  "rank": 761,
+  "rank": 771,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/poisson-prob/core.js",

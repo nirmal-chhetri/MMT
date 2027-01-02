@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Escape special regular expression metacharacters for JS RegExp or unescape escaped literals.",
   "tags": "regex escape regexp unescape literal metacharacters sanitize",
-  "rank": 251,
+  "rank": 261,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/regex-escape/core.js",

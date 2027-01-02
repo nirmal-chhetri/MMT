@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Calculate gross profit, profit margin percentage, markup percentage, and selling price from cost and revenue or margin.",
   "tags": "profit margin markup gross revenue cost pricing business calculator",
-  "rank": 126,
+  "rank": 136,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/profit-margin/core.js",

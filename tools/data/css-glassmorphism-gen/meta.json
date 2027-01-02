@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Generate frosted-glass backdrop-filter CSS with safe translucent border and shadow.",
   "tags": "css glassmorphism frosted glass backdrop-filter blur ui",
-  "rank": 921,
+  "rank": 931,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/css-glassmorphism-gen/core.js",

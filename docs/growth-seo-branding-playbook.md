@@ -51,9 +51,11 @@ Users rarely search "all-in-one microtools website." They search the exact immed
 
 Client-side HEIC decoding works natively only in Safari (and limited OS decoders). Supporting HEIC→JPG reliably on Chrome and Firefox requires shipping a large third-party WASM decoder (`libheif`-class), which exceeds MMT's `<= 40 KiB` JS cold-load budget and requires an ADR before bundling. Until an ADR approves a worker-isolated lazy WASM codec, HEIC-to-JPG remains documented as deferred.
 
-### Shipped Wave 2 High-ROI Additions
+### Shipped Wave 2 & Wave 3 High-ROI Additions
 
-The catalog now includes **1,162 tools** with Wave 2 shipping a root MIT `LICENSE`, target-KB fitting on `pdf-compress` (`100 KB / 200 KB / 500 KB / 1 MB` presets), `passport-photo`, `image-blur`, `svg-to-png`, `wifi-qr`, `favicon-maker`, `exif-strip`, `sip-calc`, and `spin-wheel` — all zero-dependency, offline-capable, and featured across Tier 0 and the homepage **Popular tools** section.
+The catalog now includes **1,172 tools**:
+- **Wave 2** shipped a root MIT `LICENSE`, target-KB fitting on `pdf-compress` (`100 KB / 200 KB / 500 KB / 1 MB` presets), `passport-photo`, `image-blur`, `svg-to-png`, `wifi-qr`, `favicon-maker`, `exif-strip`, `sip-calc`, and `spin-wheel` — featured across Tier 0 and the homepage **Popular tools** section.
+- **Wave 3** shipped 10 zero-dependency, offline interactive/device/creator/productivity magnets: `typing-test`, `keyboard-test`, `image-watermark`, `pomodoro-timer` (Tier 0), plus `dice-roller`, `metronome`, `circle-crop`, `screen-test`, `reaction-test`, and `image-split` (top of Tier 1).
 
 ---
 

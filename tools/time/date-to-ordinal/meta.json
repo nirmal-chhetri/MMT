@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert a YYYY-MM-DD calendar date into ISO 8601 ordinal day-of-year (YYYY-DDD) and remaining days.",
   "tags": "date to ordinal day of year doy julian day yyyy-ddd calendar",
-  "rank": 998,
+  "rank": 1008,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/date-to-ordinal/core.js",

@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Remove blank or whitespace-only lines from text or code, or strip strictly empty lines only.",
   "tags": "remove empty blank lines strip whitespace clean",
-  "rank": 834,
+  "rank": 844,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/remove-empty-lines/core.js",

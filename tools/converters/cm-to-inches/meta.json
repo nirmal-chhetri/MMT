@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert between centimeters, inches, feet and inches, meters, and millimeters with exact international factors.",
   "tags": "cm inches feet height length converter metric imperial ft in",
-  "rank": 115,
+  "rank": 125,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/cm-to-inches/core.js",

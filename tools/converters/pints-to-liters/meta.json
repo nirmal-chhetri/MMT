@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert US liquid pints (pt) to liters (L), milliliters (mL), US cups, and US quarts (qt) accurately.",
   "tags": "pints liters volume liquid converter",
-  "rank": 343,
+  "rank": 353,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/pints-to-liters/core.js",

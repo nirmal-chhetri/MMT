@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Build RFC 9111 Cache-Control headers for hashed static assets, SWR APIs, or sensitive no-store pages.",
   "tags": "cache-control http header immutable max-age stale-while-revalidate no-store cdn",
-  "rank": 963,
+  "rank": 973,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/http-cache-control-gen/core.js",

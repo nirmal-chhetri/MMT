@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Percent-encode text using strict RFC 3986 (!'()* escaped) or encode every UTF-8 byte as %XX.",
   "tags": "url encode rfc3986 percent escape strict utf8 bytes",
-  "rank": 945,
+  "rank": 955,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/url-encode-all/core.js",

@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Solve kinetic energy (KE = ½mv²), velocity, or mass in SI units with momentum readout.",
   "tags": "kinetic energy ke mass velocity joules physics mechanics calculator",
-  "rank": 421,
+  "rank": 431,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/kinetic-energy/core.js",

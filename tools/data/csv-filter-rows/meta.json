@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Filter CSV rows by column rule (col=val, col!=val, or col~contains).",
   "tags": "csv filter rows query where column search table",
-  "rank": 510,
+  "rank": 520,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/csv-filter-rows/core.js",

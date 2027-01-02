@@ -5,7 +5,7 @@
   "icon": "copy",
   "description": "Create a plain text PDF from local HTML, Markdown or EPUB content without visiting external links.",
   "tags": "html to pdf webpage markdown epub ebook to pdf",
-  "rank": 1152,
+  "rank": 1162,
   "tier": 3,
   "template": "file",
   "module": "./tools/pdf/pdf-markup/panel.js",

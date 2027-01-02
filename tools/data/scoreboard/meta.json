@@ -5,7 +5,7 @@
   "icon": "list",
   "description": "Track Home and Away team scores with editable names and a start/pause elapsed game clock.",
   "tags": "basketball soccer scores game clock timer teams",
-  "rank": 1118,
+  "rank": 1128,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/daily.js",

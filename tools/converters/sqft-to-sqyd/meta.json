@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert square feet (ft²) to square yards (9 ft² = 1 yd²), square meters (m²), and square inches (in²) for flooring.",
   "tags": "sqft sqyd carpet flooring area converter",
-  "rank": 693,
+  "rank": 703,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/sqft-to-sqyd/core.js",

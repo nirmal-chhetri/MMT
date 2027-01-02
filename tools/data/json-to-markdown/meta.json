@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Turn a JSON array of objects into an escaped GitHub-Flavored Markdown table.",
   "tags": "json markdown table gfm github docs export",
-  "rank": 521,
+  "rank": 531,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/json-to-markdown/core.js",

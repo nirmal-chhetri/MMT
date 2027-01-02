@@ -2,6 +2,16 @@ import fs from 'node:fs';
 
 
 const examples = {
+  'typing-test': 'Choose 30 seconds and begin typing the passage shown. Your WPM, raw speed and accuracy update live with every keystroke and stop automatically when the timer reaches zero.',
+  'keyboard-test': 'Press keys across your keyboard to verify each switch turns teal after release. Hold several keys together to check active and maximum rollover, and watch for chatter warnings under 25 ms.',
+  'dice-roller': 'Click 1d20 for a quick tabletop roll or choose Flip Coin for an unbiased toss. Set custom dice count, sides and modifiers up to 20d1000 and review the last 10 results below.',
+  'metronome': 'Set 120 BPM with a 4/4 signature and press Start, or click Tap tempo four times in rhythm. Beat 1 accents at 1000 Hz while subsequent beats tick at 700 Hz.',
+  'screen-test': 'Click Black or White to open a fullscreen solid color check for stuck or dead pixels. Use Space or arrow keys to cycle all 8 colors, press Escape to exit and read the live Hz estimate.',
+  'reaction-test': 'Start the 5-round reaction test and click immediately when the red pad turns green. Switch to Mouse double-click test to flag unintended clicks faster than 80 ms.',
+  'image-watermark': 'Upload or paste a photo, set © Sample at 35% opacity and choose Tiled grid. Export PNG or JPG to save the watermark at full native image resolution.',
+  'circle-crop': 'Upload a portrait, choose 512 × 512 px and add a 6 px border. Adjust zoom and pan sliders, then download a transparent round PNG or WebP avatar.',
+  'image-split': 'Pick the 3×3 Grid preset on a square photo to preview dashed slice lines. Download All Tiles (.zip) for clean tiles with no guide lines baked in.',
+  'pomodoro-timer': 'Select Classic 25/5/15 and press Start for a drift-free focus interval. A chime sounds at zero and automatically queues your next short or long break.',
   'pdf-delete': 'Enter 2,4-5 to remove three pages from a six-page file. The new document should contain the original pages 1, 3 and 6.',
   'pdf-rotate': 'For a sideways scan on page 2, select page 2 and choose 90° clockwise. Check the top edge before rotating other pages.',
   'pdf-images': 'Choose a front and back photo, place the front first with the arrows and select the paper size. Check both pages in the saved PDF.',

@@ -1,0 +1,15 @@
+{
+  "id": "image-watermark",
+  "name": "Add watermark to image",
+  "category": "Images",
+  "icon": "image",
+  "description": "Add tiled or corner text watermarks to photos offline.",
+  "tags": "watermark image photo copyright tiled text opacity offline",
+  "rank": 49,
+  "tier": 0,
+  "template": "custom",
+  "module": "./tools/images/image-watermark/panel.js",
+  "route": "/tools/image-watermark/",
+  "maxInputBytes": 12000000,
+  "offline": true
+}

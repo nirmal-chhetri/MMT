@@ -5,7 +5,7 @@
   "icon": "lock",
   "description": "Compute HMAC-SHA256, HMAC-SHA384, and HMAC-SHA512 signatures locally in hex and Base64.",
   "tags": "hmac sha256 sha384 sha512 mac signature key crypto authentication",
-  "rank": 70,
+  "rank": 80,
   "tier": 1,
   "template": "custom",
   "module": "./tools/security/hmac/panel.js",

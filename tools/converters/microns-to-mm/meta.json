@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert micrometers (µm) to millimeters (mm) and related units using exact international factors.",
   "tags": "microns micrometers mm precision converter",
-  "rank": 301,
+  "rank": 311,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/microns-to-mm/core.js",

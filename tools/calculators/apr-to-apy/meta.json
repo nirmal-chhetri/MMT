@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Convert nominal Annual Percentage Rate (APR) to effective Annual Percentage Yield (APY).",
   "tags": "apr apy compound interest effective yield banking rate finance calculator",
-  "rank": 373,
+  "rank": 383,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/apr-to-apy/core.js",

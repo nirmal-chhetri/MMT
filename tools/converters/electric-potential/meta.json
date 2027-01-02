@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Relate charge in coulombs or elementary charges, voltage and energy in joules or electronvolts.",
   "tags": "eV volts joules coulomb electric potential charge voltage electronvolt",
-  "rank": 1105,
+  "rank": 1115,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/conversion.js",

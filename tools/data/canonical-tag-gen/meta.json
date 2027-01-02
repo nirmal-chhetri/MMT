@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Normalize URLs (lowercase host, strip query/hash) and emit SEO canonical tags.",
   "tags": "canonical link seo rel tag normalize url duplicate",
-  "rank": 929,
+  "rank": 939,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/canonical-tag-gen/core.js",

@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert binary gibibytes (GiB) to tebibytes (1 TiB = 1,024 GiB), mebibytes (MiB), and SI decimal terabytes (TB).",
   "tags": "gib tib iec binary storage converter",
-  "rank": 640,
+  "rank": 650,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/gib-to-tib/core.js",

@@ -5,7 +5,7 @@
   "icon": "shield",
   "description": "Validate Luhn (ISO/IEC 7812) check digits for test card/IMEI numbers or calculate the check digit.",
   "tags": "luhn mod10 check digit imei card validator iso7812 algorithm",
-  "rank": 590,
+  "rank": 600,
   "tier": 2,
   "template": "text",
   "module": "./tools/security/luhn-validator/core.js",

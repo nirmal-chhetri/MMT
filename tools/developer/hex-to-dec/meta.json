@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert arbitrary-precision hex integers to Decimal offline with BigInt accuracy.",
   "tags": "hex to decimal base16 base10 convert bigint",
-  "rank": 934,
+  "rank": 944,
   "tier": 3,
   "template": "text",
   "module": "./tools/developer/hex-to-dec/core.js",

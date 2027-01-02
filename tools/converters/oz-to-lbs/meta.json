@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert ounces (oz) to pounds (lb) and related units using exact international factors.",
   "tags": "oz ounces pounds lbs weight converter",
-  "rank": 321,
+  "rank": 331,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/oz-to-lbs/core.js",

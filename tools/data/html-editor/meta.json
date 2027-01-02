@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Preview common text and table elements without executing scripts, styles or remote resources.",
   "tags": "html viewer editor live preview code snippet web page",
-  "rank": 1145,
+  "rank": 1155,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/markup.js",

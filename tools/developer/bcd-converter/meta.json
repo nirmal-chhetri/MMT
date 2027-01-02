@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Encode decimal integers to 8421 Binary-Coded Decimal (BCD) nibbles or decode BCD back to decimal.",
   "tags": "bcd 8421 binary coded decimal nibbles embedded digital electronics",
-  "rank": 551,
+  "rank": 561,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/bcd-converter/core.js",

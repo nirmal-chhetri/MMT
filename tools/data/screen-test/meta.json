@@ -1,0 +1,15 @@
+{
+  "id": "screen-test",
+  "name": "Dead pixel and refresh rate test",
+  "category": "Data & Web",
+  "icon": "eye",
+  "description": "Check dead pixels with solid colors and measure display Hz.",
+  "tags": "dead pixel test screen check monitor refresh rate hz",
+  "rank": 54,
+  "tier": 1,
+  "template": "custom",
+  "module": "./tools/data/screen-test/panel.js",
+  "route": "/tools/screen-test/",
+  "maxInputBytes": 4096,
+  "offline": true
+}

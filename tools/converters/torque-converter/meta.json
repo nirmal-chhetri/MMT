@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert rotational torque between N·m, lb·ft, lb·in, kgf·m, and kgf·cm.",
   "tags": "torque nm lb-ft ft-lb lb-in kgf-m wrench automotive physics converter",
-  "rank": 150,
+  "rank": 160,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/torque-converter/core.js",

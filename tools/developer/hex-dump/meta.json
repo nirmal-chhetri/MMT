@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Format UTF-8 text as a canonical 16-byte xxd hex dump or decode hex bytes back to text.",
   "tags": "hex dump xxd binary bytes ascii offset reverse inspect",
-  "rank": 237,
+  "rank": 247,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/hex-dump/core.js",

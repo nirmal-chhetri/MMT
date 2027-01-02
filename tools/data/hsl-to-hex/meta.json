@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Convert CSS HSL values (hsl(217 91% 60%) or 217, 91%, 60%) to HEX and RGB.",
   "tags": "hsl hex rgb color convert css palette",
-  "rank": 926,
+  "rank": 936,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/hsl-to-hex/core.js",

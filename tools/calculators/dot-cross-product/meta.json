@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute dot product, 3D cross product, magnitudes, and angle between two 2D or 3D vectors.",
   "tags": "vector dot product cross product angle magnitude linear algebra physics calculator",
-  "rank": 412,
+  "rank": 422,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/dot-cross-product/core.js",

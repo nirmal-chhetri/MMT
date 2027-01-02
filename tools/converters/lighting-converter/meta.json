@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert light output, intensity and illuminance with efficacy, beam angle or area.",
   "tags": "lux lumens candela millicandela footcandles watts luminous flux lighting conversion",
-  "rank": 1103,
+  "rank": 1113,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/conversion.js",

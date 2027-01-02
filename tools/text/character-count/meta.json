@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Count characters, UTF-8 bytes, code points, words, and lines locally.",
   "tags": "character count length utf8 bytes codepoints letters",
-  "rank": 191,
+  "rank": 201,
   "tier": 1,
   "template": "text",
   "module": "./tools/text/character-count/core.js",

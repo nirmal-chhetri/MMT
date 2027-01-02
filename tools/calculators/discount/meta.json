@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Calculate discount savings and the final sale price from any price and percent off.",
   "tags": "sale shopping percent off",
-  "rank": 58,
+  "rank": 68,
   "tier": 1,
   "template": "numbers",
   "module": "./tools/calculators/discount/core.js",

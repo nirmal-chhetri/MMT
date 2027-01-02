@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Generate exact BigInt Fibonacci sequences F(0)..F(n), Nth term, cumulative sum, and golden ratio.",
   "tags": "fibonacci sequence golden ratio phi nth term bigint number series math calculator",
-  "rank": 401,
+  "rank": 411,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/fibonacci-gen/core.js",

@@ -5,7 +5,7 @@
   "icon": "braces",
   "description": "Generate strict modern tsconfig.json presets for Node ESM, libraries, or browsers offline.",
   "tags": "tsconfig typescript json config preset strict node esm browser",
-  "rank": 583,
+  "rank": 593,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/tsconfig-gen/core.js",

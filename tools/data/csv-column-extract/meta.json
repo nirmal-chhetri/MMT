@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Extract specific CSV columns by header name or 1-based column number.",
   "tags": "csv column extract slice select headers filter table",
-  "rank": 217,
+  "rank": 227,
   "tier": 1,
   "template": "text",
   "module": "./tools/data/csv-column-extract/core.js",

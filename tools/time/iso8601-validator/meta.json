@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Strictly validate ISO 8601 dates, datetimes, ordinal dates, week dates, and durations offline.",
   "tags": "iso8601 rfc3339 date datetime duration week ordinal validator parser",
-  "rank": 276,
+  "rank": 286,
   "tier": 2,
   "template": "text",
   "module": "./tools/time/iso8601-validator/core.js",

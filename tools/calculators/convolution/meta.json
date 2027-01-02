@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate the full linear convolution of two finite numeric sequences.",
   "tags": "signal convolution array discrete sequences",
-  "rank": 1097,
+  "rank": 1107,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/math.js",

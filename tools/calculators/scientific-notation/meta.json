@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Convert numbers between decimal, scientific notation (a × 10^b), and engineering SI prefixes.",
   "tags": "scientific notation engineering si prefix exponent mantissa decimal convert",
-  "rank": 111,
+  "rank": 121,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/scientific-notation/core.js",

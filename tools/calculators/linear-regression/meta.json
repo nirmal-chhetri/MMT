@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Fit ordinary least squares line y = mx + b with R², correlation r, and RMSE from (x, y) points.",
   "tags": "linear regression ols least squares best fit line slope intercept r2 rmse statistics calculator",
-  "rank": 766,
+  "rank": 776,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/linear-regression/core.js",

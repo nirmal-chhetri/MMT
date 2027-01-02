@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Count significant figures in decimal or scientific notation and round to a chosen sig-fig precision.",
   "tags": "significant figures sig figs rounding scientific notation chemistry physics math calculator",
-  "rank": 780,
+  "rank": 790,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/sig-figs-round/core.js",

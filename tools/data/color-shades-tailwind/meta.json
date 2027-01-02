@@ -5,7 +5,7 @@
   "icon": "eye",
   "description": "Generate a full 11-step 50–950 Tailwind CSS color scale and CSS variables from 1 hex.",
   "tags": "color shades tailwind 50 950 palette css variables tokens",
-  "rank": 925,
+  "rank": 935,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/color-shades-tailwind/core.js",

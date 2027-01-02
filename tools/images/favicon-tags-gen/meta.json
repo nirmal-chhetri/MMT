@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Generate minimal modern HTML <head> favicon, Apple Touch Icon, and manifest tags offline.",
   "tags": "favicon html head svg ico apple-touch-icon manifest icons tags",
-  "rank": 628,
+  "rank": 638,
   "tier": 3,
   "template": "text",
   "module": "./tools/images/favicon-tags-gen/core.js",

@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute voltage divider Vout, attenuation ratio, divider current, power dissipation, and Thevenin Rth.",
   "tags": "voltage divider vout r1 r2 resistors thevenin electronics circuit calculator",
-  "rank": 183,
+  "rank": 193,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/voltage-divider/core.js",

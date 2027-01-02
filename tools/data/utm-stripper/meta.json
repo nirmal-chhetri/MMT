@@ -5,7 +5,7 @@
   "icon": "link",
   "description": "Clean URLs locally by removing utm_*, fbclid, gclid, mc_cid, and referral trackers.",
   "tags": "utm strip tracking clean url privacy fbclid gclid",
-  "rank": 930,
+  "rank": 940,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/utm-stripper/core.js",

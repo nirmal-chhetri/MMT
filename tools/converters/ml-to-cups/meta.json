@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert milliliters (mL) to US cups, liters (L), US fluid ounces (fl oz), and US tablespoons (tbsp).",
   "tags": "ml cups cooking baking volume converter",
-  "rank": 340,
+  "rank": 350,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/ml-to-cups/core.js",

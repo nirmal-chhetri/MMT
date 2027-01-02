@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Dictate text using a browser with on-device recognition and an installed language pack.",
   "tags": "microphone dictation speech to text voice typing recognition",
-  "rank": 1131,
+  "rank": 1141,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/speech.js",

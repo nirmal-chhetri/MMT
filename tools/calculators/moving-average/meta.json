@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compute sliding Simple Moving Average (SMA) series for any window period k across a data series.",
   "tags": "simple moving average sma rolling window time series finance statistics calculator",
-  "rank": 769,
+  "rank": 779,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/moving-average/core.js",

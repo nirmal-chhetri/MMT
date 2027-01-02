@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Calculate right circular cylinder volume, lateral surface area, base area, and total surface area.",
   "tags": "cylinder volume surface area radius height tank pipe 3d geometry calculator",
-  "rank": 174,
+  "rank": 184,
   "tier": 1,
   "template": "text",
   "module": "./tools/calculators/cylinder-volume/core.js",

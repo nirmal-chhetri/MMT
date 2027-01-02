@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Format ISO-8601 / Unix timestamps as RFC 2822 email Date headers or parse RFC 2822 back to UTC.",
   "tags": "rfc2822 rfc5322 email header date format parse smtp rss utc",
-  "rank": 610,
+  "rank": 620,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/rfc2822-date/core.js",

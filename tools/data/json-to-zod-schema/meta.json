@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Generate TypeScript Zod validation schemas (z.object, z.string, etc.) from JSON.",
   "tags": "json zod schema typescript validation codegen runtime",
-  "rank": 896,
+  "rank": 906,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/json-to-zod-schema/core.js",

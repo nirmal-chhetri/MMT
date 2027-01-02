@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert UTF-8 text to binary, hex, or decimal bytes and decode back.",
   "tags": "binary hex decimal bytes utf8 ascii text encode decode",
-  "rank": 78,
+  "rank": 88,
   "tier": 1,
   "template": "text",
   "module": "./tools/converters/text-binary/core.js",

@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Alternate or pair two lists line by line separated by a --- divider.",
   "tags": "interleave zip merge pair lines alternate lists",
-  "rank": 497,
+  "rank": 507,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/interleave-lines/core.js",

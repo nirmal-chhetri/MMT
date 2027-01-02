@@ -5,7 +5,7 @@
   "icon": "type",
   "description": "Clean glitchy Zalgo text by stripping excessive Unicode combining diacritics.",
   "tags": "zalgo strip glitch text combining marks clean unicode",
-  "rank": 505,
+  "rank": 515,
   "tier": 2,
   "template": "text",
   "module": "./tools/text/zalgo-strip/core.js",

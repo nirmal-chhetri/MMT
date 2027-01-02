@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Infer GraphQL Schema Definition Language (type / input) definitions from JSON.",
   "tags": "json graphql sdl schema type input codegen api",
-  "rank": 897,
+  "rank": 907,
   "tier": 3,
   "template": "text",
   "module": "./tools/data/json-to-graphql-sdl/core.js",

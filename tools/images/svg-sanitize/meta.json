@@ -5,7 +5,7 @@
   "icon": "shield",
   "description": "Strip scripts, event handlers, and unsafe URLs from SVG markup cleanly offline.",
   "tags": "svg sanitize xss clean xml vector",
-  "rank": 62,
+  "rank": 72,
   "tier": 1,
   "template": "text",
   "module": "./tools/images/svg-sanitize/core.js",

@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Parse SemVer 2.0.0 versions, compare precedence, test ^/~/range satisfaction, and preview bumps.",
   "tags": "semver version semantic versioning compare range caret tilde bump npm",
-  "rank": 105,
+  "rank": 115,
   "tier": 1,
   "template": "text",
   "module": "./tools/developer/semver/core.js",

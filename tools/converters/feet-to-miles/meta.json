@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert feet (ft) to miles (mi) and related units using exact international factors.",
   "tags": "feet miles altitude distance converter",
-  "rank": 294,
+  "rank": 304,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/feet-to-miles/core.js",

@@ -5,7 +5,7 @@
   "icon": "search",
   "description": "Detect Cyrillic, Greek, and fullwidth lookalike characters used in IDN spoofing.",
   "tags": "homoglyph confusable spoofing idn cyrillic greek security",
-  "rank": 867,
+  "rank": 877,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/homoglyph-detector/core.js",

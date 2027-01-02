@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert meters per second (m/s) to kilometers per hour (1 m/s = 3.6 km/h), miles per hour (mph), and knots (kn).",
   "tags": "m/s km/h meters per second speed converter",
-  "rank": 651,
+  "rank": 661,
   "tier": 3,
   "template": "text",
   "module": "./tools/converters/ms-to-kmh/core.js",

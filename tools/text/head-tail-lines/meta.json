@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Extract the first N lines (head), last N lines (tail), or middle slice.",
   "tags": "head tail slice lines first last unix preview",
-  "rank": 859,
+  "rank": 869,
   "tier": 3,
   "template": "text",
   "module": "./tools/text/head-tail-lines/core.js",

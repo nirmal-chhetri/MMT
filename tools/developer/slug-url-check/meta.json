@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Audit URL slugs for SEO hygiene (lowercase, single hyphens, length, reserved words) and suggest fixes.",
   "tags": "slug url seo validator normalize kebab path check permalink",
-  "rank": 580,
+  "rank": 590,
   "tier": 2,
   "template": "text",
   "module": "./tools/developer/slug-url-check/core.js",

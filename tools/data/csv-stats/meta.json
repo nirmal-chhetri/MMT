@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Inspect CSV row/column counts, missing values, unique counts, and numeric min/max/avg.",
   "tags": "csv stats profile summary columns missing numeric average",
-  "rank": 506,
+  "rank": 516,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/csv-stats/core.js",

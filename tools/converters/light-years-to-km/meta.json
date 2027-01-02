@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert light-years (ly) to kilometers (km) and related units using exact international factors.",
   "tags": "light years km astronomy space converter",
-  "rank": 304,
+  "rank": 314,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/light-years-to-km/core.js",

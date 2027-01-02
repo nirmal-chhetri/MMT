@@ -1,0 +1,15 @@
+{
+  "id": "metronome",
+  "name": "Online metronome",
+  "category": "Data & Web",
+  "icon": "clock",
+  "description": "Keep accurate tempo with BPM, tap tempo and time signatures.",
+  "tags": "metronome bpm tap tempo rhythm music practice timer",
+  "rank": 52,
+  "tier": 1,
+  "template": "custom",
+  "module": "./tools/data/metronome/panel.js",
+  "route": "/tools/metronome/",
+  "maxInputBytes": 4096,
+  "offline": true
+}

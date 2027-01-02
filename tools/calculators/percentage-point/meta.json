@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Compare two percentages in percentage points (pp), basis points (bps), and relative % change.",
   "tags": "percentage points pp basis points bps relative change interest rate finance math calculator",
-  "rank": 771,
+  "rank": 781,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/percentage-point/core.js",

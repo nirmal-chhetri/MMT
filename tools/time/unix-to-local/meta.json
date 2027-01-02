@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert Unix seconds/ms to any fixed UTC±HH:MM offset (and UTC ISO-8601) deterministically offline.",
   "tags": "unix epoch timestamp offset local time zone utc convert",
-  "rank": 996,
+  "rank": 1006,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/unix-to-local/core.js",

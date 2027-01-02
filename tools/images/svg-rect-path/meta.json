@@ -5,7 +5,7 @@
   "icon": "image",
   "description": "Convert an SVG rectangle (x, y, width, height[, rx]) into an exact rounded-corner <path d=\"...\">.",
   "tags": "svg rect rounded rectangle to path d geometry vector convert",
-  "rank": 1020,
+  "rank": 1030,
   "tier": 3,
   "template": "text",
   "module": "./tools/images/svg-rect-path/core.js",

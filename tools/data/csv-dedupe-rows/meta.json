@@ -5,7 +5,7 @@
   "icon": "table",
   "description": "Remove duplicate CSV rows across full rows or by a specific key column.",
   "tags": "csv dedupe duplicate rows unique key clean table",
-  "rank": 509,
+  "rank": 519,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/csv-dedupe-rows/core.js",

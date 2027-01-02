@@ -5,7 +5,7 @@
   "icon": "lines",
   "description": "Pluck six standard-tuned guitar strings (E2–E4) or strum Open, C, G, D, Em, and Am chords locally.",
   "tags": "guitar chord string strum instrument sound",
-  "rank": 1129,
+  "rank": 1139,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/audio.js",

@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Add, subtract, multiply or transpose matrices with up to 20 rows and columns.",
   "tags": "matrix product addition transpose multiplication algebra",
-  "rank": 1099,
+  "rank": 1109,
   "tier": 3,
   "template": "custom",
   "module": "./tools/suites/math.js",

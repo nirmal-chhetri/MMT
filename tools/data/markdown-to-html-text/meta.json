@@ -5,7 +5,7 @@
   "icon": "code",
   "description": "Convert Markdown to escaped semantic HTML blocking unsafe raw tags and scripts.",
   "tags": "markdown html converter safe escape semantic markup",
-  "rank": 531,
+  "rank": 541,
   "tier": 2,
   "template": "text",
   "module": "./tools/data/markdown-to-html-text/core.js",

@@ -5,7 +5,7 @@
   "icon": "percent",
   "description": "Layout stair steps, riser height, tread depth, total run, and stringer diagonal length per IRC rules.",
   "tags": "stair stringer riser tread steps carpentry framing irc construction calculator",
-  "rank": 821,
+  "rank": 831,
   "tier": 3,
   "template": "text",
   "module": "./tools/calculators/stair-stringer-calc/core.js",

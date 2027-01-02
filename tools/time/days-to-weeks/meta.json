@@ -5,7 +5,7 @@
   "icon": "clock",
   "description": "Convert days to weeks and back cleanly offline (1 week = 7 days (exact)).",
   "tags": "days to weeks time duration convert 7 day week",
-  "rank": 621,
+  "rank": 631,
   "tier": 3,
   "template": "text",
   "module": "./tools/time/days-to-weeks/core.js",

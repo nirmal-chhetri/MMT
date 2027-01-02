@@ -1,0 +1,15 @@
+{
+  "id": "image-split",
+  "name": "Image grid splitter",
+  "category": "Images",
+  "icon": "grid",
+  "description": "Split photos into 3×3 grids or panoramas and download ZIP.",
+  "tags": "split image grid slicer instagram 3x3 panorama carousel zip",
+  "rank": 56,
+  "tier": 1,
+  "template": "custom",
+  "module": "./tools/images/image-split/panel.js",
+  "route": "/tools/image-split/",
+  "maxInputBytes": 12000000,
+  "offline": true
+}

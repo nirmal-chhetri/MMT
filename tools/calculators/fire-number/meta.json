@@ -5,7 +5,7 @@
   "icon": "tag",
   "description": "Calculate your Financial Independence (FIRE) target portfolio, Lean/Fat FIRE tiers, and progress.",
   "tags": "fire number financial independence retire early 4 percent rule swr portfolio calculator",
-  "rank": 389,
+  "rank": 399,
   "tier": 2,
   "template": "text",
   "module": "./tools/calculators/fire-number/core.js",

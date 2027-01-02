@@ -5,7 +5,7 @@
   "icon": "swap",
   "description": "Convert acres to square feet (ft²) and related units using exact international factors.",
   "tags": "acres sqft 43560 lot land converter",
-  "rank": 363,
+  "rank": 373,
   "tier": 2,
   "template": "text",
   "module": "./tools/converters/acres-to-sqft/core.js",

@@ -5,7 +5,7 @@
   "icon": "resize",
   "description": "Trim PDF page margins in points on selected pages while keeping cropped content recoverable.",
   "tags": "pdf crop crop pdf",
-  "rank": 54,
+  "rank": 64,
   "tier": 1,
   "template": "file",
   "module": "./tools/pdf/pdf-crop/panel.js",
