@@ -102,6 +102,7 @@ export function generateHeadersContent(policy) {
     `  Content-Security-Policy: ${doc['Content-Security-Policy'].serialized}`,
     `  Referrer-Policy: ${doc['Referrer-Policy']}`,
     `  X-Content-Type-Options: ${doc['X-Content-Type-Options']}`,
+    `  Strict-Transport-Security: ${doc['Strict-Transport-Security']}`,
     `  Permissions-Policy: ${doc['Permissions-Policy']}`,
     '',
     '/fonts/*',
@@ -121,6 +122,7 @@ export function generateHeadersContent(policy) {
     '/workspace.js',
     '/images.js',
     '/mark.svg',
+    '/apple-touch-icon.png',
     '/og-card.png',
     '/shards/*',
     '/pdf/*',
@@ -314,7 +316,7 @@ export function validateHeadersContent(headersText, policy) {
   if (rootSection.headers.get('Content-Security-Policy') !== expectedCsp) {
     errors.push('dist/_headers: Content-Security-Policy does not match docs/contracts/csp-policy.json');
   }
-  for (const headerName of ['Referrer-Policy', 'X-Content-Type-Options', 'Permissions-Policy']) {
+  for (const headerName of ['Referrer-Policy', 'X-Content-Type-Options', 'Strict-Transport-Security', 'Permissions-Policy']) {
     if (rootSection.headers.get(headerName) !== expected[headerName]) {
       errors.push(`dist/_headers: ${headerName} does not match docs/contracts/csp-policy.json`);
     }
@@ -359,6 +361,7 @@ export function validateHeadersContent(headersText, policy) {
     '/workspace.js',
     '/images.js',
     '/mark.svg',
+    '/apple-touch-icon.png',
     '/og-card.png',
     '/shards/*',
     '/pdf/*',
@@ -385,6 +388,7 @@ export function validateHeadersContent(headersText, policy) {
       { path: '/home.js', expectCache: 'public, max-age=3600' },
       { path: '/app.js', expectCache: 'public, max-age=3600' },
       { path: '/mark.svg', expectCache: 'public, max-age=3600' },
+      { path: '/apple-touch-icon.png', expectCache: 'public, max-age=3600' },
       { path: '/og-card.png', expectCache: 'public, max-age=3600' },
       { path: '/shards/tier-0.js', expectCache: 'public, max-age=3600' },
       { path: '/pdf/panel.js', expectCache: 'public, max-age=3600' },

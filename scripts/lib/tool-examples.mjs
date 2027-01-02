@@ -173,7 +173,7 @@ const examples = {
   speedometer: 'Press Start and allow location access. A sensor reading of 10 meters per second appears as 36 km/h. Stop ends the session and clears the display.',
   'text-speech': 'Select an installed voice and read one paragraph aloud. If no local voice appears, check your device language settings.',
   'task-list': 'Add two tasks, check one off and download the list before leaving. A new session starts with an empty list.',
-  compress: 'Choose one photo and select Compress image. At 100% zoom, drag the divider across a detailed area. Compare both sides before downloading.',
+  compress: 'Choose one photo and select Compress image. At actual-size (1:1) zoom, drag the divider across a detailed area. Compare both sides before downloading.',
   password: 'Choose the length and character types the destination accepts. Generate a fresh password for each account and save it in your password manager before leaving.',
   color: 'Enter #FF8000 to get RGB values of 255, 128 and 0. Use the picker to adjust the shade and copy the format your design needs.',
   uuid: 'Select UUID v4 for random identifiers or v7 to sort by creation time. Generate two IDs to compare their formats.',

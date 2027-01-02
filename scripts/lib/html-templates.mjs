@@ -119,7 +119,7 @@ const PANEL_TEMPLATES = {
   text: `<template id="text-panel"><div class="panel-bar"><div class="format" role="group" aria-label="JSON action" hidden><button id="format-json" aria-pressed="true">Format</button><button id="minify-json" aria-pressed="false">Minify</button></div><label id="mode-label"><span>Action</span><select id="mode"></select></label></div><div class="editors"><div class="box"><div class="box-top"><label for="input">Input</label><button class="link" id="sample">Try example</button><button class="link" id="clear" hidden>Clear</button></div><div class="canvas"><pre aria-hidden="true" hidden></pre><textarea id="input" rows="7" spellcheck="false" autocomplete="off" placeholder="Type or paste text here…" aria-describedby="limit"></textarea></div><div class="box-bottom"><span id="valid"></span><span id="limit">Up to 100,000 characters</span></div></div><div id="result-area" class="box"><div class="box-top"><label for="result">Result</label><button id="copy" class="primary" disabled><i data-icon="copy"></i>Copy result</button></div><div class="canvas"><pre aria-hidden="true" hidden></pre><textarea id="result" rows="7" readonly placeholder="Your result will appear here…"></textarea></div><div class="box-bottom"><span id="lines"></span><span id="size"></span></div></div><dl class="readings" aria-live="polite" hidden></dl></div></template>`,
   numbers: `<template id="numbers-panel"><label id="quantity-label">Measurement<select id="quantity"></select></label><div id="units"><label>From<select id="from"></select></label><button class="icon-button" id="swap" aria-label="Swap units"><i data-icon="swap"></i></button><label>To<select id="to"></select></label></div><div class="pair"><label><span id="first-label"></span><input id="first" type="number" step="any" autocomplete="off"></label><label id="second-field"><span id="second-label"></span><input id="second" type="number" step="any" autocomplete="off"></label></div><dl class="readings" aria-live="polite"></dl></template>`,
   color: `<template id="color-panel"><label for="hex">Hex color</label><div class="color-row"><input id="picker" type="color" value="#315bea" aria-label="Pick a color"><input id="hex" spellcheck="false" value="#315bea" autocomplete="off"></div><dl class="readings" aria-live="polite"></dl></template>`,
-  image: `<template id="image-panel"><div class="image-area"><label class="drop"><input type="file" id="file" accept="image/png,image/jpeg,image/webp"><i data-icon="image"></i><strong>Choose an image or drop it here</strong><small>JPEG, PNG or WebP · Up to 12 MB and 16 megapixels</small><small>Animated images export as a single frame.</small></label><div id="stage" hidden><img id="preview" alt="Original image"><div id="comparison" hidden><div class="result-layer"><img id="after" alt="Exported image"></div><div class="divider"><i data-icon="swap"></i></div><input type="range" id="split" min="0" max="100" value="50" aria-label="Compare original and result, percent of original visible"></div></div></div><div id="image-options" hidden><div class="row"><button id="choose" class="link">Replace image</button><button class="link" id="remove">Clear</button></div><p id="original"></p><div id="resize" class="pair"><label>Width (px)<input id="width" type="number" min="1" step="1"></label><label>Height (px)<input id="height" type="number" min="1" step="1"></label></div><label>Output format<select id="format"><option value="image/jpeg">JPEG · White background</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></label><label id="quality-label">Quality <output for="quality">80%</output><input id="quality" type="range" min="10" max="100" value="80"></label><button class="primary" id="process"></button><a class="primary" id="download" hidden></a></div></template>`
+  image: `<template id="image-panel"><div class="image-area"><label class="drop"><input type="file" id="file" accept="image/png,image/jpeg,image/webp"><i data-icon="image"></i><strong>Choose an image or drop it here</strong><small>JPEG, PNG or WebP · Up to 12 MB and 16 megapixels</small><small>Animated images export as a single frame.</small></label><div id="stage" hidden><img id="preview" alt="Original image"><div id="comparison" hidden><div class="result-layer"><img id="after" alt="Exported image"></div><div class="divider"><i data-icon="swap"></i></div><input type="range" id="split" min="0" max="100" value="50" aria-label="Compare original and result, percent of original visible"></div></div></div><div id="image-options" hidden><div class="row"><button id="choose" class="link">Replace image</button><button class="link" id="remove">Clear</button></div><p id="original"></p><div id="resize" class="pair"><label>Width (px)<input id="width" type="number" min="1" step="1"></label><label>Height (px)<input id="height" type="number" min="1" step="1"></label></div><label>Output format<select id="format"><option value="image/jpeg">JPEG · White background</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></label><label id="quality-label" for="quality">Quality <output for="quality">80%</output><input id="quality" type="range" min="10" max="100" value="80"></label><button class="primary" id="process">Process image</button><a class="primary" id="download" hidden></a></div></template>`
 };
 
 function renderToolCard(tool, hrefPrefix) {
@@ -166,7 +166,7 @@ export function renderHomeStart(catalog, offline = false) {
 <main class="wrap" id="main" tabindex="-1">
 <section id="directory" aria-labelledby="heading">
 <noscript>Enable JavaScript in your browser to use the local tools.</noscript>
-${offline ? '' : '<p class="intro">Free browser tools for PDFs, images, calculators and code. Zero uploads, no sign-up, no watermarks.</p>'}<div class="collections">
+${offline ? '' : `<p class="intro">MMT Tools is a free, open-source suite of ${catalog.length.toLocaleString('en-US')} browser tools (updated 2027) for students, developers, and everyday PDF, image, text, calculator, and code tasks—running offline locally with zero uploads, accounts, or watermarks. <a class="link" href="./about/">About MMT Tools</a></p>`}<div class="collections">
 <h2 id="popular">Popular tools</h2>
 <div class="picks">${picks.join('\n')}</div>
 <h2 id="categories">Categories</h2>
@@ -244,6 +244,7 @@ export function renderHubHtml({
 <meta name="referrer" content="no-referrer">
 ${verification}${searchMeta('MMT Tools | Free offline PDF, image, calc & code tools', jsonLd.description, jsonLd.url, ogImageUrl)}
 <link rel="icon" href="./mark.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="stylesheet" href="./directory.css">
 <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
 <script type="application/ld+json">${safeJsonLd(orgJsonLd)}</script>
@@ -260,7 +261,7 @@ ${renderHomeStart(catalog || tools)}
 <div id="groups">
 ${sections.join('\n')}
 </div>${loadMoreBtn}
-<div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset"></button></div>
+<div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset">Reset search</button></div>
 <section class="usage">
 <h2>Where should I start?</h2>
 <p>Choose a category for step-by-step guides, or search for the result you need. To send a scanned report, <a href="./tools/pdf-merge/">combine the pages</a>, then <a href="./tools/pdf-compress/">compress a copy</a>. Open the download and check that the smallest figures are still legible.</p>
@@ -352,6 +353,7 @@ export function renderCategoryHtml({
 <meta name="referrer" content="no-referrer">
 ${searchMeta(catTitle, jsonLd.description, jsonLd.url, ogImageUrl)}
 <link rel="icon" href="../../mark.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
 <link rel="stylesheet" href="../../directory.css">
 <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
 <script defer src="../../icons.js"></script>
@@ -375,7 +377,7 @@ ${cards}
 </section>
 </div>${loadMoreBtn}
 ${moreLinks ? `<details class="more-tools"><summary>More tools A–Z (${remaining})</summary><div>${moreLinks}</div></details>` : ''}
-<div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset"></button></div>
+<div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset">Reset search</button></div>
 ${renderDirectoryGuides(slug)}${otherCategories(category, allCategories)}${adSlot}
 </section>${hiddenEditor}
 </main>
@@ -556,7 +558,7 @@ export function renderToolHtml({
 
   const hiddenDirectory = omitDeadMpaSections
     ? ''
-    : `<section id="directory" aria-labelledby="heading" hidden><h1 class="sr-only" id="heading">MMT tool directory</h1><div class="nav"><nav aria-label="Tool collections"><button id="explore" aria-pressed="true">All tools <span class="total"></span></button><button id="favorites" aria-pressed="false"><i data-icon="star"></i>Favorites</button></nav><div class="options"><label class="filter"><i data-icon="filter"></i><span id="category-name">All categories</span><i data-icon="chevron"></i><select id="filters" aria-label="Filter by category"></select></label><div class="views" role="group" aria-label="Layout"><button id="grid" class="icon-button" aria-label="Grid view" aria-pressed="true"><i data-icon="grid"></i></button><button id="list" class="icon-button" aria-label="List view" aria-pressed="false"><i data-icon="list"></i></button></div></div></div><p id="feedback" class="sr-only" role="status"></p><div id="groups"></div><div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset"></button></div></section>\n`;
+    : `<section id="directory" aria-labelledby="heading" hidden><h1 class="sr-only" id="heading">MMT tool directory</h1><div class="nav"><nav aria-label="Tool collections"><button id="explore" aria-pressed="true">All tools <span class="total"></span></button><button id="favorites" aria-pressed="false"><i data-icon="star"></i>Favorites</button></nav><div class="options"><label class="filter"><i data-icon="filter"></i><span id="category-name">All categories</span><i data-icon="chevron"></i><select id="filters" aria-label="Filter by category"></select></label><div class="views" role="group" aria-label="Layout"><button id="grid" class="icon-button" aria-label="Grid view" aria-pressed="true"><i data-icon="grid"></i></button><button id="list" class="icon-button" aria-label="List view" aria-pressed="false"><i data-icon="list"></i></button></div></div></div><p id="feedback" class="sr-only" role="status"></p><div id="groups"></div><div class="empty" hidden><h2></h2><p></p><button class="primary" id="reset">Reset search</button></div></section>\n`;
 
   return `<!doctype html>
 <html lang="en" data-tool="${escapeHtml(tool.id)}" data-template="${escapeHtml(tool.template)}"${workerAttr} data-base="../.." data-mode="mpa">
@@ -567,6 +569,7 @@ export function renderToolHtml({
 <meta name="referrer" content="no-referrer">
 ${searchMeta(toolPageTitle(tool), toolMetaDescription(tool.description), jsonLd.url, ogImageUrl)}
 <link rel="icon" href="../../mark.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
 ${styles.join('\n')}
 <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
 <script type="application/ld+json">${breadcrumbs(cleanBase, tool.category, catSlug, tool)}</script>

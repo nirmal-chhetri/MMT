@@ -160,7 +160,7 @@ function renderAboutBody(stats, sponsorUrl) {
 <p>The tools use HTML, CSS and browser JavaScript. Every font, icon, and worker module ships inside the repository so you can either open the hosted static site over HTTPS or open <code>index.html</code> directly from a local folder on disk without an internet connection.</p>
 
 <h2>How is the catalog organized?</h2>
-<p>Tools are grouped into ${escapeHtml(catPhrase)} covering Text, Developer, Images, Converters, Calculators, Security &amp; Crypto, Time &amp; Date, Data &amp; Web, and PDF workflows. Each utility follows a strict one-task-per-URL design with its own clean bookmarkable address and automated checks.</p>
+<p>Tools are grouped into ${escapeHtml(catPhrase)} covering Text, Developer, Images, Converters, Calculators, Security &amp; Crypto, Time &amp; Date, Data &amp; Web, and PDF workflows (such as <a href="../tools/pdf-merge/">Merge PDF</a>). Each utility follows a strict one-task-per-URL design with its own clean bookmarkable address and automated checks.</p>
 <p>To stay responsive on everyday phones and slower connections, the static multi-page build splits catalog metadata into ranked JavaScript shards and loads only the assets required by the page you open. Cold route budgets are enforced automatically at build time under 40 KiB of JavaScript and 100 KiB total uncompressed payload. Inspect the live measurements on our <a href="../benchmarks/">Architecture Benchmarks</a> page.</p>
 
 <h2>Open source and sustainability</h2>
@@ -452,6 +452,7 @@ ${preview ? '<meta name="robots" content="noindex">\n' : ''}<title>${escapeHtml(
 <meta name="twitter:description" content="${escapeHtml(page.description)}">
 <meta name="twitter:image" content="${escapeHtml(resolvedOgImage)}">
 <link rel="icon" href="../mark.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">${safeJsonLd(pageJsonLd)}</script>
 <script type="application/ld+json">${safeJsonLd(breadcrumbJsonLd)}</script>

@@ -1054,3 +1054,32 @@ test('IndexNow GitHub Actions workflow uses read-only permissions, safe env bind
     assert.ok(!block.includes('${{ github.event.inputs'), 'workflow run blocks must not interpolate github.event.inputs directly');
   }
 });
+
+test('apple-touch-icon.png, HSTS header, homepage direct answer, and a11y labels satisfy Why Won\'t AI fixes', () => {
+  const iconRoot = path.join(ROOT_DIR, 'apple-touch-icon.png');
+  const iconDist = path.join(ROOT_DIR, 'dist', 'apple-touch-icon.png');
+  assert.ok(fs.existsSync(iconRoot), 'apple-touch-icon.png must exist at repo root');
+  assert.ok(fs.existsSync(iconDist), 'dist/apple-touch-icon.png must exist');
+  const png = fs.readFileSync(iconDist);
+  assert.ok(png.length <= 8192, `apple-touch-icon.png too large: ${png.length} B`);
+  assert.deepEqual([...png.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], 'invalid PNG signature');
+  assert.equal(png.readUInt32BE(16), 180, 'apple-touch-icon width must be 180');
+  assert.equal(png.readUInt32BE(20), 180, 'apple-touch-icon height must be 180');
+
+  const headers = fs.readFileSync(path.join(ROOT_DIR, 'dist', '_headers'), 'utf8');
+  assert.ok(headers.includes('Strict-Transport-Security: max-age=31536000; includeSubDomains'), 'dist/_headers missing HSTS');
+
+  for (const rel of ['dist/index.html', 'dist/categories/text/index.html', 'dist/tools/compress/index.html']) {
+    const html = fs.readFileSync(path.join(ROOT_DIR, rel), 'utf8');
+    assert.ok(html.includes('rel="apple-touch-icon"'), `${rel} missing apple-touch-icon link`);
+    const buttons = [...html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)];
+    for (const m of buttons) {
+      const inner = m[2].replace(/<[^>]+>/g, '').trim();
+      if (!inner) {
+        assert.match(m[1], /aria-label=/i, `${rel} contains unlabeled button: ${m[0]}`);
+      }
+    }
+  }
+  const compressHtml = fs.readFileSync(path.join(ROOT_DIR, 'dist', 'tools', 'compress', 'index.html'), 'utf8');
+  assert.ok(compressHtml.includes('<label id="quality-label" for="quality">'), 'compress quality label must use for="quality"');
+});

@@ -309,7 +309,7 @@ export function runBuild(rootDir = ROOT_DIR, options = {}) {
   fs.rmSync(distDir, { recursive: true, force: true });
   fs.mkdirSync(distDir, { recursive: true });
 
-  for (const staticFile of ['home.css', 'home.js', 'icons.js', 'app.js', 'workspace.js', 'images.js', 'mark.svg', 'og-card.png']) {
+  for (const staticFile of ['home.css', 'home.js', 'icons.js', 'app.js', 'workspace.js', 'images.js', 'mark.svg', 'apple-touch-icon.png', 'og-card.png']) {
     const src = path.join(rootDir, staticFile);
     if (fs.existsSync(src)) {
       copyFileEnsuringDir(src, path.join(distDir, staticFile));

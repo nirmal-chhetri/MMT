@@ -461,6 +461,14 @@ const FLAGSHIP_GUIDES = {
       {
         heading: 'Are my PDF documents uploaded to a server?',
         answer: 'No. Merging runs completely in local browser memory with zero network requests, and closing the tab clears working data immediately. Keep sensitive contracts, tax forms, medical packets and ID scans on your device without waiting on cloud upload queues or file-size paywalls.'
+      },
+      {
+        heading: 'Why merge PDFs offline in your browser instead of cloud tools or desktop apps?',
+        answer: 'Privacy-conscious users avoid cloud PDF mergers because uploading tax returns, contracts, or IDs sends unencrypted copies to third-party servers. MMT Tools runs under a strict zero-network Content Security Policy (connect-src none) with zero accounts, zero watermarks, and no software installation—working identically on Windows, macOS, Linux, iOS, and Android, and even from a local checkout or Docker container.'
+      },
+      {
+        heading: 'Is there a file count or size limit for merging PDFs?',
+        answer: 'There is no artificial hourly quota, file-count paywall, or download watermark. Merging runs in your device RAM using local PDF streams; files up to roughly 100 MB each merge smoothly on typical laptops and modern phones.'
       }
     ]
   },
@@ -730,11 +738,11 @@ const FLAGSHIP_GUIDES = {
     sections: [
       {
         heading: 'How do I compress multiple photos at once?',
-        answer: 'Select up to 20 images together, choose JPEG or WebP and start at 80% quality. Select Compress images. Each row shows the size of that copy and a download link. Save the copies you want before changing quality, which clears the previous links.'
+        answer: 'Select up to 20 images together, choose JPEG or WebP and start at quality level 80. Select Compress images. Each row shows the size of that copy and a download link. Save the copies you want before changing quality, which clears the previous links.'
       },
       {
         heading: 'What if my photo is still over 200 KB?',
-        answer: 'Try one photo at a time to see the exact byte count. For a 200 KB limit, aim below 200,000 bytes. Lower quality in small steps and check the preview at 100% zoom. If text gets blurry, resize the original to the width you need and try again. Compression keeps the original pixel dimensions and can make an already small file larger.',
+        answer: 'Try one photo at a time to see the exact byte count. For a 200 KB limit, aim below 200,000 bytes. Lower quality in small steps and check the preview at actual-size (1:1) zoom. If text gets blurry, resize the original to the width you need and try again. Compression keeps the original pixel dimensions and can make an already small file larger.',
         links: [
           { id: 'resize', label: 'Image resizer' },
           { id: 'image-convert', label: 'Image format converter' }
